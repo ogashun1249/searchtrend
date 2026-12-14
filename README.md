@@ -35,7 +35,7 @@ flowchart LR
   F -- revise 最大2回 --> W
   F -- pass --> H[4. html-builder]
   H --> P[5. publisher<br>git push]
-  P --> GH[Cloudflare Pages<br>qwer.date]
+  P --> GH[Cloudflare Workers<br>qwer.date]
 ```
 
 | エージェント | ファイル | モデル | 役割 |
@@ -62,9 +62,10 @@ flowchart LR
 
 ## 公開と収益化
 
-- 公開先は **Cloudflare Pages**（独自ドメイン `qwer.date`）。`main` に push すると Cloudflare がビルドして公開します。
-  - ビルドコマンド: `python3 scripts/build_site.py`（`requirements.txt` は自動でインストールされます）
-  - 出力ディレクトリ: `site`
+- 公開先は **Cloudflare Workers**（静的アセットのみ、独自ドメイン `qwer.date`）。`main` に push すると Cloudflare がビルドして公開します。
+  - 設定は `wrangler.jsonc`（`site/` を配信、無い URL は `404.html`）
+  - ビルドコマンド: `pip install -r requirements.txt && python3 scripts/build_site.py`
+  - デプロイコマンド: `npx wrangler deploy`
   - サイトには GitHub のアカウント名やリポジトリは出ません。リポジトリは非公開でも構いません。
 - `.github/workflows/build-check.yml` はビルドが通るかを確かめるだけで、公開はしません。
 - AdSense: 審査に通ったら `config/site.json` の `adsense_client` に `ca-pub-...` を入れると、

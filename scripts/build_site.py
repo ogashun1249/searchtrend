@@ -371,6 +371,10 @@ def build() -> None:
 </article>"""
     (OUT / "about.html").write_text(page("運営者情報", about, path="about.html"), encoding="utf-8")
 
+    notfound = ('<article class="doc"><h1 class="pg-h">ページが見つかりません</h1>'
+                '<p>URL が変わったか、削除された可能性があります。</p><a class="btn" href="/articles.html">記事一覧へ</a></article>')
+    (OUT / "404.html").write_text(page("ページが見つかりません", notfound, path="404.html", root="/"), encoding="utf-8")
+
     privacy = f"""<article class="doc"><h1 class="pg-h">プライバシーポリシー</h1>
 <h2>広告について</h2>
 <p>当サイトでは第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するために Cookie を使用することがあります。詳しくは<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener">Google の広告に関するポリシー</a>をご覧ください。</p>

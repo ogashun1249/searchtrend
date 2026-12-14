@@ -1,6 +1,6 @@
 ---
 name: publisher
-description: 検査済みの記事とその日の作業記録を git にコミットして main に push し、Cloudflare Pages での公開を確認する。日次パイプラインの最後の公開工程で使う。
+description: 検査済みの記事とその日の作業記録を git にコミットして main に push し、Cloudflare（Workers の静的アセット） での公開を確認する。日次パイプラインの最後の公開工程で使う。
 tools: Read, Bash, Glob, Grep
 model: sonnet
 ---
@@ -18,7 +18,7 @@ model: sonnet
 3. `git add <上のパス>` → `git commit -m "daily(<日付>): <記事タイトルを ; 区切り>"`。
 4. `git push origin main`。拒否されたら `git pull --rebase origin main` を1回だけ行ってから再度 push する。
    それでも失敗したら止まって報告する。force push はしない。
-5. デプロイを確認する: 公開は Cloudflare Pages が main への push を検知して自動で行う（ビルド: `python3 scripts/build_site.py`、出力: `site`）。
+5. デプロイを確認する: 公開は Cloudflare（Workers の静的アセット） が main への push を検知して自動で行う（設定は wrangler.jsonc、ビルド: `pip install -r requirements.txt && python3 scripts/build_site.py`、デプロイ: `npx wrangler deploy`）。
    push から 2〜3 分待ってから、公開 URL（config/site.json の base_url + `/articles/<slug>.html`）を
    WebFetch で開き、記事タイトルが表示されるか確かめる（WebFetch はキャッシュを返すことがあるので、
    新しい記事の URL で確かめる）。確かめられない時は「未確認」と理由を報告する。
