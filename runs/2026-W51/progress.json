@@ -27,8 +27,8 @@
       "note": "html-builder 相当の検査: keypoints/toc/deep 表示を確認"
     },
     "publish": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "push 済み。Cloudflare Pages の接続待ち"
     }
   },
   "topics": {
@@ -104,7 +104,13 @@
       "stage": "build",
       "status": "done",
       "note": "html-builder 相当の検査: keypoints/toc/deep 表示を確認"
+    },
+    {
+      "at": "2026-12-14T16:03:35+00:00",
+      "stage": "publish",
+      "status": "done",
+      "note": "push 済み。Cloudflare Pages の接続待ち"
     }
   ],
-  "updated_at": "2026-12-14T16:03:22+00:00"
+  "updated_at": "2026-12-14T16:03:35+00:00"
 }
