@@ -1,6 +1,6 @@
 # Search Trend Weekly
 
-毎日、ソフトウェアや OSS の公式アップデート、ITニュース、Qiita、Reddit を確認してトレンドを把握し、
+3日に1回、ソフトウェアや OSS の公式アップデート、ITニュース、Qiita、Reddit を確認してトレンドを把握し、
 話題の技術を実際に動かして検証したうえで、日本語の解説記事（HTML）として Cloudflare Pages（qwer.date）に公開する仕組みです。
 記事の作成は Claude Code のサブエージェントが分担して行います。
 
@@ -12,7 +12,7 @@ claude "/daily-run"        # 記事 3 本（既定）
 claude "/daily-run 2"      # 記事 2 本
 ```
 
-毎日の定期実行は Claude Code の scheduled task（クラウド）で `/daily-run` を呼びます。
+3日に1回の定期実行は Claude Code の scheduled task（クラウド）で `/daily-run` を呼びます。
 途中で止まった日は同じコマンドで、`runs/<日付>/progress.json` の続きから再開します。
 
 ## 構成（グラフ）

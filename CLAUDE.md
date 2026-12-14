@@ -1,9 +1,9 @@
 # searchtrend
 
-毎日、ネット上の一次情報（OSSの公式リリース、ITニュース、Qiita、Reddit）からITトレンドを拾い、
+3日に1回、ネット上の一次情報（OSSの公式リリース、ITニュース、Qiita、Reddit）からITトレンドを拾い、
 実際に手を動かして検証し、日本語の解説記事（HTML）として Cloudflare Pages（qwer.date）に公開するリポジトリ。
 
-## 毎日の実行
+## 定期実行（3日に1回、記事1本）
 `/daily-run` を実行する。手順はすべて `.claude/commands/daily-run.md` にある。
 途中で止まった日は、同じコマンドでその日の `runs/<日付>/progress.json` から再開する。
 
