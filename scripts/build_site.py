@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 CFG = json.loads((ROOT / "config/site.json").read_text())
 BASE = CFG["base_url"].rstrip("/")
+CATS = CFG.get("categories", [])
+CAT = {c["slug"]: c for c in CATS}
 E = html.escape
 
 
@@ -66,17 +68,22 @@ def page(title: str, body: str, *, desc: str = "", path: str = "", root: str = "
 <div class="progress" aria-hidden="true"></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="{root}index.html">{E(CFG['title'])}</a>
-  <span class="tagline">{E(CFG['tagline'])}</span>
+  <nav class="gnav" aria-label="メインメニュー">
+    <a href="{root}index.html">ホーム</a>
+    <a href="{root}articles.html">記事一覧</a>
+    {"".join(f'<a href="{root}category/{E(c["slug"])}.html">{E(c["name"])}</a>' for c in CATS)}
+    <a href="{root}about.html">このサイトについて</a>
+  </nav>
 </div></header>
 <main class="wrap">
 {body}
 </main>
-<footer class="site-footer"><div class="wrap">
-  <a href="{root}about.html">このサイトについて</a> ·
-  <a href="{root}privacy.html">プライバシーポリシー</a> ·
-  <a href="{root}feed.xml">RSS</a>
-  <p>© {dt.date.today().year} {E(CFG['author'])}</p>
-</div></footer>
+<footer class="site-footer"><div class="wrap fgrid">
+  <div><p class="fbrand">{E(CFG['title'])}</p><p>{E(CFG['tagline'])}。話題の技術を毎週ひとつずつ、実際に動かして確かめています。</p></div>
+  <div><p class="fh">カテゴリー</p>{"".join(f'<a href="{root}category/{E(c["slug"])}.html">{E(c["name"])}</a>' for c in CATS)}</div>
+  <div><p class="fh">サイト情報</p><a href="{root}articles.html">記事一覧</a><a href="{root}about.html">このサイトについて</a>
+  <a href="{root}privacy.html">プライバシーポリシー</a><a href="{root}feed.xml">RSS</a></div>
+</div><div class="wrap copy">© {dt.date.today().year} {E(CFG['author'])}</div></footer>
 </body>
 </html>
 """
@@ -158,7 +165,9 @@ def slugify(t: str) -> str:
 
 def card(a: dict, root: str, featured: bool = False) -> str:
     cls = "card featured" if featured else "card"
-    return (f'<article class="{cls}"><time>{E(a.get("date", ""))}</time>'
+    cat = CAT.get(a.get("category", ""))
+    label = f'<a class="cat" href="{root}category/{E(cat["slug"])}.html">{E(cat["name"])}</a>' if cat else ""
+    return (f'<article class="{cls}"><div class="cmeta">{label}<time>{E(a.get("date", ""))}</time></div>'
             f'<h2><a href="{root}articles/{E(a["slug"])}.html">{E(a["title"])}</a></h2>'
             f'<p>{E(a.get("description", ""))}</p><div class="tags">{tag_links(a["tags"], root)}</div></article>')
 
@@ -168,6 +177,7 @@ def build() -> None:
         shutil.rmtree(OUT)
     (OUT / "articles").mkdir(parents=True)
     (OUT / "tags").mkdir()
+    (OUT / "category").mkdir()
     shutil.copy(ROOT / "scripts/style.css", OUT / "style.css")
     (OUT / ".nojekyll").write_text("")
 
@@ -185,10 +195,21 @@ def build() -> None:
               "datePublished": a.get("date"), "dateModified": a.get("updated", a.get("date")),
               "description": a.get("description", ""), "author": {"@type": "Organization", "name": CFG["author"]},
               "mainEntityOfPage": f"{BASE}/articles/{a['slug']}.html"}
-        body = f"""<article class="post">
+        cat = CAT.get(a.get("category", ""))
+        crumb = ('<nav class="crumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a><span>/</span>'
+                 + (f'<a href="../category/{E(cat["slug"])}.html">{E(cat["name"])}</a><span>/</span>' if cat else "")
+                 + f'<span aria-current="page">{E(a["title"])}</span></nav>')
+        others = [o for o in arts if o is not a]
+        others.sort(key=lambda o: (o.get("category") != a.get("category"), -len(set(o["tags"]) & set(a["tags"]))))
+        related = "".join(card(o, "../") for o in others[:3])
+        next_html = (f'<section class="next"><h2 class="sec">次に読む</h2><div class="cards grid">{related}</div></section>'
+                     if related else
+                     '<section class="next"><h2 class="sec">次に読む</h2><p class="empty">関連する記事は来週以降に追加されます。'
+                     '<a href="../articles.html">記事一覧</a>からほかの記事も探せます。</p></section>')
+        body = f"""{crumb}<article class="post">
 <p class="disclosure">{E(CFG['affiliate_disclosure'])}</p>
 <h1>{E(a['title'])}</h1>
-<p class="meta"><time>{E(a.get('date', ''))}</time> · 約{minutes}分で読めます · {tag_links(a['tags'], '../')}</p>
+<p class="meta">{(f'<a class="cat" href="../category/{E(cat["slug"])}.html">{E(cat["name"])}</a>') if cat else ''}<time>{E(a.get('date', ''))}</time> · 約{minutes}分で読めます · {tag_links(a['tags'], '../')}</p>
 <p class="lead">{E(a.get('description', ''))}</p>
 <div class="content">
 {keypoints}
@@ -201,18 +222,47 @@ def build() -> None:
 {ad_slot()}
 {affiliate_block(a)}
 </article>
-<p class="back"><a href="../index.html">← 記事一覧へ</a></p>"""
+{next_html}"""
         extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
         (OUT / "articles" / f"{a['slug']}.html").write_text(
             page(a["title"], body, desc=a.get("description", ""), path=f"articles/{a['slug']}.html",
                  root="../", og_type="article", extra_head=extra), encoding="utf-8")
 
-    cards = "\n".join(card(a, "", featured=(i == 0)) for i, a in enumerate(arts)) \
-        or '<p class="empty">まだ記事がありません。</p>'
-    hero = (f'<section class="hero"><p class="eyebrow">Weekly Tech Signal</p><h1>{E(CFG["title"])}</h1>'
-            f'<p>{E(CFG["tagline"])}</p></section>')
-    (OUT / "index.html").write_text(page(CFG["title"], hero + f'<section class="cards">{cards}</section>', path=""),
-                                    encoding="utf-8")
+    def count(slug):
+        return sum(1 for a in arts if a.get("category") == slug)
+    featured = card(arts[0], "", featured=True) if arts else '<p class="empty">まだ記事がありません。</p>'
+    latest = "".join(card(a, "") for a in arts[1:7])
+    cats = "".join(f'<a class="catcard" href="category/{E(c["slug"])}.html"><span class="cn">{E(c["name"])}</span>'
+                   f'<span class="cd">{E(c["desc"])}</span><span class="cc">{(str(count(c["slug"])) + " 本の記事") if count(c["slug"]) else "近日公開"}</span></a>' for c in CATS)
+    home = f"""<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">毎週更新 · 実際に動かして解説</p>
+    <h1>まだ誰も書いていない<br>新しい技術を、<span class="hl">いち早く。</span></h1>
+    <p>OSS の公式リリース、IT ニュース、Qiita、Reddit を毎週チェック。話題になり始めた技術を実際に動かして、初心者にもわかる言葉で解説します。</p>
+    <a class="btn" href="articles.html">記事一覧を見る</a>
+  </div>
+  <div class="hero-feature"><p class="label">今週の注目記事</p>{featured}</div>
+</section>
+{('<section><h2 class="sec">新着記事</h2><div class="cards grid">' + latest + '</div></section>') if latest else ''}
+<section><h2 class="sec">カテゴリーから探す</h2><div class="catgrid">{cats}</div></section>
+<section class="how"><h2 class="sec">この記事ができるまで</h2><ol class="steps">
+<li><b>集める</b><span>公式リリースやニュース、Qiita、Reddit から今週の話題を集めます</span></li>
+<li><b>選ぶ</b><span>日本語の解説がまだ少ない、新しい題材を選びます</span></li>
+<li><b>動かす</b><span>実際にインストールして試し、結果をそのまま記録します</span></li>
+<li><b>確かめる</b><span>出典と記録に照らして、内容を一つずつ確認します</span></li>
+</ol></section>"""
+    (OUT / "index.html").write_text(page(CFG["title"], home, path=""), encoding="utf-8")
+
+    allcards = "".join(card(a, "") for a in arts) or '<p class="empty">まだ記事がありません。</p>'
+    (OUT / "articles.html").write_text(page("記事一覧", f'<h1 class="ptitle">記事一覧</h1><p class="psub">{len(arts)} 本の記事</p>'
+                                       f'<div class="cards">{allcards}</div>', path="articles.html"), encoding="utf-8")
+    for c in CATS:
+        items = [a for a in arts if a.get("category") == c["slug"]]
+        inner = "".join(card(a, "../") for a in items) or '<p class="empty">このカテゴリーの記事は準備中です。</p>'
+        (OUT / "category" / f"{c['slug']}.html").write_text(
+            page(c["name"], f'<nav class="crumb"><a href="../index.html">ホーム</a><span>/</span><span>{E(c["name"])}</span></nav>'
+                 f'<h1 class="ptitle">{E(c["name"])}</h1><p class="psub">{E(c["desc"])}</p><div class="cards">{inner}</div>',
+                 desc=c["desc"], path=f"category/{c['slug']}.html", root="../"), encoding="utf-8")
 
     tags: dict[str, list] = {}
     for a in arts:
@@ -256,7 +306,8 @@ Google AdSense に関する詳細は<a href="https://policies.google.com/technol
         f'<title>{E(CFG["title"])}</title><link href="{BASE}/"/><id>{BASE}/</id><updated>{now}</updated>'
         f'{entries}</feed>', encoding="utf-8")
 
-    urls = [f"{BASE}/", f"{BASE}/about.html", f"{BASE}/privacy.html"] + \
+    urls = [f"{BASE}/", f"{BASE}/articles.html", f"{BASE}/about.html", f"{BASE}/privacy.html"] + \
+           [f"{BASE}/category/{c['slug']}.html" for c in CATS] + \
            [f"{BASE}/articles/{a['slug']}.html" for a in arts]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

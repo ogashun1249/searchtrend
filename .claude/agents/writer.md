@@ -27,6 +27,7 @@ title: 検索語を前半に入れた 32〜45 文字程度のタイトル
 slug: <topics.json の slug>
 date: YYYY-MM-DD（今日）
 description: 何が分かる記事かを 80〜120 文字で
+category: config/site.json の categories の slug から1つ（ai / web / devtools / cloud / security / oss）
 tags: [製品名, 分野, ...]（3〜5個、英小文字か日本語）
 sources:
   - https://（本文の参考リンクに載せる一次情報の URL を全部）

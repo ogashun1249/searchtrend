@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import frontmatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUIRED = ["title", "slug", "date", "description", "tags", "sources", "verify_dir"]
+REQUIRED = ["title", "slug", "date", "description", "category", "tags", "sources", "verify_dir"]
 REQUIRED_HEADINGS = ["## まず、ひとことで言うと", "## 何が起きたか", "## 実際に試してみた", "## まとめ", "## 参考リンク"]
 MIN_CHARS = 2500
 BANNED = ["TODO", "TBD", "lorem ipsum", "（ここに", "XXX"]
@@ -31,6 +31,10 @@ def check(path: Path) -> list[str]:
         problems.append(f"slug は英小文字・数字・ハイフンのみ: {slug}")
     if meta.get("date") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", meta["date"]):
         problems.append("date は YYYY-MM-DD")
+    import json
+    cats = {c["slug"] for c in json.loads((ROOT / "config/site.json").read_text()).get("categories", [])}
+    if meta.get("category") and meta["category"] not in cats:
+        problems.append(f"category は {sorted(cats)} のどれか: {meta['category']}")
     desc = meta.get("description", "")
     if desc and not (50 <= len(desc) <= 160):
         problems.append(f"description は 50〜160 文字（今 {len(desc)} 文字）")
