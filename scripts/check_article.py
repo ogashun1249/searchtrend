@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import frontmatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUIRED = ["title", "slug", "date", "level", "description", "category", "tags", "sources", "verify_dir"]
+REQUIRED = ["title", "slug", "date", "level", "description", "category", "tags", "sources", "verify_dir", "keyword"]
 REQUIRED_HEADINGS = ["## 解説", "## 技術のしくみ", "## 実践", "### 環境と依存関係", "### 手順", "### 結果", "## まとめ", "## 参考リンク"]
 MAX_CHARS = 4500
 META_PHRASES = ["この記事では", "本記事では", "見ていきましょう", "説明しながら進めます", "解説していきます", "について解説します",
@@ -48,6 +48,14 @@ def check(path: Path) -> list[str]:
         problems.append(f"description は 50〜160 文字（今 {len(desc)} 文字）")
     if len(meta.get("title", "")) > 60:
         problems.append("title は 60 文字以内")
+    kw = meta.get("keyword", "")
+    if kw and not all(w in meta.get("title", "").lower() for w in kw.lower().split()):
+        problems.append(f"title に keyword「{kw}」の語がすべて入っていない")
+    for m in re.finditer(r"\]\((/articles/[a-z0-9-]+)(\.html)?[)#]", body):
+        if m.group(2):
+            problems.append(f"内部リンクは .html を付けない: {m.group(0)}")
+        if not list((ROOT / "content/articles").glob(f"*-{m.group(1).split('/')[-1]}.md")):
+            problems.append(f"内部リンクの先の記事がない: {m.group(1)}")
 
     for h in REQUIRED_HEADINGS:
         if h not in body:

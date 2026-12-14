@@ -3,6 +3,7 @@ title: Next.js 16.5のGoサポートを試した：route.goと性能の実測
 slug: nextjs-16-5-go-support
 date: 2026-12-14
 level: 初級
+keyword: Next.js 16.5 Go
 description: Next.js 16.5の実験的機能「Go Route Handler」を手元のLinuxで動かした記録です。route.goの書き方、ビルド時間と生成物、TypeScript版との速度差、Goが無い環境で起きたビルド失敗と回避方法をまとめました。
 category: web
 tags: [next.js, go, typescript, バックエンド]

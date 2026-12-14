@@ -1,6 +1,7 @@
 {
   "title": "Search Trend Weekly",
   "tagline": "話題の新技術を、実際に動かして解説",
+  "description": "OSSの公式リリース、ITニュース、Qiita、Redditで話題になった新しい技術を、実際にインストールして動かした結果とともに、初心者にもわかる日本語で解説するサイトです。",
   "base_url": "https://qwer.date",
   "language": "ja",
   "author": "Search Trend 編集部",
@@ -51,5 +52,11 @@
       "name": "OSS・コミュニティ",
       "desc": "注目のオープンソースと開発者コミュニティの話題"
     }
-  ]
+  ],
+  "site_verification": {
+    "google": "",
+    "bing": ""
+  },
+  "_site_verification_comment": "Search Console や Bing Webmaster Tools で「HTML タグ」で所有権を確かめる時だけ、content の値を入れる。DNS で確認するなら空のままでよい。",
+  "privacy_date": "2026-12-14"
 }

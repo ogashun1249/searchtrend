@@ -14,7 +14,7 @@ collect（4並列: oss_releases / it_news / qiita / reddit）
    └─> select（あなた: トレンドを統合して題材を決める）
          └─> 題材ごとに並列: verify ─> draft ─> [check_article.py] ─> review ─(差し戻し最大2回)─> draft
                                                                          └─ 合格
-   └─> build（html-builder）─> publish（publisher）
+   └─> seo（seo-editor: 新しい記事への内部リンク + 既存記事を最大3本改善）─> build（html-builder）─> publish（publisher）
 ```
 
 エージェント同士は会話しない。受け渡しはすべて `runs/<日付>/` のファイルで行い、
@@ -101,19 +101,30 @@ NG なら、出力をそのまま writer に渡して直させる（最大2回�
 `verdict` が `pass` なら完了。`revise` なら writer に reviews ファイルのパスを渡して直させ、再度 review。
 差し戻しは最大2回。3回目も pass しない題材は今回は出さない（skipped、理由を note に）。
 
-## 4. build
+## 4. seo（公開済み記事の検索対策を少しずつ改善する）
 
-pass した原稿を `content/articles/<date>-<slug>.md` にコピーし、`html-builder` に
-「日付=<日付>、対象 slug=<...>」と依頼する。完了条件: `python3 scripts/build_site.py` が成功し、
-html-builder の検査で問題が 0 件。
+1. pass した原稿を `content/articles/<date>-<slug>.md` にコピーする。
+2. Search Console の数値を取る（認証情報が無ければ skipped と出て終わる。それで正常）:
+   `pip install -q -r requirements-seo.txt && python3 scripts/fetch_search_console.py runs/<日付>/seo/gsc.json`
+   API がエラーを返したら note に書いて、数値なしで続ける。
+3. `python3 scripts/seo_audit.py --gsc runs/<日付>/seo/gsc.json --out runs/<日付>/seo/audit.json` を実行する。
+4. `seo-editor` に「日付=<日付>、新しい記事 slug=<...>、点検結果 runs/<日付>/seo/audit.json」と依頼する。
+   完了条件: `runs/<日付>/seo/changes.md` があり、変更した原稿すべてで `check_article.py` が OK。
+   seo-editor が新しい事実を足していないかを `git diff content/articles/` で確かめる（数値・コード・出典の変更があれば、その記事の変更を `git checkout` で戻す）。
+5. この工程が失敗しても記事の公開は止めない（note に書いて build へ進む）。
 
-## 5. publish
+## 5. build
 
-`publisher` に「日付=<日付>」と依頼する。publisher が commit と push を行い、Pages のデプロイ結果を確認する。
+`html-builder` に「日付=<日付>、対象 slug=<...>」と依頼する。完了条件: `python3 scripts/build_site.py` が成功し、
+`python3 scripts/check_site.py` の問題が 0 件で、html-builder の検査で問題が 0 件。
 
-## 6. 終わりに
+## 6. publish
 
-`runs/<日付>/SUMMARY.md` に、今日のトレンド上位5件（1行ずつ）、公開した記事の URL、見送った題材と理由、
+`publisher` に「日付=<日付>」と依頼する。publisher が commit と push を行い、Cloudflare のデプロイ結果を確認する。
+
+## 7. 終わりに
+
+`runs/<日付>/SUMMARY.md` に、今日のトレンド上位5件（1行ずつ）、公開した記事の URL、SEO で直した記事と項目（changes.md から1行ずつ）、見送った題材と理由、
 次回への申し送り（情報源が読めなかった等）を書き、publisher にもう一度 commit と push を依頼するか、自分で
 `git add runs/<日付>/SUMMARY.md && git commit -m "..." && git push` する。最後に SUMMARY.md の内容を返す。
 
