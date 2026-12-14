@@ -1,0 +1,32 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 4, "verification": 5, "sources": 5, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 2},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "記事全体（用語表の外）。例: 要点「Go で書けます」、手順4「GET と POST に応える」、手順9「別のターミナルから curl で呼びます」、技術のしくみ「クロスコンパイルには非対応」「別プロセスで動きます」、結果「静的リンクの ELF です」「JSON を返すだけ」「req/s」",
+      "problem": "初級向け（level: 初級）なのに、用語表にも初出にも説明がない用語が3つ以上ある。Go（そもそもプログラミング言語であること）、GET/POST（HTTP メソッド）、JSON、curl、ターミナル、プロセス、クロスコンパイル、静的リンク/ELF、req/s。基準7の『説明なしの用語が3つ以上なら revise』に当たる。用語表はルートハンドラー・TypeScript・Turbopack・net/http・PATH の5語だけを説明している。",
+      "fix": "用語表に足すか、初出で短く説明する。例: Go=Google が作ったプログラミング言語、GET/POST=データを取る/送るときのリクエストの種類、JSON=データをやり取りするための文字の書き方、curl=コマンドで Web にリクエストを送る道具、ターミナル=コマンドを打つ画面、プロセス=動いているプログラムのひとつ、クロスコンパイル=別の OS・CPU 向けの実行ファイルを作ること、req/s=1秒あたりにさばいたリクエスト数。『静的リンクの ELF』は『ほかのファイルに頼らずに動く Linux 用の実行ファイル』のように言い換えるとよい。",
+      "evidence": "draft の『技術のしくみ』の用語表（5語）と、本文の該当箇所"
+    },
+    {
+      "severity": "should",
+      "where": "結果「`go.mod` は不要で、ビルド後も作られませんでした。」",
+      "problem": "条件を付けずに『不要』と書いている。公式ドキュメントでは、nextjs.org/go/proxy などの SDK を import するには Go モジュール（go.mod）が必要で、next dev/build が go.mod を書き換えるとしている。今回は SDK を import しない route.go だけだったので不要だった、というのが検証で分かったこと。",
+      "fix": "『SDK を import しない今回の route.go では go.mod は不要で、ビルド後も作られませんでした』のように条件を書く。",
+      "evidence": "https://nextjs.org/docs/app/api-reference/file-conventions/route-go の Setup『To import SDK packages such as nextjs.org/go/proxy, your project needs a Go module.』と、REPORT.md『SDK を import しない route.go だけなら go.mod は不要』"
+    },
+    {
+      "severity": "should",
+      "where": "手順7のビルド出力「✓ Compiled successfully in 20.2s」",
+      "problem": "この出力は @types の自動インストールが入った1回目のビルドのもの（log.md §3、wall 25.3s）。一方、結果の表の cold は 12.2s。途中の『Installing devDependencies (npm): @types/react @types/node』の行も何も書かずに省いているので、読者は 20.2s と 12.2s が違う理由で迷う。",
+      "fix": "出力の直後に『初回は @types の自動インストールも行われたため 20.2s。時間の比較は後の表を見てください』と一言足すか、省略した行の場所に『…』を入れる。",
+      "evidence": "log.md §3（Compiled 20.2s、Installing devDependencies の行、wall=25.3s）、§5（cold 12.2s）"
+    }
+  ],
+  "checked_urls": [
+    "https://nextjs.org/blog/next-16-5",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/route-go",
+    "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+  ]
+}

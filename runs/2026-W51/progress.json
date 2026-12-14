@@ -43,7 +43,7 @@
       },
       "review": {
         "status": "done",
-        "note": "3回目で pass（差し戻し2回）"
+        "note": "新構成で再執筆、r6 で pass"
       }
     }
   },
@@ -110,7 +110,14 @@
       "stage": "publish",
       "status": "done",
       "note": "push 済み。Cloudflare Pages の接続待ち"
+    },
+    {
+      "at": "2026-12-14T16:27:26+00:00",
+      "topic": "nextjs-16-5-go-support",
+      "stage": "review",
+      "status": "done",
+      "note": "新構成で再執筆、r6 で pass"
     }
   ],
-  "updated_at": "2026-12-14T16:03:35+00:00"
+  "updated_at": "2026-12-14T16:27:26+00:00"
 }

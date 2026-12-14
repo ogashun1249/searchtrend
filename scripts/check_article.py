@@ -14,9 +14,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import frontmatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUIRED = ["title", "slug", "date", "description", "category", "tags", "sources", "verify_dir"]
-REQUIRED_HEADINGS = ["## まず、ひとことで言うと", "## 何が起きたか", "## 実際に試してみた", "## まとめ", "## 参考リンク"]
-MIN_CHARS = 2500
+REQUIRED = ["title", "slug", "date", "level", "description", "category", "tags", "sources", "verify_dir"]
+REQUIRED_HEADINGS = ["## 解説", "## 技術のしくみ", "## 実践", "### 環境と依存関係", "### 手順", "### 結果", "## まとめ", "## 参考リンク"]
+MAX_CHARS = 4500
+META_PHRASES = ["この記事では", "見ていきましょう", "説明しながら進めます", "解説していきます"]
+MIN_CHARS = 1800
 BANNED = ["TODO", "TBD", "lorem ipsum", "（ここに", "XXX"]
 
 
@@ -47,8 +49,22 @@ def check(path: Path) -> list[str]:
     plain = re.sub(r"```.*?```", "", body, flags=re.S)
     if len(plain) < MIN_CHARS:
         problems.append(f"本文（コードを除く）が短い: {len(plain)} < {MIN_CHARS} 文字")
-    if "> **この記事でわかること**" not in body:
-        problems.append("導入のあとに「> **この記事でわかること**」の要点ボックスがない")
+    if len(plain) > MAX_CHARS:
+        problems.append(f"本文（コードを除く）が長い: {len(plain)} > {MAX_CHARS} 文字。要点に絞って削る")
+    if not body.lstrip().startswith("> **この記事のポイント**"):
+        problems.append("本文の先頭が「> **この記事のポイント**」の要点ボックスになっていない")
+    order = [body.find(h) for h in ["## 解説", "## 技術のしくみ", "## 実践", "## まとめ", "## 参考リンク"]]
+    if -1 not in order and order != sorted(order):
+        problems.append("h2 の順番は 解説 → 技術のしくみ → 実践 → まとめ → 参考リンク")
+    extra_h2 = [l for l in body.splitlines() if l.startswith("## ")
+                and not l.startswith(("## 解説", "## 技術のしくみ", "## 実践", "## まとめ", "## 参考リンク"))]
+    if extra_h2:
+        problems.append(f"決められた以外の h2 がある: {extra_h2[:3]}")
+    for ph in META_PHRASES:
+        if ph in body:
+            problems.append(f"記事そのものの説明文を消す: 「{ph}」")
+    if meta.get("level") and meta["level"] not in ("初級", "中級"):
+        problems.append("level は 初級 か 中級")
     if "```" not in body:
         problems.append("検証で使ったコードかコマンドのコードブロックがない")
     for word in BANNED:

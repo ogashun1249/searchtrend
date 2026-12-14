@@ -1,0 +1,39 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 5, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 4},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "結果「ビルド時間です。初回は前回のビルド結果を消してから、2 回目はそのまま再ビルドしました。」",
+      "problem": "検証では `.next` の削除に加えて `go clean -cache`（Go のビルド結果の保存データの削除）もしてから初回を測った。記事は『前回のビルド結果を消してから』としか書いていない。このため、Go を以前から使っている読者の初回ビルドが 14.76 秒より短くなる理由が分からない。",
+      "fix": "『初回は Next.js と Go の両方の前回のビルド結果を消してから測りました』のように、Go 側の保存データも消したことを一言足す。",
+      "evidence": "log.md §5「Go あり（app-go）: `rm -rf .next && go clean -cache` 後に build」"
+    },
+    {
+      "severity": "should",
+      "where": "結果の表「`POST /api/hello`（JSON）」「`OPTIONS /api/hello`」「`DELETE /api/hello`」",
+      "problem": "手順 11 には GET の curl しか載っていないため、表にある POST、OPTIONS、DELETE の結果を読者が同じように試せない。",
+      "fix": "手順 11 の後に、POST の curl（例: `curl -i -X POST -H 'content-type: application/json' -d '{\"name\":\"Hanako\"}' localhost:3456/api/hello`）を 1 ステップとして足すか、『ほかの種類は -X で指定して送りました』と一文添える。",
+      "evidence": "log.md §6 の curl コマンド"
+    },
+    {
+      "severity": "should",
+      "where": "技術のしくみ「ビルド時に、全 Go ルートが 1 つの実行ファイルにまとめられます。」",
+      "problem": "『実行ファイル』は記事の中心になる言葉だが、用語表にも初出にも説明がない。説明のない用語はこれ 1 つだけなので、基準 7 の revise 条件（3 つ以上）には当たらない。",
+      "fix": "用語表に『実行ファイル: そのまま起動できるプログラムのファイル』を足す。",
+      "evidence": "draft『技術のしくみ』の用語表"
+    },
+    {
+      "severity": "should",
+      "where": "手順 9 `PATH=/usr/local/go/bin:$PATH npx next build`",
+      "problem": "`/usr/local/go/bin` は検証したマシンでの Go の場所で、読者の環境では違うことがある。手順 10 の `<nodeのbin>` のような説明がない。",
+      "fix": "『/usr/local/go/bin は Go を入れたフォルダーです（`which go` などで確かめられます）』と添えるか、Go が PATH に入っていれば `npx next build` だけでよいと書く。",
+      "evidence": "log.md §3, §10"
+    }
+  ],
+  "checked_urls": [
+    "https://nextjs.org/blog/next-16-5",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/route-go",
+    "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 5, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 3},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "用語表の外。結果「SDK（公式の Go 用部品）を読み込まない今回の `route.go` では `go.mod` は不要」、結果「`next dev` では、`route.go` を書き換えると…」、結果「Vercel へのデプロイ、`proxy.go`、ストリーミングは試していません。」、ビルド時間「cold はキャッシュ削除後」、結果「`.next/server/go-routes-<ハッシュ>`」「ベンチ後」",
+      "problem": "r4 の指摘（Go、GET/POST、JSON、curl など）は用語表で解消された。ただし、初級（level: 初級）の読者向けに、表にも初出にも説明がない用語がまだ3つ以上ある。go.mod、next dev（next start は『公開用サーバー』と説明済みだが dev は説明なし）、デプロイ、proxy.go、ストリーミング、キャッシュ、ハッシュ、ベンチ。基準7の『説明なしの用語が3つ以上なら revise』に当たる。",
+      "fix": "用語表に足すか、初出で短く説明する。例: go.mod=Go のプロジェクトが使う部品とバージョンを書くファイル、next dev=書き換えがすぐ反映される開発用サーバー、デプロイ=作ったアプリを公開先のサーバーに置くこと、キャッシュ=前回の結果を再利用するための保存データ、ハッシュ=中身から作る識別用の文字列。『ベンチ後』は『負荷テスト後』と言い換える。proxy.go とストリーミングは試していない項目なので、『proxy.go（リクエストの前に Go を動かす機能）』『ストリーミング（応答を少しずつ送る機能）』と括弧で足すか、その行を削る。",
+      "evidence": "draft『技術のしくみ』の用語表（15語）と、本文の該当箇所"
+    },
+    {
+      "severity": "should",
+      "where": "手順 1「プロジェクトを作ります。」`npm init -y`",
+      "problem": "`npm init -y` は今いるフォルダーに package.json を作るだけなので、初心者が空のフォルダーを作らずにホームディレクトリなどで実行してしまうおそれがある。",
+      "fix": "手順 1 の前に『空のフォルダーを作って移動します』（`mkdir next-go-demo` → `cd next-go-demo`）を、1ステップ1操作で足す。",
+      "evidence": "log.md §1（app-go/ の中で npm init -y を実行）"
+    },
+    {
+      "severity": "should",
+      "where": "結果の表「`OPTIONS /api/hello`」「`DELETE /api/hello`」",
+      "problem": "用語表では GET / POST だけを説明しており、OPTIONS・DELETE・HEAD（allow ヘッダーに出る）が何かは説明していない。自動で 204 や 405 が返ることがこの行のポイントなのに、初心者には意味が伝わりにくい。",
+      "fix": "用語表の GET / POST の行を『GET / POST など（OPTIONS は使える種類を尋ねる、DELETE は削除）』のように広げるか、表の下に『定義していない種類には Next.js が自動で応答します』と一文足す。",
+      "evidence": "https://nextjs.org/docs/app/api-reference/file-conventions/route-go の HTTP Methods 表、log.md §6"
+    }
+  ],
+  "checked_urls": [
+    "https://nextjs.org/blog/next-16-5",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/route-go",
+    "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+  ]
+}
