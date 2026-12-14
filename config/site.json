@@ -1,0 +1,19 @@
+{
+  "title": "Search Trend Weekly",
+  "tagline": "毎週のITトレンドを、実際に動かして解説",
+  "base_url": "https://ogashun1249.github.io/searchtrend",
+  "language": "ja",
+  "author": "Search Trend 編集部",
+  "adsense_client": "",
+  "_adsense_comment": "AdSense の審査に通ったら ca-pub-XXXXXXXXXXXXXXXX をここに入れる。空なら広告コードは出力しない。",
+  "affiliate_disclosure": "本記事にはアフィリエイト広告（プロモーション）が含まれる場合があります。",
+  "affiliates": [
+    {
+      "_comment": "例。実際のリンクに置き換える。keywords のどれかが記事の tags か本文に含まれる時だけ、記事末尾に表示する。",
+      "name": "例：技術書（Amazon）",
+      "url": "",
+      "keywords": ["python", "rust", "typescript"],
+      "text": "関連書籍をチェックする"
+    }
+  ]
+}

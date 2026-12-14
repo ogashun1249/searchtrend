@@ -1,0 +1,77 @@
+{
+  "_comment": "収集先の一覧。group ごとに collector を1つ並列で起動する。method: github_releases は scripts/fetch_github_releases.py、web は WebFetch / WebSearch で読む。",
+  "lookback_days": 7,
+  "groups": {
+    "oss_releases": {
+      "label": "OSS・ソフトウェアの公式アップデート",
+      "method": "github_releases",
+      "repos": [
+        "anthropics/claude-code",
+        "microsoft/vscode",
+        "nodejs/node",
+        "denoland/deno",
+        "oven-sh/bun",
+        "python/cpython",
+        "rust-lang/rust",
+        "golang/go",
+        "vercel/next.js",
+        "vitejs/vite",
+        "facebook/react",
+        "sveltejs/svelte",
+        "astral-sh/uv",
+        "astral-sh/ruff",
+        "pytorch/pytorch",
+        "huggingface/transformers",
+        "ollama/ollama",
+        "langchain-ai/langchain",
+        "modelcontextprotocol/specification",
+        "kubernetes/kubernetes",
+        "docker/compose",
+        "hashicorp/terraform",
+        "supabase/supabase",
+        "tailwindlabs/tailwindcss"
+      ],
+      "extra_urls": [
+        "https://www.anthropic.com/news",
+        "https://openai.com/news/",
+        "https://blog.google/technology/developers/",
+        "https://github.blog/changelog/",
+        "https://aws.amazon.com/new/"
+      ]
+    },
+    "it_news": {
+      "label": "ITニュース",
+      "method": "web",
+      "urls": [
+        "https://www.publickey1.jp/",
+        "https://gihyo.jp/news",
+        "https://atmarkit.itmedia.co.jp/",
+        "https://hn.algolia.com/api/v1/search?tags=front_page",
+        "https://news.ycombinator.com/best",
+        "https://www.infoq.com/news/",
+        "https://techcrunch.com/category/artificial-intelligence/"
+      ]
+    },
+    "qiita": {
+      "label": "Qiita",
+      "method": "web",
+      "urls": [
+        "https://qiita.com/popular-items/feed",
+        "https://qiita.com/api/v2/items?per_page=50&query=stocks:>30"
+      ]
+    },
+    "reddit": {
+      "label": "Reddit",
+      "method": "web",
+      "urls": [
+        "https://www.reddit.com/r/programming/top/.rss?t=week",
+        "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week",
+        "https://www.reddit.com/r/webdev/top/.rss?t=week",
+        "https://www.reddit.com/r/selfhosted/top/.rss?t=week",
+        "https://www.reddit.com/r/ClaudeAI/top/.rss?t=week",
+        "https://www.reddit.com/r/devops/top/.rss?t=week"
+      ],
+      "fallback": "URL が読めない時は WebSearch で `site:reddit.com <subreddit> this week` を使い、取れなかったことを notes に書く"
+    }
+  }
+}
