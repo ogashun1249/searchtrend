@@ -55,11 +55,15 @@ def page(title: str, body: str, *, desc: str = "", path: str = "", root: str = "
 <meta property="og:site_name" content="{E(CFG['title'])}">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/atom+xml" title="{E(CFG['title'])}" href="{root}feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="{root}style.css">
 {extra_head}
 {adsense_head()}
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="{root}index.html">{E(CFG['title'])}</a>
   <span class="tagline">{E(CFG['tagline'])}</span>
@@ -78,6 +82,23 @@ def page(title: str, body: str, *, desc: str = "", path: str = "", root: str = "
 """
 
 
+LIST_RE = re.compile(r"^(>\s?)?\s*([-*+]|\d+\.)\s")
+
+
+def fix_lists(md_text: str) -> str:
+    """Python-Markdown は段落の直後の箇条書きを認識しないので、間に空行を入れる（コード内は触らない）。"""
+    out, in_code, prev = [], False, ""
+    for line in md_text.split("\n"):
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+        if not in_code and LIST_RE.match(line) and prev.strip() not in ("", ">") \
+                and not LIST_RE.match(prev) and not prev.lstrip().startswith("```"):
+            out.append(">" if line.startswith(">") else "")
+        out.append(line)
+        prev = line
+    return "\n".join(out)
+
+
 def load_articles() -> list[dict]:
     arts = []
     for p in sorted((ROOT / "content/articles").glob("*.md")):
@@ -89,10 +110,19 @@ def load_articles() -> list[dict]:
             tags = [tags]
         md = markdown.Markdown(extensions=["fenced_code", "tables", "toc", "sane_lists"],
                                extension_configs={"toc": {"permalink": False}})
-        body_html = md.convert(body)
+        body_html = md.convert(fix_lists(body))
         # 外部リンクは別タブ + nofollow ではなく noopener のみ（出典は信頼して張る）
         body_html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body_html)
-        arts.append({**meta, "tags": tags, "html": body_html, "toc": md.toc,
+        # 「この記事でわかること」の引用ブロックを要点カードにする
+        body_html = re.sub(r'<blockquote>\s*<p><strong>この記事でわかること</strong></p>',
+                           '<aside class="keypoints"><p>この記事でわかること</p>', body_html, count=1)
+        if '<aside class="keypoints">' in body_html:
+            i = body_html.index('<aside class="keypoints">')
+            j = body_html.index('</blockquote>', i)
+            body_html = body_html[:j] + '</aside>' + body_html[j + len('</blockquote>'):]
+        # 上級者向けの小見出しに印を付ける
+        body_html = re.sub(r'<h3 id="([^"]*)">(もう一歩くわしく[^<]*)</h3>', r'<h3 class="deep" id="\1">\2</h3>', body_html)
+        arts.append({**meta, "tags": tags, "html": body_html, "toc": re.sub(r'^<div class="toc">\s*|\s*</div>\s*$', "", md.toc.strip()),
                      "chars": len(re.sub(r"\s", "", body))})
     arts.sort(key=lambda a: (a.get("date", ""), a.get("slug", "")), reverse=True)
     return arts
@@ -126,8 +156,9 @@ def slugify(t: str) -> str:
     return s or "tag"
 
 
-def card(a: dict, root: str) -> str:
-    return (f'<article class="card"><time>{E(a.get("date", ""))}</time>'
+def card(a: dict, root: str, featured: bool = False) -> str:
+    cls = "card featured" if featured else "card"
+    return (f'<article class="{cls}"><time>{E(a.get("date", ""))}</time>'
             f'<h2><a href="{root}articles/{E(a["slug"])}.html">{E(a["title"])}</a></h2>'
             f'<p>{E(a.get("description", ""))}</p><div class="tags">{tag_links(a["tags"], root)}</div></article>')
 
@@ -144,6 +175,12 @@ def build() -> None:
 
     for a in arts:
         minutes = max(1, round(a["chars"] / 600))
+        keypoints, rest = "", a["html"]
+        if '<aside class="keypoints">' in rest:
+            i = rest.index('<aside class="keypoints">')
+            j = rest.index('</aside>', i) + len('</aside>')
+            # 導入文 + 要点カードを目次より前に、本文を目次の後に置く（視線: タイトル→要点→目次→本文）
+            keypoints, rest = rest[:j], rest[j:]
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["title"],
               "datePublished": a.get("date"), "dateModified": a.get("updated", a.get("date")),
               "description": a.get("description", ""), "author": {"@type": "Organization", "name": CFG["author"]},
@@ -153,10 +190,13 @@ def build() -> None:
 <h1>{E(a['title'])}</h1>
 <p class="meta"><time>{E(a.get('date', ''))}</time> · 約{minutes}分で読めます · {tag_links(a['tags'], '../')}</p>
 <p class="lead">{E(a.get('description', ''))}</p>
-{('<nav class="toc"><p>目次</p>' + a['toc'] + '</nav>') if a['toc'].count('<li>') >= 3 else ''}
+<div class="content">
+{keypoints}
+</div>
+{('<nav class="toc"><p>CONTENTS</p>' + a['toc'] + '</nav>') if a['toc'].count('<li>') >= 3 else ''}
 {ad_slot()}
 <div class="content">
-{a['html']}
+{rest}
 </div>
 {ad_slot()}
 {affiliate_block(a)}
@@ -167,9 +207,12 @@ def build() -> None:
             page(a["title"], body, desc=a.get("description", ""), path=f"articles/{a['slug']}.html",
                  root="../", og_type="article", extra_head=extra), encoding="utf-8")
 
-    cards = "\n".join(card(a, "") for a in arts) or '<p class="empty">まだ記事がありません。</p>'
-    (OUT / "index.html").write_text(page(CFG["title"], f'<h1 class="visually-hidden">{E(CFG["title"])}</h1>'
-                                         f'<section class="cards">{cards}</section>', path=""), encoding="utf-8")
+    cards = "\n".join(card(a, "", featured=(i == 0)) for i, a in enumerate(arts)) \
+        or '<p class="empty">まだ記事がありません。</p>'
+    hero = (f'<section class="hero"><p class="eyebrow">Weekly Tech Signal</p><h1>{E(CFG["title"])}</h1>'
+            f'<p>{E(CFG["tagline"])}</p></section>')
+    (OUT / "index.html").write_text(page(CFG["title"], hero + f'<section class="cards">{cards}</section>', path=""),
+                                    encoding="utf-8")
 
     tags: dict[str, list] = {}
     for a in arts:
@@ -184,7 +227,7 @@ def build() -> None:
 <p>{E(CFG['title'])} は、毎週ソフトウェアやOSSの公式アップデート、ITニュース、Qiita、Reddit などの公開情報を確認し、
 その週に話題になった技術を実際に動かして確かめたうえで解説するサイトです。</p>
 <p>記事は AI（Claude）を使った調査・検証・執筆の仕組みで作成し、事実には出典を明記しています。
-誤りに気づいた場合は、GitHub リポジトリの Issue からお知らせください。</p>
+誤りに気づいた場合は、記事の公開日とあわせてお知らせいただければ確認して訂正します。</p>
 </div></article>"""
     (OUT / "about.html").write_text(page("このサイトについて", about, path="about.html"), encoding="utf-8")
 

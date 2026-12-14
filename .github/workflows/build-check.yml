@@ -1,0 +1,19 @@
+name: Build check
+
+# 公開は Cloudflare Pages が main への push を検知して行う。ここではビルドが通るかだけを確かめる。
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python3 scripts/build_site.py
+      - run: python3 scripts/check_article.py content/articles/*.md || echo "::warning::check_article reported issues"

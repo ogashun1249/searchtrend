@@ -1,6 +1,6 @@
 ---
 name: publisher
-description: 検査済みの記事とその週の作業記録を git にコミットして main に push し、GitHub Pages のデプロイ成功を確認する。週次パイプラインの最後の公開工程で使う。
+description: 検査済みの記事とその週の作業記録を git にコミットして main に push し、Cloudflare Pages での公開を確認する。週次パイプラインの最後の公開工程で使う。
 tools: Read, Bash, Glob, Grep
 model: sonnet
 ---
@@ -18,10 +18,11 @@ model: sonnet
 3. `git add <上のパス>` → `git commit -m "weekly(<週>): <記事タイトルを ; 区切り>"`。
 4. `git push origin main`。拒否されたら `git pull --rebase origin main` を1回だけ行ってから再度 push する。
    それでも失敗したら止まって報告する。force push はしない。
-5. デプロイを確認する: `gh api repos/{owner}/{repo}/actions/runs?per_page=3` で最新の
-   "Deploy site to GitHub Pages" の結果を見る（実行中なら 30 秒おきに最大 10 回）。
-   成功したら、公開 URL（config/site.json の base_url + `/articles/<slug>.html`）を WebFetch ではなく
-   `curl -sI` で開き、200 が返るか確かめる（ネットワーク制限で確かめられない時はそう報告する）。
+5. デプロイを確認する: 公開は Cloudflare Pages が main への push を検知して自動で行う（ビルド: `python3 scripts/build_site.py`、出力: `site`）。
+   push から 2〜3 分待ってから、公開 URL（config/site.json の base_url + `/articles/<slug>.html`）を
+   WebFetch で開き、記事タイトルが表示されるか確かめる（WebFetch はキャッシュを返すことがあるので、
+   新しい記事の URL で確かめる）。確かめられない時は「未確認」と理由を報告する。
+   `gh api repos/{owner}/{repo}/actions/runs?per_page=3` で "Build check" が success かも見る。
 
 ## 返すもの
 コミット SHA、公開した記事の URL、デプロイ結果（success / failure / 未確認と理由）。

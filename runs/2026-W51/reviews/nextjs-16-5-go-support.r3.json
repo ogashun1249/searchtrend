@@ -1,0 +1,32 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 4, "verification": 5, "sources": 5, "originality": 5, "safety": 5, "usefulness": 5, "beginner_friendly": 4},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "もう一歩くわしく：生成物の中身 「サイズは 8,559,445 バイト（約 8.2MB）」と「増えた 22MB のうち約 8.6MB は `.next/server` の増加（13MB 対 4.4MB）で、ほぼ Go の実行ファイルの分です」",
+      "problem": "同じ実行ファイルについて、2 つの段落で単位の数え方が違う（8.2MB は 1MB=1,048,576 バイト、8.6MB は 1MB=1,000,000 バイトで、du -sh の 13M/4.4M の差とも混ざっている）。そのため数字が合っていないように読める。また、`.next/server` 13MB 対 4.4MB と `.next/cache` 31MB 対 17MB の値は log.md と REPORT.md に書かれていない（verify_dir の app-go/.next と app-ts/.next で du を取ると再現はできる）。",
+      "fix": "単位をそろえる。例:『実行ファイルは約 8.6MB（8,559,445 バイト）。.next/server の増加分 8,560,117 バイトとほぼ同じ』。サイズの内訳は log.md §4/§5 に du の出力として残す。",
+      "evidence": "log.md §4 (8,559,445 bytes)。審査時の計測: du -sb app-go/.next/server=12,667,583, app-ts/.next/server=4,107,466。du -sh: 13M/4.4M、cache 31M/17M"
+    },
+    {
+      "severity": "should",
+      "where": "なぜ話題になっているか 「今週集めた Qiita と Reddit の上位の記事・投稿には、この話題を扱ったものは入っていませんでした」",
+      "problem": "今週の Reddit の収集は r/ClaudeAI だけで、WebSearch で集めたもの（progress.json の collect の note）。『Reddit の上位』と書くと、Reddit 全体で話題になっていないように読めて、範囲を広く言いすぎている。",
+      "fix": "範囲を書く（例:『今週集めた範囲（Qiita の上位と Reddit の r/ClaudeAI）には…』）。社内の収集の話なので、この文ごと消してもよい。",
+      "evidence": "runs/2026-W51/progress.json stages.collect.note; collect/reddit.json（項目はすべて r/ClaudeAI）"
+    },
+    {
+      "severity": "should",
+      "where": "手順 10「別のターミナルで」、生成物「デバッグ情報つき」",
+      "problem": "『ターミナル』（コマンドを打つ画面）と『デバッグ情報』（不具合を調べるための付帯データ）に説明がない。2 語なので基準 7 の revise にはならないが、初心者向けにするなら補うとよい。",
+      "fix": "初出にひとことずつ説明を足す。",
+      "evidence": "draft 手順 10、生成物の中身の箇条書き"
+    }
+  ],
+  "checked_urls": [
+    "https://nextjs.org/blog/next-16-5",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/route-go",
+    "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+  ]
+}

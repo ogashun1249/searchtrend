@@ -1,0 +1,35 @@
+{
+  "week": "2026-W51",
+  "topics": [
+    {
+      "slug": "nextjs-16-5-go-support",
+      "title_idea": "Next.js 16.5 の Go サポートを実際に試した",
+      "why_trending": "Publickey が Next.js 16.5 の Go 対応を報道。npm の latest は 16.5.1（2026-12-13 更新）。JS/TS 以外の言語でサーバー側を書けるという Next.js として大きな方向転換で、日本の開発者の検索需要が見込める",
+      "evidence": [
+        {
+          "source": "it_news",
+          "url": "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+        }
+      ],
+      "verify_plan": "Vercel の公式ブログ・ドキュメントで 16.5 の Go 対応の仕組みを確認し、作業場所に create-next-app（または手動）で Next.js 16.5 のプロジェクトを作る。Go（コンテナに go1.24 あり）で API ルートかページを1つ書き、next build と next start（または dev）で動かして curl で応答を確かめる。ビルド時間と生成物、TypeScript 版との書き方の違いも記録する。Vercel へのデプロイは試さない",
+      "search_keywords": [
+        "Next.js 16.5",
+        "Next.js Go",
+        "Next.js 16.5 新機能"
+      ],
+      "affiliate_angle": "Next.js / Go の技術書",
+      "competition": {
+        "ja_hands_on_articles": 1,
+        "urls": [
+          "https://azukiazusa.dev/blog/nextjs-go-routes"
+        ],
+        "our_angle": "TS との実測ベンチ、ビルド生成物とサイズ、Go なし環境での失敗と回避、初心者向けのたとえと用語解説"
+      }
+    }
+  ],
+  "runner_up": [
+    "cosmopolitan-v5-0: HN best 407pt。GitHub release からバイナリを取得して actually portable executable を試せる",
+    "quarkus-4-0: InfoQ 掲載。Java 系で Quarkus Data を試せるが、ビルドが重い",
+    "gpt-6-3-astra: 公式発表と gihyo 掲載で話題は最大だが、API キーが必要で手元検証できないため見送り"
+  ]
+}

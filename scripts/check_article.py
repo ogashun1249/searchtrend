@@ -15,7 +15,7 @@ import frontmatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = ["title", "slug", "date", "description", "tags", "sources", "verify_dir"]
-REQUIRED_HEADINGS = ["## 何が起きたか", "## 実際に試してみた", "## まとめ", "## 参考リンク"]
+REQUIRED_HEADINGS = ["## まず、ひとことで言うと", "## 何が起きたか", "## 実際に試してみた", "## まとめ", "## 参考リンク"]
 MIN_CHARS = 2500
 BANNED = ["TODO", "TBD", "lorem ipsum", "（ここに", "XXX"]
 
@@ -43,6 +43,8 @@ def check(path: Path) -> list[str]:
     plain = re.sub(r"```.*?```", "", body, flags=re.S)
     if len(plain) < MIN_CHARS:
         problems.append(f"本文（コードを除く）が短い: {len(plain)} < {MIN_CHARS} 文字")
+    if "> **この記事でわかること**" not in body:
+        problems.append("導入のあとに「> **この記事でわかること**」の要点ボックスがない")
     if "```" not in body:
         problems.append("検証で使ったコードかコマンドのコードブロックがない")
     for word in BANNED:

@@ -1,0 +1,24 @@
+{
+  "group": "reddit",
+  "collected_at": "2026-12-14T12:00:00Z",
+  "items": [
+    {"title": "Found a hidden AI trap in a job post (Claude ignored it)", "summary_ja": "求人票にAIの応募書類生成を狙った不可視テキストが仕込まれていたが、Claudeはそれに従わなかったという投稿。", "urls": ["https://buttondown.com/thedailyclaude/archive/the-daily-claude-2026-12-10/"], "published": "2026-12-10", "signals": "r/ClaudeAI 5.3k upvotes / 289 comments", "entities": ["Claude", "prompt injection"], "hands_on_possible": false},
+    {"title": "Opus 5.5 Max went from modeling my entire ... (Blender task slowdown)", "summary_ja": "Blenderでのモデリング作業後にOpus 5.5 Maxの調子が落ちたという不満の投稿。Claude Codeが約10分の待機を入れているという報告も同時に話題。", "urls": ["https://buttondown.com/thedailyclaude/archive/the-daily-claude-2026-12-10/"], "published": "2026-12-10", "signals": "r/ClaudeAI 1.9k upvotes / 345 comments; r/ClaudeCode 381 / 148 comments (待機の件)", "entities": ["Opus 5.5", "Claude Code"], "hands_on_possible": false},
+    {"title": "Competition is good", "summary_ja": "拒否応答が増えたことでユーザーが他モデルへ移るという趣旨のミーム投稿。", "urls": ["https://buttondown.com/thedailyclaude/archive/the-daily-claude-2026-12-10/"], "published": "2026-12-10", "signals": "r/ClaudeCode 1.3k upvotes / 43 comments", "entities": ["Claude Code"], "hands_on_possible": false},
+    {"title": "I've build a terrace roof with Claude Code", "summary_ja": "木工初心者がClaude Codeの図面と角度計算を使ってテラスの屋根を作ったという投稿。", "urls": ["https://buttondown.com/thedailyclaude/archive/the-daily-claude-2026-12-10/"], "published": "2026-12-10", "signals": "r/ClaudeCode 1.1k upvotes / 179 comments", "entities": ["Claude Code"], "hands_on_possible": true},
+    {"title": "It's a few hours of work (Claude human-timeline estimates)", "summary_ja": "Claudeが人間基準の工数見積もりを出すことを揶揄するミーム。Opus 5.5の人間式見積もりを扱う別投稿もある。", "urls": ["https://buttondown.com/thedailyclaude/archive/the-daily-claude-2026-12-10/"], "published": "2026-12-10", "signals": "r/ClaudeCode 784 upvotes / 110 comments; r/ClaudeAI 233 / 67 comments", "entities": ["Opus 5.5", "Claude Code"], "hands_on_possible": false},
+    {"title": "I built a coastal sandbox game with Claude Code", "summary_ja": "Claude Codeでほぼ作った沿岸サンドボックスゲームの13週間の制作記。", "urls": ["https://buttondown.com/thedailyclaude/archive/the-daily-claude-2026-12-10/"], "published": "2026-12-10", "signals": "r/ClaudeAI 494 upvotes / 57 comments", "entities": ["Claude Code"], "hands_on_possible": true},
+    {"title": "Anthropic bans Claude from breaking encryption", "summary_ja": "Claudeを暗号の解読に使うことを禁じる新しい制限に関するリンク投稿。", "urls": ["https://buttondown.com/thedailyclaude/archive/the-daily-claude-2026-12-10/"], "published": "2026-12-10", "signals": "r/ClaudeAI 268 upvotes / 100 comments", "entities": ["Claude", "Anthropic"], "hands_on_possible": false},
+    {"title": "Claude Profiles released for those on Ultra plans", "summary_ja": "Ultraプラン向けに「Claude Profiles」が提供されたという投稿。", "urls": ["https://buttondown.com/thedailyclaude/archive/the-daily-claude-2026-12-10/"], "published": "2026-12-10", "signals": "r/ClaudeAI 326 upvotes / 44 comments", "entities": ["Claude Profiles"], "hands_on_possible": false},
+    {"title": "It takes just 2 words to trigger Opus bio filters", "summary_ja": "「sgRNA offtargets」など2語でOpusのバイオ系フィルタが作動するという報告。", "urls": ["https://buttondown.com/thedailyclaude/archive/the-daily-claude-2026-12-10/"], "published": "2026-12-10", "signals": "r/ClaudeAI 209 upvotes / 63 comments", "entities": ["Opus"], "hands_on_possible": false}
+  ],
+  "unreachable": [
+    {"url": "https://www.reddit.com/r/programming/top/.rss?t=week", "reason": "reddit.com は WebFetch でブロック（依頼元から通知）。WebSearch 代替は日付・票数のない Telegram ミラーのみで採用不可"},
+    {"url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week", "reason": "同上。代替検索は2025年や2026年春の古い日次まとめのみで今週分なし"},
+    {"url": "https://www.reddit.com/r/webdev/top/.rss?t=week", "reason": "同上。代替検索は2025年末のミラーのみで今週分なし"},
+    {"url": "https://www.reddit.com/r/selfhosted/top/.rss?t=week", "reason": "同上。代替検索は日付不明の Telegram ミラーのみ"},
+    {"url": "https://www.reddit.com/r/ClaudeAI/top/.rss?t=week", "reason": "同上。代替として The Daily Claude (2026-12-10号) 経由で一部のみ取得"},
+    {"url": "https://www.reddit.com/r/devops/top/.rss?t=week", "reason": "同上。代替検索は日付不明の Telegram ミラーのみ"}
+  ],
+  "notes": "Reddit 本体は全6件取得不可。WebSearch の fallback でも今週(W51)と確認できたのは r/ClaudeAI 関連のみで、The Daily Claude 2026-12-10号(二次情報、Reddit permalink は本文中の記載で未開封のため urls には載せていない)から9件。票数・コメント数は同号の記載値でRedditで未検証。programming/LocalLLaMA/webdev/selfhosted/devops の週間話題は未収集。r/ClaudeCode の投稿も混ざる。"
+}

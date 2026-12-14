@@ -1,0 +1,53 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 4, "verification": 5, "sources": 4, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 2},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "本文全体（初心者へのやさしさ）: 「リクエスト」「ヘッダー」「デプロイ」「環境変数」「動的に実行」ほか",
+      "problem": "説明なしで出てくる用語が 3 つ以上ある（基準 7 で revise）。本筋の中だけでも次の語に説明がない。リクエスト（初出 L18 のボックス、L110「2 種類のリクエスト」でも定義されない）、ヘッダー（L227「ヘッダーは一部を省略」「allow ヘッダー」）、デプロイ（L256「デプロイするサーバー側」）、環境変数（L313「環境変数 TURBOPACK_GO」）、動的に実行（L49「常に動的に実行されます」）、HTTP 500（ステータスコードは L168 で説明済みだが、L290 の 500 が何を意味するかは書かれていない）。「もう一歩くわしく」の中にも説明のない語がある。ハッシュ（L233）、静的リンク（L236）、init 関数・グローバル変数（L345）、モジュールキャッシュ（L346）、generateStaticParams・revalidate（L49）。",
+      "fix": "初出の箇所でひとことずつ説明を足す。例: リクエスト＝ブラウザーなどからサーバーへの『お願い』、ヘッダー＝応答に付く付帯情報、デプロイ＝作ったアプリを公開用のサーバーに置くこと、環境変数＝コマンドに渡す設定値、動的に実行＝アクセスのたびにその場で処理すること、ハッシュ＝中身から作る識別用の文字列。「もう一歩くわしく」の語も短く補うか、説明できない語（generateStaticParams、init など）は『上級者向け』と明記して本筋から外す。",
+      "evidence": "draft L18, L49, L110, L227, L233, L236, L256, L290, L313, L345-346（grep で初出を確認）"
+    },
+    {
+      "severity": "must",
+      "where": "実際に試してみた 手順 1〜4（1ステップ1操作になっていない）",
+      "problem": "手順が 1 ステップ 1 操作になっておらず、読者が再現できない箇所がある。手順 1 は 1 つのコードブロックに npm init / npm i / npx next --version の 3 操作。手順 3 は 3 つのファイル作成を 1 ステップにしている。手順 4「ビルドして起動する」は build → Go を PATH から外す → next start → curl の 4 操作を含み、しかも実際に打つコマンド（`npx next build`、`npx next start -p 3456`、PATH から Go を外す方法）が書かれていない。curl の宛先 localhost:3456 も、ポート 3456 で起動したことが本文から分からない。手順 2 の「next build を実行すると」も、手順 1 で使った `npx` 形式とそろっていない。",
+      "fix": "手順を分ける（例: 1 フォルダーを作る `npm init -y` / 2 Next.js を入れる / 3 バージョンを確かめる / 4 設定ファイルを作る / 5 route.go を作る / 6 比較用 route.ts を作る / 7 `npx next build` / 8 `npx next start -p 3456` / 9 curl で確かめる）。ビルドと起動は実際のコマンドを書く。Go を PATH から外す操作は検証のための特殊な操作なので、本筋の手順からは外して『補足：Go 無しでも動くか確かめた方法』として log.md §6 のコマンドを示す。",
+      "evidence": "log.md §1「npm init -y && npm i next@16.5.1 ...」、§3「npx next build」、§6「npx next start -p 3456」; draft L74-78, L96, L189-200"
+    },
+    {
+      "severity": "should",
+      "where": "まず、ひとことで言うと 「お店を開けるときに Go の先生を呼ぶ必要はありません」",
+      "problem": "料理人のたとえの中に急に『Go の先生』が出てきて、何を指すのか（Go のコンパイラー＝Go 本体のインストール）が分からない。たとえが混ざっていて、専門用語なしで読む初心者ほど混乱する。",
+      "fix": "たとえを 1 つにそろえる。例:『Go の料理人の料理は開店前に作り置きできるので、お店を開けてからは Go の道具（Go 本体）を置いておかなくても出せます』。",
+      "evidence": "draft L23"
+    },
+    {
+      "severity": "should",
+      "where": "この記事でわかること（冒頭ボックス）",
+      "problem": "ボックスが本文より先にあるため、`route.go`、API、TypeScript、リクエスト、実験的機能がボックスで初出となり、説明は後の『何が起きたか』まで出てこない。",
+      "fix": "ボックス内の語を言い換える（例:『API（データを返す窓口）』『実験的機能（まだお試し中）』）か、ボックスを『何が起きたか』の用語説明の後に移す。",
+      "evidence": "draft L16-20, L27-33"
+    },
+    {
+      "severity": "should",
+      "where": "なぜ話題になっているか 「Next.js としては大きな方向転換で、Publickey の記事もこの点を取り上げています。」",
+      "problem": "Publickey は『大きな方向転換』とは書いていない。実験的機能として紹介し、今後コンパイル言語も支える方向に進化していく見通し（next start などを Go に移す計画を含む）を述べている。『大きな方向転換』は書き手の評価なのに、Publickey が同じ評価をしているように読める。",
+      "fix": "『Publickey は、Next.js が今後 Go のようなコンパイル言語も支える方向に進化していく見通しだと伝えています』のように、記事の内容に沿って書く。方向転換かどうかは筆者の見方と分かる書き方にする。",
+      "evidence": "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html（2026-12-07、本文を確認）"
+    },
+    {
+      "severity": "should",
+      "where": "なぜ話題になっているか 「CPU 時間が TypeScript の約 1/5」",
+      "problem": "かぎ括弧で引用に見えるが Publickey の文言ではない。Publickey は『200回のリクエストに対して使われたCPU時間が…Go言語のほうが5分の1程度』と、条件付きで紹介している。",
+      "fix": "かぎ括弧を外し、『200 回のリクエストで使った CPU 時間が、Go では TypeScript の 5 分の 1 程度だった』と条件も書く。",
+      "evidence": "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+    }
+  ],
+  "checked_urls": [
+    "https://nextjs.org/blog/next-16-5",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/route-go",
+    "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+  ]
+}

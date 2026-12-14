@@ -1,7 +1,7 @@
 # Search Trend Weekly
 
 毎週、ソフトウェアや OSS の公式アップデート、ITニュース、Qiita、Reddit を確認してトレンドを把握し、
-話題の技術を実際に動かして検証したうえで、日本語の解説記事（HTML）として GitHub Pages に公開する仕組みです。
+話題の技術を実際に動かして検証したうえで、日本語の解説記事（HTML）として Cloudflare Pages（qwer.date）に公開する仕組みです。
 記事の作成は Claude Code のサブエージェントが分担して行います。
 
 ## 使い方
@@ -35,7 +35,7 @@ flowchart LR
   F -- revise 最大2回 --> W
   F -- pass --> H[4. html-builder]
   H --> P[5. publisher<br>git push]
-  P --> GH[GitHub Actions<br>→ Pages]
+  P --> GH[Cloudflare Pages<br>qwer.date]
 ```
 
 | エージェント | ファイル | モデル | 役割 |
@@ -46,7 +46,7 @@ flowchart LR
 | writer | `.claude/agents/writer.md` | opus | 検証結果から記事原稿を書く／直す |
 | fact-checker | `.claude/agents/fact-checker.md` | opus | 出典とログに照らして pass / revise を判定 |
 | html-builder | `.claude/agents/html-builder.md` | sonnet | HTML 生成と SEO・リンク・表記の検査 |
-| publisher | `.claude/agents/publisher.md` | sonnet | commit・push・デプロイ確認 |
+| publisher | `.claude/agents/publisher.md` | sonnet | commit・push・公開確認 |
 
 ## 設計の根拠（Anthropic の公式指針との対応）
 
@@ -62,9 +62,11 @@ flowchart LR
 
 ## 公開と収益化
 
-- `main` に push すると `.github/workflows/pages.yml` が `site/` をビルドして GitHub Pages に公開します。
-  リポジトリの Settings → Pages → Source を **GitHub Actions** にしてください。
+- 公開先は **Cloudflare Pages**（独自ドメイン `qwer.date`）。`main` に push すると Cloudflare がビルドして公開します。
+  - ビルドコマンド: `python3 scripts/build_site.py`（`requirements.txt` は自動でインストールされます）
+  - 出力ディレクトリ: `site`
+  - サイトには GitHub のアカウント名やリポジトリは出ません。リポジトリは非公開でも構いません。
+- `.github/workflows/build-check.yml` はビルドが通るかを確かめるだけで、公開はしません。
 - AdSense: 審査に通ったら `config/site.json` の `adsense_client` に `ca-pub-...` を入れると、
   全ページに広告コードと `ads.txt` が出力されます。審査の申請はご自身で行ってください。
-  `xxx.github.io` のままでは審査が難しいため、独自ドメインの利用をおすすめします（`base_url` も変更）。
 - アフィリエイト: `config/site.json` の `affiliates` にリンクとキーワードを入れると、関係する記事の末尾にだけ表示されます。

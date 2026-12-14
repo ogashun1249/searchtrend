@@ -1,0 +1,26 @@
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3457
+- Network:       http://192.0.2.2:3457
+✓ Ready in 227ms
+✓ Running next.config.ts took 33ms
+- Experiments (use with caution):
+  ✓ goRoutes
+
+✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.
+✓ Generated upgrade instructions in AGENTS.md. Set `experimental.agentUpgrade: false` in next.config to disable.
+ GET /api/items/abc 200 in 15ms
+ GET /api/items/abc 200 in 2ms
+ GET /api/items/abc 200 in 11ms
+⨯ ./app/api/items/[slug]/route.go:9:17
+Error: Go compiler error: undefined: undefinedVar
+  [90m 7 |[0m
+  [90m 8 |[0m func [33mGET[0m(w http.[33mResponseWriter[0m, r *http.[33mRequest[0m) {
+[31m[1m>[0m [90m 9 |[0m 	fmt.[33mFprintf[0m(w, undefinedVar, [32m"Edited item %s\n"[0m, r.[33mPathValue[0m([32m"slug"[0m))
+  [90m   |[0m                [31m[1m^[0m
+  [90m10 |[0m }
+  [90m11 |[0m
+
+
+ GET /api/items/abc 500 in 850ms (next.js: 759ms, application-code: 91ms)
+ GET /api/items/abc 200 in 10ms
+[?25h

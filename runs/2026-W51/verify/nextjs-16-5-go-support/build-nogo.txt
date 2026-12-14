@@ -1,0 +1,28 @@
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 32ms
+- Experiments (use with caution):
+  ✓ goRoutes
+
+  Creating an optimized production build ...
+
+-----
+[1m[31mFATAL[39m[0m: An unexpected Turbopack error occurred. A panic log has been written to /tmp/next-panic-4d6c20232accf1b6e882cd494cbedecb.log.
+
+To help make Turbopack better, report this error by clicking here: https://bugs.nextjs.org/search?category=turbopack-error-report&title=Turbopack%20Error%3A%20Go%20not%20found%20on%20PATH%3B%20install%20Go%201.24%20or%20newer%20or%20use%20--go&body=Turbopack%20version%3A%20%6022ab0798%60%0ANext.js%20version%3A%20%600.0.0%60%0A%0AError%20message%3A%0A%60%60%60%0AGo%20not%20found%20on%20PATH%3B%20install%20Go%201.24%20or%20newer%20or%20use%20--go%0A%0ADebug%20info%3A%0A-%20Execution%20of%20get_all_written_entrypoints_with_issues_operation%20failed%0A-%20Execution%20of%20EntrypointsOperation%3A%3Anew%20failed%0A-%20Execution%20of%20all_entrypoints_write_to_disk_operation%20failed%0A-%20Execution%20of%20output_assets_operation%20failed%0A-%20Execution%20of%20%3CGoEndpoint%20as%20Endpoint%3E%3A%3Aoutput%20failed%0A-%20Execution%20of%20managed_session%20failed%0A-%20Go%20not%20found%20on%20PATH%3B%20install%20Go%201.24%20or%20newer%20or%20use%20--go%0A%60%60%60&labels=Turbopack,Turbopack%20Panic%20Backtrace
+-----
+
+
+> Build error occurred
+TurbopackInternalError: Go not found on PATH; install Go 1.24 or newer or use --go
+
+Debug info:
+- Execution of get_all_written_entrypoints_with_issues_operation failed
+- Execution of EntrypointsOperation::new failed
+- Execution of all_entrypoints_write_to_disk_operation failed
+- Execution of output_assets_operation failed
+- Execution of <GoEndpoint as Endpoint>::output failed
+- Execution of managed_session failed
+- Go not found on PATH; install Go 1.24 or newer or use --go
+    at throwTurbopackInternalError (/home/user/searchtrend/runs/2026-W51/verify/nextjs-16-5-go-support/app-go/node_modules/next/dist/shared/lib/turbopack/internal-error.js:38:17) {
+  location: undefined
+}

@@ -1,0 +1,346 @@
+{
+ "group": "qiita",
+ "collected_at": "2026-12-14T12:00:00Z",
+ "items": [
+  {
+   "title": "徳丸本第3版発刊のお知らせ",
+   "summary_ja": "徳丸本の第3版が発刊されたことの告知記事。",
+   "urls": [
+    "https://qiita.com/ockeghem/items/4299d694903a32296018",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 145（1位）",
+   "entities": [
+    "徳丸本第3版"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "技術力という枷にハマった学生エンジニアへ",
+   "summary_ja": "学生エンジニアに向けたキャリア・姿勢についての記事。",
+   "urls": [
+    "https://qiita.com/Inlet-back/items/b1384c396ce80add81a1",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 115（2位）",
+   "entities": [],
+   "hands_on_possible": false
+  },
+  {
+   "title": "最近私が知ったMicrosoft Copilotで認知負荷を減らす方法…",
+   "summary_ja": "Microsoft Copilot を使って認知負荷を減らす方法の紹介。",
+   "urls": [
+    "https://qiita.com/yuyanz/items/c6b957ed738457b2057e",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 66（3位）",
+   "entities": [
+    "Microsoft Copilot"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "我々新卒エンジニアは何を伸ばせばいいのか",
+   "summary_ja": "新卒エンジニアが伸ばすべき力についての記事。",
+   "urls": [
+    "https://qiita.com/kokokoko0825/items/c99ab8ed63ffb03e6dff",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 59（4位）",
+   "entities": [],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Anthropicが発表した、AIエージェント時代の認可仕様「WAG」…",
+   "summary_ja": "Anthropic が発表したAIエージェント向けの認可仕様 WAG の解説記事。",
+   "urls": [
+    "https://qiita.com/minorun365/items/72cfc1c3c877ecf8c911",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 58（5位）",
+   "entities": [
+    "Anthropic",
+    "WAG"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "勉強しないといけない理由を自分なりに言語化してみた",
+   "summary_ja": "学習する理由を筆者なりに言語化した記事。",
+   "urls": [
+    "https://qiita.com/koki-narumi/items/3bc6a7af2a81f456a3af",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": "2026-12-11",
+   "signals": "人気フィード掲載 / 週間いいね 53（6位）",
+   "entities": [],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AI時代の私の勉強法",
+   "summary_ja": "AI時代の学習方法についての記事。",
+   "urls": [
+    "https://qiita.com/shivvvvvv/items/b8abc77db8e755aa3167",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": "2026-12-11",
+   "signals": "人気フィード掲載 / 週間いいね 34（8位）",
+   "entities": [],
+   "hands_on_possible": false
+  },
+  {
+   "title": "開発チームの朝会に「雑談する時間」を作ってみた ― 朝の10分間から始めるチームビルディング",
+   "summary_ja": "朝会に10分の雑談時間を設けたチームビルディングの実践報告。",
+   "urls": [
+    "https://qiita.com/kb14s/items/e9e697aa15e107d51c59",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": "2026-12-12",
+   "signals": "人気フィード掲載 / 週間いいね 28（9位）",
+   "entities": [],
+   "hands_on_possible": false
+  },
+  {
+   "title": "【GuardDuty】夜中に起こされたくない！EC2の隔離をLambdaで自動化…",
+   "summary_ja": "GuardDuty の検知時に Lambda で EC2 を自動隔離する構成の紹介。",
+   "urls": [
+    "https://qiita.com/KyoyaNishida/items/c1d13497aaf42a7e917f",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 28（10位）",
+   "entities": [
+    "GuardDuty",
+    "Lambda",
+    "EC2"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "【AWS re:Invent 2026 まとめ】結局どれが大事？…",
+   "summary_ja": "AWS re:Invent 2026 の発表のうち重要なものを整理した記事。",
+   "urls": [
+    "https://qiita.com/KyoyaNishida/items/0c1c506240fec978caf0",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 24（11位）",
+   "entities": [
+    "AWS re:Invent 2026"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "ネットワークエンジニア向けの無料ツール集「確認さん」を作った",
+   "summary_ja": "ネットワークエンジニア向け無料ツール集「確認さん」の公開。",
+   "urls": [
+    "https://qiita.com/kakunin_san/items/a720865a5255105cf4ca",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": "2026-12-13",
+   "signals": "人気フィード掲載 / 週間いいね 23（12位）",
+   "entities": [
+    "確認さん"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "仕様書のいらないAI時代の新開発フロー作ってみた",
+   "summary_ja": "仕様書に頼らないAI前提の開発フローの試行。",
+   "urls": [
+    "https://qiita.com/shouheitakai/items/2fa8fadb7ec7758c1890",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 23（13位）",
+   "entities": [],
+   "hands_on_possible": false
+  },
+  {
+   "title": "チャットは“ほぼ”間違ったUI？…",
+   "summary_ja": "チャット型UIの是非を論じた記事。",
+   "urls": [
+    "https://qiita.com/shahin0809/items/38c3709c05ae7ab3adb1",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 22（14位）",
+   "entities": [],
+   "hands_on_possible": false
+  },
+  {
+   "title": "今日から始める　AI×bot",
+   "summary_ja": "AIとbotを組み合わせて始める方法の紹介。",
+   "urls": [
+    "https://qiita.com/chanta/items/81ac24a75d4ce0ee8d62",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": "2026-12-12",
+   "signals": "人気フィード掲載 / 週間いいね 22（15位）",
+   "entities": [],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Issue artifacts が GA！…",
+   "summary_ja": "GitHub の Issue artifacts が GA になったことの解説。",
+   "urls": [
+    "https://qiita.com/shahin0809/items/781347b543fa2fb70952",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 20（16位）",
+   "entities": [
+    "GitHub Issue artifacts"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AI時代の最低限セキュリティ",
+   "summary_ja": "AI時代に最低限押さえるべきセキュリティの記事。",
+   "urls": [
+    "https://qiita.com/okahirocom/items/eb735c141b6e766996ed",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": "2026-12-11",
+   "signals": "人気フィード掲載 / 週間いいね 20（17位）",
+   "entities": [],
+   "hands_on_possible": false
+  },
+  {
+   "title": "【イライラXSS選手権】たった100文字で…",
+   "summary_ja": "XSS をテーマにした短い文字数での攻略系記事。",
+   "urls": [
+    "https://qiita.com/tamura__246/items/1cd7553670ab9774bf9c",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 20（18位）",
+   "entities": [
+    "XSS"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "VS Code 1.150 マルチルート Agents…",
+   "summary_ja": "VS Code 1.150 のマルチルート対応 Agents の解説。",
+   "urls": [
+    "https://qiita.com/shahin0809/items/ca12683828ddf30ae4db",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 19（19位）",
+   "entities": [
+    "VS Code 1.150"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Actions ログの Secret scanning が GA！…",
+   "summary_ja": "GitHub Actions ログの Secret scanning が GA になった件の解説。",
+   "urls": [
+    "https://qiita.com/shahin0809/items/8a37b7d038e5a888cca7",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 17（21位）",
+   "entities": [
+    "GitHub Actions",
+    "Secret scanning"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Claude Codeの便利機能7つを場面別に整理…",
+   "summary_ja": "Claude Code の便利機能を場面別に整理した記事。",
+   "urls": [
+    "https://qiita.com/shohei_yamamoto/items/66d1dd561a7eaf854381",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 14（25位）",
+   "entities": [
+    "Claude Code"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Fable5.2で自動車教習所ドライビングスクールを作った",
+   "summary_ja": "Fable5.2 を使ってゲームを作った体験記。",
+   "urls": [
+    "https://qiita.com/yangon/items/2fb1d6902bc7a6f6e534",
+    "https://qiita.com/koki_develop/items/b6cfc81906990b3a3e72"
+   ],
+   "published": null,
+   "signals": "週間いいね 13（27位）",
+   "entities": [
+    "Fable5.2"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Elixir / Phoenix でパスキー実装してみる",
+   "summary_ja": "Elixir/Phoenix でのパスキー実装の手順。",
+   "urls": [
+    "https://qiita.com/koyo-miyamura/items/460ba816236e84330c18"
+   ],
+   "published": "2026-12-13",
+   "signals": "人気フィード掲載（いいね数不明）",
+   "entities": [
+    "Elixir",
+    "Phoenix",
+    "パスキー"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "A2Aによるエージェント連携をJavaで動かして理解しよう",
+   "summary_ja": "A2A プロトコルによるエージェント連携を Java で動かす解説。",
+   "urls": [
+    "https://qiita.com/mi-ta/items/50a88117881c8054c1f4"
+   ],
+   "published": "2026-12-12",
+   "signals": "人気フィード掲載（いいね数不明）",
+   "entities": [
+    "A2A",
+    "Java"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "プロンプトを毎回書くのをやめて、AIの仕事を「設計」してみた",
+   "summary_ja": "毎回プロンプトを書く代わりにAIの作業を設計する取り組み。",
+   "urls": [
+    "https://qiita.com/himorish/items/36dd54a38e006baea2fc"
+   ],
+   "published": "2026-12-13",
+   "signals": "人気フィード掲載（いいね数不明）",
+   "entities": [],
+   "hands_on_possible": false
+  },
+  {
+   "title": "非エンジニアPdMの生存戦略：Claude Codeを相棒に、仕様把握・モック作成・ゴール策定に挑んでみた話",
+   "summary_ja": "非エンジニアの PdM が Claude Code で仕様把握やモック作成を行った事例。",
+   "urls": [
+    "https://qiita.com/nishiyama_sapeet/items/947721364c95d4951290"
+   ],
+   "published": "2026-12-13",
+   "signals": "人気フィード掲載（いいね数不明）",
+   "entities": [
+    "Claude Code"
+   ],
+   "hands_on_possible": true
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://qiita.com/api/v2/items?per_page=50&query=stocks:>30",
+   "reason": "robots_disallowed"
+  }
+ ],
+ "notes": "人気フィードにはいいね数がないため、WebSearchで見つけた週間いいねランキング記事(2026-12-07〜12-14)で補った。ランキング由来の項目は日付不明でpublished=null、タイトルは原文で省略されている。"
+}

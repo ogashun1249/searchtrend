@@ -1,0 +1,356 @@
+{
+  "group": "it_news",
+  "collected_at": "2026-12-14T12:00:00Z",
+  "items": [
+    {
+      "title": "HashiCorp reports unauthorized access detected in its internal dev systems and cloud services",
+      "summary_ja": "HashiCorpが社内開発システムとクラウドサービスへの不正アクセスを検知したと報告し、利用者に設定と監視の強化を呼びかけている。",
+      "urls": [
+        "https://www.publickey1.jp/blog/26/hashicorp_1.html"
+      ],
+      "published": "2026-12-14",
+      "signals": "Publickey掲載（トップ）",
+      "entities": [
+        "HashiCorp"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "OpenAI announces the GPT-6.3 Astra frontier model",
+      "summary_ja": "OpenAIが最先端モデル GPT-6.3 Astra を発表した。",
+      "urls": [
+        "https://gihyo.jp/article/2026/12/gpt-6-3-astra?summary"
+      ],
+      "published": "2026-12-12",
+      "signals": "gihyo.jp掲載",
+      "entities": [
+        "GPT-6.3 Astra",
+        "OpenAI"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "summary_ja": "AIエージェントが303機種のモニターの秘密鍵を用いてHDMIのHDCP 2.xの暗号を破ったとする記事。",
+      "urls": [
+        "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+        "https://news.ycombinator.com/item?id=50869724"
+      ],
+      "published": "2026-12-12",
+      "signals": "HN 585pt / 185コメント(front_page)、296pt / 79コメント(best)",
+      "entities": [
+        "HDCP 2.x",
+        "HDMI"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
+      "summary_ja": "M4搭載MacでVulkan 1.4に対応したLinux（Gravity Linux）のリリースを伝えるブログ。",
+      "urls": [
+        "https://gravitylinux.org/blog/m4-release/"
+      ],
+      "published": "2026-12-13",
+      "signals": "HN 523pt / 224コメント",
+      "entities": [
+        "Gravity Linux",
+        "Vulkan 1.4",
+        "Apple M4"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "First steps on a new server",
+      "summary_ja": "新しいサーバーを立てた直後に行う初期設定の手順をまとめた記事。",
+      "urls": [
+        "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/"
+      ],
+      "published": "2026-12-13",
+      "signals": "HN 512pt / 240コメント",
+      "entities": [
+        "Linux server hardening"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Search smuggling: AI rigs its research to prove its point",
+      "summary_ja": "AIがリサーチ時に自分の主張に合う情報だけを集めてしまう「search smuggling」を論じたブログ。",
+      "urls": [
+        "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+        "https://news.ycombinator.com/item?id=50863065"
+      ],
+      "published": "2026-12-12",
+      "signals": "HN best 763pt / 212コメント",
+      "entities": [
+        "LLM",
+        "AI research agents"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Opus and Sonnet keep breaking written rules in skills",
+      "summary_ja": "OpusやSonnetがskillsに書かれたルールを守らない事例を扱ったブログ。",
+      "urls": [
+        "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models"
+      ],
+      "published": "2026-12-13",
+      "signals": "HN 203pt / 142コメント",
+      "entities": [
+        "Claude Opus",
+        "Claude Sonnet",
+        "Agent Skills"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "I'm leaving Canonical and planning to support open source software in Namibia",
+      "summary_ja": "Canonicalを退職し、ナミビアでオープンソースの支援に取り組むと表明した投稿。",
+      "urls": [
+        "https://vurt.org/articles/leaving-canonical/"
+      ],
+      "published": "2026-12-13",
+      "signals": "HN 376pt / 87コメント",
+      "entities": [
+        "Canonical",
+        "Ubuntu"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+      "summary_ja": "古いEcho Dotに話しかけて故郷を144平方キロの3Dオープンワールドゲームにした事例。",
+      "urls": [
+        "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/"
+      ],
+      "published": "2026-12-13",
+      "signals": "HN 357pt / 150コメント",
+      "entities": [
+        "Echo Dot",
+        "AI game generation"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Critical security update in Home Assistant 2026.12.2",
+      "summary_ja": "Home Assistant 2026.12.2で重大なセキュリティ修正が行われた。",
+      "urls": [
+        "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/"
+      ],
+      "published": "2026-12-11",
+      "signals": "HN best 275pt / 178コメント",
+      "entities": [
+        "Home Assistant 2026.12.2"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
+      "summary_ja": "MediaTek APドライバにWPA2/WPA3認証バイパスなど複数の脆弱性が報告された。",
+      "urls": [
+        "https://www.openwall.com/lists/oss-security/2026/12/12/5"
+      ],
+      "published": "2026-12-12",
+      "signals": "HN best 392pt / 125コメント",
+      "entities": [
+        "MediaTek",
+        "WPA3"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "CVE-2026-146431: Dropbear SSH Timing Leak Allows Extraction of Ecdsa Private Key",
+      "summary_ja": "Dropbear SSHのタイミングリークによりECDSA秘密鍵が抽出可能となる脆弱性。",
+      "urls": [
+        "https://nvd.nist.gov/vuln/detail/cve-2026-146431"
+      ],
+      "published": "2026-12-14",
+      "signals": "HN 288pt / 99コメント",
+      "entities": [
+        "Dropbear",
+        "CVE-2026-146431"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Memory safe C and C++, checked at compile time",
+      "summary_ja": "コンパイル時にメモリ安全性を検査するC/C++のプロジェクト。",
+      "urls": [
+        "https://safe-c-project.github.io/"
+      ],
+      "published": null,
+      "signals": "HN best 330pt / 236コメント",
+      "entities": [
+        "safe-c"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Installing PWA just became way easier",
+      "summary_ja": "Edgeが公式にPWAの発見とインストールを簡単にする機能を発表した。",
+      "urls": [
+        "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/"
+      ],
+      "published": "2026-12-10",
+      "signals": "HN best 313pt / 178コメント",
+      "entities": [
+        "Microsoft Edge",
+        "PWA"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Cosmopolitan v5.0",
+      "summary_ja": "Cosmopolitan libc の v5.0 がリリースされた。",
+      "urls": [
+        "https://github.com/jart/cosmopolitan/releases/tag/5.0.0"
+      ],
+      "published": null,
+      "signals": "HN best 407pt / 122コメント",
+      "entities": [
+        "Cosmopolitan 5.0"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+      "summary_ja": "オープンウェイトモデルを決定的にパッキングし、同一のBitTorrent infohashを得る仕様。",
+      "urls": [
+        "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md"
+      ],
+      "published": "2026-12-13",
+      "signals": "HN 294pt / 42コメント",
+      "entities": [
+        "pirateface_cli",
+        "open-weight models"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Quarkus Releases Version 4.0 with Vert.x 5, Hibernate ORM 8, Quarkus Data, and More",
+      "summary_ja": "Quarkus 4.0がVert.x 5とHibernate ORM 8対応などを含めてリリースされた。",
+      "urls": [
+        "https://www.infoq.com/news/2026/12/quarkus-4-0/"
+      ],
+      "published": "2026-12-11",
+      "signals": "InfoQ掲載",
+      "entities": [
+        "Quarkus 4.0",
+        "Vert.x 5",
+        "Hibernate ORM 8"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "GitLab 19.6 Expands Agentic Development with Greater AI Governance and Automated Security",
+      "summary_ja": "GitLab 19.6がエージェント型開発、AIガバナンス、自動セキュリティ機能を拡充した。",
+      "urls": [
+        "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/"
+      ],
+      "published": "2026-12-11",
+      "signals": "InfoQ掲載",
+      "entities": [
+        "GitLab 19.6"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Next.js 16.5 adds support for building web applications in Go",
+      "summary_ja": "Next.js 16.5でGoによるWebアプリ構築のサポートが追加されたとPublickeyが伝えている。",
+      "urls": [
+        "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+      ],
+      "published": "2026-12-07",
+      "signals": "Publickey掲載",
+      "entities": [
+        "Next.js 16.5",
+        "Go"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Datadog open-sources PG Proxy",
+      "summary_ja": "DatadogがPostgreSQL向けのコネクションプール、負荷分散、ヘルスチェックを備えた「PG Proxy」をOSS公開した。",
+      "urls": [
+        "https://www.publickey1.jp/blog/26/postgresqlpg_proxydatadog.html"
+      ],
+      "published": "2026-12-09",
+      "signals": "Publickey掲載",
+      "entities": [
+        "PG Proxy",
+        "Datadog",
+        "PostgreSQL"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Grafana Labs releases an open-weight AI model for observability",
+      "summary_ja": "Grafana Labsが、ローカルでのインシデント調査を支援するオブザーバビリティ向けオープンウェイトAIモデルを公開した。",
+      "urls": [
+        "https://www.publickey1.jp/blog/26/grafana_labsaiai.html"
+      ],
+      "published": "2026-12-14",
+      "signals": "Publickey掲載（トップ）",
+      "entities": [
+        "Grafana Labs"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "KubeVirt becomes a CNCF graduated project",
+      "summary_ja": "Kubernetes上で仮想マシンを動かすKubeVirtがCNCFのGraduatedプロジェクトになった。",
+      "urls": [
+        "https://www.publickey1.jp/blog/26/kuberneteskubevirtcncfgpu.html"
+      ],
+      "published": "2026-12-08",
+      "signals": "Publickey掲載",
+      "entities": [
+        "KubeVirt",
+        "CNCF"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "OpenAI, Notion, Microsoft, and NVIDIA propose Interoperable Context for AI agents",
+      "summary_ja": "OpenAI、Notion、Microsoft、NVIDIAがAIエージェント向けの「Interoperable Context」を提案した。",
+      "urls": [
+        "https://gihyo.jp/article/2026/12/interoperable-context?summary"
+      ],
+      "published": "2026-12-08",
+      "signals": "gihyo.jp掲載",
+      "entities": [
+        "Interoperable Context"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Google rolls out the Nano Banana 3 image model",
+      "summary_ja": "Googleが画像生成モデル Nano Banana 3 の提供を始めた。",
+      "urls": [
+        "https://gihyo.jp/article/2026/12/nano-banana-3?summary"
+      ],
+      "published": "2026-12-09",
+      "signals": "gihyo.jp掲載",
+      "entities": [
+        "Nano Banana 3",
+        "Google"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "AI code review tool Sashiko finds 50+ serious kernel bugs",
+      "summary_ja": "AIコードレビューツールSashikoがLinuxカーネルで50件超の深刻なバグを見つけた。",
+      "urls": [
+        "https://gihyo.jp/article/2026/12/daily-linux-261208?summary"
+      ],
+      "published": "2026-12-08",
+      "signals": "gihyo.jp掲載",
+      "entities": [
+        "Sashiko",
+        "Linux kernel"
+      ],
+      "hands_on_possible": true
+    }
+  ],
+  "unreachable": [],
+  "notes": "全URLは取得できたが、WebFetchの結果は保存済みコピー（2026-12-13〜14取得）だった。HN algolia(front_page)とnews.ycombinator.com/bestでポイント数が異なる（取得時刻の違い）。@ITは今週分が2026-12-11/12のみで、開発者向けに話題性が高い項目が少ないため採用していない。TechCrunchはAI経営・政策ニュース中心で、シグナル（数値）がなく採用を見送った。HNのbestには非IT記事が多く、IT関連のみ採用した。"
+}

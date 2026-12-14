@@ -7,3 +7,5 @@ runs/*/verify/**/.venv/
 runs/*/verify/**/target/
 .env
 site/
+runs/*/verify/**/.next/
+runs/*/verify/**/bench/node_modules/

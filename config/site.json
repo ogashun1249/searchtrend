@@ -1,7 +1,7 @@
 {
   "title": "Search Trend Weekly",
   "tagline": "毎週のITトレンドを、実際に動かして解説",
-  "base_url": "https://ogashun1249.github.io/searchtrend",
+  "base_url": "https://qwer.date",
   "language": "ja",
   "author": "Search Trend 編集部",
   "adsense_client": "",
@@ -12,7 +12,11 @@
       "_comment": "例。実際のリンクに置き換える。keywords のどれかが記事の tags か本文に含まれる時だけ、記事末尾に表示する。",
       "name": "例：技術書（Amazon）",
       "url": "",
-      "keywords": ["python", "rust", "typescript"],
+      "keywords": [
+        "python",
+        "rust",
+        "typescript"
+      ],
       "text": "関連書籍をチェックする"
     }
   ]

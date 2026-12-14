@@ -1,0 +1,202 @@
+{
+ "group": "oss_releases",
+ "collected_at": "2026-12-14T12:00:00Z",
+ "items": [
+  {
+   "title": "Introducing GPT-6.3 Astra",
+   "summary_ja": "OpenAIがGPT-6.3 Astraとそのシステムカードを公開した。GitHub Copilotでも同日に利用可能になった。",
+   "urls": [
+    "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "https://deploymentsafety.openai.com/gpt-6-3-astra",
+    "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/"
+   ],
+   "published": "2026-12-11",
+   "signals": "OpenAI・GitHub の2媒体で言及",
+   "entities": [
+    "GPT-6.3 Astra",
+    "GitHub Copilot"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Claude Code v2.1.339〜v2.1.345",
+   "summary_ja": "Claude Codeが12/7〜12/10に複数回更新された。Haiku 5.5のBedrock/Vertex/Foundry対応、/workflowsの再開、Vertex AI・Entra ID向けログイン、managed settings追加などが含まれる。",
+   "urls": [
+    "https://github.com/anthropics/claude-code/releases"
+   ],
+   "published": "2026-12-10",
+   "signals": "1週間で4版（2.1.339/340/341/345）",
+   "entities": [
+    "Claude Code 2.1.345",
+    "Haiku 5.5",
+    "Remote Control"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Programmatic tool calling in GitHub Copilot",
+   "summary_ja": "GitHub CopilotにプログラマティックなツールコールPが追加された。",
+   "urls": [
+    "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+   ],
+   "published": "2026-12-10",
+   "signals": "GitHub changelog 掲載",
+   "entities": [
+    "GitHub Copilot"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "GitHub Desktop 4.0: Copilot-assisted and per-account commits",
+   "summary_ja": "GitHub Desktop 4.0が一般提供となり、Copilotによるコミット支援とアカウント別のコミット作者設定が入った。",
+   "urls": [
+    "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/"
+   ],
+   "published": "2026-12-10",
+   "signals": "GitHub changelog 掲載",
+   "entities": [
+    "GitHub Desktop 4.0"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Image generation in GitHub Copilot is generally available",
+   "summary_ja": "GitHub Copilotの画像生成が一般提供になった。",
+   "urls": [
+    "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/"
+   ],
+   "published": "2026-12-10",
+   "signals": "GitHub changelog 掲載",
+   "entities": [
+    "GitHub Copilot"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Work with Word, Excel and PowerPoint files in the GitHub Copilot app",
+   "summary_ja": "GitHub Copilotアプリで Word・Excel・PowerPoint ファイルを作成・編集できるようになった。",
+   "urls": [
+    "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/"
+   ],
+   "published": "2026-12-10",
+   "signals": "GitHub changelog 掲載",
+   "entities": [
+    "GitHub Copilot app"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "View and remove organization access to your npm packages",
+   "summary_ja": "npmパッケージへのorganizationアクセスを確認・削除できる機能が追加された。",
+   "urls": [
+    "https://blog.github.com/changelog/2026-12-10-view-and-remove-organization-access-to-your-npm-packages/"
+   ],
+   "published": "2026-12-10",
+   "signals": "GitHub changelog 掲載",
+   "entities": [
+    "npm"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Issue artifacts are now generally available",
+   "summary_ja": "GitHubのIssue artifactsが一般提供になった。",
+   "urls": [
+    "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/"
+   ],
+   "published": "2026-12-10",
+   "signals": "GitHub changelog 掲載",
+   "entities": [
+    "GitHub Issues"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Severity filters for GitHub Copilot code review",
+   "summary_ja": "Copilotコードレビューのコメントを重大度で絞り込めるようになった。",
+   "urls": [
+    "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/"
+   ],
+   "published": "2026-12-09",
+   "signals": "GitHub changelog 掲載",
+   "entities": [
+    "Copilot code review"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+   "summary_ja": "Anthropicが8月のリスクレポートのうち、ミスアライメントリスクとAI研究自動化リスクの2評価を更新した。",
+   "urls": [
+    "https://www.anthropic.com/news/risk-report-updates"
+   ],
+   "published": "2026-12-10",
+   "signals": "Anthropic公式ニュース",
+   "entities": [
+    "Anthropic Risk Report"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Scaling a coordinated response to critical vulnerabilities",
+   "summary_ja": "OpenAIが重大な脆弱性への対応をAIで拡大する取り組みを公開した。",
+   "urls": [
+    "https://openai.com/index/vulnerability-response-with-ai/"
+   ],
+   "published": "2026-12-08",
+   "signals": "OpenAI公式ニュース",
+   "entities": [
+    "OpenAI"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Reconstructing molecular structures with AI",
+   "summary_ja": "OpenAIが分子構造の再構築に関する研究を公開した。",
+   "urls": [
+    "https://openai.com/index/reconstructing-molecular-structures-with-ai/"
+   ],
+   "published": "2026-12-10",
+   "signals": "OpenAI公式ニュース",
+   "entities": [
+    "OpenAI"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://github.com/nodejs/node/releases",
+   "reason": "取得内容が2026-11-19時点の保存コピーで今週分を確認できず"
+  },
+  {
+   "url": "https://github.com/microsoft/vscode/releases",
+   "reason": "保存コピーが2026-10-28時点"
+  },
+  {
+   "url": "https://github.com/oven-sh/bun/releases",
+   "reason": "保存コピーが2026-12-11時点で今週の版なし(最新1.4.5は11/19)"
+  },
+  {
+   "url": "https://github.com/vitejs/vite/releases",
+   "reason": "保存コピーが2026-10-31時点"
+  },
+  {
+   "url": "https://github.com/astral-sh/uv/releases",
+   "reason": "保存コピーが2026-10-31時点"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/releases",
+   "reason": "保存コピーが12/6時点。今週分を確認できず"
+  },
+  {
+   "url": "https://aws.amazon.com/new/",
+   "reason": "一覧が読み込み中表示で空"
+  },
+  {
+   "url": "https://blog.google/technology/developers/",
+   "reason": "日付付きの今週の投稿なし"
+  }
+ ],
+ "notes": "GitHub API は403で全24リポジトリがerrors。リリースページ7件(claude-code, node, vscode, ollama, bun, vite, uv)のみ確認。WebFetchは保存コピーを返すため古い場合あり。上記以外の17リポジトリは未確認。claude-codeのページは120043文字中先頭100000文字のみ読了。AWSはre:Invent 2026関連の告知バナーのみ(個別項目なし)。"
+}

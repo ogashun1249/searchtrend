@@ -3,35 +3,108 @@
   "created_at": "2026-12-14T15:41:07+00:00",
   "stages": {
     "collect": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "4/4 groups; reddit は WebFetch 不可で WebSearch 経由（r/ClaudeAI のみ）、GitHub API 不可でリリースページ経由"
     },
     "select": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "試走のため1本"
     },
     "verify": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "draft": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "review": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "build": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "html-builder 相当の検査: keypoints/toc/deep 表示を確認"
     },
     "publish": {
       "status": "pending",
       "note": ""
     }
   },
-  "topics": {},
-  "log": [],
-  "updated_at": "2026-12-14T15:41:07+00:00"
+  "topics": {
+    "nextjs-16-5-go-support": {
+      "verify": {
+        "status": "done",
+        "note": "success"
+      },
+      "draft": {
+        "status": "done",
+        "note": "初心者向けに再執筆"
+      },
+      "review": {
+        "status": "done",
+        "note": "3回目で pass（差し戻し2回）"
+      }
+    }
+  },
+  "log": [
+    {
+      "at": "2026-12-14T15:45:44+00:00",
+      "stage": "collect",
+      "status": "done",
+      "note": "4/4 groups; reddit は WebFetch 不可で WebSearch 経由（r/ClaudeAI のみ）、GitHub API 不可でリリースページ経由"
+    },
+    {
+      "at": "2026-12-14T15:45:44+00:00",
+      "stage": "select",
+      "status": "done",
+      "note": "試走のため1本"
+    },
+    {
+      "at": "2026-12-14T15:51:27+00:00",
+      "topic": "nextjs-16-5-go-support",
+      "stage": "verify",
+      "status": "done",
+      "note": "success"
+    },
+    {
+      "at": "2026-12-14T15:51:27+00:00",
+      "stage": "verify",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-14T15:57:07+00:00",
+      "topic": "nextjs-16-5-go-support",
+      "stage": "draft",
+      "status": "done",
+      "note": "初心者向けに再執筆"
+    },
+    {
+      "at": "2026-12-14T16:01:40+00:00",
+      "topic": "nextjs-16-5-go-support",
+      "stage": "review",
+      "status": "done",
+      "note": "3回目で pass（差し戻し2回）"
+    },
+    {
+      "at": "2026-12-14T16:01:40+00:00",
+      "stage": "draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-14T16:01:40+00:00",
+      "stage": "review",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-14T16:03:22+00:00",
+      "stage": "build",
+      "status": "done",
+      "note": "html-builder 相当の検査: keypoints/toc/deep 表示を確認"
+    }
+  ],
+  "updated_at": "2026-12-14T16:03:22+00:00"
 }

@@ -1,7 +1,7 @@
 # searchtrend
 
 毎週、ネット上の一次情報（OSSの公式リリース、ITニュース、Qiita、Reddit）からITトレンドを拾い、
-実際に手を動かして検証し、日本語の解説記事（HTML）として GitHub Pages に公開するリポジトリ。
+実際に手を動かして検証し、日本語の解説記事（HTML）として Cloudflare Pages（qwer.date）に公開するリポジトリ。
 
 ## 毎週の実行
 `/weekly-run` を実行する。手順はすべて `.claude/commands/weekly-run.md` にある。

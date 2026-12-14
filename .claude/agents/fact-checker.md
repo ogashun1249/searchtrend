@@ -23,12 +23,14 @@ model: opus
 5. 安全とポリシー: 誇大表現、他サイトの長い転載、危険な手順（無確認の `curl | sh` を推奨する等）、
    広告ポリシーに触れる内容がない。
 6. 読者への有用さ: 導入で誰向けかが分かり、まとめで行動が分かる。
+7. 初心者へのやさしさ: 専門用語が初出で説明されている。「まず、ひとことで言うと」が専門用語なしで分かる。
+   手順が1ステップ1操作になっている。説明なしで出てくる用語が3つ以上あれば revise。
 
 ## 出力: 依頼された出力パス（JSON）
 ```json
 {
   "verdict": "pass | revise",
-  "scores": {"accuracy": 1-5, "verification": 1-5, "sources": 1-5, "originality": 1-5, "safety": 1-5, "usefulness": 1-5},
+  "scores": {"accuracy": 1-5, "verification": 1-5, "sources": 1-5, "originality": 1-5, "safety": 1-5, "usefulness": 1-5, "beginner_friendly": 1-5},
   "issues": [
     {"severity": "must | should", "where": "見出し名か引用", "problem": "何が問題か", "fix": "どう直すか", "evidence": "根拠のURLかログの行"}
   ],

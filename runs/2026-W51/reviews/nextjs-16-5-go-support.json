@@ -1,0 +1,53 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 4, "verification": 4, "sources": 4, "originality": 5, "safety": 5, "usefulness": 5},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "使いどころと注意点 「今回の単純な処理では、応答の速さとメモリの小ささにはっきり差が出ました。」",
+      "problem": "Go ルートと TypeScript ルートのメモリ使用量は比べていない。測ったのは next-server と go-routes のプロセス別 RSS だけで、next-server は TS ルートの処理に加えて Go へのリクエストの中継もしている（Go ルートを使っても next-server は無くならない）。「メモリが小さい」という比較結果は log.md にも REPORT.md にも無い。",
+      "fix": "「メモリの小ささ」を削り、「応答の速さには差が出ました」だけにする。メモリに触れるなら「go-routes プロセス自体の RSS は約 12MB だった（next-server は別に必要）」のように事実だけを書く。",
+      "evidence": "log.md §6「ps → next-server RSS 122,292KB / go-routes RSS 6,216KB（別プロセス）」と §7「ベンチ後 RSS: next-server 285,636KB / go-routes 12,296KB」。TS だけの構成の RSS は測っていない。"
+    },
+    {
+      "severity": "should",
+      "where": "生成物 「Go の実行ファイルの分だけ、ほぼ倍になりました。」",
+      "problem": "差は 22MB あるが、実行ファイルは 8.2MB しかない。現在の .next を見ると、server/ が 13M 対 4.4M（約 +8.6MB で実行ファイルの分）、cache/ が 31M 対 17M（+14MB）。差の半分以上は .next/cache の増加で、実行ファイルだけでは説明できない。",
+      "fix": "「増えた 22MB のうち約 8.6MB が .next/server の実行ファイルで、残りは .next/cache の増加」と書く。デプロイするサイズとキャッシュのサイズを分けて書くとよい。",
+      "evidence": "du -sh app-go/.next/server=13M, app-ts/.next/server=4.4M, app-go/.next/cache=31M, app-ts/.next/cache=17M（verify_dir 内で確認）"
+    },
+    {
+      "severity": "should",
+      "where": "簡易ベンチマーク/まとめ 「約 3.3〜4 倍」",
+      "problem": "比の取り方が一貫していない。回ごとに比べると 3.69 倍（4658.7/1262.28）と 3.34 倍（5029.64/1506.1）、平均どうしなら約 3.5 倍になる。上限の「4」は Go の 2 回目と TS の 1 回目を組み合わせた値（3.98）で、同じ組み合わせ方なら下限は 3.09 になる。",
+      "fix": "「約 3.3〜3.7 倍（平均で約 3.5 倍）」にする。まとめの文も同じ表現にそろえる。",
+      "evidence": "log.md §7 の req/s の値"
+    },
+    {
+      "severity": "should",
+      "where": "何が起きたか 「Next.js 16.5 で Go による Web アプリ構築のサポートが追加された」と報じました",
+      "problem": "かぎ括弧に入っているので引用に見えるが、Publickey の実際の見出しは「Next.js 16.5でGo言語によるWebアプリケーション開発が可能に。…」で、文言が違う。",
+      "fix": "かぎ括弧を外して要約として書くか、実際の見出しの文言をそのまま使う。公式ブログの公開日（2026年12月2日）も書き添えると時系列が分かりやすい。",
+      "evidence": "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html（2026-12-07、見出しを確認）; https://nextjs.org/blog/next-16-5（publishedAt December 2nd 2026）"
+    },
+    {
+      "severity": "should",
+      "where": "build と start で動かす の curl 例",
+      "problem": "コマンドに `-i` が無いのに `HTTP/1.1 200 OK` などのステータス行が出ている。読者が同じコマンドを打つと、ステータス行は表示されない。",
+      "fix": "ログと同じく `curl -i ...` にする。または、ヘッダーの一部を省略していることを書く。",
+      "evidence": "log.md §6 は全行 `curl -i`"
+    },
+    {
+      "severity": "should",
+      "where": "何が起きたか 「16.5.1（2026年12月13日更新）」",
+      "problem": "npm の time.modified は 2026-12-13T23:59:40Z（UTC）で、日本時間では 12月14日 08:59 になる。日本語の読者向けの記事では日付が 1 日ずれて見える。",
+      "fix": "「2026年12月14日（日本時間）更新」とするか、UTC と明記する。",
+      "evidence": "log.md §0「time.modified 2026-12-13T23:59:40Z」"
+    }
+  ],
+  "checked_urls": [
+    "https://nextjs.org/blog/next-16-5",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/route-go",
+    "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+  ]
+}
