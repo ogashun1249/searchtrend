@@ -333,7 +333,7 @@ def build() -> None:
         cats = "".join(f'<a class="cat" href="category/{E(c["slug"])}.html"><b>{E(c["name"])}</b>'
                        f'<span>{count(c["slug"])}本</span></a>' for c in CATS if count(c["slug"]))
         home = f"""<section class="top">
-  <div class="top-main"><h2 class="sec-h">今週の注目記事</h2>{card(arts[0], "", big=True)}</div>
+  <div class="top-main"><h2 class="sec-h">最新記事</h2>{card(arts[0], "", big=True)}</div>
   <div class="top-side"><h2 class="sec-h">カテゴリー</h2><div class="cats">{cats}</div>
   <a class="btn" href="articles.html">すべての記事を見る</a></div>
 </section>

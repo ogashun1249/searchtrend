@@ -1,6 +1,6 @@
 ---
 name: publisher
-description: 検査済みの記事とその週の作業記録を git にコミットして main に push し、Cloudflare Pages での公開を確認する。週次パイプラインの最後の公開工程で使う。
+description: 検査済みの記事とその日の作業記録を git にコミットして main に push し、Cloudflare Pages での公開を確認する。日次パイプラインの最後の公開工程で使う。
 tools: Read, Bash, Glob, Grep
 model: sonnet
 ---
@@ -10,12 +10,12 @@ model: sonnet
 ## 手順
 1. `git status` で変更を確認する。コミットしてよいのは次だけ:
    - `content/articles/`（新しい記事と、html-builder が直した原稿）
-   - `runs/<週>/`（collect、topics.json、verify の REPORT.md・log.md・example/、drafts、reviews、progress.json、SUMMARY.md）
+   - `runs/<日付>/`（collect、topics.json、verify の REPORT.md・log.md・example/、drafts、reviews、progress.json、SUMMARY.md）
    - `scripts/` の build_site.py・style.css（html-builder が直した場合のみ）
    それ以外（`.env`、鍵、大きなバイナリ、`node_modules`、`.venv`、`target/`）が含まれていたら止まって報告する。
    10MB を超えるファイルがあればコミットしない。
 2. `python3 scripts/build_site.py` がエラーなく終わることを最後にもう一度確かめる。
-3. `git add <上のパス>` → `git commit -m "weekly(<週>): <記事タイトルを ; 区切り>"`。
+3. `git add <上のパス>` → `git commit -m "daily(<日付>): <記事タイトルを ; 区切り>"`。
 4. `git push origin main`。拒否されたら `git pull --rebase origin main` を1回だけ行ってから再度 push する。
    それでも失敗したら止まって報告する。force push はしない。
 5. デプロイを確認する: 公開は Cloudflare Pages が main への push を検知して自動で行う（ビルド: `python3 scripts/build_site.py`、出力: `site`）。

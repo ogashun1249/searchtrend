@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""週ごとの実行状態（runs/<週>/progress.json）を扱う。オーケストレーターの「状態の記録係」。
+"""日ごとの実行状態（runs/<YYYY-MM-DD>/progress.json）を扱う。オーケストレーターの「状態の記録係」。
 
-  python3 scripts/run_state.py init            # 今週の runs/<YYYY-Www>/ を作る（既にあれば何もしない）
-  python3 scripts/run_state.py show            # 今週の状態を表示
+  python3 scripts/run_state.py init            # 今日の runs/<YYYY-Www>/ を作る（既にあれば何もしない）
+  python3 scripts/run_state.py show            # 今日の状態を表示
   python3 scripts/run_state.py set <stage> <status> [--note "..."]
   python3 scripts/run_state.py topic <slug> <stage> <status> [--note "..."]
-  python3 scripts/run_state.py --week 2026-W51 show
+  python3 scripts/run_state.py --week 2026-12-15 show
 
 stage: collect, select, verify, draft, review, build, publish
 status: pending, in_progress, done, failed, skipped
@@ -22,8 +22,8 @@ STATUSES = ["pending", "in_progress", "done", "failed", "skipped"]
 
 
 def this_week() -> str:
-    y, w, _ = dt.date.today().isocalendar()
-    return f"{y}-W{w:02d}"
+    """実行の単位は1日。runs/<YYYY-MM-DD>/ を作る（関数名は互換のため残している）。"""
+    return dt.date.today().isoformat()
 
 
 def now() -> str:

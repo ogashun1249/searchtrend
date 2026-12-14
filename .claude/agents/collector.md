@@ -1,6 +1,6 @@
 ---
 name: collector
-description: 1つの情報源グループ（oss_releases / it_news / qiita / reddit）から直近1週間の話題を集め、構造化した JSON に保存する。週次パイプラインの収集工程で、グループごとに並列で使う。
+description: 1つの情報源グループ（oss_releases / it_news / qiita / reddit）から直近 lookback_days 日（既定 3 日）の話題を集め、構造化した JSON に保存する。日次パイプラインの収集工程で、グループごとに並列で使う。
 tools: Read, Write, Bash, WebFetch, WebSearch
 model: sonnet
 ---
@@ -12,13 +12,13 @@ model: sonnet
 ## 手順
 1. `config/sources.json` を読み、依頼された group の設定を確認する。
 2. 取得する。
-   - `method: github_releases` なら、まず `python3 scripts/fetch_github_releases.py --out runs/<週>/collect/github_releases.json`
+   - `method: github_releases` なら、まず `python3 scripts/fetch_github_releases.py --out runs/<日付>/collect/github_releases.json`
      を実行し、その出力を読む。`errors` に入ったリポジトリ（実行環境によっては GitHub API が使えず全件になる）は、
      `https://github.com/<repo>/releases` を WebFetch で読んで直近の版を確かめる。数が多いので、
-     先に WebSearch で今週話題の製品を当たりをつけ、関係しそうなリポジトリから順に読む（最大 12 件）。
+     先に WebSearch で今回話題の製品を当たりをつけ、関係しそうなリポジトリから順に読む（最大 12 件）。
      続けて `extra_urls` を WebFetch で読む。
    - `method: web` なら、各 URL を WebFetch で読む。RSS/Atom/JSON API はそのまま読める。
-   - 読めない URL（403、ログイン要求、空）は1回だけ別の手段を試す（例: WebSearch でその週の話題を探す）。
+   - 読めない URL（403、ログイン要求、空）は1回だけ別の手段を試す（例: WebSearch でその日の話題を探す）。
      それでも駄目なら `unreachable` に入れて先に進む。同じ URL を何度も試さない。
 3. 項目ごとに、話題の大きさの手がかり（スター数、いいね数、upvote、コメント数、複数メディアでの言及）を記録する。
 4. 同じ話題は1件にまとめ、`urls` に出典を全部入れる。

@@ -1,0 +1,32 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 5, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 4, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "まとめ 1 つ目「CI のビルド手順に `TURBOPACK_GO` を入れておきます。」",
+      "problem": "TURBOPACK_GO が要るのは、ビルドする環境で Go が PATH に無いときだけ。条件を書かずに言い切っているので、Go が PATH にある CI でも必須だと読める。",
+      "fix": "「CI で Go が PATH に無いなら、ビルド手順に `TURBOPACK_GO` を入れておきます。」のように条件を付ける。",
+      "evidence": "https://nextjs.org/docs/app/api-reference/file-conventions/route-go（Install Go 1.24 or newer on PATH, or set TURBOPACK_GO）、log.md §9, §10"
+    },
+    {
+      "severity": "should",
+      "where": "解説 1 段落目「2026年12月2日に公式ブログで発表され、実験的機能で、本番利用は非推奨です。」",
+      "problem": "「〜され、〜で、〜です」と読点でつないだ一文に 3 つの事実が入っていて読みにくい。読者が誰か（Next.js を使っていて API を Go で書きたい人など）も導入に書かれていない。",
+      "fix": "「12月2日に公式ブログで発表されました。まだ実験的機能で、公式は本番利用を勧めていません。」と 2 文に分ける。続けて、誰向けかを 1 文書く（例:「Next.js の API の一部だけを Go で速くしたい人向けです」）。",
+      "evidence": "https://nextjs.org/blog/next-16-5（publishedAt: December 2nd 2026）"
+    },
+    {
+      "severity": "should",
+      "where": "結果「速さは autocannon（同時接続 20、10 秒）で 2 回ずつ測りました。」",
+      "problem": "autocannon が何か、用語表にも初出にも説明がない（環境表に『負荷テスト』とあるだけ）。未説明の用語はこの 1 語だけで、基準の 3 語には届かない。",
+      "fix": "初出を「autocannon（大量のリクエストを送って速さを測る道具）」にするか、用語表に 1 行足す。",
+      "evidence": "draft『結果』"
+    }
+  ],
+  "checked_urls": [
+    "https://nextjs.org/blog/next-16-5",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/route-go",
+    "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+  ]
+}

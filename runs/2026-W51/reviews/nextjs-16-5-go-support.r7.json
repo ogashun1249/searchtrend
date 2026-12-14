@@ -1,0 +1,39 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 5, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 2, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "記事全体（用語表の外）。例: 解説「Go 用の SDK（`nextjs.org/go`）」、しくみ「Turbopack 必須、webpack 非対応」「全 Go ルートが 1 つの実行ファイルにまとまる」「別プロセスで動く」、手順 11「curl で呼びます」、結果の表「200 / 201 / 204 / 400 / 405」、結果「静的リンクの Linux 用」「go.mod は作らず」、結果「CI などでは」「Vercel 上へのデプロイ」",
+      "problem": "人の声に書き直したときに用語表が 6 語に減り、r4・r5 で直した初心者向けの説明がまた消えている。level: 初級 なのに、用語表にも初出にも説明がない語が 3 つ以上ある。SDK、webpack、実行ファイル、プロセス、curl、JSON、HTTP ステータス番号（200/201/204/400/405）、静的リンク、go.mod、CI、デプロイ。基準 7 の『説明なしの用語が 3 つ以上なら revise』に当たる。",
+      "fix": "本筋に出る語は、用語表に足すか初出でかっこ書きを付ける。例: 実行ファイル（そのまま起動できるプログラム）、プロセス（動いているプログラム 1 つ分）、curl（コマンドで URL を呼ぶ道具）、ステータス番号（200=成功、201=作成した、204=中身なしで成功、400=送った内容が不正、405=その操作は受け付けない）、CI（コードを自動でビルド・テストする仕組み）、SDK（公式の Go 用部品）、go.mod（Go の依存関係を書くファイル）。webpack と静的リンクは、説明を足すか、なくても話が通じるなら削る。声を残すにはかっこ書きを短くすればよく、言い回しを定型に戻す必要はない。",
+      "evidence": "r4・r5 で同じ基準により revise（reviews/nextjs-16-5-go-support.r4.json, r5.json）。r6 時点で未説明だったのは『実行ファイル』1 語だけ"
+    },
+    {
+      "severity": "should",
+      "where": "まとめ 1 つ目「ビルドには Go が要りますが、`next start` には要りません。」と 2 つ目「PATH に Go が無いと panic で落ちるので」",
+      "problem": "結果の太字『next start だけなら Go のインストールは要りませんでした』と最後の panic の段落を言い直している。基準 8 の『まとめでの言い直し』に近い。要点ボックスもまとめも 3 項目で、形がそろって見える。",
+      "fix": "まとめは読者がすることだけを書く（例: 『CI のビルド手順に TURBOPACK_GO を入れる』『ビルドする機械と動かす機械の OS・CPU をそろえる』）。項目数は内容に合わせて 2 つでも 4 つでもよい。代わりに、要点ボックスに『ビルドには Go が必要で、無いと panic で落ちる』を入れると、ボックスだけで一番の注意点が分かる。",
+      "evidence": "draft『結果』の太字と最後の段落、『まとめ』"
+    },
+    {
+      "severity": "should",
+      "where": "手順 9 `PATH=/usr/local/go/bin:$PATH npx next build` と手順 10 `PATH=/usr/bin:/bin:<nodeのbin>`",
+      "problem": "/usr/local/go/bin は検証したマシンでの Go の場所。読者の Go が /usr/bin にあると、手順 10 の PATH では Go が外れない（r6 の指摘がまだ残っている）。",
+      "fix": "『/usr/local/go/bin は Go を入れたフォルダー（`which go` で分かる）。Go がすでに PATH にあれば `npx next build` だけでよい』と一文添える。手順 10 の目的（Go 無しで起動できるか見る）も 1 行で書く。",
+      "evidence": "log.md §3, §6, §10"
+    },
+    {
+      "severity": "should",
+      "where": "手順 11 と結果の表「POST /api/hello（JSON）」「OPTIONS」「DELETE」",
+      "problem": "手順には GET の curl しかないため、表の POST・OPTIONS・DELETE を読者が再現できない（r6 から残っている）。",
+      "fix": "POST の curl（`curl -i -X POST -H 'content-type: application/json' -d '{\"name\":\"Hanako\"}' localhost:3456/api/hello`）を 1 ステップ足すか、『ほかの種類は -X で指定しました』と添える。",
+      "evidence": "log.md §6"
+    }
+  ],
+  "checked_urls": [
+    "https://nextjs.org/blog/next-16-5",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/route-go",
+    "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html"
+  ]
+}

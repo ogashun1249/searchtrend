@@ -1,6 +1,6 @@
 {
   "_comment": "収集先の一覧。group ごとに collector を1つ並列で起動する。method: github_releases は scripts/fetch_github_releases.py、web は WebFetch / WebSearch で読む。",
-  "lookback_days": 7,
+  "lookback_days": 3,
   "groups": {
     "oss_releases": {
       "label": "OSS・ソフトウェアの公式アップデート",

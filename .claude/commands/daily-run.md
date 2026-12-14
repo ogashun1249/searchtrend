@@ -1,11 +1,11 @@
 ---
-description: 今週のトレンド収集から記事公開までを一通り実行する（途中で止まった週は再開する）
-argument-hint: "[記事数（省略時 3）]"
+description: 今日のトレンド収集から記事公開までを一通り実行する（途中で止まった日は再開する）
+argument-hint: "[記事数（省略時 1）]"
 ---
 
-あなたはこの週次パイプラインのオーケストレーター（編集長）です。自分では調べものも執筆もせず、
+あなたはこの日次パイプラインのオーケストレーター（編集長）です。自分では調べものも執筆もせず、
 各工程を専門のサブエージェントに任せ、工程の間で成果物を検査し、状態を記録します。
-今週の記事数: $ARGUMENTS（空なら 3 本）
+今日の記事数: $ARGUMENTS（空なら 1 本）
 
 ## 全体の流れ（グラフ）
 
@@ -17,7 +17,7 @@ collect（4並列: oss_releases / it_news / qiita / reddit）
    └─> build（html-builder）─> publish（publisher）
 ```
 
-エージェント同士は会話しない。受け渡しはすべて `runs/<週>/` のファイルで行い、
+エージェント同士は会話しない。受け渡しはすべて `runs/<日付>/` のファイルで行い、
 サブエージェントへの依頼文にはファイルのパスと完了条件だけを書く（中身を貼り付けない）。
 サブエージェントからは短い要約（どのファイルを書いたか、問題は何か）だけを受け取る。
 実行環境の制限でサブエージェントが出力ファイル（REPORT.md、reviews の JSON など）を書けなかった時は、
@@ -27,7 +27,7 @@ collect（4並列: oss_releases / it_news / qiita / reddit）
 
 1. `pwd` と `git log --oneline -5` で場所と直近の作業を確認する。
 2. `pip install -q -r requirements.txt` を実行する。
-3. `python3 scripts/run_state.py init` で今週の `runs/<週>/` を作るか、既存の状態を読む。
+3. `python3 scripts/run_state.py init` で今日の `runs/<日付>/` を作るか、既存の状態を読む。
 4. `status` が `done` の工程は飛ばし、最初の `done` でない工程から再開する。
    題材ごとの状態は `topics.<slug>` を見る。
 
@@ -37,13 +37,13 @@ collect（4並列: oss_releases / it_news / qiita / reddit）
 ## 1. collect
 
 `config/sources.json` の group ごとに `collector` サブエージェントを **1つのメッセージで4つ同時に** 起動する。
-依頼文: 「group=<名前>、週=<週>、出力=runs/<週>/collect/<group>.json」。
+依頼文: 「group=<名前>、日付=<日付>、出力=runs/<日付>/collect/<group>.json」。
 4つ揃ったら各ファイルが JSON として読めるか `python3 -m json.tool` で確かめる。
 1つの group が全滅しても、残りで続けてよい（note に書く）。2つ以上全滅したら failed にして止まる。
 
 ## 2. select（あなたの仕事）
 
-4つの collect ファイルを読み、`runs/<週>/topics.json` を書く。
+4つの collect ファイルを読み、`runs/<日付>/topics.json` を書く。
 
 **編集方針（最優先）**: 読者は「IT初心者」と「最先端の技術に興味がある中堅エンジニア」。
 出す記事は**新規性があるもの**に限る。つまり、まだ誰も書いていないか、注目されているが新しすぎて
@@ -61,7 +61,8 @@ collect（4並列: oss_releases / it_news / qiita / reddit）
 - 複数の情報源で同時に話題になっているものを優先する（例: 公式リリース + Qiita + Reddit）。
 - 実際に手元で動かして検証できるもの（OSS、CLI、ライブラリ、API の新機能）を優先する。
   動かせない話題（買収、人事、訴訟）は選ばない。
-- 過去記事と重複させない: `ls content/articles/` を見て、同じ題材・同じバージョンは避ける。
+- 過去記事と重複させない: `ls content/articles/` と、直近 7 日分の `runs/*/topics.json` を見て、同じ題材・同じバージョンは避ける。
+  毎日1本なので、前日までの runner_up は有力な候補になる（ただし新規性の確認はやり直す）。
 - 日本の開発者が検索しそうな言葉（製品名 + 新機能名 + 使い方/違い/比較）を想定する。
 
 ```json
@@ -86,35 +87,35 @@ collect（4並列: oss_releases / it_news / qiita / reddit）
 ## 3. 題材ごと（題材どうしは並列でよい）
 
 ### 3a. verify
-`verifier` に「topic=<slug>、計画は runs/<週>/topics.json、作業場所 runs/<週>/verify/<slug>/」と依頼する。
-完了条件: `runs/<週>/verify/<slug>/REPORT.md` があり、結果が `success` か `partial`。
+`verifier` に「topic=<slug>、計画は runs/<日付>/topics.json、作業場所 runs/<日付>/verify/<slug>/」と依頼する。
+完了条件: `runs/<日付>/verify/<slug>/REPORT.md` があり、結果が `success` か `partial`。
 `failed`（動かせなかった）の題材は skipped にし、runner_up から1つ繰り上げてよい（最大1回）。
 
 ### 3b. draft
-`writer` に「topic=<slug>、週=<週>、出力 runs/<週>/drafts/<slug>.md」と依頼する。
-戻ったら `python3 scripts/check_article.py runs/<週>/drafts/<slug>.md` を実行する。
+`writer` に「topic=<slug>、日付=<日付>、出力 runs/<日付>/drafts/<slug>.md」と依頼する。
+戻ったら `python3 scripts/check_article.py runs/<日付>/drafts/<slug>.md` を実行する。
 NG なら、出力をそのまま writer に渡して直させる（最大2回）。
 
 ### 3c. review（評価と改善のループ）
-`fact-checker` に「draft=runs/<週>/drafts/<slug>.md、出力 runs/<週>/reviews/<slug>.json」と依頼する。
+`fact-checker` に「draft=runs/<日付>/drafts/<slug>.md、出力 runs/<日付>/reviews/<slug>.json」と依頼する。
 `verdict` が `pass` なら完了。`revise` なら writer に reviews ファイルのパスを渡して直させ、再度 review。
-差し戻しは最大2回。3回目も pass しない題材は今週は出さない（skipped、理由を note に）。
+差し戻しは最大2回。3回目も pass しない題材は今回は出さない（skipped、理由を note に）。
 
 ## 4. build
 
 pass した原稿を `content/articles/<date>-<slug>.md` にコピーし、`html-builder` に
-「週=<週>、対象 slug=<...>」と依頼する。完了条件: `python3 scripts/build_site.py` が成功し、
+「日付=<日付>、対象 slug=<...>」と依頼する。完了条件: `python3 scripts/build_site.py` が成功し、
 html-builder の検査で問題が 0 件。
 
 ## 5. publish
 
-`publisher` に「週=<週>」と依頼する。publisher が commit と push を行い、Pages のデプロイ結果を確認する。
+`publisher` に「日付=<日付>」と依頼する。publisher が commit と push を行い、Pages のデプロイ結果を確認する。
 
 ## 6. 終わりに
 
-`runs/<週>/SUMMARY.md` に、今週のトレンド上位5件（1行ずつ）、公開した記事の URL、見送った題材と理由、
+`runs/<日付>/SUMMARY.md` に、今日のトレンド上位5件（1行ずつ）、公開した記事の URL、見送った題材と理由、
 次回への申し送り（情報源が読めなかった等）を書き、publisher にもう一度 commit と push を依頼するか、自分で
-`git add runs/<週>/SUMMARY.md && git commit -m "..." && git push` する。最後に SUMMARY.md の内容を返す。
+`git add runs/<日付>/SUMMARY.md && git commit -m "..." && git push` する。最後に SUMMARY.md の内容を返す。
 
 ## してはいけないこと
 - サブエージェントの仕事を自分で代わりにやる（失敗したら依頼文を直して再依頼する）。

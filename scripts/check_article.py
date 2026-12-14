@@ -17,7 +17,13 @@ ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = ["title", "slug", "date", "level", "description", "category", "tags", "sources", "verify_dir"]
 REQUIRED_HEADINGS = ["## 解説", "## 技術のしくみ", "## 実践", "### 環境と依存関係", "### 手順", "### 結果", "## まとめ", "## 参考リンク"]
 MAX_CHARS = 4500
-META_PHRASES = ["この記事では", "見ていきましょう", "説明しながら進めます", "解説していきます"]
+META_PHRASES = ["この記事では", "本記事では", "見ていきましょう", "説明しながら進めます", "解説していきます", "について解説します",
+                "いかがでしたか", "いかがでしたでしょうか", "結論から言うと", "と言えるでしょう", "ではないでしょうか", "まとめると",
+                "ぜひ試してみてください", "ぜひ試してみましょう"]
+AI_WORDS = ["革新的", "画期的", "強力な", "シームレス", "包括的", "大きな一歩", "新たな可能性", "ゲームチェンジャー",
+            "を実現します", "重要なポイント", "ことが重要です", "注目すべき", "を示しています", "を象徴しています",
+            "を物語っています", "—", "――"]
+MAX_BOLD = 3
 MIN_CHARS = 1800
 BANNED = ["TODO", "TBD", "lorem ipsum", "（ここに", "XXX"]
 
@@ -62,7 +68,19 @@ def check(path: Path) -> list[str]:
         problems.append(f"決められた以外の h2 がある: {extra_h2[:3]}")
     for ph in META_PHRASES:
         if ph in body:
-            problems.append(f"記事そのものの説明文を消す: 「{ph}」")
+            problems.append(f"定型の前置き・締めを消す: 「{ph}」")
+    prose = re.sub(r"```.*?```", "", body, flags=re.S)
+    for w in AI_WORDS:
+        if w in prose:
+            problems.append(f"AIっぽい表現を言い換える: 「{w}」")
+    bold = len(re.findall(r"\*\*[^*\n]+\*\*", prose)) - prose.count("**この記事のポイント**")
+    if bold > MAX_BOLD:
+        problems.append(f"太字が多い: {bold} か所（{MAX_BOLD} か所まで）")
+    label_bullets = len(re.findall(r"^\s*[-*] \*\*[^*]+\*\*\s*[:：]", prose, flags=re.M))
+    if label_bullets >= 2:
+        problems.append(f"「- **項目**: 説明」形式の箇条書きが {label_bullets} 個。普通の文か表にする")
+    if re.search(r"[！!]{1}(?![=\w])", re.sub(r"`[^`]*`", "", prose)):
+        problems.append("「！」を使わない")
     if meta.get("level") and meta["level"] not in ("初級", "中級"):
         problems.append("level は 初級 か 中級")
     if "```" not in body:

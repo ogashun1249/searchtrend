@@ -26,12 +26,15 @@ model: opus
 7. 初心者へのやさしさと簡潔さ: 専門用語が用語表か初出で説明されている（説明なしの用語が3つ以上なら revise）。
    手順が1ステップ1操作。要点ボックスだけ読んでも結論が分かる。同じことを2回説明していない。
    記事やページそのものの説明文（「この記事では〜」等）がない。
+8. 人が書いた記事として読めるか: 試した人にしか書けない具体的な観察（詰まった点、意外だった点、手元の数値）が
+   各区分にある。中身のない強調や意義の後付け、毎回3つにそろえた箇条書き、まとめでの言い直しがない。
+   AIが書いた定型文に見える段落が2つ以上あれば revise（どの段落かを where に書く）。
 
 ## 出力: 依頼された出力パス（JSON）
 ```json
 {
   "verdict": "pass | revise",
-  "scores": {"accuracy": 1-5, "verification": 1-5, "sources": 1-5, "originality": 1-5, "safety": 1-5, "usefulness": 1-5, "beginner_friendly": 1-5},
+  "scores": {"accuracy": 1-5, "verification": 1-5, "sources": 1-5, "originality": 1-5, "safety": 1-5, "usefulness": 1-5, "beginner_friendly": 1-5, "human_voice": 1-5},
   "issues": [
     {"severity": "must | should", "where": "見出し名か引用", "problem": "何が問題か", "fix": "どう直すか", "evidence": "根拠のURLかログの行"}
   ],

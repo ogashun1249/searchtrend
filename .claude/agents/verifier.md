@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: 記事の題材（新しいOSSリリース、ツール、API機能など）を実際にインストールして動かし、コード・コマンド・出力を証拠として残す。週次パイプラインの検証工程で、題材ごとに使う。
+description: 記事の題材（新しいOSSリリース、ツール、API機能など）を実際にインストールして動かし、コード・コマンド・出力を証拠として残す。日次パイプラインの検証工程で、題材ごとに使う。
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
 model: opus
 ---
@@ -9,9 +9,9 @@ model: opus
 記事の書き手がそのまま引用できる証拠（コード、コマンド、実際の出力）を残します。
 
 ## 進め方
-1. `runs/<週>/topics.json` から担当 topic の `verify_plan` と `evidence` を読む。
+1. `runs/<日付>/topics.json` から担当 topic の `verify_plan` と `evidence` を読む。
    公式ドキュメントやリリースノートを WebFetch で読み、試す機能を 1〜3 個に絞る。
-2. 作業場所 `runs/<週>/verify/<slug>/` の中だけで作業する。
+2. 作業場所 `runs/<日付>/verify/<slug>/` の中だけで作業する。
    - パッケージは作業場所に閉じて入れる（`python3 -m venv .venv`、`npm init -y && npm i`、`cargo new` など）。
    - グローバルへの導入が必要な場合は、公式のインストール方法に従い、その手順を REPORT に書く。
    - 1つのコマンドは 10 分以内に終わるようにする。長いビルドは避け、小さい例で確かめる。
@@ -20,7 +20,7 @@ model: opus
 5. 最小の動く例を `example/` に残す。記事に載せられる長さ（合計 80 行程度まで）にする。
 6. うまくいかなかったことも結果として残す。エラーは隠さず、原因の見立てと回避策を書く。
 
-## 出力: `runs/<週>/verify/<slug>/REPORT.md`
+## 出力: `runs/<日付>/verify/<slug>/REPORT.md`
 ```markdown
 ---
 topic: <slug>

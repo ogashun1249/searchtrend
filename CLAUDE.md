@@ -1,16 +1,16 @@
 # searchtrend
 
-毎週、ネット上の一次情報（OSSの公式リリース、ITニュース、Qiita、Reddit）からITトレンドを拾い、
+毎日、ネット上の一次情報（OSSの公式リリース、ITニュース、Qiita、Reddit）からITトレンドを拾い、
 実際に手を動かして検証し、日本語の解説記事（HTML）として Cloudflare Pages（qwer.date）に公開するリポジトリ。
 
-## 毎週の実行
-`/weekly-run` を実行する。手順はすべて `.claude/commands/weekly-run.md` にある。
-途中で止まった週は、同じコマンドでその週の `runs/<週>/progress.json` から再開する。
+## 毎日の実行
+`/daily-run` を実行する。手順はすべて `.claude/commands/daily-run.md` にある。
+途中で止まった日は、同じコマンドでその日の `runs/<日付>/progress.json` から再開する。
 
 ## ディレクトリ
 - `config/sources.json` 収集先の一覧（追加・削除はここだけで行う）
 - `config/site.json` サイト名、URL、AdSense、アフィリエイト設定
-- `runs/<YYYY-Www>/` その週の作業場所。エージェント間の受け渡しはすべてここのファイルで行う
+- `runs/<YYYY-MM-DD>/` その日の作業場所。エージェント間の受け渡しはすべてここのファイルで行う
 - `content/articles/*.md` 公開済み記事の原稿（frontmatter 付き Markdown）
 - `site/` 生成された HTML。手で編集しない。`python3 scripts/build_site.py` で作り直す
 - `scripts/` 決定的な処理（取得、検査、ビルド）。エージェントは同じ処理を手書きせず、これを呼ぶ
