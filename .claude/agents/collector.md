@@ -13,7 +13,10 @@ model: sonnet
 1. `config/sources.json` を読み、依頼された group の設定を確認する。
 2. 取得する。
    - `method: github_releases` なら、まず `python3 scripts/fetch_github_releases.py --out runs/<週>/collect/github_releases.json`
-     を実行し、その出力を読む。続けて `extra_urls` を WebFetch で読む。
+     を実行し、その出力を読む。`errors` に入ったリポジトリ（実行環境によっては GitHub API が使えず全件になる）は、
+     `https://github.com/<repo>/releases` を WebFetch で読んで直近の版を確かめる。数が多いので、
+     先に WebSearch で今週話題の製品を当たりをつけ、関係しそうなリポジトリから順に読む（最大 12 件）。
+     続けて `extra_urls` を WebFetch で読む。
    - `method: web` なら、各 URL を WebFetch で読む。RSS/Atom/JSON API はそのまま読める。
    - 読めない URL（403、ログイン要求、空）は1回だけ別の手段を試す（例: WebSearch でその週の話題を探す）。
      それでも駄目なら `unreachable` に入れて先に進む。同じ URL を何度も試さない。
