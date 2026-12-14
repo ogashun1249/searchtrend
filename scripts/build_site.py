@@ -87,6 +87,27 @@ def adsense_head() -> str:
             f'crossorigin="anonymous"></script>')
 
 
+def gtm_head() -> str:
+    """Google タグマネージャーの公式スニペット（head の先頭に置く）。"""
+    g = CFG.get("gtm_id", "").strip()
+    if not g:
+        return ""
+    return ("<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n"
+            "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n"
+            "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n"
+            "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n"
+            f"}})(window,document,'script','dataLayer','{E(g)}');</script>\n<!-- End Google Tag Manager -->")
+
+
+def gtm_body() -> str:
+    g = CFG.get("gtm_id", "").strip()
+    if not g:
+        return ""
+    return (f'<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={E(g)}" '
+            'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n'
+            '<!-- End Google Tag Manager (noscript) -->')
+
+
 def verification_head() -> str:
     v = CFG.get("site_verification", {})
     out = []
@@ -108,6 +129,7 @@ def page(title: str, body: str, *, desc: str = "", path: str = "", og_type: str 
 <html lang="{CFG.get('language', 'ja')}">
 <head>
 <meta charset="utf-8">
+{gtm_head()}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(desc)}">
@@ -134,6 +156,7 @@ def page(title: str, body: str, *, desc: str = "", path: str = "", og_type: str 
 {adsense_head()}
 </head>
 <body class="{body_class}">
+{gtm_body()}
 <header class="hd">
   <div class="wrap hd-in">
     <a class="logo" href="/">{E(CFG['title'])}</a>
@@ -475,7 +498,7 @@ def build() -> None:
 <h2>アフィリエイトについて</h2>
 <p>当サイトはアフィリエイトプログラムに参加しており、記事内のリンクを経由して商品が購入された場合に紹介料を受け取ることがあります。</p>
 <h2>アクセス解析について</h2>
-<p>当サイトはアクセス解析ツールを利用する場合があります。データは匿名で収集され、個人を特定するものではありません。</p>
+<p>当サイトでは、Google が提供するアクセス解析ツール「Google アナリティクス」と、タグを管理する「Google タグマネージャー」を利用しています。Google アナリティクスはトラフィックデータの収集のために Cookie を使用しています。このデータは匿名で収集されており、個人を特定するものではありません。Cookie を無効にすることで収集を拒否できますので、お使いのブラウザの設定をご確認ください。詳しくは<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" target="_blank" rel="noopener">Google アナリティクス利用規約</a>と<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。</p>
 <h2>免責事項</h2>
 <p>掲載内容は執筆時点の情報に基づきます。正確性には努めていますが、その内容を保証するものではありません。</p>
 <p>制定日：{E(CFG.get('privacy_date', TODAY.isoformat()))}</p></article>"""

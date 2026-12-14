@@ -7,6 +7,8 @@
   "author": "Search Trend 編集部",
   "adsense_client": "",
   "_adsense_comment": "AdSense の審査に通ったら ca-pub-XXXXXXXXXXXXXXXX をここに入れる。空なら広告コードは出力しない。",
+  "gtm_id": "GTM-WL7SXQQ4",
+  "_gtm_comment": "Google タグマネージャーのコンテナ ID。GA4 は GTM の中で「Google タグ」として設定する。空ならタグを出力しない。",
   "affiliate_disclosure": "本記事にはアフィリエイト広告（プロモーション）が含まれる場合があります。",
   "affiliates": [
     {
