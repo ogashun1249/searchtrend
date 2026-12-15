@@ -1,6 +1,6 @@
 # Search Trend Weekly
 
-3日に1回、ソフトウェアや OSS の公式アップデート、ITニュース、Qiita・Zenn・はてなブックマーク、Reddit を確認してトレンドを把握し、
+3日に1回、ソフトウェアや OSS の公式アップデート、AIの研究と公式発表、ITニュース、Qiita・Zenn・はてなブックマーク、Reddit を確認してトレンドを把握し、
 話題の技術を実際に動かして検証したうえで、日本語の解説記事（HTML）として Cloudflare Pages（qwer.date）に公開する仕組みです。
 記事の作成は Claude Code のサブエージェントが分担して行います。
 
@@ -19,8 +19,9 @@ claude "/daily-run 2"      # 記事 2 本
 
 ```mermaid
 flowchart LR
-  subgraph collect[1. 収集 - 4並列]
+  subgraph collect[1. 収集 - 5並列]
     C1[collector<br>oss_releases]
+    C5[collector<br>ai_research]
     C2[collector<br>it_news]
     C3[collector<br>qiita]
     C4[collector<br>reddit]
@@ -41,7 +42,7 @@ flowchart LR
 | エージェント | ファイル | モデル | 役割 |
 |---|---|---|---|
 | オーケストレーター | `.claude/commands/daily-run.md` | セッションのモデル | 工程の順番、ゲート、状態の記録。自分では書かない |
-| collector | `.claude/agents/collector.md` | sonnet | 情報源グループ1つを読んで JSON 化（4並列） |
+| collector | `.claude/agents/collector.md` | sonnet | 情報源グループ1つを読んで JSON 化（5並列） |
 | verifier | `.claude/agents/verifier.md` | opus | 題材を実際にインストールして動かし、証拠を残す |
 | writer | `.claude/agents/writer.md` | opus | 検証結果から記事原稿を書く／直す |
 | fact-checker | `.claude/agents/fact-checker.md` | opus | 出典とログに照らして pass / revise を判定 |

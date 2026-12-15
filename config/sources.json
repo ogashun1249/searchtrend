@@ -32,12 +32,30 @@
         "tailwindlabs/tailwindcss"
       ],
       "extra_urls": [
-        "https://www.anthropic.com/news",
-        "https://openai.com/news/",
-        "https://blog.google/technology/developers/",
         "https://github.blog/changelog/",
         "https://aws.amazon.com/new/"
       ]
+    },
+    "ai_research": {
+      "label": "AIの研究と公式発表",
+      "method": "web",
+      "official": [
+        "https://www.anthropic.com/news",
+        "https://openai.com/news/",
+        "https://deepmind.google/discover/blog/",
+        "https://blog.google/technology/developers/",
+        "https://ai.meta.com/blog/",
+        "https://www.microsoft.com/en-us/research/blog/",
+        "https://mistral.ai/news",
+        "https://huggingface.co/blog",
+        "https://sakana.ai/blog/"
+      ],
+      "research": [
+        "https://huggingface.co/papers",
+        "https://rss.arxiv.org/rss/cs.AI",
+        "https://rss.arxiv.org/rss/cs.CL"
+      ],
+      "_comment": "official は直近 lookback_days 日の発表を全部拾う。research は Hugging Face Papers の upvote 上位を主にし、arXiv の RSS は件数が多いので、Papers や他グループで話題の論文の確認と補足にだけ使う。論文はコード・モデル・デモが公開されているか（hands_on_possible の根拠）を必ず記録する。"
     },
     "it_news": {
       "label": "ITニュース",

@@ -1,6 +1,6 @@
 # searchtrend
 
-3日に1回、ネット上の一次情報（OSSの公式リリース、ITニュース、Qiita・Zenn・はてなブックマーク、Reddit）からITトレンドを拾い、
+3日に1回、ネット上の一次情報（OSSの公式リリース、AIの研究と公式発表、ITニュース、Qiita・Zenn・はてなブックマーク、Reddit）からITトレンドを拾い、
 実際に手を動かして検証し、日本語の解説記事（HTML）として Cloudflare（Workers の静的アセット）（qwer.date）に公開するリポジトリ。
 
 ## 定期実行（3日に1回、記事1本）
