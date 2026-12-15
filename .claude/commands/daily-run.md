@@ -10,7 +10,7 @@ argument-hint: "[記事数（省略時 1）]"
 ## 全体の流れ（グラフ）
 
 ```
-collect（4並列: oss_releases / it_news / qiita（Qiita・Zenn・はてブ） / reddit）
+collect（5並列: oss_releases / ai_research（AIの研究・公式発表） / it_news / qiita（Qiita・Zenn・はてブ） / reddit）
    └─> select（あなた: トレンドを統合して題材を決める）
          └─> 題材ごとに並列: verify ─> draft ─> [check_article.py] ─> review ─(差し戻し最大2回)─> draft
                                                                          └─ 合格
@@ -36,14 +36,14 @@ collect（4並列: oss_releases / it_news / qiita（Qiita・Zenn・はてブ） 
 
 ## 1. collect
 
-`config/sources.json` の group ごとに `collector` サブエージェントを **1つのメッセージで4つ同時に** 起動する。
+`config/sources.json` の group ごとに `collector` サブエージェントを **1つのメッセージで5つ同時に** 起動する。
 依頼文: 「group=<名前>、日付=<日付>、出力=runs/<日付>/collect/<group>.json」。
-4つ揃ったら各ファイルが JSON として読めるか `python3 -m json.tool` で確かめる。
+5つ揃ったら各ファイルが JSON として読めるか `python3 -m json.tool` で確かめる。
 1つの group が全滅しても、残りで続けてよい（note に書く）。2つ以上全滅したら failed にして止まる。
 
 ## 2. select（あなたの仕事）
 
-4つの collect ファイルを読み、`runs/<日付>/topics.json` を書く。
+5つの collect ファイルを読み、`runs/<日付>/topics.json` を書く。
 
 **編集方針（最優先）**: 読者は「IT初心者」と「最先端の技術に興味がある中堅エンジニア」。
 出す記事は**日本の開発者の間ですでに話題になっている（または確実になる）題材**にする。
@@ -66,6 +66,9 @@ collect（4並列: oss_releases / it_news / qiita（Qiita・Zenn・はてブ） 
    - 誰もが知る製品の大型アップデートで、まだ日本語の実践記事が 0 本 → 優先
    - 実践記事が 10 本を超える → 既存記事にない実測や比較が明確な時だけ
    - 国内の反応が無く、海外でも一部でしか話題になっていない → 選ばない（新しくても読まれない）
+- AI の研究（論文）は、コード・モデル・デモが公開されていて手元で動かせるか、仕組みを小さなコードで再現できるものだけ選ぶ。
+  論文だけで動かせないもの、GPU が必要で CPU では試せないものは選ばない。AI 企業の公式発表（新モデル、新 API、新機能）は
+  「誰もが知る製品の大型アップデート」として扱い、API キーが要らない範囲（公開モデル、無料の CLI、公式のサンプル）で検証する。
 - 実際に手元で動かして検証できるもの（OSS、CLI、ライブラリ、API の新機能、AI ツールの新機能）を優先する。
   動かせない話題（買収、人事、訴訟）は選ばない。
 - 過去記事と重複させない: `ls content/articles/` と、直近 7 日分の `runs/*/topics.json` を見て、同じ題材・同じバージョンは避ける。

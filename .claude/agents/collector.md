@@ -1,6 +1,6 @@
 ---
 name: collector
-description: 1つの情報源グループ（oss_releases / it_news / qiita / reddit）から直近 lookback_days 日（既定 3 日）の話題を集め、構造化した JSON に保存する。日次パイプラインの収集工程で、グループごとに並列で使う。
+description: 1つの情報源グループ（oss_releases / ai_research / it_news / qiita / reddit）から直近 lookback_days 日（既定 3 日）の話題を集め、構造化した JSON に保存する。日次パイプラインの収集工程で、グループごとに並列で使う。
 tools: Read, Write, Bash, WebFetch, WebSearch
 model: sonnet
 ---
@@ -18,6 +18,8 @@ model: sonnet
      先に WebSearch で今回話題の製品を当たりをつけ、関係しそうなリポジトリから順に読む（最大 12 件）。
      続けて `extra_urls` を WebFetch で読む。
    - `method: web` なら、各 URL を WebFetch で読む。RSS/Atom/JSON API はそのまま読める。
+     `ai_research` は `official` と `research` の両方を読む。論文は「何ができるようになったか」を1〜2文にし、
+     コード・モデル・デモの URL（GitHub、Hugging Face など）があれば `urls` に入れ、無ければ `hands_on_possible: false` にする。
    - 読めない URL（403、ログイン要求、空）は1回だけ別の手段を試す（例: WebSearch でその日の話題を探す）。
      それでも駄目なら `unreachable` に入れて先に進む。同じ URL を何度も試さない。
 3. 項目ごとに、話題の大きさの手がかり（スター数、いいね数、upvote、コメント数、複数メディアでの言及）を記録する。
@@ -35,7 +37,7 @@ model: sonnet
       "summary_ja": "何が起きたかを日本語で1〜2文。推測は書かない",
       "urls": ["https://..."],
       "published": "2026-12-12",
-      "signals": "LGTM 420 / ストック 300（Zenn はいいね数、はてブはブックマーク数）",
+      "signals": "LGTM 420 / ストック 300（Zenn はいいね数、はてブはブックマーク数、HF Papers は upvote 数）",
       "entities": ["製品名・ライブラリ名・バージョン"],
       "hands_on_possible": true
     }
