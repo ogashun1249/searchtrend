@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 590" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>これまでの予測と Chronos-3 の比較</title>
+<desc>これまでは数値だけで予測し、祭りなどの事情は店長が後から手で数字を直していた。Chronos-3 ではメモが翻訳役 LLM を通って予測の入力に入り、手直しが要らない。LLM の費用は1,000予測あたり約$1,120から約$27になる（発表元の比較）。</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="590" fill="#ffffff"/>
+
+<!-- 上段: これまで -->
+<rect x="20" y="12" width="110" height="28" rx="6" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="75" y="32" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">これまで</text>
+
+<rect x="20" y="50" width="130" height="84" rx="10" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="34" y="76" font-size="16" font-weight="700" fill="#0b57d0">販売履歴</text>
+<text x="34" y="98" font-size="14" fill="#14181f">＋数値の共変量</text>
+<text x="34" y="118" font-size="14" fill="#14181f">（天気・販促）</text>
+
+<rect x="180" y="50" width="130" height="84" rx="10" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="245" y="76" font-size="14" text-anchor="middle" fill="#14181f">文章を入れる</text>
+<text x="245" y="120" font-size="14" text-anchor="middle" fill="#14181f">入口がない</text>
+
+<rect x="340" y="50" width="130" height="84" rx="10" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="405" y="88" font-size="16" font-weight="700" text-anchor="middle" fill="#0f7b4f">予測モデル</text>
+<text x="405" y="110" font-size="14" text-anchor="middle" fill="#14181f">数値だけを読む</text>
+
+<rect x="500" y="50" width="120" height="84" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="560" y="88" font-size="16" font-weight="700" text-anchor="middle" fill="#c2410c">予測</text>
+<text x="560" y="110" font-size="14" text-anchor="middle" fill="#14181f">祭りを知らない</text>
+
+<rect x="650" y="50" width="136" height="84" rx="10" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<!-- 手のアイコン（線画） -->
+<g fill="none" stroke="#14181f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M664,92 L664,74 Q664,70 668,70 Q672,70 672,74 L672,86"/>
+  <path d="M672,84 L672,70 Q672,66 676,66 Q680,66 680,70 L680,84"/>
+  <path d="M680,84 L680,72 Q680,68 684,68 Q688,68 688,72 L688,88"/>
+  <path d="M664,92 Q664,108 676,110 Q690,110 690,96 L688,88"/>
+</g>
+<text x="698" y="80" font-size="15" font-weight="700" fill="#14181f">店長が</text>
+<text x="698" y="100" font-size="15" font-weight="700" fill="#14181f">手で直す</text>
+<text x="660" y="126" font-size="14" fill="#14181f">「祭りで多めに」</text>
+
+<line x1="150" y1="92" x2="338" y2="92" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="470" y1="92" x2="498" y2="92" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="620" y1="92" x2="648" y2="92" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<line x1="20" y1="158" x2="786" y2="158" stroke="#AEB8C6" stroke-width="1.5"/>
+
+<!-- 下段: Chronos-3 -->
+<rect x="20" y="172" width="110" height="28" rx="6" fill="#0f7b4f" stroke="#0f7b4f" stroke-width="1.5"/>
+<text x="75" y="192" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">Chronos-3</text>
+
+<rect x="12" y="204" width="306" height="100" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+
+<rect x="20" y="212" width="130" height="84" rx="10" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="34" y="236" font-size="15" font-weight="700" fill="#0b57d0">販売履歴＋メモ</text>
+<text x="34" y="258" font-size="14" fill="#14181f">「12/20 から</text>
+<text x="34" y="278" font-size="14" fill="#14181f">近所で祭り」</text>
+
+<rect x="180" y="212" width="130" height="84" rx="10" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="245" y="248" font-size="16" font-weight="700" text-anchor="middle" fill="#0f7b4f">翻訳役 LLM</text>
+<text x="245" y="270" font-size="14" text-anchor="middle" fill="#14181f">メモを文に整える</text>
+
+<rect x="340" y="212" width="130" height="84" rx="10" fill="#0f7b4f" stroke="#0f7b4f" stroke-width="2"/>
+<text x="405" y="248" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">Chronos-3</text>
+<text x="405" y="270" font-size="14" text-anchor="middle" fill="#ffffff">数値＋文を読む</text>
+
+<rect x="500" y="212" width="120" height="84" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="560" y="248" font-size="16" font-weight="700" text-anchor="middle" fill="#c2410c">補正済みの</text>
+<text x="560" y="270" font-size="16" font-weight="700" text-anchor="middle" fill="#c2410c">予測</text>
+
+<rect x="650" y="212" width="136" height="84" rx="10" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="718" y="248" font-size="15" text-anchor="middle" fill="#14181f">手直しの</text>
+<text x="718" y="270" font-size="15" text-anchor="middle" fill="#14181f">箱がない</text>
+
+<line x1="150" y1="254" x2="178" y2="254" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="310" y1="254" x2="338" y2="254" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="470" y1="254" x2="498" y2="254" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="620" y1="254" x2="648" y2="254" stroke="#AEB8C6" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M85,296 L85,306" stroke="none"/>
+
+<!-- 吹き出し: ここが新しい -->
+<path d="M28,330 L72,330 L86,306 L100,330 L332,330 Q340,330 340,338 L340,394 Q340,402 332,402 L28,402 Q20,402 20,394 L20,338 Q20,330 28,330 Z" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="34" y="354" font-size="16" font-weight="700" fill="#14181f">ここが新しい</text>
+<text x="34" y="376" font-size="15" fill="#14181f">数値にできない事情を、</text>
+<text x="34" y="396" font-size="15" fill="#14181f">文章のまま予測に入れられる</text>
+
+<!-- 数値の強調 -->
+<rect x="370" y="330" width="416" height="72" rx="6" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="386" y="356" font-size="15" fill="#14181f">文章を加えると予測の誤差が</text>
+<text x="386" y="390" font-size="15" fill="#14181f">平均</text>
+<rect x="420" y="366" width="126" height="32" rx="4" fill="#fff1a8"/>
+<text x="426" y="391" font-size="24" font-weight="700" fill="#14181f">約30%減</text>
+<text x="556" y="390" font-size="14" fill="#14181f">（発表元の fev-text）</text>
+
+<!-- 費用の比較 -->
+<text x="20" y="440" font-size="16" font-weight="700" fill="#14181f">LLM を使う方式の費用（1,000予測あたり、いずれも Opus 5.5）</text>
+<text x="20" y="472" font-size="14" fill="#14181f">LLM が予測を修正</text>
+<rect x="200" y="456" width="380" height="24" fill="#AEB8C6"/>
+<text x="590" y="474" font-size="15" font-weight="700" fill="#14181f">約$1,120</text>
+<text x="20" y="508" font-size="14" fill="#14181f">翻訳役だけ（Chronos-3）</text>
+<rect x="200" y="492" width="9" height="24" fill="#0f7b4f"/>
+<text x="218" y="510" font-size="15" font-weight="700" fill="#0f7b4f">約$27（翻訳役込み）</text>
+<rect x="676" y="488" width="110" height="32" rx="4" fill="#fff1a8"/>
+<text x="731" y="512" font-size="22" font-weight="700" text-anchor="middle" fill="#14181f">約98%減</text>
+
+<text x="20" y="544" font-size="14" fill="#14181f">Chronos-3 は約12倍速い。skill score は 59.1（修正方式 62.1、LLM が直接予測 61.7）で、精度は少し下がる。</text>
+<text x="20" y="572" font-size="14" fill="#14181f">※ 数値はすべて発表元（Amazon Science）の自己報告</text>
+</svg>

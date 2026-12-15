@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>ヨミメモの予測ボード（スマホ画面の例）</title>
+<desc>スマホの予測ボードで、メモ「明日から駅前で工事、2週間」を書くと、明日のランチ客数と仕込み量がメモなしの予測と並んで変わる。今週の発注目安は集約層で出した7日間の合計。数値は架空の表示例。</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="640" fill="#ffffff"/>
+
+<!-- スマホの枠 -->
+<rect x="40" y="10" width="370" height="596" rx="34" fill="#ffffff" stroke="#14181f" stroke-width="2.5"/>
+<rect x="185" y="20" width="80" height="12" rx="6" fill="#14181f"/>
+
+<!-- アプリバー -->
+<rect x="56" y="42" width="338" height="56" rx="8" fill="#c2410c"/>
+<text x="70" y="68" font-size="18" font-weight="700" fill="#ffffff">ヨミメモ</text>
+<text x="70" y="90" font-size="14" fill="#ffffff">〇〇食堂 駅前店</text>
+<text x="380" y="68" font-size="15" font-weight="700" text-anchor="end" fill="#ffffff">12/16（水）</text>
+
+<!-- メモ欄 -->
+<text x="60" y="124" font-size="15" font-weight="700" fill="#14181f">メモ（明日以降の事情）</text>
+<g font-size="14" text-anchor="middle">
+<rect x="60" y="134" width="58" height="28" rx="14" fill="#0b57d0" stroke="#0b57d0" stroke-width="1.5"/><text x="89" y="153" fill="#ffffff" font-weight="700">工事</text>
+<rect x="126" y="134" width="58" height="28" rx="14" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/><text x="155" y="153" fill="#14181f">祭り</text>
+<rect x="192" y="134" width="58" height="28" rx="14" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/><text x="221" y="153" fill="#14181f">改装</text>
+<rect x="258" y="134" width="86" height="28" rx="14" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/><text x="301" y="153" fill="#14181f">団体予約</text>
+</g>
+<rect x="60" y="172" width="266" height="38" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="70" y="197" font-size="14" fill="#14181f">明日から駅前で工事、2週間</text>
+<rect x="332" y="172" width="58" height="38" rx="6" fill="#0b57d0"/>
+<text x="361" y="197" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">保存</text>
+
+<!-- 予測カード -->
+<rect x="56" y="224" width="338" height="172" rx="10" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="70" y="250" font-size="15" font-weight="700" fill="#14181f">明日のランチ客数</text>
+<text x="246" y="282" font-size="14" text-anchor="middle" fill="#14181f">メモなし</text>
+<text x="350" y="282" font-size="14" font-weight="700" text-anchor="middle" fill="#c2410c">メモあり</text>
+<text x="70" y="304" font-size="15" fill="#14181f">客数</text>
+<text x="246" y="304" font-size="17" text-anchor="middle" fill="#14181f">62人</text>
+<line x1="272" y1="299" x2="312" y2="299" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="350" y="304" font-size="17" font-weight="700" text-anchor="middle" fill="#c2410c">48人</text>
+<line x1="70" y1="316" x2="380" y2="316" stroke="#AEB8C6" stroke-width="1"/>
+<text x="70" y="340" font-size="14" fill="#14181f">唐揚げ定食 仕込み</text>
+<text x="246" y="340" font-size="15" text-anchor="middle" fill="#14181f">30食</text>
+<line x1="272" y1="335" x2="312" y2="335" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="350" y="340" font-size="15" font-weight="700" text-anchor="middle" fill="#c2410c">23食</text>
+<text x="70" y="372" font-size="14" fill="#14181f">日替わり 仕込み</text>
+<text x="246" y="372" font-size="15" text-anchor="middle" fill="#14181f">25食</text>
+<line x1="272" y1="367" x2="312" y2="367" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="350" y="372" font-size="15" font-weight="700" text-anchor="middle" fill="#c2410c">19食</text>
+<!-- 差分の囲み -->
+<rect x="206" y="260" width="182" height="124" rx="6" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+
+<!-- 週合計カード -->
+<rect x="56" y="408" width="338" height="96" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="70" y="434" font-size="15" font-weight="700" fill="#14181f">今週の発注目安（7日間の合計）</text>
+<text x="70" y="464" font-size="15" fill="#14181f">鶏もも肉</text>
+<text x="380" y="466" font-size="20" font-weight="700" text-anchor="end" fill="#c2410c">21 kg</text>
+<text x="70" y="492" font-size="14" fill="#14181f">期間中の最大　1日 4.2 kg</text>
+
+<!-- 警告の例 -->
+<rect x="56" y="516" width="338" height="58" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<path d="M78,532 L90,554 L66,554 Z" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linejoin="round"/>
+<text x="78" y="551" font-size="14" font-weight="700" text-anchor="middle" fill="#b91c1c">!</text>
+<text x="100" y="540" font-size="14" fill="#14181f">メモに人名らしき語があります。</text>
+<text x="100" y="560" font-size="14" fill="#14181f">保存前に確認してください</text>
+<rect x="190" y="586" width="70" height="5" rx="2.5" fill="#14181f"/>
+
+<!-- 右の説明 -->
+<text x="440" y="134" font-size="15" font-weight="700" fill="#0b57d0">① 前日の夜にメモを1行</text>
+<text x="440" y="156" font-size="14" fill="#14181f">雛形のチップを選び、一言を足す</text>
+<line x1="436" y1="190" x2="396" y2="190" stroke="#AEB8C6" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="440" y="196" font-size="14" fill="#14181f">保存すると、深夜に予測し直す</text>
+
+<!-- 吹き出し: ここが新しい -->
+<path d="M448,250 L778,250 Q786,250 786,258 L786,344 Q786,352 778,352 L448,352 Q440,352 440,344 L440,312 L392,300 L440,290 L440,258 Q440,250 448,250 Z" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="456" y="276" font-size="16" font-weight="700" fill="#14181f">ここが新しい</text>
+<text x="456" y="300" font-size="15" fill="#14181f">1行のメモで予測が変わり、</text>
+<text x="456" y="322" font-size="15" fill="#14181f">メモなし・メモありの差が</text>
+<text x="456" y="342" font-size="15" fill="#14181f">並んで見える</text>
+
+<!-- 吹き出し: ポイント -->
+<path d="M448,414 L778,414 Q786,414 786,422 L786,490 Q786,498 778,498 L448,498 Q440,498 440,490 L440,466 L396,456 L440,446 L440,422 Q440,414 448,414 Z" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="456" y="440" font-size="16" font-weight="700" fill="#14181f">ポイント</text>
+<text x="456" y="464" font-size="15" fill="#14181f">週合計は、Chronos-3 の集約層が</text>
+<text x="456" y="486" font-size="15" fill="#14181f">日ごとの予測を足さず直接出した値</text>
+
+<text x="440" y="540" font-size="14" fill="#14181f">② 個人名の警告（ルールで判定）</text>
+<line x1="436" y1="545" x2="396" y2="545" stroke="#AEB8C6" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<text x="40" y="630" font-size="14" fill="#14181f">※ 画面の数値は架空の表示例です（出典の数値ではありません）。画面は筆者の提案です。</text>
+</svg>

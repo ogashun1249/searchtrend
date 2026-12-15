@@ -1,0 +1,22 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 4, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 4, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "図 how-it-works.svg (3)「v2: SHA-256 → file tree」",
+      "problem": "v2 では piece ごとの SHA-256 は piece layers に入り、file tree には各ファイルの pieces root（マークル木の根）が入る。図の矢印だと piece のハッシュがそのまま file tree に並ぶように読める。誤りとまでは言えない簡略化。",
+      "fix": "「v2: SHA-256 → ファイルごとの根を file tree に」のように一言補う。",
+      "evidence": "BEP 52 の file tree / piece layers の構成"
+    }
+  ],
+  "previous_issues_check": [
+    "must 図 libtorrent-steps の『変える前 .pad/16342』: 『.pad/<長さ>』に直り、変えた後は log.md 38行の .pad/1-262102 と一致。解決。",
+    "must 説明なし用語: torrent、SHA-1、SHA-256、UTF-8 のバイト順、トラッカー、seed、BEP に説明が付いた。新しいホバーはいずれも定義として正確（SHA-1 160 ビットと衝突攻撃、SHA-256 256 ビットと v2、「.」0x2E は英字より前、pad は BEP 47）。解決。",
+    "should how-it-works の pad 名比較: 『.pad/<長さ>』『.pad/<番号>-<長さ>』の形比較と『長さは piece の大きさ次第』の注記に変更。解決。",
+    "should 番号の紛らわしさ: 赤丸が ①〜④、順番は『手順(1)』と書き分け。解決。",
+    "should ハッシュのホバー: 『ほぼ確実に別の値』に修正。解決。"
+  ],
+  "figure_numbers_check": "138323db / e75d5139 / cc6a608b / c77268a4 / 440bceb7 / 56c17a82 / a6e57780 / .pad/1-262102 / 6キー・4キー / pieces・file tree 一致・files 違い は log.md 37-42行・55-64行と一致。ログにない数値なし。",
+  "checked_urls": []
+}

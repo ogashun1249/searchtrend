@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" fill="#14181f">
+<title>Go が要るのは next dev と next build だけで、next start には要らなかった</title>
+<desc>上段は next dev と next build。Go があればビルドは成功し、Go が PATH に無いと panic で止まり、TURBOPACK_GO で Go の場所を渡すと成功した。下段はビルド後に同じ機械で PATH から Go を外して next start した結果で、起動して全ルートが応答した。別の機械への移動は試していない。</desc>
+<defs>
+  <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#14181f"/></marker>
+</defs>
+
+<!-- ===== 上段：ビルド ===== -->
+<rect x="0" y="0" width="800" height="42" fill="#ECF0F5"/>
+<text x="20" y="28" font-size="19" font-weight="700"><tspan font-family="ui-monospace, Menlo, Consolas, monospace">next dev / next build</tspan>（Go 1.24 以上が必要）</text>
+
+<text x="20" y="72" font-size="17" font-weight="700" fill="#0b57d0">Go の状態</text>
+<text x="330" y="72" font-size="17" font-weight="700" fill="#c2410c">結果</text>
+
+<rect x="20" y="84" width="270" height="52" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="34" y="116" font-size="17">Go 1.24.7 が PATH にある</text>
+<path d="M290 110 L324 110" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<rect x="330" y="84" width="220" height="52" rx="8" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="344" y="116" font-size="18" font-weight="700" fill="#0f7b4f">✓ ビルド成功</text>
+
+<rect x="20" y="148" width="270" height="52" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="34" y="180" font-size="17">Go が PATH に無い</text>
+<path d="M290 174 L324 174" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<rect x="330" y="148" width="220" height="52" rx="8" fill="#ECF0F5" stroke="#14181f" stroke-width="2"/>
+<text x="344" y="180" font-size="18" font-weight="700">✗ panic で停止</text>
+
+<rect x="20" y="212" width="270" height="76" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="34" y="240" font-size="17">PATH に無いまま</text>
+<text x="34" y="268" font-size="17"><tspan font-family="ui-monospace, Menlo, Consolas, monospace">TURBOPACK_GO</tspan> で場所を渡す</text>
+<path d="M290 250 L324 250" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<rect x="330" y="224" width="220" height="52" rx="8" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="344" y="256" font-size="18" font-weight="700" fill="#0f7b4f">✓ ビルド成功</text>
+
+<!-- 吹き出し：CI 向けの回避策 -->
+<path d="M550 250 L572 238 L572 262 z" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="571" y="200" width="216" height="100" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M572 240 L572 260" stroke="#fff1a8" stroke-width="3"/>
+<text x="584" y="226" font-size="18" font-weight="700">ポイント</text>
+<text x="584" y="252" font-size="17">PATH を変えずに</text>
+<text x="584" y="276" font-size="17">Go の場所を指定できる</text>
+
+<!-- ===== 下段：起動 ===== -->
+<rect x="0" y="318" width="800" height="42" fill="#ECF0F5"/>
+<text x="20" y="346" font-size="19" font-weight="700"><tspan font-family="ui-monospace, Menlo, Consolas, monospace">next start</tspan>（ビルド後、同じ機械で確認）</text>
+
+<rect x="20" y="372" width="768" height="104" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="34" y="384" width="240" height="80" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="48" y="416" font-size="18" font-weight="700">PATH から Go を外す</text>
+<text x="48" y="442" font-size="17">（同じ機械のまま）</text>
+<path d="M274 424 L304 424" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<rect x="308" y="384" width="200" height="80" rx="8" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="322" y="416" font-size="18" font-weight="700" fill="#0f7b4f">✓ 起動できた</text>
+<text x="322" y="442" font-size="17">Go 無しでも OK</text>
+<path d="M508 424 L538 424" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<rect x="542" y="384" width="232" height="80" rx="8" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+<text x="556" y="416" font-size="18" font-weight="700" fill="#c2410c">✓ 全ルートが応答</text>
+<text x="556" y="442" font-size="17">Go も TypeScript も</text>
+</svg>

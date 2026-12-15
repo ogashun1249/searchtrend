@@ -80,6 +80,7 @@ def check(path: Path) -> list[str]:
         if h not in body:
             problems.append(f"見出し「{h}」がない")
     plain = re.sub(r"```.*?```", "", body, flags=re.S)
+    plain = TERM_RE.sub(lambda m: m.group(1), plain)  # ホバーの説明文は数えない
     lo, hi = (IDEA_MIN_CHARS, IDEA_MAX_CHARS) if idea else (MIN_CHARS, MAX_CHARS)
     if len(plain) < lo:
         problems.append(f"本文（コードを除く）が短い: {len(plain)} < {lo} 文字")
@@ -143,7 +144,7 @@ def check(path: Path) -> list[str]:
     label_bullets = len(re.findall(r"^\s*[-*] \*\*[^*]+\*\*\s*[:：]", prose, flags=re.M))
     if label_bullets >= 2:
         problems.append(f"「- **項目**: 説明」形式の箇条書きが {label_bullets} 個。普通の文か表にする")
-    if re.search(r"[！!]{1}(?![=\w])", re.sub(r"`[^`]*`", "", prose)):
+    if re.search(r"[！!]{1}(?![=\w])", FIG_RE.sub("", re.sub(r"`[^`]*`", "", prose))):
         problems.append("「！」を使わない")
     if meta.get("level") and meta["level"] not in ("初級", "中級"):
         problems.append("level は 初級 か 中級")

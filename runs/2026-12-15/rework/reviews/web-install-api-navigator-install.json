@@ -1,0 +1,28 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 4, "verification": 5, "sources": 4, "originality": 4, "safety": 5, "usefulness": 4, "beginner_friendly": 4, "human_voice": 4},
+  "previous_issues_status": [
+    {"issue": "must: 図の判定順 ①→④ が実測と食い違う", "status": "fixed", "note": "番号を外し『4つの条件は順不同で並べた』と注記。『調べる順番は未確認／iframe ではクリックの有無に関係なく InvalidStateError』の囲みを追加。desc も『順番は未確認』に変更。本文にも『条件を調べる順番そのものは確かめていません』とある。"},
+    {"issue": "must: 説明のない用語が3つ以上", "status": "fixed", "note": "resolve、iframe、フラグ、about:blank、try/catch、オリジン、127.0.0.1 などにホバーが付いた。説明なしで残る専門用語は2つ以下。"},
+    {"issue": "should: desc の『各エラーが reject』に secure context が含まれていた", "status": "fixed", "note": "desc を『secure context でないと navigator.install 自体が無く、それ以外の条件を満たさないと Promise の reject』に分けた。図でも undefined の箱は reject への合流線につながっていない。"},
+    {"issue": "should: 権限プロンプトを④の後ろに配置", "status": "fixed", "note": "左下の独立した囲みに移し、『ダイアログの前に』とだけ書いている。"}
+  ],
+  "issues": [
+    {
+      "severity": "should",
+      "where": "ホバー {{about:blank|中身のない空のページ。新しいタブが最初に開く URL}}",
+      "problem": "前半は正確。ただし後半の『新しいタブが最初に開く URL』は、初心者には『Chrome の新しいタブページ』と読める。Chrome で普通に開く新しいタブは chrome://newtab で、about:blank ではない。技術的には、新しく作られた閲覧コンテキストの最初の空の文書が about:blank だが、その意味では伝わらない。",
+      "fix": "後半を削り『中身のない空のページを表す特別な URL』とする。補足を残すなら『window.open() で URL を指定しないと開くページ』など、誤解されない例にする。",
+      "evidence": "定義の正確さの問題（Chrome の新しいタブは chrome://newtab/）"
+    },
+    {
+      "severity": "should",
+      "where": "実践 手順3の後『外は 403、ファイル以外は 404 を返します』",
+      "problem": "追加検証2では、`/.`（ルートそのもの）がファイルではないのに 404 ではなく 403 になった。害はないが、説明とは少しずれる。",
+      "fix": "『ルートの外やルート自体は 403、存在しないパスは 404』とするか、『フォルダーの外へのアクセスは 403 で拒否』とだけ書く。",
+      "evidence": "REPORT.md 追加検証2『/. 403 forbidden』『原稿の説明とは少しずれるが、害はない』"
+    }
+  ],
+  "figure_check": "how-it-works.svg と before-after.svg に描かれた値（158.0.8127.88、localhost:8123、Web Install Demo、192x192、NotAllowedError/InvalidStateError/DataError/TypeError/AbortError、{} で resolve、Be able to install web apps、web-app-installation が granted、lang=ja で『インストール』、onload のログ2行）は、すべて REPORT.md、log.md、probe の出力と一致した。ログにない順序や因果は描いていない。beforeinstallprompt の preventDefault で保留する流れは、MDN の出典の範囲に収まる。",
+  "checked_urls": []
+}

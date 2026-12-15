@@ -269,7 +269,7 @@ pre code { background: none; border: 0; padding: 0; font-size: .84rem; color: va
 /* 図解（インライン SVG） */
 .fig { margin: 6px 22px 1.6em; border: 1.5px solid var(--line); border-radius: var(--r); background: #fff; overflow: hidden; }
 .fig-svg { overflow-x: auto; padding: 12px; }
-.fig-svg svg { display: block; width: 100%; height: auto; min-width: 560px; font-family: var(--sans); }
+.fig-svg svg { display: block; width: 100%; height: auto; min-width: 640px; font-family: var(--sans); }
 .fig figcaption { font-size: .85rem; font-weight: 700; color: var(--ink-2); padding: 8px 14px; border-top: 1.5px solid var(--line); background: var(--surface); }
 
 /* 用語（ホバー・タップで説明） */
@@ -283,5 +283,5 @@ pre code { background: none; border: 0; padding: 0; font-size: .84rem; color: va
 
 @media (max-width: 640px) {
   .fig { margin-left: 14px; margin-right: 14px; }
-  .fig-svg svg { min-width: 520px; }
+  .fig-svg svg { min-width: 640px; }
 }

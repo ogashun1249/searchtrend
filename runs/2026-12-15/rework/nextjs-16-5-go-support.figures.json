@@ -1,0 +1,46 @@
+[
+  {
+    "name": "how-it-works",
+    "section": "技術のしくみ",
+    "kind": "仕組み",
+    "goal": "route.go がビルドで1つの実行ファイルになり、next start で Next.js 本体とは別プロセスとして動き、リクエストを受けることが分かる",
+    "must_show": [
+      "上段（ビルド時 next build / next dev）: 入力ファイル app/api/hello/route.go と app/api/items/[slug]/route.go と next.config.ts（experimental: { goRoutes: true }）→ Turbopack → Go コンパイラ（Go 1.24 以上、PATH か TURBOPACK_GO で場所を渡す）",
+      "ビルドの出力: .next/server/go-routes-<hash>（全 Go ルートをまとめた1つの実行ファイル）と、ルートごとの route.native.json 2 本（/api/hello 用と /api/items/[slug] 用）。2 本の native.json から同じ実行ファイルへ矢印",
+      "route.native.json の中身の例を小さく: {\"executable\":\"go-routes-…\",\"goos\":\"linux\",\"goarch\":\"amd64\",\"route\":\"/api/hello\"}",
+      "下段（実行時 next start）: curl → next-server（Node.js のプロセス、route.ts の /api/hello-ts もここ）→ go-routes-<hash>（別プロセス）→ 応答 200 {\"hello\":...} などが curl に戻る",
+      "ビルド時と実行時の境目を横線で分ける"
+    ],
+    "novelty": [
+      "全 Go ルートが1つの実行ファイルにまとまる（go-routes-<hash> を赤の破線で囲み、吹き出し「ここが新しい：route.go 全部が1ファイルに」）",
+      "next-server と go-routes が別プロセスで並ぶ（吹き出し「Node.js とは別プロセスで動く」）"
+    ],
+    "facts": [
+      "実行ファイル 8,559,445 バイト、Linux 用、go1.24.7 でビルド（REPORT.md「生成物」）",
+      "route.native.json の goos linux / goarch amd64（REPORT.md「生成物」）",
+      "next-server と go-routes-<hash> が別プロセス（REPORT.md「next start 時のプロセス」）",
+      "Turbopack 必須、webpack 非対応、Go 1.24 以上が必要（REPORT.md「注意点・ハマりどころ」）"
+    ]
+  },
+  {
+    "name": "build-vs-start",
+    "section": "技術のしくみ",
+    "kind": "比較",
+    "goal": "Go が必要なのは next dev と next build のときだけで、next start には要らないこと、Go が無いとビルドが panic で落ちることが分かる",
+    "must_show": [
+      "上段「ビルドする機械（next dev / next build）」: Go 1.24.7 あり → ビルド成功。Go が PATH に無い → TurbopackInternalError: Go not found on PATH（panic、/tmp に panic ログ）。TURBOPACK_GO=/usr/local/go/bin/go を渡す → 成功",
+      "下段「動かす機械（next start）」: Go 無し（PATH から外した状態）→ Ready in 116ms、全ルートが応答",
+      "上段から下段へ .next フォルダーを渡す矢印。注記「ビルドした機械と同じ OS・CPU 向け（goos/goarch が記録される）」"
+    ],
+    "novelty": [
+      "next start に Go は不要（下段を赤の破線で囲み、吹き出し「ポイント：動かすときは Go 無しで起動できた」）",
+      "Go が無いと build が panic で落ちる所を吹き出し「ここで詰まった：TURBOPACK_GO で場所を渡すと通る」"
+    ],
+    "facts": [
+      "Go 無しの next start で Ready in 116ms、全ルート応答（REPORT.md「結果」、start.txt）",
+      "エラー文 Go not found on PATH; install Go 1.24 or newer or use --go（REPORT.md「結果」）",
+      "ビルド時間 Go あり初回 14.76 秒 / 2 回目 2.58 秒、Go なし初回 4.16 秒 / 2 回目 2.37 秒（REPORT.md のビルド時間の表。入れるなら上段の補足として小さく）",
+      "クロスコンパイルは非対応（REPORT.md、公式ドキュメント由来）"
+    ]
+  }
+]

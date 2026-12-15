@@ -1,0 +1,28 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 4, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 4, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "手順6の GET ホバー『HTTP のメソッド』、導入の『API（データを返す窓口）』、Publickey 段落の『CPU』",
+      "problem": "前回の must（説明なしの用語）は解消済み。npm、package.json、React、JSON、ステータスコード、OPTIONS/DELETE、ターミナル、go.mod、next dev/build/start、autocannon、req/s、p50 に正確なホバーが付き、ルートハンドラーのホバーから『App Router』も消えた。残るのは HTTP と CPU にホバーがない点だけで、説明なしの用語は3つ未満。",
+      "fix": "任意。初出の HTTP に {{HTTP|ブラウザーやプログラムが Web サーバーとやり取りするときの決まりごと}} を付ける。",
+      "evidence": "draft の手順6のホバー、Publickey の段落"
+    },
+    {
+      "severity": "should",
+      "where": "JSON のホバー『\"name\":\"Taro\" のように名前と値を組にして並べる』",
+      "problem": "定義としては誤りではないが、JSON には配列などもあるため、名前と値の組だけの形式と受け取られるおそれがある。",
+      "fix": "任意。『名前と値の組や一覧を文字で表す書き方』と書き換える。",
+      "evidence": "draft 手順6"
+    }
+  ],
+  "previous_issues_status": {
+    "must: 用語表削除後のホバー不足": "解消。追加されたホバーはどれも定義として正確",
+    "should: build-vs-start 図が別の機械への移動に見える": "解消。『同じ機械のまま』『別の機械への移動は試していない』と明記",
+    "should: route.native.json の例から config が抜けている": "解消。\"config\":{} を入れ、『実物・一部省略』と表記。log.md 55行目と一致",
+    "should: panic と next start の説明が2回出る": "解消。build-vs-start 図は『結果』の panic の段落へ移り、しくみの節から panic の一文が消えた"
+  },
+  "figure_check": "how-it-works.svg: 8,559,445 バイト、go1.24.7、2本の native.json が同じ実行ファイルを指すこと、goos/goarch/config/route、別プロセス、200 {\"go\":\"go1.24.7\",…,\"name\":\"Taro\"} はどれも log.md の4節と6節に一致。build-vs-start.svg: panic、TURBOPACK_GO でのビルド成功、同じ機械で PATH から Go を外して next start し全ルートが応答したことは、log.md の6節、9節、10節に一致。ログにない事実は図に入っていない。",
+  "checked_urls": []
+}

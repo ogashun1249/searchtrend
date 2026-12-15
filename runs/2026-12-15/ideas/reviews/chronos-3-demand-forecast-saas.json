@@ -1,32 +1,39 @@
 {
   "verdict": "pass",
-  "scores": {"research": 4, "novelty": 4, "market_data": 4, "differentiation": 4, "viability": 4, "beginner_friendly": 4, "no_hype": 5},
+  "scores": {"research": 4, "novelty": 4, "market_data": 4, "differentiation": 4, "viability": 4, "beginner_friendly": 5, "no_hype": 5, "product_concrete": 5, "figures": 4},
   "previous_issues_check": [
-    {"previous": "must: Mordor 2025年 47.4億ドル", "status": "fixed", "note": "原稿・analysis .md 27行目・.json market[0] ともに 46.9億ドル に訂正済み"},
-    {"previous": "should: 比較方式（revision / direct）と $27 の意味", "status": "fixed", "note": "「Opus 5.5 に Chronos-3 の予測を修正させる方式と比べ、Opus 5.5 を翻訳役にした Chronos-3」「$27 は翻訳役込み」と明記。発表元の『1,000 forecasts with Opus 5.5 as the translator cost about $27, against about $1,120 when Opus 5.5 revises the forecast』、59.1 / 62.1 と一致"},
-    {"previous": "should: HANZO の予約連携", "status": "fixed", "note": "レシピ・レジ・予約と連携 を追記し、差別化の例を予約に出ない事情に変更済み。ただし店舗規模の帰属に新しい指摘あり（下記）"},
-    {"previous": "should: 本案の想定価格と課金単位", "status": "fixed", "note": "Prediko を根拠にした仮定として、1店舗月$49、月約1,500予測で翻訳役費用 約$40.5 と明記。計算（50品目×30日=1,500、$27/1,000×1.5=$40.5）は正しい"},
-    {"previous": "should: 経済センサスの範囲", "status": "fixed", "note": "「民営事業所、全規模」に訂正済み"}
+    {"previous": "must: 前置きトークンの仕組みが「公開されていない」と書かれ、射影・イベント印・凍結が抜けていた", "status": "fixed", "note": "手順2〜5に凍結エンコーダ、射影で1トークン化、文が指す時点の二値イベント印、全層が参照、を追記。合成イベントの定型文での学習も追記。how-it-works に射影の箱、凍結、12/20以降の旗と「文が指す日に印」の注記が入った。HF モデルカード（射影・全層 attend）とブログ（frozen encoder、binary event markers、synthetic events）に一致"},
+    {"previous": "should: 比較表の「これまで」列に LLM 3方式の数字が混ざっていた", "status": "fixed", "note": "別表「翻訳役 / 修正 / 直接」に分け、Opus 5.5 で比べた別の比較と明記"},
+    {"previous": "should: skill score の説明に分位点損失がない", "status": "fixed", "note": "「確率的な予測の誤差（分位点損失）」を追記"},
+    {"previous": "should: 基盤モデルの定義が「追加の学習なしで」と言い過ぎ", "status": "fixed", "note": "「少しの調整や追加学習なしでも」に修正"},
+    {"previous": "should: screen.svg の曜日", "status": "fixed", "note": "12/16（水）に修正"},
+    {"previous": "should: architecture.svg に販売履歴の経路がない", "status": "fixed", "note": "データベースから Chronos-3 Small へ「販売履歴」の矢印を追加。PNG で確認"},
+    {"previous": "should: TRL・GMV・デット調達・ホワイトラベルのホバーがない", "status": "fixed", "note": "4語ともホバーを追加。定義は正確"}
   ],
   "issues": [
     {
       "severity": "should",
-      "where": "### 競合と実装例「外食チェーン向け（10店舗規模から100店舗超まで）」",
-      "problem": "出典の記述は「10店舗から100店舗以上の飲食チェーンを運営する企業まで、幅広い顧客に利用されている」で、HANZO シリーズ全体（Goals の顧客）についての記述。HANZO 自動発注の対象規模としては書かれていない。また検討メモにこの記述がない。",
-      "fix": "「Goals の製品は10店舗から100店舗以上のチェーンが利用」のように主語を会社・シリーズに直し、analysis .md 39行目にも出典つきで追記する。",
-      "evidence": "https://thebridge.jp/2026/02/goals-raises-1-billion-yen-in-debt-financing-for-hanzo-expansion / analysis .md 39行目（店舗規模の記載なし）"
+      "where": "### ここが新しい の3方式の表「速さ」行の「直接（direct）: 出典に記載なし」",
+      "problem": "発表元の図の説明には、Chronos-3 は Opus 5.5 に修正させる場合にも直接予測させる場合にも約12倍速い、とある。直接方式の速さは出典に記載がある。",
+      "fix": "直接の列を「基準（翻訳役はこれより約12倍速い）」のように直すか、翻訳役の列を「修正・直接より約12倍速い」とする。",
+      "evidence": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language（about 12 times as fast as having Opus 5.5 revise a Chronos-3 forecast or forecast directly）"
     },
     {
       "severity": "should",
-      "where": "## ビジネスモデル「1店舗で毎日50品目を予測し、毎回翻訳役を呼ぶ場合は月約1,500予測です。発表元の数字から計算すると翻訳役の費用は月約$40.5」",
-      "problem": "発表元は「1予測」が何を指すか（1系列か、1期間か）を定義していない（515 forecasts from 44 tasks とあるだけ）。「1品目1日の予測＝1予測」は書き手の仮定だが、仮定と書かれていない。また Prediko の $49 は年間 GMV 10万ドル未満の1事業者あたりの価格で店舗単位ではない。原稿は「仮定」とは書いているが、この差は読者に伝わらない。価格の試算は検討メモにない。",
-      "fix": "「1品目1日分を1予測と数えた場合」と仮定を明記し、「Prediko の$49 は年間 GMV 10万ドル未満の事業者向けで、店舗単位ではない」と一言足す。同じ試算を analysis .md 4章にも追記する。",
-      "evidence": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language（1,000 forecasts あたり、forecast の定義なし）/ https://www.prediko.io/pricing（$49 は under $100K annual GMV、based on annual GMV）/ analysis .md 51〜55行目"
+      "where": "同表「費用（1,000予測）: 約$27（翻訳役込み）」",
+      "problem": "発表元は「Opus 5.5 を翻訳役にした 1,000予測で約$27（Bedrock オンデマンド価格、2026年12月時点）」と書くだけで、Chronos-3 自体の計算費用を含むかは書いていない。「翻訳役込み」は全体費用のように読める。",
+      "fix": "「約$27（翻訳役 Opus 5.5 の Bedrock 料金、2026年12月時点。Chronos-3 の計算費用を含むかは記載なし）」とする。",
+      "evidence": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language（at Amazon Bedrock on-demand pricing as of December 2026）"
     }
   ],
+  "notes": [
+    "射影・全層が参照する点は HF モデルカード、凍結エンコーダ・イベント印・合成イベントでの学習はブログに記載があり、原稿の「HF のモデルカードと発表元ブログで公開されている仕組み」という出典の書き分けとも合う。",
+    "skill score 59.1 / 62.1 / 61.7、$27 / $1,120、約12倍、直接方式の費用が出典にないことは一次情報と一致。",
+    "新しいホバー（凍結、射影、イベント印、前置きトークン、TRL、GMV、デット調達、ホワイトラベル、ファインチューニング）は定義として正確。",
+    "check_article.py は OK。how-it-works と architecture を PNG にして確認し、PNG は削除済み。文字のはみ出し・小さすぎる文字はなし。"
+  ],
   "checked_urls": [
-    "https://thebridge.jp/2026/02/goals-raises-1-billion-yen-in-debt-financing-for-hanzo-expansion",
     "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
-    "https://www.prediko.io/pricing"
+    "https://huggingface.co/amazon/chronos-3"
   ]
 }

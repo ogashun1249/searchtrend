@@ -33,7 +33,7 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag == "title":
+        if tag == "title" and not self.title:  # 図（SVG）の中の <title> は数えない
             self.in_title = True
         elif tag == "meta":
             k = a.get("name") or a.get("property")

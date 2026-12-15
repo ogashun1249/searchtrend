@@ -8,6 +8,7 @@
 - 発表: Amazon Science「Introducing Chronos-3: Steering forecasts with natural language」（2026-12-04）
   https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language
 - 何が新しいか: 時系列基盤モデルに、自然言語の文脈（祝日、新店舗、移行など）を入力できる。テキストは LLM が決まった形の文に変換し、テキストエンコーダが前置トークンにする。任意の期間の合計・最大・最小を直接予測する集約層もある（同ブログ）。
+- テキストの入り方（2026-12-15 審査で追記）: テキストの埋め込みを小さな射影（projection）で1つのトークンにし、系列のトークンの前に置く。これにより全ての層が履歴と一緒にテキストを参照できる（https://huggingface.co/amazon/chronos-3）。エンコーダは凍結した（学習しない）Qwen3-Embedding-0.6B。文が指す時点には二値のイベント印（binary event markers）を入れる。学習は合成イベントから作った定型文（templated statements）で行う（https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language）。
 - 有用性の数値（発表元の自己報告。独立検証や論文は見つからない）:
   - 新ベンチマーク fev-text で、テキスト文脈を加えると予測誤差が平均約30%減。事例では、イースターマンデーの電力負荷で53%、新しいスーパーで79%、クラウドのモデル移行で92%減（同ブログ）。
   - 集約層は、各ステップの予測を単純に合計する方法に比べて、fev-bench の誤差を最大30%減らす（同ブログ）。

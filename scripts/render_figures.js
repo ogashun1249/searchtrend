@@ -22,8 +22,8 @@ const { chromium } = require('playwright');
     const el = await page.$('.fig');
     const out = f.replace(/\.svg$/, mobile ? '.mobile.png' : '.png');
     await el.screenshot({ path: out });
-    const small = await page.$$eval('.fig-svg svg text', ts => ts.filter(t => t.getBoundingClientRect().height && parseFloat(getComputedStyle(t).fontSize) * (t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width) < 11).length);
-    console.log(`${out}${small ? `  （表示で 11px 未満の文字が ${small} 個）` : ''}`);
+    const small = await page.$$eval('.fig-svg svg text', ts => ts.filter(t => t.getBoundingClientRect().height && parseFloat(getComputedStyle(t).fontSize) * (t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width) < 11.5).length);
+    console.log(`${out}${small ? `  （表示で 11.5px 未満の文字が ${small} 個）` : ''}`);
   }
   await browser.close();
 })();
