@@ -4,13 +4,17 @@
   pip install -r requirements.txt
   python3 scripts/build_site.py
 
-記事の本文は次の h2 で区切られている前提で、それぞれを色分けしたブロックにする:
-  ## 解説 / ## 技術のしくみ / ## 実践 / ## まとめ / ## 参考リンク
+サイトは2つの区分からなる:
+  事業アイデア  content/ideas/*.md    -> /ideas/<slug>   （type: idea、scale: small / large）
+  試してみた    content/articles/*.md -> /articles/<slug>
+本文は次の h2 で区切られている前提で、それぞれを色分けしたブロックにする:
+  試してみた:   ## 解説 / ## 技術のしくみ / ## 実践 / ## まとめ / ## 参考リンク
+  事業アイデア: ## 研究 / ## 技術のしくみ / ## 市場 / ## ビジネスモデル / ## 検証 / ## まとめ / ## 参考リンク
 冒頭の「> **この記事のポイント**」の引用は要点ボックスになる。
 コードブロックは ```{ .go title="app/route.go" } でファイル名つきの枠になる。
 「### 環境と依存関係」の直後の表は依存関係ボックスになる。
 
-出力: index.html, articles.html, articles/<slug>.html, category/<slug>.html, tags/<tag>.html,
+出力: index.html, ideas.html, ideas/<slug>.html, articles.html, articles/<slug>.html, category/<slug>.html, tags/<tag>.html,
       about.html, privacy.html, 404.html, style.css, site.js, scripts/assets/*（og.png など）,
       feed.xml, sitemap.xml, robots.txt, ads.txt（AdSense 設定時のみ）
 
@@ -47,7 +51,19 @@ PARTS = [
     ("実践", "practice", "実践"),
     ("まとめ", "summary", "まとめ"),
     ("参考リンク", "refs", "参考リンク"),
+    ("研究", "research", "研究"),
+    ("市場", "market", "市場"),
+    ("ビジネスモデル", "model", "ビジネスモデル"),
+    ("検証", "check", "検証"),
 ]
+
+# 事業アイデアの規模（frontmatter の scale）
+SCALES = {
+    "small": {"name": "小資本で始められる", "desc": "少人数・小さな初期投資で始められる事業"},
+    "large": {"name": "大規模投資が必要", "desc": "設備・データ・資金が大きく、大企業向きの事業"},
+}
+IDEAS_NAME = "事業アイデア"
+TRIALS_NAME = "試してみた"
 
 
 # ---------- 共通レイアウト ----------
@@ -123,6 +139,7 @@ def page(title: str, body: str, *, desc: str = "", path: str = "", og_type: str 
     full_title = full_title or (title if title == CFG["title"] else f"{title} | {CFG['title']}")
     desc = desc or CFG.get("description") or CFG["tagline"]
     nav = "".join(f'<a href="/category/{E(c["slug"])}">{E(c["name"])}</a>' for c in CATS)
+    gnav = (f'<a href="/ideas">{IDEAS_NAME}</a><a href="/articles">{TRIALS_NAME}</a>')
     head_url = (f'<meta name="robots" content="noindex,follow">' if noindex
                 else f'<link rel="canonical" href="{E(url(path))}">')
     return clean_links(f"""<!DOCTYPE html>
@@ -160,8 +177,7 @@ def page(title: str, body: str, *, desc: str = "", path: str = "", og_type: str 
 <header class="hd">
   <div class="wrap hd-in">
     <a class="logo" href="/">{E(CFG['title'])}</a>
-    <nav class="gnav" aria-label="カテゴリー">{nav}</nav>
-    <a class="hd-all" href="/articles">記事一覧</a>
+    <nav class="gnav" aria-label="メニュー">{gnav}</nav>
   </div>
 </header>
 <main class="wrap">
@@ -170,8 +186,9 @@ def page(title: str, body: str, *, desc: str = "", path: str = "", og_type: str 
 <footer class="ft">
   <div class="wrap ft-in">
     <div><p class="ft-logo">{E(CFG['title'])}</p><p>{E(CFG['tagline'])}</p></div>
-    <div><p class="ft-h">カテゴリー</p>{nav}</div>
-    <div><p class="ft-h">サイト情報</p><a href="/articles">記事一覧</a><a href="/about">運営者情報</a>
+    <div><p class="ft-h">{IDEAS_NAME}</p><a href="/ideas#small">{SCALES["small"]["name"]}</a><a href="/ideas#large">{SCALES["large"]["name"]}</a>
+    <p class="ft-h ft-h2">{TRIALS_NAME}</p>{nav}</div>
+    <div><p class="ft-h">サイト情報</p><a href="/ideas">{IDEAS_NAME}の一覧</a><a href="/articles">{TRIALS_NAME}の一覧</a><a href="/about">運営者情報</a>
     <a href="/privacy">プライバシーポリシー</a><a href="/feed.xml">RSS</a></div>
   </div>
   <p class="wrap ft-copy">© {TODAY.year} {E(CFG['author'])}</p>
@@ -259,9 +276,10 @@ def split_parts(h: str) -> tuple[str, str, list[tuple[str, str]]]:
     return head, "".join(sections), toc
 
 
-def load_articles() -> list[dict]:
+def load_articles(folder: str = "articles") -> list[dict]:
+    """content/<folder>/*.md を読む。folder は articles（試してみた）か ideas（事業アイデア）。"""
     arts = []
-    for p in sorted((ROOT / "content/articles").glob("*.md")):
+    for p in sorted((ROOT / "content" / folder).glob("*.md")):
         meta, body = frontmatter.read(p)
         if meta.get("draft") == "true":
             continue
@@ -276,6 +294,7 @@ def load_articles() -> list[dict]:
         head, parts, toc = split_parts(h)
         plain = re.sub(r"```.*?```", "", body, flags=re.S)
         arts.append({**meta, "tags": tags, "head": head, "parts": parts, "toc": toc,
+                     "kind": "idea" if folder == "ideas" else "trial", "path": f"{folder}/{meta.get('slug', '')}",
                      "minutes": max(1, round(len(re.sub(r"\s", "", plain)) / 500))})
     arts.sort(key=lambda a: (a.get("date", ""), a.get("slug", "")), reverse=True)
     return arts
@@ -304,12 +323,20 @@ def cat_badge(a: dict) -> str:
     return f'<a class="badge" href="/category/{E(cat["slug"])}">{E(cat["name"])}</a>' if cat else ""
 
 
+def scale_badge(a: dict) -> str:
+    s = a.get("scale", "")
+    return (f'<a class="badge scale scale-{E(s)}" href="/ideas#{E(s)}">{E(SCALES[s]["name"])}</a>'
+            if s in SCALES else "")
+
+
 def card(a: dict, big: bool = False) -> str:
     new = '<span class="new">NEW</span>' if is_new(a) else ""
     level = f'<span class="level">{E(a["level"])}</span>' if a.get("level") else ""
-    return (f'<article class="card{" big" if big else ""}">'
-            f'<div class="card-meta">{cat_badge(a)}{level}{new}</div>'
-            f'<h3><a href="/articles/{E(a["slug"])}">{E(a["title"])}</a></h3>'
+    badge = scale_badge(a) if a.get("kind") == "idea" else cat_badge(a)
+    kind = f' card-{a.get("kind", "trial")}'
+    return (f'<article class="card{kind}{" big" if big else ""}">'
+            f'<div class="card-meta">{badge}{level}{new}</div>'
+            f'<h3><a href="/{E(a["path"])}">{E(a["title"])}</a></h3>'
             f'<p>{E(a.get("description", ""))}</p>'
             f'<div class="card-foot"><time datetime="{E(a.get("date", ""))}">{E(a.get("date", ""))}</time>'
             f'<span>約{a["minutes"]}分</span></div></article>')
@@ -336,7 +363,7 @@ def ad_slot() -> str:
 
 def share(a: dict) -> str:
     from urllib.parse import quote
-    url = f"{BASE}/articles/{a['slug']}"
+    url = f"{BASE}/{a['path']}"
     return (f'<div class="share"><span>シェア</span>'
             f'<a href="https://x.com/intent/post?text={quote(a["title"])}&url={quote(url)}" target="_blank" rel="noopener">X</a>'
             f'<a href="https://b.hatena.ne.jp/entry/{quote(url.split("://", 1)[1])}" target="_blank" rel="noopener">はてなブックマーク</a></div>')
@@ -345,22 +372,26 @@ def share(a: dict) -> str:
 # ---------- ページ ----------
 
 def article_page(a: dict, arts: list[dict]) -> str:
-    cat = CAT.get(a.get("category", ""))
-    crumb = ('<nav class="crumb" aria-label="パンくずリスト"><a href="/">ホーム</a>'
-             + (f'<a href="/category/{E(cat["slug"])}">{E(cat["name"])}</a>' if cat else "")
+    idea = a.get("kind") == "idea"
+    cat = None if idea else CAT.get(a.get("category", ""))
+    mid = (f'<a href="/ideas">{IDEAS_NAME}</a>' if idea else
+           f'<a href="/articles">{TRIALS_NAME}</a>' + (f'<a href="/category/{E(cat["slug"])}">{E(cat["name"])}</a>' if cat else ""))
+    crumb = ('<nav class="crumb" aria-label="パンくずリスト"><a href="/">ホーム</a>' + mid
              + f'<span aria-current="page">{E(a["title"])}</span></nav>')
     toc = "".join(f'<li class="toc-{c}"><a href="#{E(i)}">{E(lab)}</a></li>' for i, lab, c in a["toc"])
     others = sorted([o for o in arts if o is not a],
-                    key=lambda o: (o.get("category") != a.get("category"), -len(set(o["tags"]) & set(a["tags"]))))
+                    key=lambda o: (o.get("kind") != a.get("kind"),
+                                   o.get("category" if not idea else "scale") != a.get("category" if not idea else "scale"),
+                                   -len(set(o["tags"]) & set(a["tags"]))))
     related = "".join(card(o) for o in others[:3])
     level = f'<span class="level">{E(a["level"])}</span>' if a.get("level") else ""
     updated = (f'<span>更新 <time datetime="{E(a["updated"])}">{E(a["updated"])}</time></span>'
                if a.get("updated") and a.get("updated") != a.get("date") else "")
     return f"""{crumb}
 <div class="art">
-<article class="post">
+<article class="post{' post-idea' if idea else ''}">
   <header class="post-hd">
-    <div class="card-meta">{cat_badge(a)}{level}</div>
+    <div class="card-meta">{scale_badge(a) if idea else cat_badge(a)}{level}</div>
     <h1>{E(a['title'])}</h1>
     <p class="post-meta"><time datetime="{E(a.get('date', ''))}">{E(a.get('date', ''))}</time>{updated}<span>約{a['minutes']}分で読めます</span></p>
     <div class="tags">{tag_links(a['tags'])}</div>
@@ -381,26 +412,31 @@ def article_page(a: dict, arts: list[dict]) -> str:
 
 
 def article_ld(a: dict) -> list[dict]:
-    cat = CAT.get(a.get("category", ""))
+    idea = a.get("kind") == "idea"
+    cat = None if idea else CAT.get(a.get("category", ""))
     org = {"@type": "Organization", "name": CFG["author"], "url": url("about")}
     post = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["title"],
             "description": a.get("description", ""), "image": [OG_IMAGE],
             "datePublished": a.get("date"), "dateModified": a.get("updated") or a.get("date"),
             "inLanguage": CFG.get("language", "ja"), "author": org,
             "publisher": {**org, "logo": {"@type": "ImageObject", "url": f"{BASE}/icon.png"}},
-            "mainEntityOfPage": url(f"articles/{a['slug']}"),
+            "mainEntityOfPage": url(a["path"]),
             "keywords": ([a["keyword"]] if a.get("keyword") else []) + a["tags"]}
-    if cat:
-        post["articleSection"] = cat["name"]
-    crumbs = [("ホーム", "")] + ([(cat["name"], f"category/{cat['slug']}")] if cat else []) + \
-             [(a["title"], f"articles/{a['slug']}")]
+    if idea:
+        post["articleSection"] = IDEAS_NAME
+        mid = [(IDEAS_NAME, "ideas")]
+    else:
+        if cat:
+            post["articleSection"] = cat["name"]
+        mid = [(TRIALS_NAME, "articles")] + ([(cat["name"], f"category/{cat['slug']}")] if cat else [])
+    crumbs = [("ホーム", "")] + mid + [(a["title"], a["path"])]
     return [post, breadcrumb_ld(crumbs)]
 
 
 def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
-    for d in ["articles", "tags", "category"]:
+    for d in ["articles", "ideas", "tags", "category"]:
         (OUT / d).mkdir(parents=True)
     shutil.copy(ROOT / "scripts/style.css", OUT / "style.css")
     shutil.copy(ROOT / "scripts/site.js", OUT / "site.js")
@@ -408,6 +444,7 @@ def build() -> None:
         shutil.copy(f, OUT / f.name)
 
     arts = load_articles()
+    ideas = load_articles("ideas")
     sitemap: list[tuple[str, str]] = []  # (path, lastmod)
 
     def lastmod(items):
@@ -416,43 +453,73 @@ def build() -> None:
     def write(rel: str, text: str):
         (OUT / rel).write_text(text, encoding="utf-8")
 
-    for a in arts:
+    for a in arts + ideas:
         extra = "".join(ld(o) for o in article_ld(a)) + \
             f'<meta property="article:published_time" content="{E(a.get("date", ""))}">' + \
             f'<meta property="article:modified_time" content="{E(a.get("updated") or a.get("date", ""))}">'
-        write(f"articles/{a['slug']}.html",
-              page(a["title"], article_page(a, arts), desc=a.get("description", ""), path=f"articles/{a['slug']}",
+        write(f"{a['path']}.html",
+              page(a["title"], article_page(a, arts + ideas), desc=a.get("description", ""), path=a["path"],
                    og_type="article", extra_head=extra, body_class="is-article"))
-        sitemap.append((f"articles/{a['slug']}", a.get("updated") or a.get("date", "")))
+        sitemap.append((a["path"], a.get("updated") or a.get("date", "")))
 
     def count(slug):
         return sum(1 for a in arts if a.get("category") == slug)
 
-    if arts:
-        latest = "".join(card(a) for a in arts[1:7])
-        cats = "".join(f'<a class="cat" href="/category/{E(c["slug"])}"><b>{E(c["name"])}</b>'
-                       f'<span>{count(c["slug"])}本</span></a>' for c in CATS if count(c["slug"]))
-        home = f"""<section class="top">
-  <div class="top-main"><h2 class="sec-h">最新記事</h2>{card(arts[0], big=True)}</div>
-  <div class="top-side"><h2 class="sec-h">カテゴリー</h2><div class="cats">{cats}</div>
-  <a class="btn" href="/articles">すべての記事を見る</a></div>
-</section>
-{('<section><h2 class="sec-h">新着記事</h2><div class="grid">' + latest + '</div></section>') if latest else ''}"""
-    else:
-        home = '<p class="empty">記事はまだありません。</p>'
+    by_scale = {k: [i for i in ideas if i.get("scale") == k] for k in SCALES}
+    cats = "".join(f'<a class="cat" href="/category/{E(c["slug"])}"><b>{E(c["name"])}</b>'
+                   f'<span>{count(c["slug"])}本</span></a>' for c in CATS if count(c["slug"]))
+
+    def scale_col(k: str, n: int) -> str:
+        items = "".join(card(i) for i in by_scale[k][:n]) or '<p class="empty">まだありません。</p>'
+        return (f'<div class="scale-col scale-col-{k}"><h3 class="scale-h"><a href="/ideas#{k}">{E(SCALES[k]["name"])}</a>'
+                f'<span>{len(by_scale[k])}本</span></h3><div class="stack">{items}</div></div>')
+
+    routes = f"""<section class="routes" aria-label="メニュー">
+  <a class="route route-idea" href="/ideas"><span class="route-k">{IDEAS_NAME}</span>
+    <b>新しい研究から、次の事業を考える</b><span class="route-n">{len(ideas)}本</span></a>
+  <a class="route route-trial" href="/articles"><span class="route-k">{TRIALS_NAME}</span>
+    <b>公開されたばかりの技術を、実際に動かす</b><span class="route-n">{len(arts)}本</span></a>
+</section>"""
+    idea_sec = (f'<section class="home-sec"><h2 class="sec-h sec-idea">新着の{IDEAS_NAME}</h2>'
+                f'<div class="scales">{scale_col("small", 3)}{scale_col("large", 3)}</div>'
+                f'<a class="btn" href="/ideas">{IDEAS_NAME}をすべて見る</a></section>') if ideas else ""
+    trial_sec = (f'<section class="home-sec"><h2 class="sec-h sec-trial">新着の{TRIALS_NAME}</h2>'
+                 f'<div class="top"><div class="top-main"><div class="grid">{"".join(card(a) for a in arts[:4])}</div></div>'
+                 f'<div class="top-side"><div class="cats">{cats}</div>'
+                 f'<a class="btn" href="/articles">{TRIALS_NAME}をすべて見る</a></div></div></section>') if arts else ""
+    home = routes + idea_sec + trial_sec
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": CFG["title"], "url": url(""),
                "inLanguage": CFG.get("language", "ja"), "description": CFG.get("description") or CFG["tagline"],
                "publisher": {"@type": "Organization", "name": CFG["author"], "url": url("about")}}
     write("index.html", page(CFG["title"], f'<h1 class="sr">{E(CFG["title"])}</h1>{home}', path="",
                              full_title=f"{CFG['title']}｜{CFG['tagline']}", extra_head=ld(site_ld),
                              desc=CFG.get("description", "")))
-    sitemap.append(("", lastmod(arts)))
+    sitemap.append(("", lastmod(arts + ideas)))
 
     allcards = "".join(card(a) for a in arts)
-    write("articles.html", page("記事一覧", f'<h1 class="pg-h">記事一覧<span>{len(arts)}本</span></h1>'
-                                f'<div class="grid">{allcards}</div>', path="articles",
-                                desc=f"{CFG['title']}の全記事の一覧です。{CFG.get('description', '')}"))
+    chips = "".join(f'<a class="tag" href="/category/{E(c["slug"])}">{E(c["name"])}</a>' for c in CATS if count(c["slug"]))
+    write("articles.html", page(
+        f"{TRIALS_NAME}：新しい技術を動かした記事の一覧",
+        f'<nav class="crumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-current="page">{TRIALS_NAME}</span></nav>'
+        f'<h1 class="pg-h">{TRIALS_NAME}<span>{len(arts)}本</span></h1><div class="tags chips">{chips}</div>'
+        f'<div class="grid">{allcards}</div>', path="articles",
+        desc="公開されたばかりのOSS、API、開発ツールを実際にインストールして動かし、手順と結果を初心者にもわかる日本語でまとめた記事の一覧です。",
+        extra_head=ld(breadcrumb_ld([("ホーム", ""), (TRIALS_NAME, "articles")]))))
     sitemap.append(("articles", lastmod(arts)))
+
+    groups = "".join(
+        f'<section class="idea-group" id="{k}"><h2 class="sec-h scale-h-{k}">{E(v["name"])}<span class="sec-n">{len(by_scale[k])}本</span></h2>'
+        f'<p class="pg-sub">{E(v["desc"])}</p>'
+        f'<div class="grid">{"".join(card(i) for i in by_scale[k]) or "<p class=empty>まだありません。</p>"}</div></section>'
+        for k, v in SCALES.items())
+    write("ideas.html", page(
+        f"{IDEAS_NAME}：最新の研究から考えた新規事業の一覧",
+        f'<nav class="crumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-current="page">{IDEAS_NAME}</span></nav>'
+        f'<h1 class="pg-h">{IDEAS_NAME}<span>{len(ideas)}本</span></h1>{groups}', path="ideas",
+        desc="公的機関や日米の企業・研究機関が発表した新しい研究をもとに、市場規模、競合、ビジネスモデル、提供形態まで検討した新規事業アイデアの一覧です。",
+        noindex=not ideas, extra_head=ld(breadcrumb_ld([("ホーム", ""), (IDEAS_NAME, "ideas")]))))
+    if ideas:
+        sitemap.append(("ideas", lastmod(ideas)))
     for c in CATS:
         items = [a for a in arts if a.get("category") == c["slug"]]
         inner = "".join(card(a) for a in items) or '<p class="empty">このカテゴリーの記事はまだありません。</p>'
@@ -469,7 +536,7 @@ def build() -> None:
 
     # タグページは記事が2本以上あるものだけ検索に出す（1本だけのページは中身が薄い）
     tags: dict[str, list] = {}
-    for a in arts:
+    for a in arts + ideas:
         for t in a["tags"]:
             tags.setdefault(t, []).append(a)
     for t, items in tags.items():
@@ -482,8 +549,9 @@ def build() -> None:
 
     about = f"""<article class="doc"><h1 class="pg-h">運営者情報</h1>
 <table><tr><th>サイト名</th><td>{E(CFG['title'])}</td></tr><tr><th>運営</th><td>{E(CFG['author'])}</td></tr>
-<tr><th>内容</th><td>ソフトウェアの公式アップデート、ITニュース、Qiita、Reddit で話題の技術を実際に動かし、日本語で解説しています。</td></tr>
-<tr><th>記事の作り方</th><td>AI（Claude）を使って調査・検証・執筆し、出典と検証記録に照らして確認しています。</td></tr></table>
+<tr><th>内容</th><td>公的機関や日米の企業・研究機関が発表した新しい研究をもとに、市場とビジネスモデルを調べた新規事業アイデアを紹介しています。あわせて、公開されたばかりの技術を実際に動かし、日本語で解説しています。</td></tr>
+<tr><th>記事の作り方</th><td>AI（Claude）を使って調査・検証・執筆し、出典と検証記録に照らして確認しています。</td></tr>
+<tr><th>事業アイデアについて</th><td>市場規模や競合などの数値は、記事に示した出典の公開情報にもとづく執筆時点のものです。投資や事業の判断は、ご自身の調査にもとづいて行ってください。</td></tr></table>
 </article>"""
     write("about.html", page("運営者情報", about, path="about", desc=f"{CFG['title']}の運営者情報です。話題の技術をどのように選び、実際に動かして検証し、出典を確かめて記事にしているかをまとめています。"))
     sitemap.append(("about", ""))
@@ -506,10 +574,11 @@ def build() -> None:
                                desc=f"{CFG['title']}のプライバシーポリシー（広告、アフィリエイト、アクセス解析）です。"))
 
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    recent = sorted(arts + ideas, key=lambda a: a.get("date", ""), reverse=True)
     entries = "".join(
-        f"<entry><title>{E(a['title'])}</title><link href=\"{url('articles/' + a['slug'])}\"/>"
-        f"<id>{url('articles/' + a['slug'])}</id><updated>{E(a.get('updated') or a.get('date', ''))}T00:00:00Z</updated>"
-        f"<summary>{E(a.get('description', ''))}</summary></entry>" for a in arts[:30])
+        f"<entry><title>{E(a['title'])}</title><link href=\"{url(a['path'])}\"/>"
+        f"<id>{url(a['path'])}</id><updated>{E(a.get('updated') or a.get('date', ''))}T00:00:00Z</updated>"
+        f"<summary>{E(a.get('description', ''))}</summary></entry>" for a in recent[:30])
     write("feed.xml",
           f'<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">'
           f'<title>{E(CFG["title"])}</title><link href="{BASE}/"/><id>{BASE}/</id><updated>{now}</updated>'
@@ -523,7 +592,7 @@ def build() -> None:
     if client:
         write("ads.txt", f"google.com, {client.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
 
-    print(f"built {len(arts)} articles, {len(tags)} tags, {len(sitemap)} urls in sitemap -> {OUT.relative_to(ROOT)}/")
+    print(f"built {len(ideas)} ideas, {len(arts)} articles, {len(tags)} tags, {len(sitemap)} urls in sitemap -> {OUT.relative_to(ROOT)}/")
 
 
 if __name__ == "__main__":

@@ -101,7 +101,7 @@ def main() -> int:
                 types.append(json.loads(raw).get("@type"))
             except json.JSONDecodeError as e:
                 problems.append(f"{rel}: JSON-LD が壊れている ({e})")
-        if rel.parts[0] == "articles":
+        if rel.parts[0] in ("articles", "ideas"):
             for t in ("BlogPosting", "BreadcrumbList"):
                 if t not in types:
                     problems.append(f"{rel}: JSON-LD の {t} がない")

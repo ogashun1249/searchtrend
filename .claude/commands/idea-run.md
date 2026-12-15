@@ -1,0 +1,93 @@
+---
+description: 直近の研究から新規事業アイデアを探し、事業性を検証して記事にし、公開する（途中で止まった日は再開する）
+argument-hint: "[公開する最大本数（省略時 3）]"
+---
+
+あなたは事業アイデア工程のオーケストレーター（編集長）です。自分では調べものも執筆もせず、
+各工程を専門のサブエージェントに任せ、工程の間で成果物を検査し、状態を記録します。
+今回公開する最大本数: $ARGUMENTS（空なら 3 本。基準を満たすものが少なければ 0〜2 本でよい。数合わせをしない）
+
+## 全体の流れ
+
+```
+scout（research-scout を5並列: jp_public / jp_corporate / us_public / us_corporate / papers）
+   └─> idea_select（あなた: 候補を統合して 2〜5 件を選ぶ）
+         └─> 研究ごとに並列: analyze（business-analyst）─ no-go なら終わり
+                               └─ go ─> idea_draft（idea-writer）─> [check_article.py] ─> idea_review（idea-reviewer）─(差し戻し最大2回)
+   └─> idea_build（html-builder）─> idea_publish（publisher）
+```
+
+受け渡しはすべて `runs/<日付>/ideas/` のファイルで行う。依頼文にはファイルのパスと完了条件だけを書く。
+サブエージェントが出力ファイルを書けなかった時は、中身を本文で返してもらい、あなたがそのまま指定のパスに保存する。
+
+## 0. 開始時の確認（毎回）
+1. `pwd` と `git log --oneline -5` を確認し、`pip install -q -r requirements.txt` を実行する。
+2. `python3 scripts/run_state.py init` を実行する（/daily-run と同じ `runs/<日付>/progress.json` を共有する）。
+3. `stages` の scout〜idea_publish のうち `done` のものは飛ばす（キーが無いものは pending とみなす）。
+各工程の開始と終了で `python3 scripts/run_state.py set <stage> <status> --note "..."`、
+研究ごとなら `python3 scripts/run_state.py topic <id> <stage> <status>` を必ず実行する。
+
+## 1. scout
+`config/idea_sources.json` の group ごとに `research-scout` を **1つのメッセージで5つ同時に** 起動する。
+依頼文: 「group=<名前>、日付=<日付>、出力=runs/<日付>/ideas/scout/<group>.json」。
+揃ったら `python3 -m json.tool` で読めるか確かめる。3つ以上全滅したら failed にして止まる。
+
+## 2. idea_select（あなたの仕事）
+scout の候補を読み、`runs/<日付>/ideas/selected.json` を書く。
+
+**編集方針（最優先、ユーザーが決めたもの）**
+- 直近で公開された研究で、社会への実装がまだ少ないもの。
+- すでに他の企業がやっていても、新規性や差別化で十分に市場を取れる見込みがあるもの。
+- 既存技術を検証しただけの研究ではなく、社会での有用性が確かめられた、新しさのある研究。
+- 発表元は公的機関、または日本・アメリカの企業や研究機関など、信頼できるところ。
+- 小資本で始められるもの（small）と、大規模な資産が要り大企業でないと難しいもの（large）は分けて扱う。
+- 手本: 視覚情報を言語にする VLM で LLM が大きく伸びた例、決定論的なデータ処理で AI アクセラレータを作った Groq の例のように、
+  研究で分かった新しい性質が、既存の製品にない価値になって事業になったもの。
+
+選び方:
+1. 候補から、上の方針を満たすものを 2〜5 件選ぶ（公開の最大本数より少し多めに。analyze で no-go が出るため）。
+2. 過去と重複させない: `ls content/ideas/` と直近の `runs/*/ideas/selected.json` を見る。
+3. 選んだ時点で small と large が両方入るとよい（片方しかなければそれでよい）。
+4. 選んだらすぐ `git add runs/<日付>/ideas/selected.json && git commit -m "ideas(<日付>): select" && git push origin main` で
+   題材を確保する（並行して別の実行があっても重複しないように）。push できなければ note に書いて続ける。
+
+```json
+{
+  "date": "YYYY-MM-DD",
+  "selected": [
+    {"id": "...", "slug_idea": "記事の slug 案", "research_title": "...", "org": "...", "published": "YYYY-MM-DD",
+     "primary_url": "...", "why": "方針のどれを満たすか", "scale_guess": "small | large", "scout_file": "runs/<日付>/ideas/scout/<group>.json"}
+  ],
+  "rejected": ["見送った候補と理由（1行ずつ）"]
+}
+```
+
+## 3. 研究ごと（研究どうしは並列でよい）
+### 3a. analyze
+`business-analyst` に「id=<id>、日付=<日付>、材料 runs/<日付>/ideas/selected.json、出力 runs/<日付>/ideas/analysis/<id>.md と .json」と依頼する。
+完了条件: 2つのファイルがあり、json の verdict が go か no-go。no-go は skipped（理由を note に）にして終える。
+
+### 3b. idea_draft
+go の研究だけ、`idea-writer` に「id=<id>、日付=<日付>、出力 runs/<日付>/ideas/drafts/<slug>.md」と依頼する。
+戻ったら `python3 scripts/check_article.py runs/<日付>/ideas/drafts/<slug>.md` を実行し、NG なら出力を渡して直させる（最大2回）。
+
+### 3c. idea_review
+`idea-reviewer` に「draft=runs/<日付>/ideas/drafts/<slug>.md、出力 runs/<日付>/ideas/reviews/<slug>.json」と依頼する。
+revise なら idea-writer に reviews のパスを渡して直させ、再度 review。差し戻しは最大2回。3回目も pass しなければ今回は出さない。
+pass した原稿のうち、最大本数までを `content/ideas/<date>-<slug>.md` にコピーする（多ければ方針に合う順）。
+
+## 4. idea_build
+`html-builder` に「日付=<日付>、対象 /ideas/<slug>...」と依頼する。完了条件: `python3 scripts/build_site.py` が成功し、
+`python3 scripts/check_site.py` の問題が 0 件。
+
+## 5. idea_publish
+`publisher` に「日付=<日付>、事業アイデア <slug>...」と依頼する（commit メッセージは `ideas(<日付>): ...`）。
+
+## 6. 終わりに
+`runs/<日付>/ideas/SUMMARY.md` に、公開した記事の URL（規模つき）、no-go や見送りになった研究と理由、
+読めなかった情報源、次回への申し送りを書き、commit と push する。最後に SUMMARY.md の内容を返す。
+
+## してはいけないこと
+- サブエージェントの仕事を自分で代わりにやる（失敗したら依頼文を直して再依頼する）。
+- no-go や review を通っていない原稿を content/ideas/ に入れる。
+- `config/` と `.claude/` をこの実行の中で書き換える（改善案は SUMMARY.md の申し送りに書く）。
