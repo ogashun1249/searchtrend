@@ -1,6 +1,6 @@
 # Search Trend Weekly
 
-3日に1回、ソフトウェアや OSS の公式アップデート、ITニュース、Qiita、Reddit を確認してトレンドを把握し、
+3日に1回、ソフトウェアや OSS の公式アップデート、ITニュース、Qiita・Zenn・はてなブックマーク、Reddit を確認してトレンドを把握し、
 話題の技術を実際に動かして検証したうえで、日本語の解説記事（HTML）として Cloudflare Pages（qwer.date）に公開する仕組みです。
 記事の作成は Claude Code のサブエージェントが分担して行います。
 

@@ -53,12 +53,17 @@
       ]
     },
     "qiita": {
-      "label": "Qiita",
+      "label": "日本の技術コミュニティ（Qiita・Zenn・はてなブックマーク）",
       "method": "web",
       "urls": [
         "https://qiita.com/popular-items/feed",
-        "https://qiita.com/api/v2/items?per_page=50&query=stocks:>30"
-      ]
+        "https://qiita.com/api/v2/items?per_page=50&query=stocks:>30",
+        "https://zenn.dev/feed",
+        "https://zenn.dev/api/articles?order=daily&count=50",
+        "https://b.hatena.ne.jp/hotentry/it.rss",
+        "https://b.hatena.ne.jp/entrylist/it.rss"
+      ],
+      "fallback": "読めない時は WebSearch で `site:zenn.dev <話題>` や `はてなブックマーク テクノロジー 人気` を使い、取れなかったことを notes に書く"
     },
     "reddit": {
       "label": "Reddit",
