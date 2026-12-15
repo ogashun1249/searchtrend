@@ -29,6 +29,30 @@
     "publish": {
       "status": "done",
       "note": "3120f8c push、公開確認はプロキシで不可"
+    },
+    "scout": {
+      "status": "done",
+      "note": "5 groups, 14 candidates; scouts read only part of the sites"
+    },
+    "idea_select": {
+      "status": "done",
+      "note": "4 selected"
+    },
+    "analyze": {
+      "status": "done",
+      "note": "6 analyzed: 1 go (chronos3), 5 no-go"
+    },
+    "idea_review": {
+      "status": "done",
+      "note": ""
+    },
+    "idea_build": {
+      "status": "done",
+      "note": ""
+    },
+    "idea_publish": {
+      "status": "done",
+      "note": "PR branch; live after merge"
     }
   },
   "topics": {
@@ -44,6 +68,46 @@
       "review": {
         "status": "done",
         "note": "round2 pass"
+      }
+    },
+    "chronos3-text-steered-forecast": {
+      "analyze": {
+        "status": "done",
+        "note": "go"
+      },
+      "idea_review": {
+        "status": "done",
+        "note": "pass on 2nd review"
+      }
+    },
+    "meridian-gps-denied-nav": {
+      "analyze": {
+        "status": "skipped",
+        "note": "no-go"
+      }
+    },
+    "ntt-4k-small-object-lsi": {
+      "analyze": {
+        "status": "skipped",
+        "note": "no-go"
+      }
+    },
+    "ntt-das-water-leak": {
+      "analyze": {
+        "status": "skipped",
+        "note": "no-go"
+      }
+    },
+    "hrl-icephobic-coating": {
+      "analyze": {
+        "status": "skipped",
+        "note": "no-go"
+      }
+    },
+    "riken-digital-bioanalysis-direct-satori": {
+      "analyze": {
+        "status": "skipped",
+        "note": "no-go"
       }
     }
   },
@@ -174,7 +238,98 @@
       "stage": "publish",
       "status": "done",
       "note": "3120f8c push、公開確認はプロキシで不可"
+    },
+    {
+      "at": "2026-12-15T15:39:13+00:00",
+      "stage": "scout",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T15:40:43+00:00",
+      "stage": "scout",
+      "status": "done",
+      "note": "5 groups, 14 candidates; scouts read only part of the sites"
+    },
+    {
+      "at": "2026-12-15T15:40:43+00:00",
+      "stage": "idea_select",
+      "status": "done",
+      "note": "4 selected"
+    },
+    {
+      "at": "2026-12-15T15:44:21+00:00",
+      "topic": "chronos3-text-steered-forecast",
+      "stage": "analyze",
+      "status": "done",
+      "note": "go"
+    },
+    {
+      "at": "2026-12-15T15:44:21+00:00",
+      "topic": "meridian-gps-denied-nav",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": "no-go"
+    },
+    {
+      "at": "2026-12-15T15:44:21+00:00",
+      "topic": "ntt-4k-small-object-lsi",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": "no-go"
+    },
+    {
+      "at": "2026-12-15T15:44:21+00:00",
+      "topic": "ntt-das-water-leak",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": "no-go"
+    },
+    {
+      "at": "2026-12-15T15:47:03+00:00",
+      "topic": "hrl-icephobic-coating",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": "no-go"
+    },
+    {
+      "at": "2026-12-15T15:47:03+00:00",
+      "topic": "riken-digital-bioanalysis-direct-satori",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": "no-go"
+    },
+    {
+      "at": "2026-12-15T15:47:03+00:00",
+      "stage": "analyze",
+      "status": "done",
+      "note": "6 analyzed: 1 go (chronos3), 5 no-go"
+    },
+    {
+      "at": "2026-12-15T15:50:20+00:00",
+      "topic": "chronos3-text-steered-forecast",
+      "stage": "idea_review",
+      "status": "done",
+      "note": "pass on 2nd review"
+    },
+    {
+      "at": "2026-12-15T15:50:20+00:00",
+      "stage": "idea_review",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T15:50:41+00:00",
+      "stage": "idea_build",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T15:50:41+00:00",
+      "stage": "idea_publish",
+      "status": "done",
+      "note": "PR branch; live after merge"
     }
   ],
-  "updated_at": "2026-12-15T04:01:04+00:00"
+  "updated_at": "2026-12-15T15:50:41+00:00"
 }

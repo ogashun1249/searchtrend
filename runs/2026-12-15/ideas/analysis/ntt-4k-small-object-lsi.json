@@ -1,0 +1,61 @@
+{
+  "id": "ntt-4k-small-object-lsi",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "中核は NTT の独自 LSI で、製品の Engineering Sample 提供は2026年度内の予定にとどまり、実証もアップスケールした公開映像1本だけで実環境の評価がない。VLM に対応し 4K を複数本処理できる汎用 SoC（Ambarella CV7）や分割推論の OSS（SAHI）があり、顧客である道路・空港事業者には大手ベンダーが入っているため、小規模事業者として出典で確かめられる差別化と販売経路がない。",
+  "market": [
+    {"figure": "72億ドル（2025年）→338億ドル（2033年）、CAGR 22.3%", "scope": "世界の AI 映像監視（ソフト、ハード、サービス）", "source": "https://grandviewresearch.com/industry-analysis/artificial-intelligence-ai-video-surveillance-market-report"},
+    {"figure": "56億ドル（2023年）→163億ドル（2028年）、CAGR 23.7%", "scope": "世界の AI in Video Surveillance（AIカメラ、VMS、映像解析、VSaaS）", "source": "https://www.marketsandmarkets.com/PressReleases/ai-in-video-surveillance.asp"},
+    {"figure": "2,254億円（2024年度）、2,529億円（2025年度見込み）、4,362億円（2030年度予測）", "scope": "国内の監視カメラ／システム総市場（ベンダー出荷額、工事・保守を含まない）", "source": "https://www.yano.co.jp/press-release/show/press_id/3982"}
+  ],
+  "competitors": [
+    {"name": "NEXCO 東日本・中日本の事故・落下物自動検知（富士通、オムロンソーシャルソリューションズ、センスタイムジャパン、日立国際電気）", "url": "https://www.e-nexco.co.jp/en-US/pressroom/head_office/2020/1028/00008642.html", "difference": "固定 4K カメラ1台でより遠方の小物体を拾い、VLM で状況を判断できる可能性がある。ただし担うのは既存の大手ベンダー"},
+    {"name": "Highway Ai-MONITOR（NEXCO 中日本グループ）", "url": "https://www.c-nexco.co.jp/ko/corporate/tech-solutions/product/detail_0422.html", "difference": "最大250mの侵入車両検知より遠くを見られる可能性がある。用途は狭い"},
+    {"name": "Ambarella CV7", "url": "https://embeddedcomputing.com/technology/processing/chips-and-socs/ambarella-showcases-cv7-edge-ai-vision-soc-at-ces-2026", "difference": "4K 全画素で小物体を検出し、VLM の起動を減らす点が利点とされる。同じ条件での比較はなく、差別化は未確認"},
+    {"name": "Ambarella N1", "url": "https://www.nasdaq.com/press-release/ambarella-brings-generative-ai-capabilities-to-edge-devices-introduces-n1-system-on", "difference": "N1 はエッジで LLM・VLM を動かす。NTT 方式は VLM の前段で絞り込む役割"},
+    {"name": "SAHI（OSS）", "url": "https://github.com/obss/SAHI", "difference": "同じ分割推論の発想を GPU 上のソフトで実現している。NTT の利点は 20W 以下・30fps の電力効率だけ"},
+    {"name": "Coram", "url": "https://www.businesswire.com/news/home/20260610812247/en/", "difference": "Coram は施設警備向けの AI エージェントで、遠方の小物体検知は扱わない"}
+  ],
+  "business_models": [
+    {"name": "ハードウェア販売＋保守（インフラ調達）", "example": "Highway Ai-MONITOR（NEXCO 中日本グループ）", "url": "https://www.c-nexco.co.jp/ko/corporate/tech-solutions/product/detail_0422.html"},
+    {"name": "既存カメラ＋AI ソフトのプラットフォーム（継続課金）", "example": "Coram", "url": "https://www.businesswire.com/news/home/20260610812247/en/"},
+    {"name": "SoC ベンダー＋カメラ OEM", "example": "Ambarella CV7", "url": "https://embeddedcomputing.com/technology/processing/chips-and-socs/ambarella-showcases-cv7-edge-ai-vision-soc-at-ces-2026"}
+  ],
+  "delivery": [
+    "LSI 搭載の固定 4K エッジ箱＋オンプレミスの VLM サーバ（道路管制センター向け。落下物、逆走、歩行者侵入を遠方で検知する）",
+    "空港・港湾の外周監視（少ないカメラ台数で侵入者や小型機体を VLM で判定する）",
+    "既存 VMS へのプラグイン（検知イベントと 4K の切り出し画像を通知する）"
+  ],
+  "stack": [
+    "NTT 超高精細映像AI推論LSI（ES）、または GPU＋分割推論（SAHI 等）",
+    "YOLO 系の物体検出＋多物体追跡",
+    "VLM（オンプレミスのオープンウェイト、またはクラウド API）",
+    "4K 固定 IP カメラ、エッジ箱、ONVIF/VMS 連携",
+    "イベントの保存・通知・管制システム連携"
+  ],
+  "checks": [
+    {"item": "顧客の課題の強さ", "grade": "○", "why": "道路会社は人による24時間監視に AI 検知を組み合わせた全線監視を目指している。屋外では検知率が下がる課題がある", "source": "https://www.e-nexco.co.jp/en-US/pressroom/head_office/2020/1028/00008642.html"},
+    {"item": "市場規模と成長", "grade": "○", "why": "世界の AI 映像監視は CAGR 22.3%。国内は2030年度に4,362億円の予測", "source": "https://www.yano.co.jp/press-release/show/press_id/3982"},
+    {"item": "競合と差別化", "grade": "×", "why": "汎用 SoC（CV7）、OSS（SAHI）、大手の道路監視が先行し、同じ条件での比較データがない", "source": "https://embeddedcomputing.com/technology/processing/chips-and-socs/ambarella-showcases-cv7-edge-ai-vision-soc-at-ces-2026"},
+    {"item": "技術の成熟度", "grade": "×", "why": "TRL 4〜5 の目安。評価はアップスケールした公開映像1本だけで、製品は2026年度内に ES 提供予定", "source": "https://group.ntt/jp/newsrelease/2026/10/27/261027b.html"},
+    {"item": "必要な資金と期間", "grade": "×", "why": "専用ハードの調達、屋外の実証、仕様化から入札まで数年かかる見込み（金額の出典はない）", "source": "https://www.e-nexco.co.jp/en-US/pressroom/head_office/2020/1028/00008642.html"},
+    {"item": "規制・法務", "grade": "△", "why": "公共空間の映像に含まれる人物の個人情報の扱いと、クラウド VLM に送る場合のデータ越境を確認する必要がある（規制文書は未確認）", "source": ""},
+    {"item": "知財とライセンス", "grade": "△", "why": "LSI と方式は NTT のもので、提供条件は非公開", "source": "https://group.ntt/jp/newsrelease/2026/10/27/261027b.html"},
+    {"item": "販売チャネル", "grade": "×", "why": "道路会社の実証は大手ベンダーが担っており、新規参入の経路が見えない", "source": "https://www.e-nexco.co.jp/en-US/pressroom/head_office/2020/1028/00008642.html"},
+    {"item": "収益性", "grade": "△", "why": "単価が高く保守も続くが、案件数が少なく獲得までが長い（価格の出典はない）", "source": ""},
+    {"item": "主なリスクと打ち手", "grade": "△", "why": "実環境での性能が未確認で、LSI の供給を1社に依存する。GPU＋分割推論で先に PoC を行い、NTT 系 SIer と組むことで対応する", "source": ""}
+  ],
+  "sources": [
+    "https://group.ntt/jp/newsrelease/2026/10/27/261027b.html",
+    "https://group.ntt/jp/newsrelease/2025/04/11/250411a.html",
+    "https://grandviewresearch.com/industry-analysis/artificial-intelligence-ai-video-surveillance-market-report",
+    "https://www.marketsandmarkets.com/PressReleases/ai-in-video-surveillance.asp",
+    "https://www.yano.co.jp/press-release/show/press_id/3982",
+    "https://www.e-nexco.co.jp/en-US/pressroom/head_office/2020/1028/00008642.html",
+    "https://www.c-nexco.co.jp/ko/corporate/tech-solutions/product/detail_0422.html",
+    "https://embeddedcomputing.com/technology/processing/chips-and-socs/ambarella-showcases-cv7-edge-ai-vision-soc-at-ces-2026",
+    "https://www.nasdaq.com/press-release/ambarella-brings-generative-ai-capabilities-to-edge-devices-introduces-n1-system-on",
+    "https://github.com/obss/SAHI",
+    "https://www.businesswire.com/news/home/20260610812247/en/"
+  ]
+}

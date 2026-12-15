@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-15",
+  "selected": [
+    {
+      "id": "chronos3-text-steered-forecast",
+      "slug_idea": "chronos-3-demand-forecast-saas",
+      "research_title": "Introducing Chronos-3: Steering forecasts with natural language",
+      "org": "Amazon Science",
+      "published": "2026-12-04",
+      "primary_url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+      "why": "Apache 2.0 の重みで小資本で作れる。自然言語で予測を補正できる新しい性質が、中小の需要予測にない価値になる",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-15/ideas/scout/us_corporate.json"
+    },
+    {
+      "id": "meridian-gps-denied-nav",
+      "slug_idea": "gps-free-robot-localization-aerial-map",
+      "research_title": "Meridian: Metric-Semantic Primitive Matching for Cross-View Geo-Localization Beyond Urban Environments",
+      "org": "MIT (Aerospace Controls Lab / LIDS), UPenn, U.S. Army Research Laboratory",
+      "published": "2026-12-10",
+      "primary_url": "https://news.mit.edu/2026/no-gps-no-problem-1210",
+      "why": "MIT と米陸軍研究所の新手法。追加センサーなしで GPS が届かない自然環境の自己位置推定ができ、ソフトウェアとして小さく売れる",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-15/ideas/scout/us_public.json"
+    },
+    {
+      "id": "ntt-4k-small-object-lsi",
+      "slug_idea": "4k-ai-lsi-vlm-wide-area-monitoring",
+      "research_title": "遠方小物体の検知可能距離を従来比3倍以上に拡大する映像監視技術",
+      "org": "NTT（NTTイノベーティブデバイスが製品化予定）",
+      "published": "2026-10-27",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/10/27/261027b.html",
+      "why": "VLM の事例に近い。専用 LSI で 4K を縮小せず処理し、必要な時だけ VLM に渡す設計。チップが要るので大企業向け",
+      "scale_guess": "large",
+      "scout_file": "runs/2026-12-15/ideas/scout/jp_corporate.json"
+    },
+    {
+      "id": "ntt-das-water-leak",
+      "slug_idea": "fiber-sensing-water-leak-detection",
+      "research_title": "世界初、光ファイバセンシングとAIにより熟練者並みの水道管漏水位置特定に成功",
+      "org": "NTT（福岡市管工事協同組合と共同）",
+      "published": "2026-10-21",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/10/21/261021a.html",
+      "why": "熟練者不足という強い課題に、光ファイバセンシングと AI で答える実証済みの研究。社会実装はまだ少ない",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-15/ideas/scout/jp_corporate.json"
+    },
+    {
+      "id": "riken-digital-bioanalysis-direct-satori",
+      "slug_idea": "direct-satori-rapid-genetic-test-device",
+      "research_title": "COWFISH2A+: A Versatile and Accessible Platform for Digital Bioanalysis (全自動デジタルバイオ分析装置の試作機)",
+      "org": "理化学研究所（東京都健康長寿医療センター、Biotec、東京科学大、京都大、いすみ医療センターと共同）",
+      "published": "2026-10-02",
+      "primary_url": "https://www.riken.jp/press/2026/20261002_1/index.html",
+      "why": "理研などの実証済み研究。精製なしで直接測れる新しい性質が既存の PCR 検査にない速さになる。装置と規制対応が要るので大企業向けの候補",
+      "scale_guess": "large",
+      "scout_file": "runs/2026-12-15/ideas/scout/jp_public.json",
+      "added": "analyze の 1 回目で go が1件だけだったため追加"
+    },
+    {
+      "id": "hrl-icephobic-coating",
+      "slug_idea": "passive-icephobic-coating-wind-power",
+      "research_title": "Dual-Component Passive Icephobic Coatings (HRL Laboratories, IBM Research blog: How next-gen icephobic surface coatings keep machines running)",
+      "org": "HRL Laboratories (IBM)",
+      "published": "2026-12-08",
+      "primary_url": "https://research.ibm.com/blog/how-next-gen-icephobic-surface-coatings-keep-machines-running",
+      "why": "HRL の新しい受動型着氷防止。摩耗しても性能が続く性質が既存コーティングとの差になる。材料・認証が要るので大企業向けの候補",
+      "scale_guess": "large",
+      "scout_file": "runs/2026-12-15/ideas/scout/us_corporate.json",
+      "added": "analyze の 1 回目で go が1件だけだったため追加"
+    }
+  ],
+  "rejected": [
+    "optical-convolutional-spectrometer: 発表が 2026-04 で lookback_days（120日）を超える",
+    "mof-h2s-wireless-sensor: 発表日が不明で、H2S センサーは既存製品が多い（implementation_level=many）",
+    "quantum-position-verification: 量子もつれ光源が要り、事業化の時期が遠い。実装例の調査も未了",
+    "sleep-radio-antidepressant-adherence: 医療機器の規制が重く、研究段階が早い",
+    "nict-inkjet-mems-rb-gas-cell / nict-lensless-duv-microled-owc: 部品・材料の研究で、製品の形まで遠い"
+  ]
+}

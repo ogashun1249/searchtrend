@@ -1,0 +1,66 @@
+{
+  "id": "meridian-gps-denied-nav",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "コードは BSD-3-Clause で使え、地上視点と航空写真を学習なしで照合する商用品も見当たらないが、課題が強いのは防衛市場で、すでに Overland AI（累計5億ドル超）などが GPS なしの走行を製品化しており、輸出管理と調達の壁もある。小さなチームが届く民間では、樹冠下でも RTK が多くの時間 Fix を保った計測例があり、『GNSSが使えずメートル級で足りる』顧客を確かめられなかった（顧客の課題が×）。",
+  "market": [
+    {"figure": "12.417億ドル(2026)→33.804億ドル(2034)、CAGR 13.3%", "scope": "GNSS拒否下のUAVナビゲーション（ハード・ソフト・統合サービス）", "source": "https://www.fortunebusinessinsights.com/gnss-denied-uav-navigation-market-119803"},
+    {"figure": "1.783億ドル(2026)→4.380億ドル(2036)、CAGR 9.4%", "scope": "GPS拒否下のドローン代替ナビゲーション", "source": "https://www.futuremarketinsights.com/reports/gps-denied-drone-alternative-navigation-market"},
+    {"figure": "8.596億ドル(2024)→14.809億ドル(2030)、CAGR 9.5%", "scope": "UAVナビゲーション全体", "source": "https://www.marketsandmarkets.com/Market-Reports/uav-drone-navigation-market-189356853.html"},
+    {"figure": "177.3億ドル(2025)→562.6億ドル(2030)、CAGR 26.0%（同ページに166億ドル(2024)→510億ドル(2029)の別表記あり）", "scope": "農業ロボット全体", "source": "https://www.marketsandmarkets.com/Market-Reports/agricultural-robot-market-173601759.html"}
+  ],
+  "competitors": [
+    {"name": "Overland AI", "url": "https://geekwire.com/2026/overland-ai-raises-360m-to-hit-1-5b-valuation-as-it-plans-new-factory-for-autonomous-military-vehicles", "difference": "防衛UGVでGPSなし走行を製品化済み（累計5億ドル超）。Meridianが足せるのは航空写真に対する学習なしの絶対位置補正のみ"},
+    {"name": "Vermeer", "url": "https://dronelife.com/2025/10/23/vermeer-secures-10-million-series-a-to-advance-gps-free-drone-navigation-for-defense-and-dual-use-applications/", "difference": "ドローン向けで上空から下を見る照合。Meridianは地上視点と航空写真の照合で、地上ロボットに使える"},
+    {"name": "Skyline Nav AI", "url": "https://dronelife.com/2026/09/25/skyline-nav-ai-drone-navigation-without-gps/", "difference": "ドローン向けソフト/モジュール(1,000ドル/台〜)。地上ロボットの自然環境は対象外"},
+    {"name": "CMU Robotics Institute（研究）", "url": "https://ri.cmu.edu/publications/gnss-denied-ground-vehicle-localization-for-off-road-environments-with-birds-eye-view-synthesis", "difference": "同種の地上-衛星照合研究。Meridianは学習なし・点と線の基本形状が違い"}
+  ],
+  "business_models": [
+    {"name": "ソフトライセンス + ハードモジュール販売", "example": "Skyline Nav AI", "url": "https://dronelife.com/2026/09/25/skyline-nav-ai-drone-navigation-without-gps/"},
+    {"name": "政府研究資金(SBIR)→VC→防衛向け販売", "example": "Vermeer", "url": "https://dronelife.com/2025/10/23/vermeer-secures-10-million-series-a-to-advance-gps-free-drone-navigation-for-defense-and-dual-use-applications/"},
+    {"name": "車両 + 後付け自律キット + ソフト", "example": "Overland AI", "url": "https://geekwire.com/2026/overland-ai-raises-360m-to-hit-1-5b-valuation-as-it-plans-new-factory-for-autonomous-military-vehicles"}
+  ],
+  "delivery": [
+    "不整地ロボット（林業・山林巡回・捜索救助）メーカー向け SDK / ROS2 ノード",
+    "既存UGVに載せる後付け位置推定モジュール（RGB-Dカメラ + GPUボード）",
+    "作業区域の航空写真/空撮から点・線地図を作るオフライン地図準備サービス"
+  ],
+  "stack": [
+    "Meridian (BSD-3-Clause, Python/C++/PyTorch)",
+    "DINOv2 ViT-G/14 + NetVLAD (VPR)",
+    "RGB-D カメラ、車輪/視覚オドメトリ、IMU",
+    "ROS2、Jetson 等の組み込み GPU",
+    "公開衛星画像・ドローン空撮オルソ画像（国内は国土地理院コンテンツ等）",
+    "GNSS/IMU/オドメトリのポーズグラフ融合"
+  ],
+  "checks": [
+    {"item": "顧客の課題の強さ", "grade": "×", "why": "課題が強いのは防衛。民間では樹冠下でもRTKが88.5〜100% Fixを保った計測例があり、GNSSが使えずメートル級で足りる民間顧客を確かめられなかった", "source": "https://discourse.openrobotics.org/t/how-much-rtk-fix-do-your-outdoor-robots-keep-under-tree-canopy-field-data-and-a-test-design/59222"},
+    {"item": "市場規模と成長", "grade": "△", "why": "UAV向けは1.8〜12.4億ドル(2026)で年9〜13%成長だが、地上ロボット向けの数字はない", "source": "https://www.fortunebusinessinsights.com/gnss-denied-uav-navigation-market-119803"},
+    {"item": "競合と差別化", "grade": "△", "why": "地上視点×航空写真×学習なしの商用品は見当たらないが、コード公開で独占できず、防衛UGVは大手スタートアップがGPSなし走行を実現済み", "source": "https://geekwire.com/2026/overland-ai-raises-360m-to-hit-1-5b-valuation-as-it-plans-new-factory-for-autonomous-military-vehicles"},
+    {"item": "技術の成熟度（TRL）", "grade": "△", "why": "約20km走行で平均2.5m、TRL4〜5の目安。ROS2ラッパー・データセット未公開、処理時間の公表なし", "source": "https://arxiv.org/abs/2606.06312"},
+    {"item": "必要な資金と期間", "grade": "△", "why": "MVPは小資本で可能。防衛向けは参考例で政府資金700万ドル超+Series A 1,000万ドル規模", "source": "https://dronelife.com/2025/10/23/vermeer-secures-10-million-series-a-to-advance-gps-free-drone-navigation-for-defense-and-dual-use-applications/"},
+    {"item": "規制・法務", "grade": "△", "why": "航法関連は米EARカテゴリ7（7D611等、ITARの可能性）や外為法の該非判定が要る。本件の該当性は未確認。航空写真は利用条件に従う", "source": "https://open-gov.usebase.io/eccn/7/7D611"},
+    {"item": "知財とライセンス", "grade": "△", "why": "コードはBSD-3-Clauseで商用可。特許の有無、依存モデル重み・データセットの条件は未確認", "source": "https://github.com/mit-acl/meridian"},
+    {"item": "販売チャネル", "grade": "△", "why": "防衛は主契約者経由で評価期間が長い。民間の不整地ロボットメーカーは少数", "source": "https://dronelife.com/2026/09/25/skyline-nav-ai-drone-navigation-without-gps/"},
+    {"item": "収益性（単価・継続性）", "grade": "△", "why": "参考はハードモジュール1,000ドル/台から。ソフト単価・継続課金の例は未確認", "source": "https://dronelife.com/2026/09/25/skyline-nav-ai-drone-navigation-without-gps/"},
+    {"item": "主なリスクと打ち手", "grade": "△", "why": "民間需要の弱さ、コード公開で差がつきにくい、メートル級精度。林業・捜索救助事業者にGNSS途切れの頻度と必要精度を聞いてから再検討", "source": ""}
+  ],
+  "sources": [
+    "https://news.mit.edu/2026/no-gps-no-problem-1210",
+    "https://arxiv.org/abs/2606.06312",
+    "https://acl.mit.edu/meridian_website/",
+    "https://github.com/mit-acl/meridian",
+    "https://www.fortunebusinessinsights.com/gnss-denied-uav-navigation-market-119803",
+    "https://www.futuremarketinsights.com/reports/gps-denied-drone-alternative-navigation-market",
+    "https://www.marketsandmarkets.com/Market-Reports/uav-drone-navigation-market-189356853.html",
+    "https://www.marketsandmarkets.com/Market-Reports/agricultural-robot-market-173601759.html",
+    "https://geekwire.com/2026/overland-ai-raises-360m-to-hit-1-5b-valuation-as-it-plans-new-factory-for-autonomous-military-vehicles",
+    "https://dronelife.com/2025/10/23/vermeer-secures-10-million-series-a-to-advance-gps-free-drone-navigation-for-defense-and-dual-use-applications/",
+    "https://dronelife.com/2026/09/25/skyline-nav-ai-drone-navigation-without-gps/",
+    "https://ri.cmu.edu/publications/gnss-denied-ground-vehicle-localization-for-off-road-environments-with-birds-eye-view-synthesis",
+    "https://ri.cmu.edu/publications/vision-based-robot-localization-across-seasons-and-in-remote-locations",
+    "https://discourse.openrobotics.org/t/how-much-rtk-fix-do-your-outdoor-robots-keep-under-tree-canopy-field-data-and-a-test-design/59222",
+    "https://open-gov.usebase.io/eccn/7/7D611",
+    "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html"
+  ]
+}

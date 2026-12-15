@@ -1,0 +1,157 @@
+{
+  "id": "hrl-icephobic-coating",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "方式は2021年の論文（ACS AMI 13巻35号）のもので、2026年の新しい成果は実機大の製造という進捗だけ。耐久性の数値も競合品との比較もないうえ、特許は HRL が持ち、組成の約25%が PFPE で EU の PFAS 制限が進んでいる。大企業が本体として取り組むにも、小さなチームが周辺で関わるにも、出典で確かめられる差別化と参入の経路がない。",
+  "market": [
+    {
+      "figure": "4.24億ドル（2025年）→5.68億ドル（2030年）、CAGR 6.0%",
+      "scope": "世界の anti-icing coating（自動車、建設、通信、再エネ）",
+      "source": "https://www.mordorintelligence.com/industry-reports/anti-icing-coating-market"
+    },
+    {
+      "figure": "約12.5億ドル（2023年）→約83億ドル（2032年）、CAGR 23.4%超",
+      "scope": "世界の anti-icing coating（疎水性、ポリマーなど。最大の用途は自動車）",
+      "source": "https://www.gminsights.com/industry-analysis/anti-icing-coating-market"
+    },
+    {
+      "figure": "6〜10億ドル（2026年）→18.6〜31.1億ドル（2036年）、CAGR 12%",
+      "scope": "風車・送電線・航空機向けの着氷防止、超撥水、電熱コーティング",
+      "source": "https://www.meticulousresearch.com/meticulous-next/anti-icing-coatings-outlook-2026-2036"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "PPG / DuPont / AkzoNobel / Henkel ほか塗料大手",
+      "url": "https://www.gminsights.com/industry-analysis/anti-icing-coating-market",
+      "difference": "HRL は摩耗後も性能が続くと主張するが、同じ条件での比較データはない"
+    },
+    {
+      "name": "NEI Corporation, NanoSonic, Cytonix, CG2 Nanocoatings, Helicity, HygraTek, Opus Materials",
+      "url": "https://www.mordorintelligence.com/industry-reports/anti-icing-coating-market",
+      "difference": "専業の着氷防止コーティング。HRL の優位は耐久性の数値が出るまで確かめられない"
+    },
+    {
+      "name": "Gamesa の着氷防止塗料（2014年）",
+      "url": "https://offshorewind.biz/2014/04/17/gamesa-launches-innovative-anti-icing-paint-for-wind-turbines",
+      "difference": "風車 OEM がすでに自社の塗料を持つ。HRL 方式の利点は受動型の付着力低下だが、実地の比較はない"
+    },
+    {
+      "name": "NASA Durable Anti-Icing Coatings（ライセンス）",
+      "url": "https://technology.nasa.gov/patent/LAR-TOPS-381",
+      "difference": "同じくライセンスで提供される公的技術。差は未比較"
+    },
+    {
+      "name": "Surfellent（ヒューストン大学発）",
+      "url": "https://www.uh.edu/innovation/news/stories/2024/uh-startup-receives-patent-anti-icing-technology.php",
+      "difference": "大学発の着氷防止スタートアップ。詳細は未確認"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "技術ライセンス（一時金＋ロイヤリティ）",
+      "example": "NASA Technology Transfer LAR-TOPS-381",
+      "url": "https://technology.nasa.gov/patent/LAR-TOPS-381"
+    },
+    {
+      "name": "機能性塗料の OEM 採用",
+      "example": "Gamesa の着氷防止塗料",
+      "url": "https://offshorewind.biz/2014/04/17/gamesa-launches-innovative-anti-icing-paint-for-wind-turbines"
+    },
+    {
+      "name": "材料の外部製造委託と顧客との共同開発",
+      "example": "HRL と航空宇宙の顧客による実機大ロールの製造",
+      "url": "https://research.ibm.com/blog/how-next-gen-icephobic-surface-coatings-keep-machines-running"
+    }
+  ],
+  "delivery": [
+    "風車ブレードの前縁に塗る受動型の着氷防止塗料（OEM の新造時、または既設機の補修塗装）",
+    "無人機・航空機の翼やセンサー窓に貼るロール状のフィルム（防衛・航空宇宙の顧客向け）",
+    "周辺: SCADA データで着氷による損失とコーティングの効果を検証する分析サービス（ただし IEA Task 19 の方法が公開されており、差別化は弱い）"
+  ],
+  "stack": [
+    "PEG/PFPE の相分離ポリマー、ポリウレタンの下地（特許 US11247228）",
+    "ロールツーロールの塗工、スプレー塗装",
+    "着氷付着力の試験、着氷風洞、雨滴エロージョン、耐候試験",
+    "寒冷地の風車での複数シーズン実証（SCADA、IEA Task 19 の損失算定方法）",
+    "FAA/EASA の着氷認証、OEM の材料認定"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "着氷は風車の所有者にとって認識されたコストで、航空では運航停止の原因になる",
+      "source": "https://www.meticulousresearch.com/meticulous-next/anti-icing-coatings-outlook-2026-2036"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "調査会社によって 4億〜12.5億ドル、CAGR 6〜23% と大きく違う。風車・航空の SAM は2032年ごろに立ち上がる見込み",
+      "source": "https://www.meticulousresearch.com/meticulous-next/anti-icing-coatings-outlook-2026-2036"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "大手塗料メーカーと専業が多数ある。HRL の比較対象は未コーティングのアルミで、耐久性の数値がない",
+      "source": "https://www.mordorintelligence.com/industry-reports/anti-icing-coating-market"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "×",
+      "why": "TRL 5 前後の目安。2021年の論文から5年たっても、次は試験車両に載せる段階で、塗り直しも必要",
+      "source": "https://research.ibm.com/blog/how-next-gen-icephobic-surface-coatings-keep-machines-running"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "×",
+      "why": "量産化、複数の冬の実証、航空の認証で数年かかる（金額の出典はない）",
+      "source": "https://www.meticulousresearch.com/meticulous-next/anti-icing-coatings-outlook-2026-2036"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "組成の約25%が PFPE。ECHA が 2026-03 に塗料を含む EU の PFAS 制限を支持した。PFPE が対象に入るかは未確認で、× になり得る",
+      "source": "https://www.european-coatings.com/news/markets-companies/echa-backs-eu-wide-restriction-on-pfas-in-coatings-and-beyond/"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "×",
+      "why": "HRL が関連特許 US11247228 を持ち、ライセンスの条件は非公開",
+      "source": "https://patentimages.storage.googleapis.com/6c/f7/5c/efbf2faeca8743/US11247228.pdf"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "風車 OEM や航空宇宙の顧客による採用が必要。HRL はすでに航空宇宙の顧客と組んでいる",
+      "source": "https://research.ibm.com/blog/how-next-gen-icephobic-surface-coatings-keep-machines-running"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "塗り直しで継続収入はあるが、単価の出典はない",
+      "source": "https://research.ibm.com/blog/how-next-gen-icephobic-surface-coatings-keep-machines-running"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "実地の耐久性、PFAS 規制、ライセンスが得られないこと。PFPE を使わない配合の検討と、寒冷地での比較実証を先に行うことで対応する",
+      "source": ""
+    }
+  ],
+  "sources": [
+    "https://research.ibm.com/blog/how-next-gen-icephobic-surface-coatings-keep-machines-running",
+    "https://pubs.acs.org/aamick/article/13/35/42005/412744/Dual-Component-Passive-Icephobic-Coatings-with",
+    "https://zenodo.org/records/7289024",
+    "https://patentimages.storage.googleapis.com/6c/f7/5c/efbf2faeca8743/US11247228.pdf",
+    "https://www.mordorintelligence.com/industry-reports/anti-icing-coating-market",
+    "https://www.gminsights.com/industry-analysis/anti-icing-coating-market",
+    "https://www.meticulousresearch.com/meticulous-next/anti-icing-coatings-outlook-2026-2036",
+    "https://www.european-coatings.com/news/markets-companies/echa-backs-eu-wide-restriction-on-pfas-in-coatings-and-beyond/",
+    "https://iea-wind.org/task19/t19icelossmethod/",
+    "https://offshorewind.biz/2014/04/17/gamesa-launches-innovative-anti-icing-paint-for-wind-turbines",
+    "https://technology.nasa.gov/patent/LAR-TOPS-381",
+    "https://www.uh.edu/innovation/news/stories/2024/uh-startup-receives-patent-anti-icing-technology.php",
+    "https://www.twi-global.com/media-and-events/insights/icelip-ice-phobic-coating-for-aerospace",
+    "https://www.igb.fraunhofer.de/en/research/functional-surfaces-and-materials/coatings/anti-ice.html"
+  ]
+}

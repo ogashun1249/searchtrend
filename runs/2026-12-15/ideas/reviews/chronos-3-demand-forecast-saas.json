@@ -1,0 +1,32 @@
+{
+  "verdict": "pass",
+  "scores": {"research": 4, "novelty": 4, "market_data": 4, "differentiation": 4, "viability": 4, "beginner_friendly": 4, "no_hype": 5},
+  "previous_issues_check": [
+    {"previous": "must: Mordor 2025年 47.4億ドル", "status": "fixed", "note": "原稿・analysis .md 27行目・.json market[0] ともに 46.9億ドル に訂正済み"},
+    {"previous": "should: 比較方式（revision / direct）と $27 の意味", "status": "fixed", "note": "「Opus 5.5 に Chronos-3 の予測を修正させる方式と比べ、Opus 5.5 を翻訳役にした Chronos-3」「$27 は翻訳役込み」と明記。発表元の『1,000 forecasts with Opus 5.5 as the translator cost about $27, against about $1,120 when Opus 5.5 revises the forecast』、59.1 / 62.1 と一致"},
+    {"previous": "should: HANZO の予約連携", "status": "fixed", "note": "レシピ・レジ・予約と連携 を追記し、差別化の例を予約に出ない事情に変更済み。ただし店舗規模の帰属に新しい指摘あり（下記）"},
+    {"previous": "should: 本案の想定価格と課金単位", "status": "fixed", "note": "Prediko を根拠にした仮定として、1店舗月$49、月約1,500予測で翻訳役費用 約$40.5 と明記。計算（50品目×30日=1,500、$27/1,000×1.5=$40.5）は正しい"},
+    {"previous": "should: 経済センサスの範囲", "status": "fixed", "note": "「民営事業所、全規模」に訂正済み"}
+  ],
+  "issues": [
+    {
+      "severity": "should",
+      "where": "### 競合と実装例「外食チェーン向け（10店舗規模から100店舗超まで）」",
+      "problem": "出典の記述は「10店舗から100店舗以上の飲食チェーンを運営する企業まで、幅広い顧客に利用されている」で、HANZO シリーズ全体（Goals の顧客）についての記述。HANZO 自動発注の対象規模としては書かれていない。また検討メモにこの記述がない。",
+      "fix": "「Goals の製品は10店舗から100店舗以上のチェーンが利用」のように主語を会社・シリーズに直し、analysis .md 39行目にも出典つきで追記する。",
+      "evidence": "https://thebridge.jp/2026/02/goals-raises-1-billion-yen-in-debt-financing-for-hanzo-expansion / analysis .md 39行目（店舗規模の記載なし）"
+    },
+    {
+      "severity": "should",
+      "where": "## ビジネスモデル「1店舗で毎日50品目を予測し、毎回翻訳役を呼ぶ場合は月約1,500予測です。発表元の数字から計算すると翻訳役の費用は月約$40.5」",
+      "problem": "発表元は「1予測」が何を指すか（1系列か、1期間か）を定義していない（515 forecasts from 44 tasks とあるだけ）。「1品目1日の予測＝1予測」は書き手の仮定だが、仮定と書かれていない。また Prediko の $49 は年間 GMV 10万ドル未満の1事業者あたりの価格で店舗単位ではない。原稿は「仮定」とは書いているが、この差は読者に伝わらない。価格の試算は検討メモにない。",
+      "fix": "「1品目1日分を1予測と数えた場合」と仮定を明記し、「Prediko の$49 は年間 GMV 10万ドル未満の事業者向けで、店舗単位ではない」と一言足す。同じ試算を analysis .md 4章にも追記する。",
+      "evidence": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language（1,000 forecasts あたり、forecast の定義なし）/ https://www.prediko.io/pricing（$49 は under $100K annual GMV、based on annual GMV）/ analysis .md 51〜55行目"
+    }
+  ],
+  "checked_urls": [
+    "https://thebridge.jp/2026/02/goals-raises-1-billion-yen-in-debt-financing-for-hanzo-expansion",
+    "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+    "https://www.prediko.io/pricing"
+  ]
+}

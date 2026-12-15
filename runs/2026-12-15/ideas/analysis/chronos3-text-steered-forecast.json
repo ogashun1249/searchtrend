@@ -1,0 +1,179 @@
+{
+  "id": "chronos3-text-steered-forecast",
+  "verdict": "go",
+  "scale": "small",
+  "reason": "Apache 2.0 の重みと顧客自身の販売データだけで MVP を作れ、日本の中小向け需要予測製品に「現場の自由記述で補正する」機能は見当たらず差別化になる。ただし精度は発表元の自己報告のみで、日本語メモの効果は未確認。重みが公開されているため既存の事業者も追いつきやすい。条件付きの go で、自社データでの日本語検証が前提。",
+  "market": [
+    {
+      "figure": "2025年 46.9億ドル → 2030年 78.2億ドル（年平均成長率 10.78%）、中小企業セグメントは 15.86%（2026-12-15 審査で訂正）",
+      "scope": "世界の需要計画ソリューション（ソフトウェア＋サービス）",
+      "source": "https://www.mordorintelligence.com/industry-reports/demand-planning-solutions-market"
+    },
+    {
+      "figure": "2033年 117.1億ドル（2025〜2033年の年平均成長率 10.4%）",
+      "scope": "世界の需要計画ソリューション",
+      "source": "https://www.grandviewresearch.com/press-release/global-demand-planning-solutions-market"
+    },
+    {
+      "figure": "2025年 3,083億円 → 2030年 2兆3,851億円（IDC Japan、2026年3月）",
+      "scope": "日本の AI プラットフォーム市場（需要予測に限らない）",
+      "source": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/text/nd219100.txt"
+    },
+    {
+      "figure": "卸売業・小売業 964,106 事業所、宿泊業・飲食サービス業 371,131 事業所（2024年6月1日）",
+      "scope": "日本の見込み顧客の母数（経済センサス‐基礎調査の民営事業所、全規模）（2026-12-15 審査で訂正）",
+      "source": "https://www.stat.go.jp/data/e-census/2024/pdf/kekka_k.pdf"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Goals HANZO 自動発注",
+      "url": "https://thebridge.jp/2026/02/goals-raises-1-billion-yen-in-debt-financing-for-hanzo-expansion",
+      "difference": "曜日・天気・季節に加え、レシピ・レジ・予約と連携して発注量を出す外食チェーン向け製品。予約データに出ない事情（近所の工事、祭り、改装など）を一文で予測に直接反映でき、小規模・多業種に広げられる（2026-12-15 審査で訂正）"
+    },
+    {
+      "name": "ソフトバンク サキミル",
+      "url": "https://www.softbank.jp/biz/services/analytics/sakimiru/",
+      "difference": "気象と人流で予測する。人流や天気で捉えられない店ごとの事情をテキストで補える"
+    },
+    {
+      "name": "TRYETING UMWELT",
+      "url": "https://boxil.jp/mag/a12367/",
+      "difference": "ノーコード需要予測。手動の補正をパラメータ設定でなく文章で行える"
+    },
+    {
+      "name": "Prediko（Shopify）",
+      "url": "https://www.prediko.io/pricing",
+      "difference": "EC の SKU 予測。セールや掲載予定を文章で入れて補正できる"
+    },
+    {
+      "name": "Nixtla TimeGPT",
+      "url": "https://pulse2.com/nixtla-16-million-raised-for-time-series-intelligence-platform",
+      "difference": "開発者向けの基盤 API（料金は問い合わせ制）。本案は現場向けの完成品で、重みが無料なので推論原価が低い"
+    },
+    {
+      "name": "Google TimesFM-3（BigQuery AI.FORECAST）",
+      "url": "https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/",
+      "difference": "数値の共変量のみ。数値にできない事情を文章で入れられる"
+    },
+    {
+      "name": "Salesforce MoiraiAgent",
+      "url": "https://www.salesforce.com/blog/moiraiagent/",
+      "difference": "自然言語の文脈に対応するが、公開コードは研究用途限定。Chronos-3 は Apache 2.0 で商用利用できる"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "規模連動の SaaS 月額（アプリマーケット）",
+      "example": "Prediko（年間 GMV 連動で月$49〜$3,999）",
+      "url": "https://www.prediko.io/pricing"
+    },
+    {
+      "name": "店舗単位のクラウド＋導入支援",
+      "example": "Goals HANZO",
+      "url": "https://thebridge.jp/2026/02/goals-raises-1-billion-yen-in-debt-financing-for-hanzo-expansion"
+    },
+    {
+      "name": "オープンなモデル＋商用 API・エンタープライズ",
+      "example": "Nixtla（TimeGPT / Nixtlaverse）",
+      "url": "https://pulse2.com/nixtla-16-million-raised-for-time-series-intelligence-platform"
+    }
+  ],
+  "delivery": [
+    "Shopify・国内カート向けアプリ: EC の店長が「来週インスタで紹介」「12/20からセール」と書くと、SKU ごとの発注目安が更新される",
+    "POS 連携の Web アプリ: 飲食・小売の店長が毎朝、来客数・仕込み量の予測を見て、「近くで工事」「近所で祭り」「改装で席数半分」などのメモを書くと予測に反映される（2026-12-15 審査で訂正）",
+    "POS ベンダー・受託開発会社向けの、テキスト付き予測 API（ホワイトラベル）"
+  ],
+  "stack": [
+    "Chronos-3（Small〜Base。Base 以上は GPU が必要）",
+    "Qwen3-Embedding-0.6B（テキストエンコーダ、自動で取得される）",
+    "翻訳役の LLM: Amazon Bedrock 上の Claude（BedrockTranslator）。ほかの LLM を使う場合は自作",
+    "chronos-forecasting[text]>=3.0、pandas",
+    "AWS（Bedrock、バッチ推論環境）",
+    "POS・カートの販売履歴、カレンダー、天気（任意）、利用者のメモ",
+    "Shopify API、国内 POS の API または CSV 取り込み"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "外食の需要予測による自動発注に10億円規模の資金が集まっており、発注とロスは現場の課題として認められている",
+      "source": "https://thebridge.jp/2026/02/goals-raises-1-billion-yen-in-debt-financing-for-hanzo-expansion"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "○",
+      "why": "世界の需要計画市場は年10%台の成長。中小企業セグメントが最も伸びる（15.86%）",
+      "source": "https://www.mordorintelligence.com/industry-reports/demand-planning-solutions-market"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "自由記述での補正を掲げる国内の中小向け製品は見つからない。ただし重みが公開されているので、既存の事業者も追いつきやすい",
+      "source": "https://huggingface.co/amazon/chronos-3"
+    },
+    {
+      "item": "技術の成熟度（TRL の目安 6）",
+      "grade": "△",
+      "why": "重みと実装は公開済みだが、数値は自己報告で論文・独立検証がない。日本語の効果は不明。ファインチューニングは未提供",
+      "source": "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "○",
+      "why": "OSS の重み、クラウド、顧客データで作れる。小人数・数か月で MVP を作れる見込み（推定）",
+      "source": "https://huggingface.co/amazon/chronos-3"
+    },
+    {
+      "item": "規制・法務（個人情報）",
+      "grade": "△",
+      "why": "販売データは基本的に個人情報ではない。ただしメモに個人名が入る可能性があり、翻訳役の LLM が Bedrock を呼ぶので、委託・越境移転の説明と入力制限が必要",
+      "source": "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "重みは Apache 2.0。ただし README のライセンス表記（MIT と Apache）が食い違っており、学習データのライセンスは要確認。特許は未確認",
+      "source": "https://raw.githubusercontent.com/amazon-science/chronos-forecasting/main/README.md"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "Shopify などのアプリマーケットはすぐ使える。国内 POS 連携は個別に交渉が必要",
+      "source": "https://apps.shopify.com/prediko?locale=en"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "中小向けは月$49〜の低単価。継続課金だが、解約率次第",
+      "source": "https://www.prediko.io/pricing"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "既存の事業者が同じ機能を足すリスクには、業種別テンプレートと連携の数で先行する。日本語で効かないリスクには、着手前に実データで検証する。翻訳役 LLM のコストと AWS 依存には、翻訳役の自作で対応する",
+      "source": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+    }
+  ],
+  "sources": [
+    "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+    "https://huggingface.co/amazon/chronos-3",
+    "https://raw.githubusercontent.com/amazon-science/chronos-forecasting/main/README.md",
+    "https://letsdatascience.com/blog/amazon-chronos-3-plain-english-forecasts-run-through-bedrock",
+    "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/",
+    "https://www.mordorintelligence.com/industry-reports/demand-planning-solutions-market",
+    "https://www.grandviewresearch.com/press-release/global-demand-planning-solutions-market",
+    "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/text/nd219100.txt",
+    "https://www.stat.go.jp/data/e-census/2024/pdf/kekka_k.pdf",
+    "https://thebridge.jp/2026/02/goals-raises-1-billion-yen-in-debt-financing-for-hanzo-expansion",
+    "https://www.softbank.jp/biz/services/analytics/sakimiru/",
+    "https://boxil.jp/mag/a12367/",
+    "https://www.prediko.io/pricing",
+    "https://apps.shopify.com/prediko?locale=en",
+    "https://pulse2.com/nixtla-16-million-raised-for-time-series-intelligence-platform",
+    "https://www.nixtla.io/docs/introduction/timegpt_subscription_plans.md",
+    "https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/",
+    "https://www.salesforce.com/blog/moiraiagent/",
+    "https://aws.amazon.com/blogs/machine-learning/transition-your-amazon-forecast-usage-to-amazon-sagemaker-canvas"
+  ]
+}
