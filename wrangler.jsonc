@@ -4,6 +4,8 @@
   // デプロイコマンド: npx wrangler deploy
   "name": "searchtrend",
   "compatibility_date": "2026-12-14",
+  // main 以外のブランチ（PR）は Cloudflare が `npx wrangler preview` でプレビューを作る。その時に必要な設定（空でよい）。
+  "previews": {},
   "assets": {
     "directory": "./site",
     "not_found_handling": "404-page",

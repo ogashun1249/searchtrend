@@ -23,11 +23,12 @@ model: opus
 `runs/<日付>/drafts/<slug>.md` に書く。frontmatter:
 ```yaml
 ---
-title: 検索語を前半に入れた 32〜45 文字程度のタイトル
+title: keyword を前半（できれば先頭）に入れた 28〜40 文字のタイトル
+keyword: 狙う検索語を1つ（topics.json の search_keywords から、例「Next.js 16.5 Go」）
 slug: <topics.json の slug>
 date: YYYY-MM-DD（今日）
 level: 初級 / 中級 のどちらか（手順を写せば動かせるなら初級）
-description: 何が分かる記事かを 80〜120 文字で
+description: 何が分かる記事かを 80〜120 文字で。keyword を自然に入れ、検索結果で読まれる前提で結論を先に
 category: config/site.json の categories の slug から1つ（ai / web / devtools / cloud / security / oss）
 tags: [製品名, 分野, ...]（3〜5個、英小文字か日本語）
 sources:
@@ -74,6 +75,13 @@ verify_dir: runs/<日付>/verify/<slug>
 - ファイル: ```` ```{ .go title="app/api/hello/route.go" } ````
 - コマンド: ```` ```bash ````（1ブロックに1コマンドを基本にする）
 - 実行結果: ```` ```text ````
+
+## 検索で見つけてもらうために
+- `keyword` は日本の読者が実際に打ちそうな語（製品名 + バージョン/機能名、必要なら「使い方」「比較」）。
+  `ls content/articles/` と各記事の `keyword` を見て、既存記事と同じ keyword にしない。
+- `## 解説` の最初の2文に keyword の語を自然に入れる。見出しの副題にも、無理のない範囲で入れる。
+- 既存記事に関係の深いものがあれば、本文中の自然な位置で 1〜2 本リンクする。書き方は
+  `[記事のタイトル](/articles/<slug>)`（.html を付けない、サイト内は / から始める）。関係が薄ければ無理に張らない。
 
 ## 文体（短く、やさしく、人が書いた技術記事として）
 手本は、エンジニアが自分で試して書いた個人ブログや技術メディア（Publickey、gihyo.jp、Zenn の良記事）の文章です。

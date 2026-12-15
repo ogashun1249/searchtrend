@@ -7,7 +7,7 @@
   python3 scripts/run_state.py topic <slug> <stage> <status> [--note "..."]
   python3 scripts/run_state.py --week 2026-12-15 show
 
-stage: collect, select, verify, draft, review, build, publish
+stage: collect, select, verify, draft, review, seo, build, publish
 status: pending, in_progress, done, failed, skipped
 """
 import argparse
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-STAGES = ["collect", "select", "verify", "draft", "review", "build", "publish"]
+STAGES = ["collect", "select", "verify", "draft", "review", "seo", "build", "publish"]
 STATUSES = ["pending", "in_progress", "done", "failed", "skipped"]
 
 
@@ -66,7 +66,7 @@ def main() -> int:
     week = a.week
     if a.cmd == "init":
         d = ROOT / "runs" / week
-        for sub_dir in ["collect", "verify", "drafts", "reviews"]:
+        for sub_dir in ["collect", "verify", "drafts", "reviews", "seo"]:
             (d / sub_dir).mkdir(parents=True, exist_ok=True)
         if not path_for(week).exists():
             save(week, {"week": week, "created_at": now(),

@@ -71,3 +71,23 @@ flowchart LR
 - AdSense: 審査に通ったら `config/site.json` の `adsense_client` に `ca-pub-...` を入れると、
   全ページに広告コードと `ads.txt` が出力されます。審査の申請はご自身で行ってください。
 - アフィリエイト: `config/site.json` の `affiliates` にリンクとキーワードを入れると、関係する記事の末尾にだけ表示されます。
+
+## 検索対策（SEO）
+
+サイト側（ビルドで毎回自動）:
+- URL は拡張子なし（`/articles/<slug>`）。Cloudflare は `/foo.html` を `/foo` へリダイレクトするので、canonical・sitemap・内部リンクをこの形にそろえています。
+- 全ページに title / description / canonical / OGP（`scripts/assets/og.png`）、記事に構造化データ（BlogPosting・BreadcrumbList）、トップに WebSite。
+- `sitemap.xml`（lastmod つき）と `robots.txt`。記事が1本だけのタグページと空のカテゴリーは `noindex` にして sitemap から外します。
+- `python3 scripts/check_site.py` が全ページを機械的に検査します（html-builder が毎回実行）。
+
+定期実行の中（`/daily-run` の seo 工程、3日に1回）:
+1. `scripts/fetch_search_console.py` が Search Console の直近28日の数値を取る（認証情報がある時だけ）。
+2. `scripts/seo_audit.py` が記事ごとの問題（keyword・title・description・内部リンク・クリック率・順位）を点数順に出す。
+3. `seo-editor` エージェントが、新しい記事への内部リンクを足し、既存記事を最大3本だけ直す。事実は変えない。
+4. 変更は `data/seo/history.jsonl` に残り、14日以上たった変更は次回以降の点検で「前後の数値」と比べられます。直してから14日は同じ記事を触りません。
+
+ご自身でやること:
+- Google Search Console に `qwer.date` を「ドメイン」プロパティで登録し、`https://qwer.date/sitemap.xml` を送信する。
+  （HTML タグで確認する場合は `config/site.json` の `site_verification.google` に content の値を入れる）
+- 任意: Search Console の数値を自動改善に使う場合は、Google Cloud でサービスアカウントを作り、そのメールアドレスを
+  Search Console のユーザーに追加し、JSON キーを定期実行の環境の環境変数 `GSC_CREDENTIALS_JSON` に入れる（リポジトリには置かない）。

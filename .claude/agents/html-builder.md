@@ -35,12 +35,14 @@ model: sonnet
   キャッチコピー、空のカテゴリーの「準備中」表示などは出さない。
 
 ## 手順
-1. `pip install -q -r requirements.txt` のあと `python3 scripts/build_site.py` を実行する。
+1. `pip install -q -r requirements.txt` のあと `python3 scripts/build_site.py`、続けて `python3 scripts/check_site.py` を実行する。
+   check_site.py は title・description・canonical・og:image・JSON-LD・h1・内部リンク切れ・sitemap を全ページ検査する。問題 0 件が必須。
 2. 依頼された slug ごとに `site/articles/<slug>.html` を検査する:
    - `<title>`、`meta description`、`canonical`、`og:*`、JSON-LD があり、中身が空でない。
    - 広告表記（disclosure）が本文より前にある。
    - 見出しが h1 → h2 → h3 の順で飛んでいない。h1 は1つだけ。
-   - 内部リンク（`../`、`tags/` など）の先のファイルが site/ に存在する。
+   - サイト内リンクは `/articles/<slug>` のように / から始まり、.html が付いていない（Cloudflare が .html を
+     リダイレクトするため。canonical・sitemap も同じ形）。リンク先の存在は check_site.py が見る。
    - コードブロックが `<pre><code>` になっていて、Markdown の記号がそのまま残っていない。
    - 外部リンクに `target="_blank"` と `rel="noopener"` が付いている。アフィリエイトは `rel="sponsored"`。
    - 本文が `section.part-explain` → `part-tech` → `part-practice` → `part-summary` の順に並び、先頭に `section.points` がある。

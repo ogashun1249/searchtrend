@@ -1,6 +1,6 @@
 name: Build check
 
-# 公開は Cloudflare Pages が main への push を検知して行う。ここではビルドが通るかだけを確かめる。
+# 公開は Cloudflare（Workers の静的アセット）が main への push を検知して行う。ここではビルドが通るかだけを確かめる。
 on:
   push:
     branches: [main]
@@ -10,10 +10,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # このリポジトリは SHA-256 形式のため actions/checkout が取得に失敗する。git で直接取ってくる。
+      - name: Checkout
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: git clone --depth 1 --branch "$REF" "https://x-access-token:${TOKEN}@github.com/${REPO}.git" .
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - run: python3 scripts/build_site.py
       - run: python3 scripts/check_article.py content/articles/*.md || echo "::warning::check_article reported issues"
+      - run: python3 scripts/check_site.py

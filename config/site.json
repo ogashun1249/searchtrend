@@ -1,11 +1,14 @@
 {
   "title": "Search Trend Weekly",
   "tagline": "話題の新技術を、実際に動かして解説",
+  "description": "OSSの公式リリース、ITニュース、Qiita、Redditで話題になった新しい技術を、実際にインストールして動かした結果とともに、初心者にもわかる日本語で解説するサイトです。",
   "base_url": "https://qwer.date",
   "language": "ja",
   "author": "Search Trend 編集部",
   "adsense_client": "",
   "_adsense_comment": "AdSense の審査に通ったら ca-pub-XXXXXXXXXXXXXXXX をここに入れる。空なら広告コードは出力しない。",
+  "gtm_id": "GTM-WL7SXQQ4",
+  "_gtm_comment": "Google タグマネージャーのコンテナ ID。GA4 は GTM の中で「Google タグ」として設定する。空ならタグを出力しない。",
   "affiliate_disclosure": "本記事にはアフィリエイト広告（プロモーション）が含まれる場合があります。",
   "affiliates": [
     {
@@ -51,5 +54,11 @@
       "name": "OSS・コミュニティ",
       "desc": "注目のオープンソースと開発者コミュニティの話題"
     }
-  ]
+  ],
+  "site_verification": {
+    "google": "",
+    "bing": ""
+  },
+  "_site_verification_comment": "Search Console や Bing Webmaster Tools で「HTML タグ」で所有権を確かめる時だけ、content の値を入れる。DNS で確認するなら空のままでよい。",
+  "privacy_date": "2026-12-14"
 }
