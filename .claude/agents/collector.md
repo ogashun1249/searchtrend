@@ -35,7 +35,7 @@ model: sonnet
       "summary_ja": "何が起きたかを日本語で1〜2文。推測は書かない",
       "urls": ["https://..."],
       "published": "2026-12-12",
-      "signals": "LGTM 420 / ストック 300",
+      "signals": "LGTM 420 / ストック 300（Zenn はいいね数、はてブはブックマーク数）",
       "entities": ["製品名・ライブラリ名・バージョン"],
       "hands_on_possible": true
     }
