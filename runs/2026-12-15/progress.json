@@ -27,8 +27,8 @@
       "note": "問題0件"
     },
     "publish": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "3120f8c push、公開確認はプロキシで不可"
     }
   },
   "topics": {
@@ -168,7 +168,13 @@
       "stage": "publish",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-15T04:01:04+00:00",
+      "stage": "publish",
+      "status": "done",
+      "note": "3120f8c push、公開確認はプロキシで不可"
     }
   ],
-  "updated_at": "2026-12-15T03:57:09+00:00"
+  "updated_at": "2026-12-15T04:01:04+00:00"
 }
