@@ -3,7 +3,8 @@
 
   python3 scripts/check_article.py runs/2026-W51/drafts/foo.md [more.md ...]
 
-frontmatter に type: idea がある原稿は「事業アイデア」の形（研究 → 技術のしくみ → 市場 → ビジネスモデル → 検証）で見る。
+frontmatter に type: idea がある原稿は「事業アイデア」の形（研究 → 技術のしくみ → 市場 → ビジネスモデル → プロダクト → 検証）で見る。
+図（![キャプション](fig:<名前>) → content/figures/<slug>/<名前>.svg）と用語（{{用語|説明}}）の書き方も検査する。
 
 失敗した項目を1行ずつ出し、1つでもあれば終了コード 1。
 内容の正しさ（事実確認）は fact-checker エージェントの仕事で、ここでは形式だけを見る。
@@ -16,14 +17,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import frontmatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUIRED = ["title", "slug", "date", "level", "description", "category", "tags", "sources", "verify_dir", "keyword"]
+REQUIRED = ["title", "slug", "date", "level", "description", "category", "tags", "sources", "verify_dir", "keyword", "stack"]
 REQUIRED_HEADINGS = ["## 解説", "## 技術のしくみ", "## 実践", "### 環境と依存関係", "### 手順", "### 結果", "## まとめ", "## 参考リンク"]
 MAX_CHARS = 4500
 # 事業アイデア（type: idea）
-IDEA_REQUIRED = ["title", "slug", "date", "description", "scale", "tags", "sources", "analysis", "keyword"]
-IDEA_H2 = ["## 研究", "## 技術のしくみ", "## 市場", "## ビジネスモデル", "## 検証", "## まとめ", "## 参考リンク"]
-IDEA_HEADINGS = IDEA_H2 + ["### 提供の形", "### 技術スタック"]
-IDEA_MIN_CHARS, IDEA_MAX_CHARS = 2500, 6500
+IDEA_REQUIRED = ["title", "product", "slug", "date", "description", "scale", "tags", "sources", "analysis", "keyword", "stack"]
+IDEA_H2 = ["## 研究", "## 技術のしくみ", "## 市場", "## ビジネスモデル", "## プロダクト", "## 検証", "## まとめ", "## 参考リンク"]
+IDEA_HEADINGS = IDEA_H2 + ["### ここが新しい", "### 技術スタック", "### 使う人と場面", "### 主な機能", "### システム構成", "### MVP と開発の順番"]
+IDEA_MIN_CHARS, IDEA_MAX_CHARS = 3500, 9000
+# 図と用語
+FIG_RE = re.compile(r"!\[([^\]]*)\]\(fig:([\w.-]+)\)")
+TERM_RE = re.compile(r"\{\{([^{}|\n]+)\|([^{}\n]+)\}\}")
+SVG_BAD = re.compile(r"<script|<foreignObject|\son\w+\s*=|javascript:|<image|href=\"https?:|gradient|<filter|blur|drop-shadow|text-shadow", re.I)
+MIN_TERMS = 5
 META_PHRASES = ["この記事では", "本記事では", "見ていきましょう", "説明しながら進めます", "解説していきます", "について解説します",
                 "いかがでしたか", "いかがでしたでしょうか", "結論から言うと", "と言えるでしょう", "ではないでしょうか", "まとめると",
                 "ぜひ試してみてください", "ぜひ試してみましょう"]
@@ -42,6 +48,8 @@ def check(path: Path) -> list[str]:
     for key in (IDEA_REQUIRED if idea else REQUIRED):
         if not meta.get(key):
             problems.append(f"frontmatter に {key} がない")
+    if idea and meta.get("product") and meta["product"] not in meta.get("title", ""):
+        problems.append(f"title にビジネス名（product）「{meta['product']}」が入っていない")
     slug = meta.get("slug", "")
     if slug and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
         problems.append(f"slug は英小文字・数字・ハイフンのみ: {slug}")
@@ -85,6 +93,43 @@ def check(path: Path) -> list[str]:
     extra_h2 = [l for l in body.splitlines() if l.startswith("## ") and not l.startswith(tuple(h2s))]
     if extra_h2:
         problems.append(f"決められた以外の h2 がある: {extra_h2[:3]}")
+    # 図: 技術のしくみに1つ以上（事業アイデアはプロダクトにも1つ以上）。ファイルがあり、使えない要素がない
+    def section(name):
+        m = re.search(rf"^## {name}.*?(?=^## |\Z)", body, flags=re.M | re.S)
+        return m.group(0) if m else ""
+    figs = FIG_RE.findall(body)
+    need = [("技術のしくみ", 1)] + ([("プロダクト", 1)] if idea else [])
+    for name, n in need:
+        if len(FIG_RE.findall(section(name))) < n:
+            problems.append(f"「## {name}」に図（![キャプション](fig:名前)）がない")
+    for cap, name in figs:
+        if not cap.strip():
+            problems.append(f"図 {name} にキャプションがない")
+        f = ROOT / "content/figures" / slug / (name if name.endswith(".svg") else name + ".svg")
+        if not f.exists():
+            problems.append(f"図のファイルがない: {f.relative_to(ROOT)}")
+            continue
+        svg = f.read_text(encoding="utf-8")
+        bad = SVG_BAD.search(svg)
+        if bad:
+            problems.append(f"図 {name}.svg に使えないもの「{bad.group(0)}」（script・外部参照・グラデーション・ぼかし・影は不可）")
+        if "viewBox" not in svg:
+            problems.append(f"図 {name}.svg に viewBox がない")
+        if "<title" not in svg:
+            problems.append(f"図 {name}.svg に <title>（図の説明）がない")
+    # 用語: 初心者がつまずく語に {{用語|説明}} を付ける。見出しの中には書かない
+    tms = TERM_RE.findall(re.sub(r"```.*?```", "", body, flags=re.S))
+    if len(tms) < MIN_TERMS:
+        problems.append(f"ホバーで説明が出る用語（{{{{用語|説明}}}}）が {len(tms)} 個。{MIN_TERMS} 個以上にする")
+    for t, d in tms:
+        if len(d) > 90:
+            problems.append(f"用語「{t}」の説明が長い（{len(d)} 文字、90 文字まで）")
+    for l in body.splitlines():
+        if l.startswith("#") and "{{" in l:
+            problems.append(f"見出しに用語の書き方を入れない: {l[:40]}")
+    if re.search(r"\{\{(?![^{}|\n]+\|[^{}\n]+\}\})", body):
+        problems.append("{{ の書き方が崩れている（{{用語|説明}} の形にする）")
+
     for ph in META_PHRASES:
         if ph in body:
             problems.append(f"定型の前置き・締めを消す: 「{ph}」")

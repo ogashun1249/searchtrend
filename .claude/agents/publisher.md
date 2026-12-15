@@ -11,6 +11,7 @@ model: sonnet
 1. `git status` で変更を確認する。コミットしてよいのは次だけ:
    - `content/articles/`（新しい記事と、html-builder・seo-editor が直した原稿）
    - `content/ideas/`（新しい事業アイデアの記事。/idea-run の時）
+   - `content/figures/<slug>/*.svg`（記事の図。PNG は .gitignore で除外）
    - `data/seo/history.jsonl`（seo-editor の変更履歴）
    - `runs/<日付>/`（ideas/ 以下の scout・selected.json・analysis・drafts・reviews、collect、topics.json、verify の REPORT.md・log.md・example/、drafts、reviews、seo/audit.json・changes.md、progress.json、SUMMARY.md）
      `runs/<日付>/seo/gsc.json` は .gitignore で除外されている。含まれていたらコミットしない（検索データを公開しない）。

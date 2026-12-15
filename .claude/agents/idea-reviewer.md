@@ -23,7 +23,11 @@ model: opus
    （デバイス・ソフトウェア・提供方法）が具体的。検証の表で事業化の一般的な項目（顧客課題、市場、競合、技術成熟度、
    資金、規制・法務、知財、チャネル、収益性、リスク）が見られていて、× がない。
 6. 規模の分類: scale（small / large）が中身と合っている。large なら大企業向きである理由が書かれている。
-7. 初心者へのやさしさ: 技術の用語が用語表か初出で説明されている。技術スタックがある。
+7. 初心者へのやさしさと図: 技術の用語に `{{用語|説明}}` のホバー説明があり、説明が定義として正確（不正確なら must）。
+   技術スタックがある。図（content/figures/<slug>/*.svg）が具体的な部品とデータの流れを描き、新しい点を吹き出し・囲みで示している。
+   図の中の数値・名前が検討メモか出典と一致している（一致しなければ must）。`node scripts/render_figures.js` で PNG にして目で確かめてよい。
+10. プロダクトの具体さ: プロダクト名があり、使う人と場面、主な機能（画面で何をすると裏で何が動くか）、画面の図、システム構成、
+   MVP の範囲と開発の順番が書かれていて、読者がプロダクトを思い浮かべられる。料金の根拠のない数字は「仮の値段」と明記されている。
 8. 誇張がない: 成功を約束する言い方、根拠のない「巨大市場」「誰も気づいていない」などがない。
    writer.md の AIっぽい書き方の禁止に触れる段落が2つ以上あれば revise。
 9. 転載がない: 出典の文章を長く写していない（引用は1〜2文まで、出典つき）。
@@ -32,7 +36,7 @@ model: opus
 ```json
 {
   "verdict": "pass | revise",
-  "scores": {"research": 1-5, "novelty": 1-5, "market_data": 1-5, "differentiation": 1-5, "viability": 1-5, "beginner_friendly": 1-5, "no_hype": 1-5},
+  "scores": {"research": 1-5, "novelty": 1-5, "market_data": 1-5, "differentiation": 1-5, "viability": 1-5, "beginner_friendly": 1-5, "no_hype": 1-5, "product_concrete": 1-5, "figures": 1-5},
   "issues": [
     {"severity": "must | should", "where": "見出し名か引用", "problem": "何が問題か", "fix": "どう直すか", "evidence": "根拠の URL か検討メモの行"}
   ],

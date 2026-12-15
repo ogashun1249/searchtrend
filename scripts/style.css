@@ -19,6 +19,7 @@
   --research: #6d28d9; --research-bg: #f3eeff;
   --market: #0e7490;   --market-bg: #e8f6f9;
   --check: #b91c1c;    --check-bg: #fdeeee;
+  --product: #be185d;  --product-bg: #fdf0f6;
   --idea: #6d28d9;     --trial: #0b57d0;
   --mark: #fff1a8;
   --code-bg: #E3E8EF;
@@ -148,6 +149,7 @@ main.wrap { flex: 1; padding: 32px 20px 72px; }
 .toc-market a { border-left-color: var(--market); }
 .toc-model a { border-left-color: var(--practice); }
 .toc-check a { border-left-color: var(--check); }
+.toc-product a { border-left-color: var(--product); }
 
 /* body */
 .body > p { margin: 0 0 1.2em; }
@@ -178,6 +180,7 @@ main.wrap { flex: 1; padding: 32px 20px 72px; }
 .part-research { border-top: 4px solid var(--research); } .part-research > h2 { background: var(--research-bg); } .part-research .part-label { background: var(--research); }
 .part-market { border-top: 4px solid var(--market); } .part-market > h2 { background: var(--market-bg); } .part-market .part-label { background: var(--market); }
 .part-model { border-top: 4px solid var(--practice); } .part-model > h2 { background: var(--practice-bg); } .part-model .part-label { background: var(--practice); }
+.part-product { border-top: 4px solid var(--product); } .part-product > h2 { background: var(--product-bg); } .part-product .part-label { background: var(--product); }
 .part-check { border-top: 4px solid var(--check); } .part-check > h2 { background: var(--check-bg); } .part-check .part-label { background: var(--check); }
 .part h3 { font-size: 1.05rem; margin-top: 1.8em; margin-bottom: .5em; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 .part p { margin-top: 0; margin-bottom: 1.1em; }
@@ -257,3 +260,28 @@ pre code { background: none; border: 0; padding: 0; font-size: .84rem; color: va
   .card.big { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* 使用技術（タイトルの下） */
+.stack-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; }
+.stack-h { font-size: .76rem; font-weight: 900; color: #fff; background: var(--ink); border-radius: 4px; padding: 2px 8px; margin-right: 2px; }
+.stk { font-size: .82rem; font-weight: 700; color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 4px; padding: 1px 8px; }
+
+/* 図解（インライン SVG） */
+.fig { margin: 6px 22px 1.6em; border: 1.5px solid var(--line); border-radius: var(--r); background: #fff; overflow: hidden; }
+.fig-svg { overflow-x: auto; padding: 12px; }
+.fig-svg svg { display: block; width: 100%; height: auto; min-width: 560px; font-family: var(--sans); }
+.fig figcaption { font-size: .85rem; font-weight: 700; color: var(--ink-2); padding: 8px 14px; border-top: 1.5px solid var(--line); background: var(--surface); }
+
+/* 用語（ホバー・タップで説明） */
+.term { position: relative; border-bottom: 2px dotted var(--accent); cursor: help; outline-offset: 2px; }
+.term .tip { position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: max-content; max-width: min(300px, 80vw);
+  font-size: .84rem; font-weight: 500; line-height: 1.65; color: var(--ink); background: #fff; border: 2px solid var(--ink);
+  border-radius: 6px; padding: 8px 12px; visibility: hidden; opacity: 0; transition: opacity .12s; pointer-events: none; white-space: normal; }
+.term:hover .tip, .term:focus .tip, .term:focus-within .tip { visibility: visible; opacity: 1; }
+.term:focus-visible { outline: 3px solid var(--accent); }
+.part strong .term, .points .term { background: none; }
+
+@media (max-width: 640px) {
+  .fig { margin-left: 14px; margin-right: 14px; }
+  .fig-svg svg { min-width: 520px; }
+}

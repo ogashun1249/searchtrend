@@ -12,6 +12,9 @@
   事業アイデア: ## 研究 / ## 技術のしくみ / ## 市場 / ## ビジネスモデル / ## 検証 / ## まとめ / ## 参考リンク
 冒頭の「> **この記事のポイント**」の引用は要点ボックスになる。
 コードブロックは ```{ .go title="app/route.go" } でファイル名つきの枠になる。
+図は ![キャプション](fig:<名前>) と書くと content/figures/<slug>/<名前>.svg をページに埋め込む（吹き出し・囲みつきの図解）。
+用語は {{用語|初心者向けの短い説明}} と書くと、ホバー・タップで説明が出る用語になる。
+frontmatter の stack: [...] はタイトルの下に「使用技術」として表示する。
 「### 環境と依存関係」の直後の表は依存関係ボックスになる。
 
 出力: index.html, ideas.html, ideas/<slug>.html, articles.html, articles/<slug>.html, category/<slug>.html, tags/<tag>.html,
@@ -54,6 +57,7 @@ PARTS = [
     ("研究", "research", "研究"),
     ("市場", "market", "市場"),
     ("ビジネスモデル", "model", "ビジネスモデル"),
+    ("プロダクト", "product", "プロダクト"),
     ("検証", "check", "検証"),
 ]
 
@@ -224,6 +228,60 @@ LANG_NAME = {"go": "Go", "ts": "TypeScript", "typescript": "TypeScript", "js": "
              "css": "CSS", "sql": "SQL", "text": "出力", "txt": "出力", "diff": "差分"}
 
 
+TERM_RE = re.compile(r"\{\{([^{}|\n]+)\|([^{}\n]+)\}\}")
+
+
+def terms(md_text: str) -> str:
+    """{{用語|説明}} を、ホバー・フォーカスで説明が出る用語にする（コードブロックとインラインコードの中は触らない）。"""
+    out, in_code = [], False
+    for line in md_text.split("\n"):
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+        if not in_code and "{{" in line:
+            parts = re.split(r"(`[^`]*`)", line)
+            line = "".join(
+                pt if pt.startswith("`") else TERM_RE.sub(
+                    lambda m: (f'<span class="term" tabindex="0">{E(m.group(1).strip())}'
+                               f'<span class="tip" role="tooltip">{E(m.group(2).strip())}</span></span>'), pt)
+                for pt in parts)
+        out.append(line)
+    return "\n".join(out)
+
+
+SVG_BAD = re.compile(r"<script|<foreignObject|\son\w+\s*=|javascript:|<image|href=\"https?:|xlink:href=\"https?:", re.I)
+
+
+def figures(h: str, slug: str) -> str:
+    """<img src="fig:name"> を content/figures/<slug>/<name>.svg のインライン SVG と figcaption に置き換える。"""
+    def repl(m):
+        tag = m.group(0)
+        name = re.search(r'src="fig:([\w.-]+)"', tag).group(1)
+        alt = re.search(r'alt="([^"]*)"', tag)
+        cap = alt.group(1) if alt else ""
+        f = ROOT / "content/figures" / slug / (name if name.endswith(".svg") else name + ".svg")
+        if not f.exists():
+            raise SystemExit(f"図がない: {f.relative_to(ROOT)}（{slug}）")
+        svg = f.read_text(encoding="utf-8")
+        svg = re.sub(r"<\?xml[^>]*\?>|<!DOCTYPE[^>]*>|<!--.*?-->", "", svg, flags=re.S).strip()
+        if SVG_BAD.search(svg):
+            raise SystemExit(f"図に使えない要素がある（script・外部参照など）: {f.relative_to(ROOT)}")
+        svg = re.sub(r"<svg\b", f'<svg role="img" aria-label="{cap}"', svg, count=1)
+        return (f'<figure class="fig"><div class="fig-svg">{svg}</div>'
+                f'<figcaption>{cap}</figcaption></figure>')
+    h = re.sub(r'<p>\s*(<img[^>]*src="fig:[^"]+"[^>]*>)\s*</p>', lambda m: repl(re.match(r".*", m.group(1))), h)
+    return h
+
+
+def stack_row(a: dict) -> str:
+    st = a.get("stack") or []
+    if isinstance(st, str):
+        st = [st]
+    if not st:
+        return ""
+    return ('<div class="stack-row"><span class="stack-h">使用技術</span>'
+            + "".join(f'<span class="stk">{E(x)}</span>' for x in st) + '</div>')
+
+
 def code_blocks(h: str) -> str:
     """<pre><code> をファイル名・言語・コピーボタンつきの枠にする。"""
     def repl(m):
@@ -288,7 +346,8 @@ def load_articles(folder: str = "articles") -> list[dict]:
             tags = [tags]
         md = markdown.Markdown(extensions=["fenced_code", "attr_list", "tables", "toc", "sane_lists"],
                                extension_configs={"toc": {"permalink": False, "slugify": slugify_unicode}})
-        h = md.convert(fix_lists(body))
+        h = md.convert(fix_lists(terms(body)))
+        h = figures(h, meta.get("slug", ""))
         h = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
         h = keypoints(deps_box(code_blocks(h)))
         head, parts, toc = split_parts(h)
@@ -393,6 +452,7 @@ def article_page(a: dict, arts: list[dict]) -> str:
   <header class="post-hd">
     <div class="card-meta">{scale_badge(a) if idea else cat_badge(a)}{level}</div>
     <h1>{E(a['title'])}</h1>
+    {stack_row(a)}
     <p class="post-meta"><time datetime="{E(a.get('date', ''))}">{E(a.get('date', ''))}</time>{updated}<span>約{a['minutes']}分で読めます</span></p>
     <div class="tags">{tag_links(a['tags'])}</div>
     <p class="pr">{E(CFG['affiliate_disclosure'])}</p>

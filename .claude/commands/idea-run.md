@@ -13,7 +13,7 @@ argument-hint: "[公開する最大本数（省略時 3）]"
 scout（research-scout を5並列: jp_public / jp_corporate / us_public / us_corporate / papers）
    └─> idea_select（あなた: 候補を統合して 2〜5 件を選ぶ）
          └─> 研究ごとに並列: analyze（business-analyst）─ no-go なら終わり
-                               └─ go ─> idea_draft（idea-writer）─> [check_article.py] ─> idea_review（idea-reviewer）─(差し戻し最大2回)
+                               └─ go ─> idea_draft（idea-writer → diagram-maker）─> [check_article.py] ─> idea_review（idea-reviewer）─(差し戻し最大2回)
    └─> idea_build（html-builder）─> idea_publish（publisher）
 ```
 
@@ -69,7 +69,8 @@ scout の候補を読み、`runs/<日付>/ideas/selected.json` を書く。
 
 ### 3b. idea_draft
 go の研究だけ、`idea-writer` に「id=<id>、日付=<日付>、出力 runs/<日付>/ideas/drafts/<slug>.md」と依頼する。
-戻ったら `python3 scripts/check_article.py runs/<日付>/ideas/drafts/<slug>.md` を実行し、NG なら出力を渡して直させる（最大2回）。
+続けて `diagram-maker` に「原稿 runs/<日付>/ideas/drafts/<slug>.md、図の指示 runs/<日付>/ideas/drafts/<slug>.figures.json、出力 content/figures/<slug>/」と依頼する。
+戻ったら `python3 scripts/check_article.py runs/<日付>/ideas/drafts/<slug>.md` を実行し、NG なら出力を渡して直させる（最大2回。図の NG は diagram-maker、それ以外は idea-writer）。
 
 ### 3c. idea_review
 `idea-reviewer` に「draft=runs/<日付>/ideas/drafts/<slug>.md、出力 runs/<日付>/ideas/reviews/<slug>.json」と依頼する。
@@ -89,5 +90,5 @@ pass した原稿のうち、最大本数までを `content/ideas/<date>-<slug>.
 
 ## してはいけないこと
 - サブエージェントの仕事を自分で代わりにやる（失敗したら依頼文を直して再依頼する）。
-- no-go や review を通っていない原稿を content/ideas/ に入れる。
+- no-go や review を通っていない原稿を content/ideas/ に入れる（図は先に content/figures/<slug>/ に置いてよい。記事が出なければ消す）。
 - `config/` と `.claude/` をこの実行の中で書き換える（改善案は SUMMARY.md の申し送りに書く）。
