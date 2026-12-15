@@ -1,0 +1,60 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 4, "verification": 5, "sources": 4, "originality": 5, "safety": 3, "usefulness": 4, "beginner_friendly": 3, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "実践 > 手順 3「serve.js」",
+      "problem": "読者にそのまま実行させる serve.js に、追加検証で見つかった問題が2つ残っている。(1) パスを正規化していないので、`..` を含む生のリクエストで配信ルートの外のファイルが読める。(2) `/..` を送るとサーバーが EISDIR で落ちる。しかも `listen(8123)` は全インターフェースで待ち受けるので、カフェなど共有 LAN では同じネットワークの他人が手元のファイルを読める。REPORT.md は『ローカル確認専用と一言添える』と勧めているが、原稿には反映されていない。",
+      "fix": "`listen(8123, '127.0.0.1')` にする（手順5の URL も localhost のままでよい）。`path.normalize` の結果が `root` の下にあるか確かめ、外なら 403 を返す。存在確認では `fs.statSync(f).isFile()` を使う。そのうえで『ローカル確認専用。公開サーバーには使わない』と1文添える。修正後に draft-check と同じ手順で再実行し、ログを残す。",
+      "evidence": "REPORT.md 追加検証「注意点」: `/../runner/xclick.py` → 200、`/..` → EISDIR unhandled 'error' でサーバー終了。log.md 9回目の付随確認"
+    },
+    {
+      "severity": "must",
+      "where": "実践 > 結果「自動テストでは、ここで少し詰まりました。」の箇条書き、および環境表",
+      "problem": "Playwright、headless shell / headless、Xvfb / xvfb-run、resolve / reject、シークレット（Incognito）が、用語表にも初出の箇所にも説明がない。説明なしの用語が3つ以上あるため、基準7に届かない。",
+      "fix": "用語表に短い説明を足す。Playwright＝ブラウザをプログラムから操作するツール。headless＝画面を出さずにブラウザを動かすこと。Xvfb＝画面のない環境で使う仮想ディスプレイ。resolve / reject＝Promise が成功 / 失敗で終わること。初出の括弧書きで説明してもよい。",
+      "evidence": "原稿本文（用語表は PWA〜Promise の8語のみ）"
+    },
+    {
+      "severity": "should",
+      "where": "技術のしくみ > 条件表「http://任意ホスト、about:blank → undefined」",
+      "problem": "http://localhost も http なのに secure context として動いている（同じ表の前提と同じ記事の手順5）。そのため『http://任意ホスト』は自己矛盾する。実際に試したのは http://demo.test だけ。",
+      "fix": "『localhost 以外の http（検証では http://demo.test）、about:blank』と書き換える。",
+      "evidence": "log.md 2回目: demo.test isSecureContext:false / localhost isSecureContext:true"
+    },
+    {
+      "severity": "should",
+      "where": "解説「新しい API では、サイトが好きなタイミングで確認ダイアログを出せます。」",
+      "problem": "クリックなどのユーザー操作の直後でなければ NotAllowedError になる（記事の表と MDN の記述どおり）。『好きなタイミング』は言い過ぎ。",
+      "fix": "『ブラウザの判断を待たずに、ボタンを押したタイミングで確認ダイアログを出せます』のように書き換える。",
+      "evidence": "log.md 3回目 onload-no-activation NotAllowedError / https://developer.mozilla.org/docs/Web/API/Navigator/install"
+    },
+    {
+      "severity": "should",
+      "where": "解説「Hacker News では 332 ポイント、228 コメントを集めています。」",
+      "problem": "数値の出典が収集データ（collect/it_news.json の signals）だけで、記事にも sources にも HN の URL がない。また時間で変わる数値であり、取得日も書かれていない。",
+      "fix": "HN のスレッド URL を出典に加え、『12月15日時点』と添える。URL を確認できない場合はこの文を削る。",
+      "evidence": "runs/2026-12-15/collect/it_news.json 9行目 signals"
+    },
+    {
+      "severity": "should",
+      "where": "解説「サイト側は beforeinstallprompt が来るのを待つしかありません。」",
+      "problem": "beforeinstallprompt のしくみの説明を支える出典がない。sources の3件（Edge ブログ、Publickey、MDN の install ページ）はどれもこのイベントに触れていない。",
+      "fix": "MDN の beforeinstallprompt イベントのページを参考リンクと sources に加える。",
+      "evidence": "Edge ブログを WebFetch した結果: beforeinstallprompt への言及なし"
+    },
+    {
+      "severity": "should",
+      "where": "実践 > 手順1「同じフォルダーに 192x192 の icon.png も置きます。」",
+      "problem": "icon.png の用意の仕方が書かれていない。初心者は手順どおりに進めても、ここで止まる。",
+      "fix": "『手元の任意の PNG を 192x192 にして置く（画像編集ソフトやオンラインツールで縮小）』のように、具体的な用意の仕方を1文添える。",
+      "evidence": "REPORT.md 追加検証『icon.png の作り方は書かれていない』"
+    }
+  ],
+  "checked_urls": [
+    "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/",
+    "https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html",
+    "https://developer.mozilla.org/docs/Web/API/Navigator/install"
+  ]
+}

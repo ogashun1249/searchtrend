@@ -1,0 +1,7 @@
+  [ctx] new page: about:blank
+current [{"case":"current","sync":"returned Promise"}]
+current after Escape [{"case":"current","sync":"returned Promise"}]
+  [ctx] new page: about:blank
+cross-origin [{"case":"cross-origin","sync":"returned Promise"}]
+cross-origin after Escape [{"case":"cross-origin","sync":"returned Promise"}]
+exit=0

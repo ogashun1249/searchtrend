@@ -1,0 +1,26 @@
+{
+  "week": "2026-12-15",
+  "topics": [
+    {
+      "slug": "web-install-api-navigator-install",
+      "title_idea": "Chrome/Edge 158 の Web Install API（navigator.install）を実際に試した",
+      "why_trending": "Microsoft Edge 公式ブログ(12/10)で Chrome/Edge 158 以降で既定有効と発表、HN best 332pt / 228コメント、Publickey も報道",
+      "evidence": [
+        {"source": "it_news", "url": "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/"},
+        {"source": "it_news", "url": "https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html"},
+        {"source": "select", "url": "https://developer.mozilla.org/docs/Web/API/Navigator/install"}
+      ],
+      "verify_plan": "環境にある Chromium 158（/opt/pw-browsers, Playwright）で、manifest 付きの小さな PWA をローカル HTTP(S)/localhost で配信し、(1) about:blank と localhost/secure context での typeof navigator.install、(2) ユーザー操作なし・ありでの呼び出し結果、(3) manifest 不正時の DataError、他オリジン指定（manifest オプション）時の挙動、(4) <install> 要素がブラウザに認識されるか（HTMLUnknownElement か）を Playwright で確かめる。headless で実際のインストールダイアログが出ない場合はその事実を出力として残し、beforeinstallprompt との違いをコードで示す。",
+      "search_keywords": ["Web Install API", "navigator.install", "PWA インストールボタン", "Chrome 158 PWA"],
+      "competition": {"ja_hands_on_articles": 0, "urls": ["https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html"], "our_angle": "日本語はニュース(Publickey)と Chrome 公式の <install> 要素 OT 記事のみ。実際に Chromium 158 で動かした結果と、従来の beforeinstallprompt との違いを初心者向けに示す"},
+      "affiliate_angle": "PWA・フロントエンド関連書籍"
+    }
+  ],
+  "runner_up": [
+    "Zed の GPUI 単独リポジトリ化（gihyo/Phoronix）: 日本語の実践記事は少ないが、GPU/ディスプレイが必要で headless 検証が難しい",
+    "GitHub Copilot decision models（copilot -p --decision）: Qiita に実践記事が既にあり、Copilot の認証が必要",
+    "Grafana O11y-1 Flash（オープンウェイト 27B）: 新規性は高いが CPU のみの環境では動かすのが重い",
+    "pirateface_cli の決定的 BitTorrent infohash 仕様: HN 294pt、小さいファイルで検証可能だが初心者向けには遠い",
+    "safe-c（C/C++ のコンパイル時メモリ安全）: HN 352pt、プロジェクトの実体と日付が未確認"
+  ]
+}

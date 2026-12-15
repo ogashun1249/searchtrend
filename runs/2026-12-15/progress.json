@@ -1,0 +1,174 @@
+{
+  "week": "2026-12-15",
+  "created_at": "2026-12-15T03:33:46+00:00",
+  "stages": {
+    "collect": {
+      "status": "done",
+      "note": "it_news 22, qiita 18, oss 2(GitHub API 403), reddit 0(RSS SITE_BLOCKED)"
+    },
+    "select": {
+      "status": "done",
+      "note": "Web Install API を選定（日本語実践記事0）"
+    },
+    "verify": {
+      "status": "done",
+      "note": ""
+    },
+    "draft": {
+      "status": "done",
+      "note": ""
+    },
+    "review": {
+      "status": "done",
+      "note": ""
+    },
+    "build": {
+      "status": "done",
+      "note": "問題0件"
+    },
+    "publish": {
+      "status": "in_progress",
+      "note": ""
+    }
+  },
+  "topics": {
+    "web-install-api-navigator-install": {
+      "verify": {
+        "status": "done",
+        "note": "success"
+      },
+      "draft": {
+        "status": "done",
+        "note": ""
+      },
+      "review": {
+        "status": "done",
+        "note": "round2 pass"
+      }
+    }
+  },
+  "log": [
+    {
+      "at": "2026-12-15T03:33:49+00:00",
+      "stage": "collect",
+      "status": "in_progress",
+      "note": "4並列で収集開始"
+    },
+    {
+      "at": "2026-12-15T03:35:00+00:00",
+      "stage": "collect",
+      "status": "done",
+      "note": "it_news 22, qiita 18, oss 2(GitHub API 403), reddit 0(RSS SITE_BLOCKED)"
+    },
+    {
+      "at": "2026-12-15T03:35:00+00:00",
+      "stage": "select",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T03:35:32+00:00",
+      "stage": "select",
+      "status": "done",
+      "note": "Web Install API を選定（日本語実践記事0）"
+    },
+    {
+      "at": "2026-12-15T03:35:32+00:00",
+      "topic": "web-install-api-navigator-install",
+      "stage": "verify",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T03:48:45+00:00",
+      "topic": "web-install-api-navigator-install",
+      "stage": "verify",
+      "status": "done",
+      "note": "success"
+    },
+    {
+      "at": "2026-12-15T03:48:45+00:00",
+      "stage": "verify",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T03:48:45+00:00",
+      "topic": "web-install-api-navigator-install",
+      "stage": "draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T03:48:46+00:00",
+      "stage": "draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T03:52:14+00:00",
+      "topic": "web-install-api-navigator-install",
+      "stage": "draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T03:52:14+00:00",
+      "topic": "web-install-api-navigator-install",
+      "stage": "review",
+      "status": "in_progress",
+      "note": "round1"
+    },
+    {
+      "at": "2026-12-15T03:52:14+00:00",
+      "stage": "draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T03:52:14+00:00",
+      "stage": "review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T03:55:34+00:00",
+      "topic": "web-install-api-navigator-install",
+      "stage": "review",
+      "status": "in_progress",
+      "note": "round2"
+    },
+    {
+      "at": "2026-12-15T03:56:32+00:00",
+      "topic": "web-install-api-navigator-install",
+      "stage": "review",
+      "status": "done",
+      "note": "round2 pass"
+    },
+    {
+      "at": "2026-12-15T03:56:32+00:00",
+      "stage": "review",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T03:56:32+00:00",
+      "stage": "build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-15T03:57:09+00:00",
+      "stage": "build",
+      "status": "done",
+      "note": "問題0件"
+    },
+    {
+      "at": "2026-12-15T03:57:09+00:00",
+      "stage": "publish",
+      "status": "in_progress",
+      "note": ""
+    }
+  ],
+  "updated_at": "2026-12-15T03:57:09+00:00"
+}

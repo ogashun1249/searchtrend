@@ -1,0 +1,102 @@
+{
+  "since": "2026-12-12T03:33:57.768738+00:00",
+  "releases": [],
+  "errors": [
+    {
+      "repo": "anthropics/claude-code",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "microsoft/vscode",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "nodejs/node",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "denoland/deno",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "oven-sh/bun",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "python/cpython",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "rust-lang/rust",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "golang/go",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "vercel/next.js",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "vitejs/vite",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "facebook/react",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "sveltejs/svelte",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "astral-sh/uv",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "astral-sh/ruff",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "huggingface/transformers",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "ollama/ollama",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "langchain-ai/langchain",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "modelcontextprotocol/specification",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "docker/compose",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "hashicorp/terraform",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "supabase/supabase",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "repo": "tailwindlabs/tailwindcss",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ]
+}

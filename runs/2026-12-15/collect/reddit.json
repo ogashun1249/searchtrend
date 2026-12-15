@@ -1,0 +1,14 @@
+{
+  "group": "reddit",
+  "collected_at": "2026-12-15T00:00:00Z",
+  "items": [],
+  "unreachable": [
+    {"url": "https://www.reddit.com/r/programming/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"},
+    {"url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"},
+    {"url": "https://www.reddit.com/r/webdev/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"},
+    {"url": "https://www.reddit.com/r/selfhosted/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"},
+    {"url": "https://www.reddit.com/r/ClaudeAI/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"},
+    {"url": "https://www.reddit.com/r/devops/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"}
+  ],
+  "notes": "Reddit は全6件 WebFetch でブロックされた。代替の WebSearch（site:reddit.com ... this week）を LocalLLaMA / programming / ClaudeAI で試したが、返ったのは日付不明のミラーや他年の記録ばかりで、直近3日の話題と断定できる項目が得られなかったため items は空。推測での補完はしていない。"
+}

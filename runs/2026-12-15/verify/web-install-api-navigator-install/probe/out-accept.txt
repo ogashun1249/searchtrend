@@ -1,0 +1,16 @@
+  [ctx] new page: about:blank
+cancel [{"case":"cancel","sync":"returned Promise"},{"case":"cancel","rejected":"AbortError: The user aborted a request."}]
+  pages: ["about:blank","http://localhost:8123/probe.html"]
+  web-app-installation permission = prompt
+  [ctx] new page: about:blank
+current [{"case":"current","sync":"returned Promise"},{"case":"current","resolved":"{}"}]
+  pages: ["about:blank","http://localhost:8123/probe.html","http://localhost:8123/probe.html"]
+  web-app-installation permission = prompt
+  [ctx] new page: about:blank
+cross [{"case":"cross","sync":"returned Promise"},{"case":"cross","resolved":"{}"}]
+  pages: ["about:blank","http://localhost:8123/probe.html","http://localhost:8123/probe.html","http://localhost:8123/probe.html"]
+  web-app-installation permission = granted
+  [page closed] cross
+  [page closed] current
+  [page closed] cancel
+exit=0

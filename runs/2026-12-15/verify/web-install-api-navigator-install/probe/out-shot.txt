@@ -1,0 +1,5 @@
+current [{"case":"current","sync":"returned Promise"}]
+current after Escape [{"case":"current","sync":"returned Promise"}]
+cross-origin [{"case":"cross-origin","sync":"returned Promise"}]
+cross-origin after Escape [{"case":"cross-origin","sync":"returned Promise"}]
+exit=0

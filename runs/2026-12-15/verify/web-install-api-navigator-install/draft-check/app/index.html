@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Web Install API demo</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+  <button id="btn">このアプリをインストール</button>
+  <install id="el">非対応ブラウザ向けの代替表示</install>
+  <pre id="log"></pre>
+  <script>
+    const log = (m) => (document.getElementById('log').textContent += m + '\n');
+    log('navigator.install: ' + typeof navigator.install);
+    document.getElementById('btn').addEventListener('click', async () => {
+      if (!('install' in navigator)) return log('非対応');
+      try {
+        await navigator.install(); // 引数なし = いま開いているページ自身
+        log('installed');
+      } catch (e) {
+        log(`${e.name}: ${e.message}`); // DataError / AbortError / NotAllowedError
+      }
+    });
+    // 従来方式: ブラウザが条件を満たしたと判断したときだけ届くイベントを待つ
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      log('beforeinstallprompt fired');
+    });
+  </script>
+</body>
+</html>

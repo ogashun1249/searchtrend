@@ -1,0 +1,52 @@
+browser 158.0.8127.88 headless false args (none)
+(1) about:blank {"isSecureContext":false,"install":"undefined","el":"HTMLInstallElement","hasInstallElementCtor":"function","bip":true}
+  [console] Failed to load resource: the server responded with a status of 404 (Not Found)
+(1) http://demo.test:8123/probe.html {"isSecureContext":false,"install":"undefined","el":"HTMLInstallElement","hasInstallElementCtor":"function","bip":true}
+  [console] Failed to load resource: the server responded with a status of 404 (Not Found)
+(1) http://localhost:8123/probe.html {"isSecureContext":true,"install":"function","el":"HTMLInstallElement","hasInstallElementCtor":"function","bip":true}
+(perm) web-app-installation = prompt
+(4) <install> element {"ctor":"HTMLInstallElement","rect":"{\"x\":38.828125,\"y\":8,\"width\":101.59375,\"height\":38.796875,\"top\":8,\"right\":140.421875,\"bottom\":46.796875,\"left\":38.828125}","props":["manifestId","manifest","isValid","invalidReason","onvalidationstatuschange","constructor"],"isValid":true,"invalidReason":"","display":"inline-block"}
+  [ctx] new page opened: about:blank
+(2/3) onload-only {"case":"onload-no-activation","sync":"returned Promise"}
+(2/3) onload-only {"case":"onload-no-activation","rejected":"NotAllowedError: Failed to execute 'install' on 'Navigator': Unable to install app. This API can only be called shortly after a user activation."}
+  pages now: ["http://localhost:8123/probe.html","http://localhost:8123/probe.html"]
+  [page closed during] onload-only
+  [ctx] new page opened: about:blank
+(2/3) click-empty-options {"case":"onload-no-activation","sync":"returned Promise"}
+(2/3) click-empty-options {"case":"onload-no-activation","rejected":"NotAllowedError: Failed to execute 'install' on 'Navigator': Unable to install app. This API can only be called shortly after a user activation."}
+(2/3) click-empty-options {"case":"click-empty-options","sync":"returned Promise"}
+(2/3) click-empty-options {"case":"click-empty-options","rejected":"TypeError: Failed to execute 'install' on 'Navigator': Failed to read the 'manifest' property from 'InstallParams': Required member is undefined."}
+  pages now: ["http://localhost:8123/probe.html","http://localhost:8123/probe.html"]
+  [page closed during] click-empty-options
+  [ctx] new page opened: about:blank
+(2/3) click-bad-manifest {"case":"onload-no-activation","sync":"returned Promise"}
+(2/3) click-bad-manifest {"case":"onload-no-activation","rejected":"NotAllowedError: Failed to execute 'install' on 'Navigator': Unable to install app. This API can only be called shortly after a user activation."}
+(2/3) click-bad-manifest {"case":"click-bad-manifest","sync":"returned Promise"}
+(2/3) click-bad-manifest {"case":"click-bad-manifest","rejected":"DataError: The data provided does not meet requirements."}
+  pages now: ["http://localhost:8123/probe.html","http://localhost:8123/probe.html"]
+  [page closed during] click-bad-manifest
+  [ctx] new page opened: about:blank
+(2/3) click-manifestId-mismatch {"case":"onload-no-activation","sync":"returned Promise"}
+(2/3) click-manifestId-mismatch {"case":"onload-no-activation","rejected":"NotAllowedError: Failed to execute 'install' on 'Navigator': Unable to install app. This API can only be called shortly after a user activation."}
+(2/3) click-manifestId-mismatch {"case":"click-manifestId-mismatch","sync":"returned Promise"}
+(2/3) click-manifestId-mismatch {"case":"click-manifestId-mismatch","rejected":"DataError: The data provided does not meet requirements."}
+  pages now: ["http://localhost:8123/probe.html","http://localhost:8123/probe.html"]
+  [page closed during] click-manifestId-mismatch
+  [ctx] new page opened: about:blank
+(2/3) click-cross-origin {"case":"onload-no-activation","sync":"returned Promise"}
+(2/3) click-cross-origin {"case":"onload-no-activation","rejected":"NotAllowedError: Failed to execute 'install' on 'Navigator': Unable to install app. This API can only be called shortly after a user activation."}
+(2/3) click-cross-origin {"case":"click-cross-origin","sync":"returned Promise"}
+  pages now: ["http://localhost:8123/probe.html","http://localhost:8123/probe.html"]
+  [page closed during] click-cross-origin
+  [ctx] new page opened: about:blank
+(2/3) click-current-document {"case":"onload-no-activation","sync":"returned Promise"}
+(2/3) click-current-document {"case":"onload-no-activation","rejected":"NotAllowedError: Failed to execute 'install' on 'Navigator': Unable to install app. This API can only be called shortly after a user activation."}
+(2/3) click-current-document {"case":"click-current-document","sync":"returned Promise"}
+  pages now: ["http://localhost:8123/probe.html","http://localhost:8123/probe.html"]
+  [page closed during] click-current-document
+  [ctx] new page opened: about:blank
+(iframe) {"case":"onload-no-activation","sync":"returned Promise"}
+(iframe) {"case":"onload-no-activation","rejected":"InvalidStateError: Failed to execute 'install' on 'Navigator': API is only supported in primary top-level browsing contexts."}
+(iframe) {"case":"iframe-click","sync":"returned Promise"}
+(iframe) {"case":"iframe-click","rejected":"InvalidStateError: Failed to execute 'install' on 'Navigator': API is only supported in primary top-level browsing contexts."}
+exit=0

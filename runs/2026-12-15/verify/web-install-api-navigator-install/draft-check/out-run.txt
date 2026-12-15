@@ -1,0 +1,3 @@
+typeof navigator.install = function
+log(onload) = "navigator.install: function\nbeforeinstallprompt fired\n"
+log(after) = "navigator.install: function\nbeforeinstallprompt fired\ninstalled\n"

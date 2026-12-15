@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"></head><body>
+<button id="go">go</button><install id="el"></install>
+<script>
+window.results = [];
+// 読み込み直後（ユーザー操作なし）に呼ぶ
+try { const p = navigator.install && navigator.install();
+  window.results.push({case:'onload-no-activation', sync:'returned '+(p&&p.constructor.name)});
+  p && p.then(v=>window.results.push({case:'onload-no-activation', resolved:JSON.stringify(v)}), e=>window.results.push({case:'onload-no-activation', rejected:e.name+': '+e.message}));
+} catch (e) { window.results.push({case:'onload-no-activation', thrown:e.name+': '+e.message}); }
+window.nextArgs = undefined; window.nextCase = '';
+document.getElementById('go').onclick = () => {
+  const c = window.nextCase, a = window.nextArgs;
+  try { const p = a === undefined ? navigator.install() : navigator.install(a);
+    window.results.push({case:c, sync:'returned Promise'});
+    p.then(v=>window.results.push({case:c, resolved:JSON.stringify(v)}), e=>window.results.push({case:c, rejected:e.name+': '+e.message}));
+  } catch (e) { window.results.push({case:c, thrown:e.name+': '+e.message}); }
+};
+</script></body></html>

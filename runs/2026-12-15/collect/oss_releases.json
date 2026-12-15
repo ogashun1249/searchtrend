@@ -1,0 +1,31 @@
+{
+  "group": "oss_releases",
+  "collected_at": "2026-12-15T12:00:00Z",
+  "items": [
+    {
+      "title": "Meet Skydive",
+      "summary_ja": "OpenAI のニュース一覧に2026-12-14付で「Meet Skydive」(Product) が載っている。一覧には題名しかなく、内容は確認できていない。",
+      "urls": ["https://openai.com/news/"],
+      "published": "2026-12-14",
+      "signals": "公式ニュース一覧に掲載(WebFetchは保存コピー、取得時刻2026-12-14 23:00 UTC)。反響の数値なし",
+      "entities": ["OpenAI", "Skydive"],
+      "hands_on_possible": null
+    },
+    {
+      "title": "Anthropic news: 2026-12-15 Announcements entry (title not retrieved)",
+      "summary_ja": "Anthropic のニュース一覧に2026-12-15付の Announcements が1件あるが、題名と内容は取得できなかった。",
+      "urls": ["https://www.anthropic.com/news"],
+      "published": "2026-12-15",
+      "signals": "公式ニュース一覧に掲載。反響の数値なし",
+      "entities": ["Anthropic"],
+      "hands_on_possible": null
+    }
+  ],
+  "unreachable": [
+    {"url": "https://github.blog/changelog/", "reason": "保存コピーが2026-12-01時点で、直近分なし"},
+    {"url": "https://aws.amazon.com/new/", "reason": "最新欄が Loading のままで内容なし"},
+    {"url": "https://blog.google/technology/developers/", "reason": "記事一覧なし(カテゴリのナビのみ)"},
+    {"url": "https://api.github.com (24 repos via fetch_github_releases.py)", "reason": "全24リポジトリがエラー(GitHub API 不可)"}
+  ],
+  "notes": "GitHub API は全件失敗。代わりに releases ページを WebFetch したが、返ったのは古い保存コピーだった: claude-code は12/11時点で最新 v2.1.345(12/10、期間外)、ollama は12/06時点(v0.40.22-rc0)、bun は12/11時点(v1.4.5 11/19)、node は11/19時点、vscode は10/28時点、uv は10/31時点。いずれも12/12以降の版は確認できなかったので、期間内の版が出ていても拾えていない。openai の Skydive は WebSearch でも詳細不明。残りのリポジトリは未確認。"
+}

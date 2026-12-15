@@ -1,0 +1,38 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 5, "originality": 5, "safety": 4, "usefulness": 4, "beginner_friendly": 4, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "実践 > 手順 6「検証では 8124 番ポートに同じアプリを置いて呼びました。」",
+      "problem": "読者の serve.js は 8123 番でしか待ち受けない。このため、手順どおりに進めても 127.0.0.1:8124 には何もなく、別オリジンの呼び出しを再現できない。8124 番側をどう用意するか（フォルダーを複製して listen のポートを 8124 に変える、など）が書かれていない。",
+      "fix": "『serve.js を別フォルダーに複製し、listen のポートを 8124 に変えてもう1つ起動する』のように1文添える。再現手順にしないなら、この手順を『検証ではこう呼んだ』という参考として結果の節に移す。",
+      "evidence": "原稿 serve.js `.listen(8123, '127.0.0.1')`。REPORT.md「試したこと」3: 他オリジン（127.0.0.1:8124）"
+    },
+    {
+      "severity": "should",
+      "where": "まとめ 1つ目「Chromium 158 では、クリック処理から navigator.install() を呼ぶだけでインストール確認が出ました。」",
+      "problem": "要点ボックスの1つ目と2つ目を言い直しているだけで、新しい情報がない（基準8: まとめでの言い直し）。",
+      "fix": "この箇条を削るか、要点ボックスにない実測の注意点に置き換える。たとえば『自動テストでは newContext() ではなく launchPersistentContext() を使う』。",
+      "evidence": "原稿の要点ボックス1〜2行目とまとめ1行目"
+    },
+    {
+      "severity": "should",
+      "where": "実践 > 手順 3 の後「外は 403、ファイル以外は 404 を返します。」",
+      "problem": "追加検証2では、`/.` はファイルではないのに 404 ではなく 403 になった。害はないが、説明と実測が少しずれている。",
+      "fix": "『フォルダーの外やフォルダーそのものは 403、存在しないファイルは 404』とする。",
+      "evidence": "REPORT.md 追加検証2「/. はルートそのものになり…404 ではなく 403 になる」"
+    }
+  ],
+  "previous_round": {
+    "must_1_serve_js_safety": "直った。127.0.0.1 だけで待ち受け、normalize と startsWith で範囲を確認し、isFile で判定し、『ローカル確認専用』の注記もある。原稿のコードは draft-check2/app/serve.js と同じで、追加検証2では `..` 系が 403、不正なエンコードが 400、サーバーは落ちず、192.0.2.2 からは接続できなかった。",
+    "must_2_glossary": "直った。Playwright は初出の括弧書き、シークレットモード、headless、Xvfb/xvfb-run、resolve/reject、127.0.0.1 は用語表で説明されている。",
+    "should_items": "5件とも反映済み。条件表は『localhost 以外の http（demo.test）』に、『好きなタイミング』は『ボタンを押したタイミング』になった。HN の数値は削除され、MDN の beforeinstallprompt は sources と参考リンクに加わり、icon.png の用意の仕方も1文添えられた。"
+  },
+  "checked_urls": [
+    "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/",
+    "https://developer.mozilla.org/docs/Web/API/Navigator/install",
+    "https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html",
+    "https://developer.mozilla.org/docs/Web/API/Window/beforeinstallprompt_event"
+  ]
+}
