@@ -1,0 +1,41 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 5, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 4, "human_voice": 4},
+  "previous_issues_status": [
+    {"issue": "must: Hacker News 332 ポイントに出典がない", "status": "fixed", "note": "文ごと削除済み"},
+    {"issue": "must: 説明のない専門用語（Playwright、headless/headed、Xvfb、E2E、iframe、永続プロファイル）", "status": "fixed", "note": "用語表に全て追加済み"},
+    {"issue": "should: reject と MDN の同期 throw の食い違い", "status": "fixed", "note": "「筆者の Chromium 158 では reject、MDN には同期的に throw と書かれている」「try/catch の中で await すればどちらでも捕まえられる」と明記"},
+    {"issue": "should: 158 の出典が不明確", "status": "fixed", "note": "「Edge と Chrome の 158 以降で既定で有効になったと（Edge ブログが）伝えました」に修正。Edge ブログ本文と一致"},
+    {"issue": "should: まとめの「手順2のボタン」", "status": "fixed", "note": "「手順1〜5をなぞって」に修正"},
+    {"issue": "should: まとめが要点ボックスの言い直し", "status": "fixed", "note": "まとめは行動（e.name で案内を分ける、E2E の設定、manifest の id 確認）だけになった"}
+  ],
+  "issues": [
+    {
+      "severity": "should",
+      "where": "実践 > 結果の後の段落：「Chrome の公式ガイドには、別オリジンの manifest は HTTPS でリダイレクトなし、JSON の Content-Type が条件とあります。」と「Permissions-Policy で禁止したとき」",
+      "problem": "Content-Type、Permissions-Policy、リダイレクトに説明がない。基準7の3語に届くかどうかの境目で、初心者は引っかかる。",
+      "fix": "用語表に Content-Type（サーバーが返すファイルの種類の表示）、Permissions-Policy（ページで使える機能をサーバー側で制限する設定）を足すか、文中で短く言い換える。",
+      "evidence": "原稿の用語表にこれらの語がない"
+    },
+    {
+      "severity": "should",
+      "where": "手順 1：「manifest を作ります。`id` を必ず入れます。アイコン用に 192x192 の PNG を `public/icon.png` として置いてください。」",
+      "problem": "1ステップに manifest 作成とアイコン配置の2操作が入っている（基準7の1ステップ1操作）。",
+      "fix": "アイコン配置を独立したステップに分けるか、手順の前の準備として書く。",
+      "evidence": "原稿の手順1"
+    },
+    {
+      "severity": "should",
+      "where": "環境と依存関係：「手で試すなら Chrome 158 以降の通常ウィンドウで十分です」",
+      "problem": "検証は Playwright 同梱の Chromium だけで、Google Chrome 本体では試していない。Edge ブログの「Chrome 158 以降で既定で有効」を根拠にした推奨なので、それが分かる書き方にしたほうが誠実。シークレットウィンドウでは動かなかったという実測を添えると「通常ウィンドウ」の理由も伝わる。",
+      "fix": "例:「Chrome 本体では試していませんが、Edge ブログによれば Chrome 158 以降で既定で有効です。シークレットウィンドウではインストールできないので、通常ウィンドウで開いてください。」",
+      "evidence": "REPORT.md「Edge では未確認（Chromium のみ）」、log.md §2 screen-headed-btn.png（Incognito ダイアログ）"
+    }
+  ],
+  "checked_urls": [
+    "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/",
+    "https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html",
+    "https://developer.mozilla.org/docs/Web/API/Navigator/install",
+    "https://developer.chrome.com/docs/modern-web-guidance/guides/pwa/install-web-app"
+  ]
+}

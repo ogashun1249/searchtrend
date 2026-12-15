@@ -1,0 +1,40 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 4, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 4, "human_voice": 4},
+  "previous_issues_status": [
+    {"issue": "HN 321 ポイントの出典なし (must)", "status": "fixed", "note": "該当の一文を削除"},
+    {"issue": "要点ボックスで3ツールとも一致したように読める (must)", "status": "fixed", "note": "libtorrent が一致、torf は一致しないと明記"},
+    {"issue": "説明のない専門用語が3つ以上 (must)", "status": "fixed", "note": "トラッカー、テストベクタ、参照実装、dry-run を用語表に追加。HN の記述は削除。seed と uv は初出で説明"},
+    {"issue": "手順 9 に2つの操作 (should)", "status": "fixed", "note": "手順 9 (work/b) と 10 (work/c) に分割"},
+    {"issue": "Python 3.12 以上の上限 (should)", "status": "fixed", "note": "「3.12 または 3.13」に修正。PyPI の requires_python <3.14,>=3.12 と一致"},
+    {"issue": "見出しと description の「4つ」があいまい (should)", "status": "fixed", "note": "見出しは「5つの選択」、description は「4つの原因を実測で」"},
+    {"issue": "まとめでの言い直し (should)", "status": "fixed", "note": "まとめは読者の行動3点に絞られた"}
+  ],
+  "issues": [
+    {
+      "severity": "should",
+      "where": "結果「一方、仕様の例コードと参照実装のずれも見つけました」",
+      "problem": "仕様書は main ブランチの生ファイルで、後から直される可能性がある。どの版の例コードとのずれなのかが本文だけでは分からない。",
+      "fix": "「Packing Standard v1.1 の 6章の例コード」のように版と章を書く。できれば、2026-12-15 に取得した版での結果であることを添える。",
+      "evidence": "log.md 2章（取得日 2026-12-15、244行、\"Packing Standard v1.1\"）、6章（.pad/1-262139 と .pad/2-262139、btih 19161a0b... と ef87f0c6...）"
+    },
+    {
+      "severity": "should",
+      "where": "用語表「btih / btmh」の行",
+      "problem": "SHA-1 と SHA-256 が説明なしで出てくる。説明のない用語はこの2つだけなので revise の基準には届かないが、初級の記事としては引っかかる。",
+      "fix": "「SHA-1・SHA-256（ハッシュの計算方式の名前。SHA-256 の方が新しく強い）」のように括弧で短く補う。"
+    }
+  ],
+  "verification_notes": [
+    "記事の make_dummy.py と pack3.py は example/ のファイルと完全に一致する（スクリプトで比較）。",
+    "btih の値（138323db / cc6a608b / c77268a4 / 7fab2a9a / bc5028d8 / 440bceb7 / 56c17a82）、pad .pad/1-262102、境目12か所、例コードとのずれは log.md の4〜6章と一致する。",
+    "仕様の表（形、順番、piece 256 KiB〜256 MiB、padding、staged での dotfile 除外）は scratch/PACKING_SPEC.md と、live で取得した raw の先頭（v1.1）と一致する。",
+    "PyPI: 最新は 0.3.2（2026-12-15 00:45 UTC にアップロード）、requires_python は <3.14,>=3.12。WebFetch のキャッシュは古い版（0.3.0 と v1 の仕様）を返したので、curl で live の値を確認した。"
+  ],
+  "checked_urls": [
+    "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+    "https://raw.githubusercontent.com/pirateface/pirateface_cli/main/docs/PACKING_SPEC.md",
+    "https://pypi.org/project/pirateface/",
+    "https://pypi.org/pypi/pirateface/json"
+  ]
+}

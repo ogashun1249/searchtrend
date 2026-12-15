@@ -1,0 +1,5 @@
+wait 0ms -> ""
+wait 200ms -> ""
+wait 500ms -> "installresult: aborted\n"
+wait 1000ms -> "installresult: aborted\n"
+wait 1500ms -> "installresult: aborted\n"

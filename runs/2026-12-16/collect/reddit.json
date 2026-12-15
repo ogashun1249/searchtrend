@@ -1,0 +1,14 @@
+{
+  "group": "reddit",
+  "collected_at": "2026-12-15T12:00:00Z",
+  "items": [],
+  "unreachable": [
+    {"url": "https://www.reddit.com/r/programming/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"},
+    {"url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"},
+    {"url": "https://www.reddit.com/r/webdev/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"},
+    {"url": "https://www.reddit.com/r/selfhosted/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"},
+    {"url": "https://www.reddit.com/r/ClaudeAI/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"},
+    {"url": "https://www.reddit.com/r/devops/top/.rss?t=week", "reason": "SITE_BLOCKED (WebFetch)"}
+  ],
+  "notes": "Reddit is blocked in this environment. The WebSearch fallback (site:reddit.com for LocalLLaMA, programming and ClaudeAI) returned only mirror and aggregator links with no dates or scores, and none could be tied to the last 3 days. I put no items in the file rather than guess. webdev, selfhosted and devops were not searched."
+}

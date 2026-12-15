@@ -1,0 +1,260 @@
+---
+title: torrentのinfohashを決定的にする仕様 同じAIモデルで値がずれる理由を実測
+slug: deterministic-torrent-infohash-open-weight-models
+date: 2026-12-16
+level: 初級
+description: オープンウェイトモデルを BitTorrent で配る時、ツールごとに infohash が変わる問題を pirateface 0.3.2、torf、libtorrent で比べ、ツール間で infohash がずれる4つの原因を実測で確かめました。
+category: ai
+tags: [pirateface, bittorrent, オープンウェイトモデル, python, libtorrent]
+sources:
+  - https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md
+  - https://pypi.org/project/pirateface/
+verify_dir: runs/2026-12-16/verify/deterministic-torrent-infohash-open-weight-models
+---
+
+> **この記事のポイント**
+> - AI モデルのフォルダから、どのツールでも同じ torrent を作るための仕様「Packing Standard v1.1」が公開されました。
+> - 同じ 5 ファイルでも既定値では infohash が3ツールとも違い、libtorrent は3点を合わせると pirateface と完全に一致しました（v1 だけの torf は一致しません）。
+> - モデルを torrent で配りたい人や、torrent 作成ツールを書く人が、自分の出力をそろえる時に使えます。
+
+## 解説：同じモデルなのに torrent が別物になる問題
+
+オープンウェイトモデル（重みを誰でもダウンロードできる AI モデル）はファイルが大きく、BitTorrent で配ろうという動きがあります。
+
+ところが同じフォルダでも、作るツールによって torrent の ID（infohash）が変わります。ID が違うと、ダウンロードする人どうしが別のグループに分かれます。
+
+これを防ぐ仕様「Packing Standard」を pirateface プロジェクトが公開しました。筆者が取得した版は v1.1、PyPI の pirateface は 0.3.2 です。通信をしない範囲で、何をそろえれば一致するのかを試しました。
+
+## 技術のしくみ：info 辞書を決める5つの選択
+
+| 用語 | 意味 |
+|---|---|
+| BitTorrent | ファイルを細かく分け、利用者どうしで送り合う配布のしくみ |
+| torrent ファイル | 配布するファイルの一覧とハッシュを書いた小さな目録 |
+| ハッシュ | データから計算する短い指紋 |
+| info 辞書 | torrent ファイルの中で、中身を表す部分 |
+| infohash | info 辞書のハッシュ。torrent の ID として使う |
+| peer | 同じ torrent をやり取りしている相手のパソコン |
+| swarm | 同じ infohash に集まった peer のグループ |
+| piece | ファイルを区切った単位。piece ごとにハッシュを取る |
+| BEP | BitTorrent の仕様書の番号付き文書 |
+| BitTorrent v2 | ハッシュを SHA-256 に変えた新しい版（BEP 52） |
+| ハイブリッド torrent | 旧版 v1 と v2 の両方の情報を1つに入れた torrent |
+| btih / btmh | v1 の infohash（SHA-1）と v2 の infohash（SHA-256） |
+| pad ファイル | 境目合わせ用の、中身がゼロだけの仮ファイル（BEP 47） |
+| dotfile | `.gitattributes` のように名前が `.` で始まるファイル |
+| mtime | ファイルの最終更新日時 |
+| トラッカー | peer どうしを引き合わせるサーバー |
+| テストベクタ | 入力と正しい出力の組。実装の確認に使う |
+| 参照実装 | 仕様の作者が正解として出すコード。ここでは pirateface の hybrid.py |
+| dry-run | 実際には送信せずに試す実行モード |
+
+info 辞書の値が1つでも違えば別の torrent です。作成順や mtime のように info に入らないものは影響しません。BEP 47 と BEP 52 に残る自由な部分を、仕様は次のように固定しています。
+
+| 項目 | Packing Standard の決め方 |
+|---|---|
+| 形 | 1ファイルでも、必ず複数ファイル形式のハイブリッド torrent |
+| ファイルの順番 | パスを区切りごとに UTF-8 のバイト順で並べる |
+| piece サイズ | 合計サイズだけで決める。256 KiB から 256 MiB |
+| padding | 2ファイル以上なら、各ファイルの終わりを piece の境目に合わせる |
+| 入れるファイル | `pf submit` の経路では dotfile を除く |
+
+フォルダ名も info の `name` に入ります。
+
+## 実践：3つのツールで同じフォルダを torrent にする
+
+トラッカーへの接続、seed（配る側に回ること）、サーバーへの送信はしていません。
+
+### 環境と依存関係
+
+| 項目 | バージョン・内容 |
+|---|---|
+| OS | Linux 6.18.44（x86_64） |
+| Python | 3.13.18（uv 0.11.32 で作った仮想環境） |
+| pirateface | 0.3.2（Python 3.12 または 3.13 が必要） |
+| torf | 4.3.1（v1 の torrent を作る Python ライブラリ） |
+| libtorrent | 2.1.3（pirateface と一緒に入る。Python から使える） |
+| huggingface-hub | 2.7.0（pirateface と一緒に入る） |
+
+### 手順
+
+1. uv（Python のパッケージ管理ツール）で環境を作ります。
+
+```bash
+uv venv -p 3.13 .venv
+```
+
+2. pirateface と torf を入れます。
+
+```bash
+uv pip install -p .venv/bin/python pirateface torf
+```
+
+3. ダミーのモデル（5ファイル、計 1.9MB）を作るスクリプトを用意します。
+
+```{ .python title="make_dummy.py" }
+"""小さなダミーのモデルフォルダを作る。usage: make_dummy.py DIR [--reverse] [--flip]"""
+import hashlib, json, os, random, sys
+from pathlib import Path
+
+def blob(seed, size):  # 再現できる疑似乱数バイト列
+    out, i = bytearray(), 0
+    while len(out) < size:
+        out += hashlib.sha256(f"{seed}-{i}".encode()).digest(); i += 1
+    return bytes(out[:size])
+
+FILES = {
+    "config.json": json.dumps({"model_type": "dummy", "hidden_size": 64}).encode(),
+    "tokenizer.json": blob("tok", 40_000),
+    "model-00001-of-00002.safetensors": blob("w1", 1_200_000),
+    "model-00002-of-00002.safetensors": blob("w2", 700_001),
+    ".gitattributes": b"*.safetensors filter=lfs\n",
+}
+root = Path(sys.argv[1]); root.mkdir(parents=True)
+names = sorted(FILES, reverse="--reverse" in sys.argv)  # 作成順を変える
+for n in names:
+    data = FILES[n]
+    if "--flip" in sys.argv and n.startswith("model-00002"):
+        data = data[:-1] + bytes([data[-1] ^ 1])  # 最後の1バイトだけ変える
+    (root / n).write_bytes(data)
+    t = random.randint(1_600_000_000, 1_800_000_000)
+    os.utime(root / n, (t, t))  # mtime をばらばらにする
+```
+
+4. 3つのツールで torrent にするスクリプトを用意します。
+
+```{ .python title="pack3.py" }
+"""同じフォルダを3つのツールで torrent 化して infohash と info 辞書の違いを出す（通信なし）。
+usage: python pack3.py MODEL_DIR [--show]"""
+import sys, warnings
+warnings.simplefilter("ignore", DeprecationWarning)  # libtorrent 2.1 の旧API警告を隠す
+from pathlib import Path
+import libtorrent as lt
+import torf
+from pirateface.seed import hybrid, package
+
+src = Path(sys.argv[1]).resolve()
+TR = ["http://tracker.invalid/announce"]  # info の外なので infohash に影響しない
+
+# 1) pirateface: pf submit と同じく stage で選んだファイルを hybrid.build に渡す
+paths, skipped = package.stage(src, src)
+data, v1, v2 = hybrid.build(src, TR, paths=paths)
+out = {"pirateface": (data, v1, v2)}
+
+# 2) torf (v1 のみ)
+t = torf.Torrent(path=src, trackers=TR)
+t.generate()
+out["torf"] = (t.dump(), t.infohash, "-")
+
+# 3) libtorrent create_torrent (既定: v1+v2 ハイブリッド)
+fs = lt.file_storage()
+lt.add_files(fs, str(src))
+ct = lt.create_torrent(fs)
+ct.add_tracker(TR[0])
+lt.set_piece_hashes(ct, str(src.parent))
+ti = lt.torrent_info(ct.generate())
+ih = ti.info_hashes()
+out["libtorrent"] = (lt.bencode(ct.generate()), str(ih.v1), str(ih.v2) if ih.has_v2() else "-")
+
+for tool, (raw, h1, h2) in out.items():
+    info = lt.bdecode(raw)[b"info"]
+    files = [("/".join(p.decode() for p in f[b"path"]), f[b"length"], f.get(b"attr", b"").decode())
+             for f in info.get(b"files", [])]
+    print(f"{tool:11} btih={h1} btmh={h2[:16]}... piece={info[b'piece length']//1024}KiB "
+          f"keys={sorted(k.decode() for k in info)}")
+    if "--show" in sys.argv:
+        for f in files:
+            print(f"    {f[0]:40} {f[1]:>9} {f[2]}")
+```
+
+5. 名前順に作ったフォルダを用意します。
+
+```bash
+.venv/bin/python make_dummy.py work/a/mymodel
+```
+
+6. 作成順を逆にしたフォルダを作ります。
+
+```bash
+.venv/bin/python make_dummy.py work/b/mymodel --reverse
+```
+
+7. 最後の1バイトだけ変えたフォルダを作ります。
+
+```bash
+.venv/bin/python make_dummy.py work/c/mymodel --flip
+```
+
+8. 1つ目を torrent にし、ファイル一覧も出します。
+
+```bash
+.venv/bin/python pack3.py work/a/mymodel --show
+```
+
+9. 作成順を逆にしたフォルダを torrent にします。
+
+```bash
+.venv/bin/python pack3.py work/b/mymodel
+```
+
+10. 1バイト変えたフォルダを torrent にします。
+
+```bash
+.venv/bin/python pack3.py work/c/mymodel
+```
+
+`pf submit --dry-run` は dry-run でも API に問い合わせるコードだったため、同じ内部経路を直接呼びました。
+
+### 結果
+
+手順 8 の出力の要点です（ファイル一覧と keys の中身は省きました）。
+
+```text
+pirateface  btih=138323db76cae604258cd375b999df14406e02bc btmh=e75d51391d657b25... piece=256KiB
+torf        btih=cc6a608b44605aff3144c80b53a8fe4df89850c3 btmh=-... piece=16KiB
+libtorrent  btih=c77268a4f1f1bd3cf1e9060933e0af307db77837 btmh=bfb13ec3c6bf581a... piece=16KiB
+```
+
+**同じ 5 ファイルなのに、btih は3ツールともばらばらでした。**別々に配れば swarm は3つに割れます。違いは4点でした。
+
+| ツール | piece | info の形 | .gitattributes | pad ファイルの名前 |
+|---|---|---|---|---|
+| pirateface 0.3.2 | 256 KiB | ハイブリッド（6キー） | 入れない | `.pad/<番号>-<長さ>` |
+| torf 4.3.1 | 16 KiB | v1 のみ（4キー） | 入れない | pad なし |
+| libtorrent 2.1.3 | 16 KiB | ハイブリッド（6キー） | 入れる | `.pad/<長さ>` |
+
+pirateface では config.json（42 バイト）の次に `.pad/1-262102` が入り、足すとちょうど 256 KiB でした。
+
+| 試したこと | 結果 |
+|---|---|
+| 作成順と mtime を変える（work/b） | 3ツールとも work/a と同じ値 |
+| 最後の1バイトを変える（work/c） | 3ツールとも値が変わる。pirateface は btih `7fab2a9a...` |
+| フォルダ名を mymodel から othername に変える | pirateface の btih が `bc5028d8...` に変わる |
+
+libtorrent の設定を1つずつ pirateface に寄せると、こうなりました。
+
+| 段階 | libtorrent の btih |
+|---|---|
+| 既定のまま（piece 16 KiB） | `c77268a4...` |
+| piece を 256 KiB にする | `440bceb7...` |
+| さらに dotfile を除く | `56c17a82...` |
+| さらに pad 名を `.pad/<番号>-<長さ>` に書き換える | `138323db...`（pirateface と一致） |
+
+3段目で piece のハッシュは pirateface と同じになり、残る差は pad の名前だけでした。**ゼロだけの仮ファイルの名前1つで、infohash が変わりました。**torf は v1 だけで pad もないため、256 KiB にしても一致しません。
+
+仕様の表の境目12か所で `piece_length()` を呼ぶと、すべて表どおりでした。仕様 6章のテストベクタも再現できました。
+
+一方、仕様の例コードと参照実装のずれも見つけました。1つ目がちょうど 262,144 バイト（pad 不要）、2つ目が 5 バイトの場合です。参照実装は pad の通し番号で `.pad/1-262139`、例コードはファイル番号で `.pad/2-262139` になり、btih が一致しませんでした。
+
+ここで少し詰まりました。`hybrid.build()` は `paths` を省くと dotfile も入れます。`pf submit` と同じ値にするには `package.stage()` の結果を渡します。
+
+## まとめ
+
+- 自作ツールで合わせるなら、piece サイズと dotfile の扱いを仕様の表に、pad の番号付けを例コードではなく参照実装に合わせます。
+- v1 だけのツールでは一致しないので、ハイブリッドを作れるライブラリを選びます。
+- 次は手元のモデルフォルダで pack3.py を動かし、普段のツールの値が pirateface と一致するかを確かめます。seed は帯域とディスクを使うので、別に判断します。
+
+## 参考リンク
+
+- [Packing Standard v1.1（pirateface_cli / docs/PACKING_SPEC.md）](https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md)
+- [pirateface（PyPI）](https://pypi.org/project/pirateface/)

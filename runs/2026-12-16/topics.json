@@ -1,0 +1,41 @@
+{
+  "week": "2026-12-16",
+  "topics": [
+    {
+      "slug": "deterministic-torrent-infohash-open-weight-models",
+      "title_idea": "同じAIモデルなのに torrent が別物になる理由: 決定的 infohash の仕様（Packing Standard）を pirateface で確かめた",
+      "why_trending": "HN で 321pt（12/13）。オープンウェイトモデルを BitTorrent で配る際、ツールごとに infohash が変わり swarm が割れる問題を、ファイル順・piece サイズ・padding を固定して解く仕様。PyPI の pirateface 0.3.2 は 12/15 公開と更新が速い。日本語の解説は見つからない",
+      "evidence": [
+        {
+          "source": "it_news",
+          "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md"
+        },
+        {
+          "source": "pypi",
+          "url": "https://pypi.org/project/pirateface/"
+        }
+      ],
+      "verify_plan": "PyPI から pirateface（Python 3.12/3.13 が必要。uv で用意）を入れ、ネットワーク不要な範囲で動かす。小さなダミーのモデルフォルダ（config.json と数MBの .safetensors 風ファイル数個）を作り、(1) pf submit --dry-run などローカルで torrent を作る手段で infohash（v1 btih / v2 btmh）を出す、(2) 同じ中身をファイル作成順や mtime を変えて作り直しても infohash が同じか、(3) 1バイト変えると変わるか、(4) 別ツール（PyPI の torf など）で同じフォルダを torrent 化すると infohash が違うことを示し、違いの原因（piece サイズ、ファイル順、padding、v1/v2）を torrent の info 辞書を比べて確かめる。仕様の piece サイズ規則を総サイズ別に確かめられれば加える。外部へのアップロード・seed・submit 本番・HF/トラッカーへの接続はしない（huggingface.co と github.com のリリースは接続拒否される環境）",
+      "search_keywords": [
+        "torrent infohash 決定的",
+        "BitTorrent v2 ハイブリッド torrent",
+        "オープンウェイトモデル 配布 BitTorrent",
+        "pirateface"
+      ],
+      "competition": {
+        "ja_hands_on_articles": 0,
+        "urls": [],
+        "our_angle": "infohash・piece・BitTorrent v2 を初心者向けに図解し、ツールで infohash が変わる様子を実測で示す"
+      },
+      "affiliate_angle": "ネットワーク／ハッシュの入門書、ローカルLLMの書籍"
+    }
+  ],
+  "runner_up": [
+    "web-install-api-chrome-158: 検証・原稿・ファクトチェック(pass)まで済んだが、12月15日分が同じ Web Install API を先に公開したため取り下げ（runs/2026-12-16/verify・drafts に記録だけ残す）",
+    "safe-c-project（Clang ベースでC/C++のメモリ安全性をコンパイル時に検査, HN 352pt, 日本語記事0）: この環境から github.com のリリース取得が 403 で検証不能だったため見送り。GitHub へのアクセスが可能な環境なら最有力",
+    "Grafana O11y-1 Flash（オブザーバビリティ特化のオープンウェイトモデル, Qwen3.8-27B ベース）: huggingface.co への接続が拒否され、27B は CPU のみの環境では重いため見送り",
+    "DeepSeek-v4.1-Flash-1214（HN 1位 1766pt）: APIキーが必要で手元検証できないため見送り",
+    "Dropbear SSH CVE-2026-146431: 手を動かす検証題材になりにくいため見送り",
+    "ty 1.x（Astral の型チェッカー, 1.0 が 12/1）: 日本語の解説が既に複数あり見送り"
+  ]
+}

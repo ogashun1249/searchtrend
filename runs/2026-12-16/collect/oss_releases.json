@@ -1,0 +1,21 @@
+{
+  "group": "oss_releases",
+  "collected_at": "2026-12-15T12:00:00Z",
+  "items": [
+    {"title": "Claude Code 2.1.347", "summary_ja": "Claude Code の changelog に 2026-12-14 付けで v2.1.347 が載っている。変更内容は今回の取得では確認できていない。", "urls": ["https://code.claude.com/docs/en/changelog"], "published": "2026-12-14", "signals": "公式 changelog のみ。詳細未確認", "entities": ["Claude Code 2.1.347"], "hands_on_possible": true},
+    {"title": "GPT-6.3 Astra in GitHub Copilot", "summary_ja": "GitHub changelog に 2026-12-12 付けで、GitHub Copilot で GPT-6.3 Astra が使えるようになったとの項目がある。本文は未確認。", "urls": ["https://blog.github.com/changelog/"], "published": "2026-12-12", "signals": "GitHub changelog の掲載のみ", "entities": ["GitHub Copilot", "GPT-6.3 Astra"], "hands_on_possible": false},
+    {"title": "Meet Skydive", "summary_ja": "OpenAI のニュース一覧に 2026-12-14 付けで Product カテゴリの記事 'Meet Skydive' がある。内容は一覧からは分からなかった。", "urls": ["https://openai.com/news/"], "published": "2026-12-14", "signals": "公式ニュース一覧の掲載のみ", "entities": ["OpenAI", "Skydive"], "hands_on_possible": null},
+    {"title": "Anthropic news: Announcements entry dated 2026-12-15", "summary_ja": "Anthropic のニュース一覧に 2026-12-15 付けの Announcements 項目があるが、タイトルと説明が取得できなかった。", "urls": ["https://www.anthropic.com/news"], "published": "2026-12-15", "signals": "タイトル不明", "entities": ["Anthropic"], "hands_on_possible": null}
+  ],
+  "unreachable": [
+    {"url": "https://github.com/microsoft/vscode/releases", "reason": "stored copy dated 2026-10-28, stale"},
+    {"url": "https://github.com/ollama/ollama/releases", "reason": "stored copy dated 2026-12-06, stale"},
+    {"url": "https://github.com/nodejs/node/releases", "reason": "stored copy dated 2026-11-19, stale"},
+    {"url": "https://github.com/astral-sh/uv/releases", "reason": "stored copy dated 2026-10-31, stale"},
+    {"url": "https://github.com/vercel/next.js/releases", "reason": "stored copy dated 2026-10-28, stale"},
+    {"url": "https://github.com/denoland/deno/releases", "reason": "stored copy dated 2026-12-03, stale"},
+    {"url": "https://aws.amazon.com/new/", "reason": "latest announcements not loaded"},
+    {"url": "https://blog.google/technology/developers/", "reason": "no dates, old content"}
+  ],
+  "notes": "GitHub API 全24件失敗（github_releases.json は 0件）。WebFetch は保存コピーを返し古いものが多い。未取得の主要リポジトリが多く、網羅性は低い。Claude Code 2.1.345 (12-10) 等は範囲外。"
+}

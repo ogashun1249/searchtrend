@@ -1,0 +1,55 @@
+mode: headed-persistent
+UA: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+
+## (1) 機能検出
+  [console] error Failed to load resource: the server responded with a status of 404 (Not Found)
+{
+ "isSecureContext": true,
+ "inNavigator": true,
+ "typeof": "function",
+ "installCtor": "HTMLInstallElement",
+ "isUnknown": false,
+ "HTMLInstallElement": "function",
+ "protoProps": [
+  "manifestId",
+  "manifest",
+  "isValid",
+  "invalidReason",
+  "onvalidationstatuschange",
+  "constructor"
+ ],
+ "rect": [
+  102,
+  39
+ ],
+ "innerText": "",
+ "btnHidden": false,
+ "policyAllows": true
+}
+permissions.query: prompt
+
+## (2) ユーザー操作なしで呼ぶ (ページ読み込み時のスクリプトから)
+load 時 -> rejected NotAllowedError: Failed to execute 'install' on 'Navigator': Unable to install app. This API can only be called shortly after a user activation.
+(参考) page.evaluate から呼ぶ -> pending after 5000ms
+
+## (3) クリックから呼ぶ (index.html, id あり)
+screen saved
+log: ""
+<install> 要素クリック:
+log: ""
+
+## (4) manifest の不備
+/noid.html -> rejected DataError: The data provided does not meet requirements. (14ms)
+/nomanifest.html -> rejected DataError: The data provided does not meet requirements. (10ms)
+options に manifest なし -> rejected TypeError: Failed to execute 'install' on 'Navigator': Failed to read the 'manifest' property from 'InstallParams': Required member is undefined. (0ms)
+manifest が空文字 -> rejected TypeError: Invalid manifest url (0ms)
+存在しない manifest -> rejected DataError: The data provided does not meet requirements. (14ms)
+id なし manifest + manifestId なし -> rejected DataError: The data provided does not meet requirements. (25ms)
+id なし manifest + manifestId 不一致 -> rejected DataError: The data provided does not meet requirements. (30ms)
+id なし manifest + manifestId 一致 -> pending after 8000ms
+(5) 別オリジン localhost:8002 -> pending after 8000ms
+(5) 別オリジン 127.0.0.1:8002 -> pending after 8000ms
+(5) 別オリジン manifestId 付き -> pending after 8000ms
+
+## iframe 内から呼ぶ
+iframe -> rejected InvalidStateError: Failed to execute 'install' on 'Navigator': API is only supported in primary top-level browsing contexts. (0ms)

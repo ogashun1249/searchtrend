@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Install Demo</title>
+<link rel="manifest" href="/manifest.json">
+<button id="btn" hidden>アプリをインストール</button>
+<install id="el">この環境では install 要素が使えません</install>
+<pre id="log"></pre>
+<script>
+const log = (m) => (document.querySelector('#log').textContent += m + '\n');
+if (typeof Navigator.prototype.install === 'function') {
+  const btn = document.querySelector('#btn');
+  btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.install();            // 現在のページ(manifest の id 必須)をインストール
+      log('installed');
+    } catch (e) {
+      log(`${e.name}: ${e.message}`);       // AbortError / DataError / NotAllowedError ...
+    }
+  });
+}
+document.querySelector('#el').addEventListener('installresult', (e) => log('installresult: ' + e.result));
+</script>

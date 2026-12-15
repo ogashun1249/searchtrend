@@ -1,0 +1,25 @@
+install element: {"isValid":true,"invalidReason":"","manifest":"","manifestId":""}
+
+## A: ボタン -> ダイアログで Escape
+log: "AbortError: The user aborted a request.\n"
+
+## B0: <install> 要素を Playwright の page.click でクリック
+log: "AbortError: The user aborted a request.\n"
+
+## B: <install> 要素を OS レベルでクリック
+el box {"x":164.09375,"y":8,"width":101.59375,"height":38.796875} offset [ 0, 87 ]
+log: "AbortError: The user aborted a request.\ninstallresult: aborted\n"
+
+## C: 別オリジン manifest (127.0.0.1:8002)
+result: rejected AbortError: The user aborted a request.
+permission state after Allow: granted
+
+## D: ボタン -> ダイアログで Install をクリック
+screen saved D-dialog.png (Install ボタン座標は画像で確認)
+Install クリックから resolve まで(実測, 目安): 289 ms
+log: "installed\n"
+
+## E: インストール済みでもう一度
+getInstalledRelatedApps: []
+display-mode standalone (tab): false
+log: "AbortError: The user aborted a request.\n"

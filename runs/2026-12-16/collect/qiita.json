@@ -1,0 +1,223 @@
+{
+ "group": "qiita",
+ "collected_at": "2026-12-15T12:00:00Z",
+ "items": [
+  {
+   "title": "チャット1ターンを使わない判定処理：Copilot の Decision models を `copilot -p --decision` と SDK で試した",
+   "summary_ja": "GitHub Copilot の Decision models を CLI の --decision オプションとSDKで試した記事。",
+   "urls": [
+    "https://qiita.com/shahin0809/items/2f1bf910d091792cb255"
+   ],
+   "published": "2026-12-14",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "GitHub Copilot",
+    "Decision models",
+    "copilot CLI"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "【Gemini Deferred tier】料金ページで「非対応」の Hydrogen が通った",
+   "summary_ja": "Gemini の Deferred tier が、料金ページ上は非対応のモデルでも通った、という検証記事。",
+   "urls": [
+    "https://qiita.com/TaichiYamasaki/items/5d554139bfd2526c1f93"
+   ],
+   "published": "2026-12-14",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "Gemini API",
+    "Deferred tier"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "【Nano Banana 3】構成図の文字崩れから卒業！SVGで出して手で書き換えてみた",
+   "summary_ja": "Nano Banana 3 で構成図をSVG出力し、文字崩れを手で直す方法を紹介。",
+   "urls": [
+    "https://qiita.com/KyoyaNishida/items/73d4bc60863bf8275587"
+   ],
+   "published": "2026-12-15",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "Nano Banana 3"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "非エンジニアPdMの生存戦略：Claude Codeを相棒に、仕様把握・モック作成・ゴール策定に挑んでみた話",
+   "summary_ja": "非エンジニアのPdMが Claude Code で仕様把握やモック作成を行った体験談。",
+   "urls": [
+    "https://qiita.com/nishiyama_sapeet/items/947721364c95d4951290"
+   ],
+   "published": "2026-12-13",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "Claude Code"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "寝ながらスマホで仕事をしたいEMのための「ソフトウェアファクトリー」を作ってみた！",
+   "summary_ja": "EM向けに、スマホから指示できる「ソフトウェアファクトリー」を自作した紹介。",
+   "urls": [
+    "https://qiita.com/nokonoko_1203/items/8da58a7bb6420cf91ef1"
+   ],
+   "published": "2026-12-14",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "ソフトウェアファクトリー"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "オープンウェイトのモデルで短歌を詠ませて頂きます",
+   "summary_ja": "オープンウェイトのLLMに短歌を詠ませる実験。",
+   "urls": [
+    "https://qiita.com/tsukasa_japan/items/dbc3bfd7df4010e2b236"
+   ],
+   "published": "2026-12-14",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "オープンウェイトLLM"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "AI に料金や年収を調べさせると、見込みの数字を先に検索語へ入れるのか",
+   "summary_ja": "AIに料金や年収を調べさせた際、見込みの数字を先に検索語へ入れる挙動を調べた記事。",
+   "urls": [
+    "https://qiita.com/suwa_nobu/items/240970ccdfad5dc1d0d9"
+   ],
+   "published": "2026-12-14",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "生成AI",
+    "検索"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "DuckDBで「神奈川の真ん中」問題に終止符を打つ",
+   "summary_ja": "DuckDBの空間機能で「神奈川の真ん中」を求める話。",
+   "urls": [
+    "https://qiita.com/nkmr_RL/items/3dc45261e0ee640ec2ff"
+   ],
+   "published": "2026-12-13",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "DuckDB"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "古いノートPCに、Proxmox VEを入れて学習用サーバにしてみた",
+   "summary_ja": "古いノートPCにProxmox VEを導入し学習用サーバにした記録。",
+   "urls": [
+    "https://qiita.com/k2-uchiyama/items/419b8a42a4c2c81816e0"
+   ],
+   "published": "2026-12-13",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "Proxmox VE"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "【Riverpod】AsyncValueは.when()よりDart 3のswitch式で書くべき理由とパターン解説",
+   "summary_ja": "RiverpodのAsyncValueをDart 3のswitch式で扱う利点とパターンの解説。",
+   "urls": [
+    "https://qiita.com/a-sasaoka/items/0733a202f54b1c1fc1f3"
+   ],
+   "published": "2026-12-12",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "Riverpod",
+    "Dart 3"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "AWS試験で習ったIAM、ユーザーの登録はIdentity Centerを使うべき理由",
+   "summary_ja": "IAMユーザーではなくIAM Identity Centerを使うべき理由の解説。",
+   "urls": [
+    "https://qiita.com/namatya/items/82c095a549cdcd99fdea"
+   ],
+   "published": "2026-12-13",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "AWS IAM",
+    "IAM Identity Center"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "ネットワークエンジニア向けの無料ツール集「確認さん」を作った",
+   "summary_ja": "ネットワークエンジニア向け無料ツール集「確認さん」の公開紹介。",
+   "urls": [
+    "https://qiita.com/kakunin_san/items/a720865a5255105cf4ca"
+   ],
+   "published": "2026-12-13",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "確認さん"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AI slopを直すのは、自分がムカつくからか、相手のためか",
+   "summary_ja": "AI生成の低品質成果物（AI slop）を直す動機についての考察。",
+   "urls": [
+    "https://qiita.com/kskwtnk/items/1ad6d5ee5c7ecac61c64"
+   ],
+   "published": "2026-12-12",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "AI slop"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AIより怖いのは「仕組みを知らずにコードを書く人間」かもしれない話",
+   "summary_ja": "仕組みを理解せずコードを書くことのリスクについての意見記事。",
+   "urls": [
+    "https://qiita.com/sapi_kawahara/items/b42527a34e6bbad0036e"
+   ],
+   "published": "2026-12-13",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AI 駆動開発を体験してから、生成 AI に「これからの PG・SE・開発体制」を聞いてみた",
+   "summary_ja": "AI駆動開発の体験後、生成AIに今後の開発体制を尋ねた記事。",
+   "urls": [
+    "https://qiita.com/masaki20251215/items/99cc9922d123b5308bb4"
+   ],
+   "published": "2026-12-14",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [
+    "AI駆動開発"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "クラウドが選ばれる10の理由と、それでもオンプレを選ぶ理由",
+   "summary_ja": "クラウドとオンプレの選定理由の整理。",
+   "urls": [
+    "https://qiita.com/namatya/items/0c8ffa3c2ac3a1f4774f"
+   ],
+   "published": "2026-12-12",
+   "signals": "人気記事フィード掲載（数値なし）",
+   "entities": [],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://qiita.com/api/v2/items?per_page=50&query=stocks:>30",
+   "reason": "robots_disallowed (WebFetch)"
+  }
+ ],
+ "notes": "人気記事フィード30件のうち技術寄り中心に17件を採録。フィードにLGTM数なし、順位のみ(上位ほど人気)。API不可のため数値シグナル欠落。WebSearchでQiitaのCopilotデフォルトモデルがClaude化(12/9)記事を確認したが範囲外のため除外。"
+}
