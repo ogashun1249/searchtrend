@@ -37,6 +37,14 @@
     "idea_select": {
       "status": "done",
       "note": "4 selected (2 small, 2 large)"
+    },
+    "analyze": {
+      "status": "done",
+      "note": "1 go / 3 no-go"
+    },
+    "idea_draft": {
+      "status": "in_progress",
+      "note": ""
     }
   },
   "topics": {
@@ -70,6 +78,30 @@
       "review": {
         "status": "done",
         "note": "pass on 2nd review"
+      }
+    },
+    "iceberg2-msms-unknown-molecule-id": {
+      "analyze": {
+        "status": "skipped",
+        "note": "no-go"
+      }
+    },
+    "algopilot-llm-solver-strategy-selection": {
+      "analyze": {
+        "status": "skipped",
+        "note": "no-go"
+      }
+    },
+    "stanford-telecom-fiber-structures-as-sensors": {
+      "analyze": {
+        "status": "done",
+        "note": "conditional go, large"
+      }
+    },
+    "pet-textile-to-polyamide-diamine-ecoli": {
+      "analyze": {
+        "status": "skipped",
+        "note": "no-go"
       }
     }
   },
@@ -241,7 +273,81 @@
       "stage": "idea_select",
       "status": "done",
       "note": "4 selected (2 small, 2 large)"
+    },
+    {
+      "at": "2026-12-16T23:03:23+00:00",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": "4 parallel"
+    },
+    {
+      "at": "2026-12-16T23:03:23+00:00",
+      "topic": "iceberg2-msms-unknown-molecule-id",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-16T23:03:23+00:00",
+      "topic": "algopilot-llm-solver-strategy-selection",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-16T23:03:23+00:00",
+      "topic": "stanford-telecom-fiber-structures-as-sensors",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-16T23:03:23+00:00",
+      "topic": "pet-textile-to-polyamide-diamine-ecoli",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-16T23:08:31+00:00",
+      "topic": "iceberg2-msms-unknown-molecule-id",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": "no-go"
+    },
+    {
+      "at": "2026-12-16T23:08:31+00:00",
+      "topic": "algopilot-llm-solver-strategy-selection",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": "no-go"
+    },
+    {
+      "at": "2026-12-16T23:08:31+00:00",
+      "topic": "pet-textile-to-polyamide-diamine-ecoli",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": "no-go"
+    },
+    {
+      "at": "2026-12-16T23:08:31+00:00",
+      "topic": "stanford-telecom-fiber-structures-as-sensors",
+      "stage": "analyze",
+      "status": "done",
+      "note": "conditional go, large"
+    },
+    {
+      "at": "2026-12-16T23:08:32+00:00",
+      "stage": "analyze",
+      "status": "done",
+      "note": "1 go / 3 no-go"
+    },
+    {
+      "at": "2026-12-16T23:08:32+00:00",
+      "stage": "idea_draft",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-16T23:03:17+00:00"
+  "updated_at": "2026-12-16T23:08:32+00:00"
 }

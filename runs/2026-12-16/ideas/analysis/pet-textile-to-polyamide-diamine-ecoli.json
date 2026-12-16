@@ -1,0 +1,63 @@
+{
+  "id": "pet-textile-to-polyamide-diamine-ecoli",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "技術は実廃棄物から80%超の収率でp-キシリレンジアミンを得ており本物だが、その分子自体の世界市場は2.87億ドル（2025、信頼度の低い単一出典）と小さく、ナイロンMXD6はメタ体なのでポリアミド435億ドルは直接取れない。実験は300µL→10mL・mMスケールの複数株休止菌体カスケードでTRL3〜4相当、g/L力価も分離精製も未実証。類似プラントは1億ユーロ（バイオBDO 3万t）〜2.3億ユーロ（Carbios）を要し、小さな市場に重い設備という組み合わせで単価も原価も出典で取れないため、現時点では参入の余地が確かめられない。",
+  "market": [
+    {"figure": "2.87億ドル（2025）→5.21億ドル（2033）、CAGR 7.6%", "scope": "p-キシリレンジアミン（この研究が作る分子そのもの）の世界市場。出典は信頼度の低い調査会社1社のみ", "source": "https://datahorizzonresearch.com/p-xylylenediamine-market-43216"},
+    {"figure": "約6.5億ドル（2024）→約11億ドル（2033）、CAGR 5.8%", "scope": "メタ体MXDA（ナイロンMXD6・エポキシ硬化剤）の世界市場。本研究のパラ体では直接置換できない", "source": "https://datahorizzonresearch.com/meta-xylylene-diamine-market-66467"},
+    {"figure": "435.7億ドル（2025）→641.1億ドル（2033）、CAGR 4.7%", "scope": "ポリアミド全体（PA6/PA66/バイオ系/特殊品、繊維＋エンプラ）。TAMであってSAMではない", "source": "https://www.grandviewresearch.com/industry-analysis/polyamide-market"},
+    {"figure": "194億ドル（2025）→374.6億ドル（2033）、CAGR 8.1%", "scope": "再生PET（rPET）世界市場。原料側の代替出口であり製品市場ではない", "source": "https://www.grandviewresearch.com/industry-analysis/recycled-polyethylene-terephthalate-pet-market"},
+    {"figure": "国内供給82万tに対し約50万tが焼却等で処分、家庭由来79.6万tのうちリサイクル約7%（2025年版、一部FY2023実績）", "scope": "日本の繊維製品マテリアルフロー＝原料の入手可能量", "source": "https://www.env.go.jp/policy/sustainable_fashion/goodpractice/materialflow_reiwa7.pdf"}
+  ],
+  "competitors": [
+    {"name": "Carbios", "url": "https://www.carbios.com/en/supported-by-significant-progress-in-the-financing-of-its-industrial-project-in-france-carbios-confirms-its-objective-to-build-the-longlaville-plant/", "difference": "酵素でPETをPETに戻す（同一ポリマー循環、建設費約2.3億ユーロ、生産開始目標2028H1）。本研究は色物・混紡など低品位フィードから別分子の芳香族ジアミンへ横展開する点が違うが、コスト優位は未提示"},
+    {"name": "Samsara Eco", "url": "https://techcrunch.com/2024/06/26/temasek-main-sequence-back-enzymatic-recycling-tech-startup-samsara-eco-in-65m", "difference": "酵素でナイロン6,6・ポリエステルを元の分子に戻す（累計1億500万ドル調達）。出口がポリマー再生に限られるのに対し、本研究は単価の高い中間体へ変換できる"},
+    {"name": "三菱ガス化学ほかMXDA大手", "url": "https://datahorizzonresearch.com/meta-xylylene-diamine-market-66467", "difference": "石化p-キシレン原料で既存供給。本研究は廃棄物由来という環境価値のみが差で、価格競争力の根拠がない"},
+    {"name": "Huntsman / BASF / Dow / Solvay（p-XDA供給側）", "url": "https://datahorizzonresearch.com/p-xylylenediamine-market-43216", "difference": "既存の大手が供給者として列挙されており、新規参入の棚は狭い"}
+  ],
+  "business_models": [
+    {"name": "技術ライセンス＋プロセス提供", "example": "Genomatica GENO BDO を採用した Novamont のバイオ1,4-BDO 工場（年3万t、投資1億ユーロ、2016年稼働）", "url": "https://www.synbiobeta.com/read/novamont-opens-worlds-first-commercial-plant-for-bio-based-intermediate-chemical"},
+    {"name": "自社プラント＋オフテイク事前契約", "example": "Carbios Longlaville（建設費約2.3億ユーロ、確定公的資金4,250万ユーロ、能力の70%分を先売り目標）", "url": "https://www.carbios.com/en/supported-by-significant-progress-in-the-financing-of-its-industrial-project-in-france-carbios-confirms-its-objective-to-build-the-longlaville-plant/"},
+    {"name": "顧客兼投資家との共同開発", "example": "Samsara Eco（Lululemon・日立ベンチャーズ等が出資、2024年に6,500万ドル）", "url": "https://techcrunch.com/2024/06/26/temasek-main-sequence-back-enzymatic-recycling-tech-startup-samsara-eco-in-65m"}
+  ],
+  "delivery": [
+    "プロセスライセンス＋菌株供給（既存の化学リサイクル事業者の解重合工程の後段に組み込む。使うのはプラントのプロセス技術者）",
+    "特殊品の受託生産（廃棄物由来p-XDAをkg〜t単位で塗料・エポキシメーカーの材料開発部門に供給し、配合評価と環境訴求製品の試作に使ってもらう）",
+    "自社プラント（ライセンス実績が出た後。現時点では市場規模に対して過大）"
+  ],
+  "stack": [
+    "大腸菌 ROAR.Δ22（酸化還元酵素22遺伝子欠失）と複数株の休止菌体カスケード",
+    "カルボン酸還元酵素・トランスアミナーゼ等の酵素群",
+    "PETのグリコール分解設備（BHET/MHET生成）とpH制御（取り込みはpH5.2付近に依存）",
+    "ジアミンの分離精製（抽出・蒸留）と水系廃液処理（論文に記載なし＝未知）",
+    "発酵槽・菌体回収設備、GMOの封じ込め（contained use）設備",
+    "原料ロット（色・混紡比）ごとの分解物組成と収率の対応データ"
+  ],
+  "checks": [
+    {"item": "顧客の課題の強さ", "grade": "△", "why": "日本だけで年約50万tの繊維が焼却等で処分され家庭由来のリサイクルは約7%と原料側の課題は強いが、p-XDAが足りず困っている顧客は確認できず、製品側の引きが弱い", "source": "https://www.env.go.jp/policy/sustainable_fashion/goodpractice/materialflow_reiwa7.pdf"},
+    {"item": "市場規模と成長", "grade": "×", "why": "作る分子そのものの世界市場が2.87億ドル（2025）で、出典も信頼度の低い1社のみ。ポリアミド435億ドルはメタ体やPA6/PA66が中心でパラ体では直接取れない", "source": "https://datahorizzonresearch.com/p-xylylenediamine-market-43216"},
+    {"item": "競合と差別化", "grade": "△", "why": "低品位フィードから別分子へ行く点はCarbios・Samsaraと明確に違うが、既存石化ルート（p-キシレン→テレフタロニトリル→水素化）に対するコスト優位が一切示されていない", "source": "https://www.carbios.com/en/supported-by-significant-progress-in-the-financing-of-its-industrial-project-in-france-carbios-confirms-its-objective-to-build-the-longlaville-plant/"},
+    {"item": "技術の成熟度（TRL）", "grade": "×", "why": "TRL3〜4相当。反応は300µL→10mL、基質はmMオーダー、複数株の休止菌体カスケード、g/L力価の記載なし、一部の図はn=1、分離精製の実証もなし", "source": "https://www.biorxiv.org/content/10.1101/2025.10.01.679844.full.pdf"},
+    {"item": "必要な資金と期間", "grade": "×", "why": "類似プラントでバイオBDO年3万tが1億ユーロ、Carbiosが約2.3億ユーロ。Carbiosは資金調達完了が2026Q3目標、生産開始2028H1と後ろ倒し。SAM3億ドルに対して重すぎる", "source": "https://www.synbiobeta.com/read/novamont-opens-worlds-first-commercial-plant-for-bio-based-intermediate-chemical"},
+    {"item": "規制・法務", "grade": "△", "why": "遺伝子改変微生物はTSCAのintergeneric microorganismとしてEPAの新規微生物審査（TSCA5条）の対象。国内生産ならカルタヘナ法の第二種使用等の確認も別途必要（一次出典は未確認）", "source": "https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/tsca-biotechnology-regulations"},
+    {"item": "知財とライセンス", "grade": "△", "why": "DOE EFRC資金による大学発明でBayh-Dole（DOEのmarch-in権）の枠組み。UDの特許出願番号も実施許諾条件も確認できず、菌株はMTA前提と見るべき", "source": "https://www.energy.gov/science/ber/articles/repurposing-plastic-waste-engineered-bacteria-make-industrial-precursors"},
+    {"item": "販売チャネル", "grade": "△", "why": "B2B化学中間体の既存流通に乗る形だが、供給側はHuntsman・BASF・Dow等の大手が列挙されており棚が狭い", "source": "https://datahorizzonresearch.com/p-xylylenediamine-market-43216"},
+    {"item": "収益性（単価・継続性）", "grade": "×", "why": "p-XDAのトン単価も石化ルートの製造原価も出典で確認できず粗利が計算できない。小さな市場＋重い設備＋単価不明の三重の不確実性", "source": ""},
+    {"item": "主なリスクと打ち手", "grade": "×", "why": "10mLからm3へのスケールアップで酸素移動・基質毒性・菌体コストにより収率が落ちるのが最大リスク。連続培養化や酵素固定化が打ち手だが数年の研究が前提で、市場が小さく回収原資が足りない", "source": "https://www.biorxiv.org/content/10.1101/2025.10.01.679844.full.pdf"}
+  ],
+  "sources": [
+    "https://www.energy.gov/science/ber/articles/repurposing-plastic-waste-engineered-bacteria-make-industrial-precursors",
+    "https://www.biorxiv.org/content/10.1101/2025.10.01.679844.full.pdf",
+    "https://udspace.udel.edu/items/60edf897-3e99-4e0b-bec0-ab70f44cc740",
+    "https://datahorizzonresearch.com/p-xylylenediamine-market-43216",
+    "https://datahorizzonresearch.com/meta-xylylene-diamine-market-66467",
+    "https://www.grandviewresearch.com/industry-analysis/polyamide-market",
+    "https://www.grandviewresearch.com/industry-analysis/recycled-polyethylene-terephthalate-pet-market",
+    "https://www.env.go.jp/policy/sustainable_fashion/goodpractice/materialflow_reiwa7.pdf",
+    "https://www.carbios.com/en/supported-by-significant-progress-in-the-financing-of-its-industrial-project-in-france-carbios-confirms-its-objective-to-build-the-longlaville-plant/",
+    "https://techcrunch.com/2024/06/26/temasek-main-sequence-back-enzymatic-recycling-tech-startup-samsara-eco-in-65m",
+    "https://www.synbiobeta.com/read/novamont-opens-worlds-first-commercial-plant-for-bio-based-intermediate-chemical",
+    "https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/tsca-biotechnology-regulations"
+  ]
+}

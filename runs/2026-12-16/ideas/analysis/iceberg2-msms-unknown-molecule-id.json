@@ -1,0 +1,166 @@
+{
+  "id": "iceberg2-msms-unknown-molecule-id",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "未知ピークの構造推定という課題は実在し、実サンプルでの実証もある。しかし ICEBERG はコードが MIT ライセンスで公開され、作者自身が無償の Web UI を運営しており、商用には SIRIUS/Bright Giant や Thermo Mass Frontier がある。研究に由来する差別化を出典で示せず「競合と差別化」が×のため no-go とした。",
+  "market": [
+    {
+      "figure": "79億ドル（2026年）→132億ドル（2033年）、CAGR 7.6%",
+      "scope": "質量分析の市場全体（装置・消耗品・サービス、ソフトウェアは別枠で示されていない）",
+      "source": "https://www.grandviewresearch.com/industry-analysis/mass-spectrometry-market"
+    },
+    {
+      "figure": "27.7億ドル（2026年）→45.7億ドル（2031年）、CAGR 10.47%。バイオインフォマティクスのツールとサービスが2025年売上の50.55%",
+      "scope": "メタボロミクス市場（装置・消耗品・ソフト・サービス）",
+      "source": "https://www.mordorintelligence.com/industry-reports/global-metabolomics-market-industry"
+    },
+    {
+      "figure": "113.2億ドル（2034年）、CAGR 13.43%（見出しの値のみ）",
+      "scope": "メタボロミクス市場（別の調査会社）",
+      "source": "https://www.biospace.com/press-releases/metabolomics-market-size-expand-11-32-bn-at-13-43-cagr-by-2034"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "SIRIUS / CSI:FingerID（Bright Giant GmbH）",
+      "url": "https://boecker-lab.github.io/docs.sirius.github.io/admins",
+      "difference": "フィンガープリントを予測する方式に対し、ICEBERG は断片化スペクトルを予測する方式。直接比べた数値は確認できず、商用サブスクリプションの前例は先方にある"
+    },
+    {
+      "name": "Thermo Fisher Mass Frontier / Compound Discoverer + mzCloud",
+      "url": "https://www.thermofisher.com/MassFrontier",
+      "difference": "ルールベースに対し、学習ベースで衝突エネルギーにも対応する。ただし装置と一緒に導入されるソフトなので置き換えは難しい"
+    },
+    {
+      "name": "MS-FINDER / MS-DIAL（理研ほか）",
+      "url": "https://systemsomicslab.github.io/compms/msfinder/main.html",
+      "difference": "精度は上がるとされるが、無償の代替がすでにある"
+    },
+    {
+      "name": "ICEBERG Web UI（MIT）",
+      "url": "https://iceberg-ms.mit.edu/",
+      "difference": "研究と同じものが無償で使える。差が付くのは運用面（オンプレ、業務への組み込み）だけ"
+    },
+    {
+      "name": "Matterworks",
+      "url": "https://pulse2.com/matterworks-series-a-funding-raised-for-advancing-large-spectral-models",
+      "difference": "スペクトル基盤モデルの MaaS（主に定量）。こちらは構造推定に特化する"
+    },
+    {
+      "name": "Enveda Biosciences",
+      "url": "https://businesswire.com/news/home/20241121310215/en",
+      "difference": "累計3.6億ドル調達の創薬企業で、技術は自社用。ツール市場での直接の競合ではない"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "学術向けは無償、商用はWebサービスのサブスクリプション",
+      "example": "SIRIUS / Bright Giant",
+      "url": "https://boecker-lab.github.io/docs.sirius.github.io/admins"
+    },
+    {
+      "name": "装置付属のソフトと有償スペクトルライブラリ",
+      "example": "Thermo Mass Frontier + mzCloud、NIST ライブラリ",
+      "url": "https://www.thermofisher.com/MassFrontier"
+    },
+    {
+      "name": "モデルをサービスとして提供（MaaS）",
+      "example": "Matterworks",
+      "url": "https://pulse2.com/matterworks-series-a-funding-raised-for-advancing-large-spectral-models"
+    }
+  ],
+  "delivery": [
+    "受託分析会社・CRO向けのオンプレ／プライベートクラウド版（未知ピークの mgf をアップロードし、候補構造と予測スペクトルの重ね合わせを報告書形式で返す）",
+    "装置ソフト（Compound Discoverer、MS-DIAL）のプラグインやAPI（ライブラリで見つからなかったピークだけをまとめて投げる）",
+    "環境ラボ向けの、PFAS・農薬の変化体に特化した候補DBと予測スペクトルのパッケージ"
+  ],
+  "stack": [
+    "ICEBERG 2.0/2.1・GLACIER（coleygroup/ms-pred、PyTorch、MITライセンス）",
+    "MassSpecGym で学習した公開の重み（NIST'23 で学習した重みはNISTライセンスが条件）",
+    "PubChem 候補構造DB、SIRIUS（オープンソース部分）による分子式推定",
+    "RDKit、matchms",
+    "GPU クラウドまたはオンプレの GPU、コンテナ配布",
+    "ProteoWizard による mzML/mgf 変換"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "ライブラリ照合で同定できない未知ピークの構造推定は分野をまたぐ課題で、実証例も複数ある",
+      "source": "https://www.biorxiv.org/content/10.1101/2025.05.28.656653v1"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "質量分析・メタボロミクスは年7〜10%台で伸びているが、構造推定ソフトの部分は小さく金額で示せない",
+      "source": "https://www.mordorintelligence.com/industry-reports/global-metabolomics-market-industry"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "コードはMITライセンスで公開、作者が無償のWeb UIを運営、商用にはSIRIUS/Bright Giantや装置メーカーのソフトがある。研究に由来する差別化がない",
+      "source": "https://iceberg-ms.mit.edu/"
+    },
+    {
+      "item": "技術の成熟度（TRL）",
+      "grade": "△",
+      "why": "TRL5〜6程度。NIST'20での1位正解率は33.5〜40.0%で、専門家の確認が前提",
+      "source": "https://www.biorxiv.org/content/10.1101/2025.05.28.656653v1"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "○",
+      "why": "OSSをもとに数人・半年〜1年でMVPを作れる見込み（推定）",
+      "source": ""
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "研究・環境用途なら規制は軽い。臨床診断に使うと医療機器（SaMD）の論点、患者検体なら個人情報の扱いが要る",
+      "source": ""
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "コードはMITライセンスで商用利用できるが独占はできない。NISTで学習した重みはNISTライセンスの保有が条件",
+      "source": "https://github.com/coleygroup/ms-pred"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "装置メーカーが販売網を握っており、独立系にはプラグイン連携や学会での実績づくりが要る",
+      "source": "https://www.thermofisher.com/MassFrontier"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "法人サブスクリプションの前例はあるが価格は非公開。無償の代替があるので単価を上げにくい",
+      "source": "https://boecker-lab.github.io/docs.sirius.github.io/admins"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "作者側の無償サービスや既存ベンダーが取り込むリスクがある。打ち手のオンプレ・GxP対応や分野特化DBは運用面の価値で、研究由来の優位ではない",
+      "source": "https://iceberg-ms.mit.edu/"
+    }
+  ],
+  "sources": [
+    "https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209",
+    "https://www.biorxiv.org/content/10.1101/2025.05.28.656653v1",
+    "https://github.com/coleygroup/ms-pred",
+    "https://raw.githubusercontent.com/coleygroup/ms-pred/main/LICENSE",
+    "https://iceberg-ms.mit.edu/",
+    "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/raw/main/README.md",
+    "https://chemdata.nist.gov/dokuwiki/doku.php?id=chemdata:distributors",
+    "https://www.grandviewresearch.com/industry-analysis/mass-spectrometry-market",
+    "https://www.mordorintelligence.com/industry-reports/global-metabolomics-market-industry",
+    "https://www.biospace.com/press-releases/metabolomics-market-size-expand-11-32-bn-at-13-43-cagr-by-2034",
+    "https://www.marketsandmarkets.com/ResearchInsight/mass-spectrometry-software-market.asp",
+    "https://boecker-lab.github.io/docs.sirius.github.io/admins",
+    "https://www.thermofisher.com/MassFrontier",
+    "https://systemsomicslab.github.io/compms/msfinder/main.html",
+    "https://pulse2.com/matterworks-series-a-funding-raised-for-advancing-large-spectral-models",
+    "https://businesswire.com/news/home/20241121310215/en",
+    "https://epa.gov/system/files/documents/2024-08/20240725_ccte_pfasinrealworldsamples_vfinal.pdf"
+  ]
+}

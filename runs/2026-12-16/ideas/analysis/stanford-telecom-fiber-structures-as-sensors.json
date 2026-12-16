@@ -1,0 +1,169 @@
+{
+ "id": "stanford-telecom-fiber-structures-as-sensors",
+ "verdict": "go",
+ "scale": "large",
+ "reason": "日本では、措置が必要とされた51,046橋の51%が未着手で、課題は強い（国交省）。既設の通信ファイバで橋の変位と構造パラメータを推定する点は、確認した競合の公開情報にはなく、差別化になる。ただしファイバを持つ通信事業者の協力が前提で、NTT・NEC が先行しているため、通信事業者か、通信事業者と組む大手が担う条件付きの go とする。",
+ "market": [
+  {
+   "figure": "2025年44億ドル→2033年178億ドル（年19.4%）",
+   "scope": "構造ヘルスモニタリング全体（世界、橋・ダムが最大用途）",
+   "source": "https://www.grandviewresearch.com/industry-analysis/structural-health-monitoring-shm-market"
+  },
+  {
+   "figure": "2024年25億ドル→2029年41億ドル（年10.4%）",
+   "scope": "構造ヘルスモニタリング全体（世界、土木インフラが最大）",
+   "source": "https://www.marketsandmarkets.com/PressReleases/structural-health-monitoring.asp"
+  },
+  {
+   "figure": "2030年13.0億ドル（2024〜30年 年10.9%）",
+   "scope": "分布型音響センシング全体（世界、石油ガス等を含む）",
+   "source": "https://www.grandviewresearch.com/press-release/global-distributed-acoustic-sensing-market"
+  },
+  {
+   "figure": "2020年4.62億ドル→2025年7.92億ドル（年11.4%）",
+   "scope": "分布型音響センシング全体（世界、2020年作成の予測）",
+   "source": "https://www.marketsandmarkets.com/PressReleases/distributed-acoustic-sensing.asp"
+  },
+  {
+   "figure": "橋は約73万（自治体管理が約67万）。判定III・IVの51,046橋のうち51%が措置未着手（2026年3月末時点）",
+   "scope": "日本の道路橋（官公庁統計）",
+   "source": "https://www.mlit.go.jp/road/sisaku/yobohozen/pdf/r07/r07_08maint.pdf"
+  }
+ ],
+ "competitors": [
+  {
+   "name": "NTT・NTT東西・NEC（IOWN APN 光ファイバセンシング）",
+   "url": "https://news.livedoor.com/article/detail/27283311/",
+   "difference": "既設ファイバ37kmでの実証は交通が中心。研究は同じファイバで橋の変位・構造パラメータを推定する"
+  },
+  {
+   "name": "NEC Optical Fiber Sensing",
+   "url": "https://www.nec.com/en/global/solutions/ofs/",
+   "difference": "約100km・約50cm分解能の汎用センシング。製品ページに橋の構造指標の記載はない"
+  },
+  {
+   "name": "FiberSense",
+   "url": "https://www.prosus.com/news-insights/2024/fibersense-raises-us-dollar-14m-round-led-by-prosus-ventures",
+   "difference": "既存ファイバのセンシングを as a service で提供。研究は構造物の工学指標に絞った解析で差別化する"
+  },
+  {
+   "name": "Prisma Photonics",
+   "url": "https://www.newswire.ca/news-releases/prisma-photonics-raises-30m-to-scale-ai-driven-fiber-sensing-platform-for-power-grid-and-security-infrastructure-856773375.html",
+   "difference": "送電網・セキュリティが中心で、橋の監視とは対象が違う"
+  },
+  {
+   "name": "既存の SHM 企業（COWI、Sixense、Geokon など）",
+   "url": "https://www.grandviewresearch.com/industry-analysis/structural-health-monitoring-shm-market",
+   "difference": "橋ごとに専用センサーを設置する。研究はセンサー設置なしでファイバ沿いの多数の橋を監視する"
+  }
+ ],
+ "business_models": [
+  {
+   "name": "センシング・アズ・ア・サービス（路線長・橋数に応じた年額）",
+   "example": "FiberSense",
+   "url": "https://www.prosus.com/news-insights/2024/fibersense-raises-us-dollar-14m-round-led-by-prosus-ventures"
+  },
+  {
+   "name": "通信事業者のネットワーク付加価値サービス（解析はライセンス・レベニューシェア）",
+   "example": "NTT・NEC IOWN APN 実証、NEC・Verizon 検証",
+   "url": "https://news.livedoor.com/article/detail/27283311/"
+  },
+  {
+   "name": "大型イベント・災害時の受託実証から常時監視への移行",
+   "example": "Stanford・サンノゼ市交通局・Sintela・Silixa のワールドカップ実証",
+   "url": "https://news.stanford.edu/stories/2026/12/structures-as-sensors-health"
+  }
+ ],
+ "delivery": [
+  "自治体の道路管理者向け Web ダッシュボード。管内の通信ケーブル沿いの橋の振動モード・変位の推移と異常の兆しを示し、定期点検のあいだの優先順位付けに使う",
+  "通信事業者の局舎に置くインタロゲータと解析 API。通信事業者のスマートシティ商材に組み込む",
+  "大型イベント・災害時の短期監視パッケージ（交通・群衆・冠水リスク）を、交通局・防災部門に提供する"
+ ],
+ "stack": [
+  "DAS インタロゲータ（Sintela/Silixa/NEC など）",
+  "通信事業者のダークファイバまたは空き波長",
+  "時空間信号処理・ノイズ除去・結合補正",
+  "運用時モーダル解析・変位推定",
+  "機械学習による異常検知・交通や群衆の分類",
+  "エッジでの間引きとクラウドの時系列DB",
+  "GIS・橋梁台帳との連携",
+  "従来点検記録・加速度計の正解データ"
+ ],
+ "checks": [
+  {
+   "item": "顧客の課題の強さ",
+   "grade": "○",
+   "why": "要措置の51,046橋のうち51%が未着手。50年超の橋は2036年に約67%",
+   "source": "https://www.mlit.go.jp/road/sisaku/yobohozen/pdf/r07/r07_08maint.pdf"
+  },
+  {
+   "item": "市場規模と成長",
+   "grade": "△",
+   "why": "SHM は25〜44億ドル・年10〜19%で調査会社の差が大きい。SAM（通信ファイバ沿いの橋）は数字で確かめられない",
+   "source": "https://www.grandviewresearch.com/industry-analysis/structural-health-monitoring-shm-market"
+  },
+  {
+   "item": "競合と差別化",
+   "grade": "△",
+   "why": "橋の構造指標を既設ファイバで出す点は競合の公開情報にない。NTT・NEC が既設ファイバの都市センシングで先行し、ファイバも持っている",
+   "source": "https://news.livedoor.com/article/detail/27283311/"
+  },
+  {
+   "item": "技術の成熟度",
+   "grade": "△",
+   "why": "実環境6橋と都市規模の実証あり。TRL 5〜6 の目安。精度の数値は論文本文で未確認",
+   "source": "https://sustainabilityforum.stanford.edu/ideas-hall-project/telecomdas-scalable-vibration-sensing-with-existing-telecommunication-fiber-optic-cables/"
+  },
+  {
+   "item": "必要な資金と期間",
+   "grade": "△",
+   "why": "機器・ファイバ利用・数年の比較実証が必要。具体額の出典はなし",
+   "source": ""
+  },
+  {
+   "item": "規制・法務",
+   "grade": "△",
+   "why": "道路橋の法定定期点検の補助技術という位置づけになり、認められるかは要確認。人や車の動きを推定できるため、データ取り扱いの取り決めと、通信事業者とのファイバ利用契約が要る",
+   "source": ""
+  },
+  {
+   "item": "知財とライセンス",
+   "grade": "△",
+   "why": "Stanford の特許・ライセンスの有無を確認できず。DAS の基本技術は機器メーカーが持つ",
+   "source": ""
+  },
+  {
+   "item": "販売チャネル",
+   "grade": "△",
+   "why": "自治体への入札・実証が必要。ファイバを持つ通信事業者との提携が実質的な前提",
+   "source": "https://news.livedoor.com/article/detail/27283311/"
+  },
+  {
+   "item": "収益性",
+   "grade": "△",
+   "why": "年額サービスで継続性は見込めるが、価格の実例は非公開",
+   "source": "https://www.prosus.com/news-insights/2024/fibersense-raises-us-dollar-14m-round-led-by-prosus-ventures"
+  },
+  {
+   "item": "主なリスクと打ち手",
+   "grade": "△",
+   "why": "通信事業者・機器メーカーによる内製化、結合ノイズによる精度不足、点検制度上の位置づけがリスク。共同事業化、照合データの蓄積、国交省の新技術枠組みへの申請で対応する",
+   "source": "https://news.stanford.edu/stories/2026/12/structures-as-sensors-health"
+  }
+ ],
+ "sources": [
+  "https://news.stanford.edu/stories/2026/12/structures-as-sensors-health",
+  "https://www.nature.com/articles/s41467-026-76935-0",
+  "https://sustainabilityforum.stanford.edu/ideas-hall-project/telecomdas-scalable-vibration-sensing-with-existing-telecommunication-fiber-optic-cables/",
+  "https://arxiv.org/abs/2409.05820v5",
+  "https://www.grandviewresearch.com/industry-analysis/structural-health-monitoring-shm-market",
+  "https://www.marketsandmarkets.com/PressReleases/structural-health-monitoring.asp",
+  "https://www.grandviewresearch.com/press-release/global-distributed-acoustic-sensing-market",
+  "https://www.marketsandmarkets.com/PressReleases/distributed-acoustic-sensing.asp",
+  "https://www.mlit.go.jp/road/sisaku/yobohozen/pdf/r07/r07_08maint.pdf",
+  "https://www.nec.com/en/global/solutions/ofs/",
+  "https://news.livedoor.com/article/detail/27283311/",
+  "https://www.prosus.com/news-insights/2024/fibersense-raises-us-dollar-14m-round-led-by-prosus-ventures",
+  "https://www.newswire.ca/news-releases/prisma-photonics-raises-30m-to-scale-ai-driven-fiber-sensing-platform-for-power-grid-and-security-infrastructure-856773375.html"
+ ]
+}

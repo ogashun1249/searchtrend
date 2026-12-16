@@ -1,0 +1,164 @@
+{
+  "id": "algopilot-llm-solver-strategy-selection",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "自然言語から最適化までの流れは、Gurobi Intelligence Hub（無料）、JijZept AI、OptiMagic、OSS の OptiGuide が既に提供しており、業種専用 SaaS も自動作成を備えている。AlgoPilot の新しさ（解き方の自動選択）は顧客から見える差になりにくい。正答率 72.9%・コード未公開で、業務に使う水準にも届いていないため、差別化を × とした。",
+  "market": [
+    {
+      "figure": "2025年 150億ドル → 2033年 562億ドル（2026〜2033年 年平均 +16.4%）",
+      "scope": "世界の処方的分析（ソフト＋サービス）",
+      "source": "https://www.grandviewresearch.com/industry-analysis/prescriptive-analytics-market-report"
+    },
+    {
+      "figure": "2021年 49億ドル → 2026年 143億ドル（年平均 +24.0%）",
+      "scope": "世界の処方的分析（ソフト＋サービス）",
+      "source": "https://www.marketsandmarkets.com/PressReleases/prescriptive-analytics.asp"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Gurobi Intelligence Hub",
+      "url": "https://www.gurobi.com/solutions/innovation-lab/gail/intelligence-hub",
+      "difference": "ソルバーを使うかどうかから選べる点が違う。ただし利用者が開発者なら、無料で手厚い Gurobi に勝つ理由は薄い"
+    },
+    {
+      "name": "JijZept AI（Jij）",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2601/16/news045.html",
+      "difference": "日本で同じ層を既に狙っている。違いは解き方の自動選択だけで、利用者から見える価値の差は小さい"
+    },
+    {
+      "name": "OptiMagic（日鉄ソリューションズ中部）",
+      "url": "https://zaikei.co.jp/releases/3380681/",
+      "difference": "「中小にも数理最適化を、生成AI＋伴走で」という同じ打ち出しを、SIer の営業網で先に始めている"
+    },
+    {
+      "name": "Timefold",
+      "url": "https://tech.eu/2026/06/23/timefold-raises-13m-series-a-to-scale-scheduling-optimisation-infrastructure/",
+      "difference": "制約の厳守では Timefold が上。AlgoPilot は入力の柔軟さが強みだが、正答率 72.9% では置き換えにならない"
+    },
+    {
+      "name": "らくしふオートメーション（クロスビット／SmartHR）",
+      "url": "https://cloud.watch.impress.co.jp/docs/news/2139402.html",
+      "difference": "業種ごとの制約が最初から入っている。汎用の自然言語入力より、導入の手間が少ない"
+    },
+    {
+      "name": "Asprova",
+      "url": "https://mono.ipros.com/product/detail/254501012",
+      "difference": "生産スケジューラの本命。AlgoPilot を足しても代わりにはならない"
+    },
+    {
+      "name": "Microsoft OptiGuide（OSS）",
+      "url": "https://github.com/microsoft/OptiGuide",
+      "difference": "自然言語で最適化を使う仕組みが、無料の MIT ライセンスとして既にある"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "開発者向け最適化 API",
+      "example": "Timefold",
+      "url": "https://tech.eu/2026/06/23/timefold-raises-13m-series-a-to-scale-scheduling-optimisation-infrastructure/"
+    },
+    {
+      "name": "受託・伴走からプロダクト化",
+      "example": "OptiMagic",
+      "url": "https://zaikei.co.jp/releases/3380681/"
+    },
+    {
+      "name": "業種専用 SaaS の月額",
+      "example": "らくしふオートメーション",
+      "url": "https://cloud.watch.impress.co.jp/docs/news/2139402.html"
+    }
+  ],
+  "delivery": [
+    "Web アプリ: 中小工場の生産管理担当が翌週の段取りを日本語で入力すると、ガントチャートの計画案と、守れなかった制約の一覧が返る",
+    "kintone や Excel のアドイン: シフト・配送の表をそのまま渡して最適化する",
+    "SIer 向けの社内ツール・API: 定式化の下書きを作り、技術者が確かめてから納品する"
+  ],
+  "stack": [
+    "Qwen3-8B 程度のオープンウェイト LLM（Selector と Guidance は SFT・強化学習で自前学習）",
+    "OR-Tools CP-SAT / HiGHS / Gurobi / PDDL プランナー",
+    "Hugging Face TRL",
+    "vLLM による GPU 推論",
+    "生成コードを動かすサンドボックス",
+    "AWS / GCP",
+    "制約を満たすかの自動チェック",
+    "Web のガントチャート表示、Excel / kintone 連携"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "人手不足は深刻だが、中小がどれだけお金を払うかは確認できなかった",
+      "source": "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/gaiyo.html"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "世界の処方的分析は年 16〜24% で伸びているが、大半は大企業向けで、日本の中小に限った規模は不明",
+      "source": "https://www.grandviewresearch.com/industry-analysis/prescriptive-analytics-market-report"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "Gurobi（無料）、JijZept AI、OptiMagic、OptiGuide（OSS）、業種専用 SaaS が既にある。解き方の自動選択は顧客から見える差になりにくい",
+      "source": "https://www.gurobi.com/solutions/innovation-lab/gail/intelligence-hub"
+    },
+    {
+      "item": "技術の成熟度（TRL）",
+      "grade": "△",
+      "why": "TRL 3〜4 の目安。正答率 72.9% は業務に使う水準に届かず、コードも未公開",
+      "source": "https://arxiv.org/abs/2611.04079"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "○",
+      "why": "8B モデルの学習と OSS ソルバーで済み、MVP は数千万円規模の見込み（推定）",
+      "source": ""
+    },
+    {
+      "item": "規制・法務",
+      "grade": "○",
+      "why": "業法の規制は見当たらない。シフトデータは個人情報保護法に沿った扱いが要る",
+      "source": ""
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "論文コードは未公開でライセンス・特許も不明なので、再実装が前提。OptiGuide は MIT ライセンスだが、内容を学習に使うことを禁じている",
+      "source": "https://github.com/microsoft/OptiGuide"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "中小の計画業務には業種 SaaS と SIer が既に入り込んでいる",
+      "source": "https://zaikei.co.jp/releases/3380681/"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "大手が補助機能を無料で配っているので、単価が上がりにくい",
+      "source": "https://www.gurobi.com/solutions/innovation-lab/gail/intelligence-hub"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "誤った計画を出すリスクには、制約チェックと人による確認を必須にして対処する。業種を1つに絞ると、汎用性という強みが消える",
+      "source": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210"
+    }
+  ],
+  "sources": [
+    "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+    "https://arxiv.org/abs/2611.04079",
+    "https://sites.google.com/view/algopilot",
+    "https://www.grandviewresearch.com/industry-analysis/prescriptive-analytics-market-report",
+    "https://www.marketsandmarkets.com/PressReleases/prescriptive-analytics.asp",
+    "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/gaiyo.html",
+    "https://www.gurobi.com/solutions/innovation-lab/gail/intelligence-hub",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2601/16/news045.html",
+    "https://zaikei.co.jp/releases/3380681/",
+    "https://tech.eu/2026/06/23/timefold-raises-13m-series-a-to-scale-scheduling-optimisation-infrastructure/",
+    "https://cloud.watch.impress.co.jp/docs/news/2139402.html",
+    "https://mono.ipros.com/product/detail/254501012",
+    "https://github.com/microsoft/OptiGuide"
+  ]
+}
