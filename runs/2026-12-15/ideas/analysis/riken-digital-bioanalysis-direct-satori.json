@@ -1,0 +1,57 @@
+{
+  "id": "riken-digital-bioanalysis-direct-satori",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "精製なしで約15分という全自動の1分子計測装置は新しいが、呼吸器感染症では承認済みの15分多項目PCR（BIOFIRE SPOTFIRE等）に対し、感度・特異度約90%・単項目では優位を示せない。厚労省のLDTガイダンスは、IVDが存在しないことをLDTの臨床使用の条件に含めるため、発表された用途はLDTの対象になりにくい。差別化と規制の2項目が×で no-go。承認IVDのない領域（がん・認知症）で臨床性能が出れば再評価する。",
+  "market": [
+    {"figure": "2024年度 1,725億円（前年度比63.0%）", "scope": "国内POCT市場（10分野、遺伝子検査装置を含む）矢野経済研究所", "source": "https://www.yano.co.jp/press-release/show/press_id/4123"},
+    {"figure": "2033年 144.7億米ドル（CAGR 6.56%、2026〜2033年）", "scope": "世界のPOC分子診断市場 Grand View Research", "source": "https://www.grandviewresearch.com/press-release/global-point-of-care-poc-molecular-diagnostics-market"}
+  ],
+  "competitors": [
+    {"name": "bioMérieux BIOFIRE SPOTFIRE", "url": "https://www.biomerieux.com/us/en/our-offer/clinical-products/biofire-spotfire-respiratory-panels.html", "difference": "約15分で15病原体を同時検出、CLIA waived の承認済み多項目PCR。Direct-SATORIは所要時間が同等で単項目・感度特異度約90%。違いは増幅不要と、他の1分子計測にも使える汎用性のみ"},
+    {"name": "Sherlock Biosciences（OraSure が買収と報道）", "url": "https://www.barchart.com/story/news/30137156/orasure-technologies-acquires-sherlock-biosciences", "difference": "CRISPR診断の先行企業。SATORIは増幅なしのデジタル1分子読み出しである点が違う"},
+    {"name": "Quanterix Simoa", "url": "https://www.quanterix.com/", "difference": "デジタルELISA装置。COWFISH2A+は前処理込みの全自動と量産チップで低コスト化を狙う点が違う可能性（価格比較は未確認）"}
+  ],
+  "business_models": [
+    {"name": "装置＋専用カートリッジ（消耗品で継続収益）", "example": "bioMérieux BIOFIRE SPOTFIRE", "url": "https://www.biomerieux.com/us/en/our-offer/clinical-products/biofire-spotfire-respiratory-panels.html"},
+    {"name": "研究用装置＋消耗品＋受託測定", "example": "Quanterix Simoa", "url": "https://www.quanterix.com/"},
+    {"name": "大学発技術の企業へのライセンス", "example": "SATORI（特許出願済み、JSTが企業との実用化研究を志向）", "url": "https://www.jst.go.jp/seika/bt2022-02.html"}
+  ],
+  "delivery": [
+    "大学病院・検査センター向けベンチトップ装置＋チップ（LDT・研究用）で、承認IVDのない1分子バイオマーカーを測る",
+    "製薬・研究機関向け研究用装置（RUO）と受託測定",
+    "周辺: 装置結果を LIS／電子カルテにつなぐソフトや、LDT の性能評価・精度管理の記録支援ツール（装置の外部連携の方針が非公表のため未確認）"
+  ],
+  "stack": [
+    "CRISPR-Cas13a／酵素反応による蛍光レポーター",
+    "射出成形のフェムトリットル微小試験管アレイ（1チップ約100万本×4）",
+    "装置内の前処理（加熱・磁気ビーズ）と4連の自動分注",
+    "蛍光イメージング光学系と輝点カウントの画像解析",
+    "ISO 13485 相当のQMS、検査室側の ISO 15189",
+    "多施設の臨床検体による性能評価データ"
+  ],
+  "checks": [
+    {"item": "顧客の課題の強さ", "grade": "△", "why": "初期鑑別・コンボ検査のニーズは高まるが、承認済み迅速検査が満たしつつある", "source": "https://www.yano.co.jp/press-release/show/press_id/4123"},
+    {"item": "市場規模と成長", "grade": "△", "why": "国内POCTはコロナ後に縮小。世界POC分子診断は成長するが、取れる部分は小さい", "source": "https://www.grandviewresearch.com/press-release/global-point-of-care-poc-molecular-diagnostics-market"},
+    {"item": "競合と差別化", "grade": "×", "why": "15分・15病原体・CLIA waived の既存PCRに対し、15分・約90%・単項目では優位を示せない", "source": "https://www.biomerieux.com/us/en/our-offer/clinical-products/biofire-spotfire-respiratory-panels.html"},
+    {"item": "技術の成熟度", "grade": "△", "why": "製品化試作品と臨床検体での実証あり（TRL6〜7の目安）。量産・多施設評価はこれから", "source": "https://www.riken.jp/press/2026/20261002_1/index.html"},
+    {"item": "必要な資金と期間", "grade": "△", "why": "装置製造・臨床評価に大企業規模の資金と数年が要る。金額は非公表", "source": ""},
+    {"item": "規制・法務", "grade": "×", "why": "LDTの臨床使用は承認IVDが存在しないことが条件。呼吸器感染症には承認IVDがあり、保険診療は承認IVDが原則", "source": "https://www.mhlw.go.jp/content/10808000/001665281.pdf"},
+    {"item": "知財とライセンス", "grade": "△", "why": "SATORIは特許出願済み。装置特許とライセンス方針は非公表で、バイオテック社がすでに参画", "source": "https://www.jst.go.jp/seika/bt2022-02.html"},
+    {"item": "販売チャネル", "grade": "△", "why": "高度LDTには第三者認定が要り、使える施設が大学病院・検査センターに絞られる", "source": "https://www.mhlw.go.jp/content/10808000/001665281.pdf"},
+    {"item": "収益性", "grade": "△", "why": "消耗品型の継続収益は見込めるが、元のSATORIのランニングコスト約9ドルはPCRの約5ドルより高い。量産後のコストは非公表", "source": "https://www.jst.go.jp/seika/bt2022-02.html"},
+    {"item": "主なリスクと打ち手", "grade": "△", "why": "感度・価格・規制がリスク。承認IVDのない1分子バイオマーカーと研究用途から入るのが打ち手だが、臨床性能は未実証", "source": "https://www.riken.jp/press/2026/20261002_1/index.html"}
+  ],
+  "sources": [
+    "https://www.riken.jp/press/2026/20261002_1/index.html",
+    "https://www.kyoto-u.ac.jp/sites/default/files/2026-09/web-2609-Noda-d47d3b7c51f495d56138900d9d36ec4e.pdf",
+    "https://www.jst.go.jp/seika/bt2022-02.html",
+    "https://www.yano.co.jp/press-release/show/press_id/4123",
+    "https://www.grandviewresearch.com/press-release/global-point-of-care-poc-molecular-diagnostics-market",
+    "https://www.biomerieux.com/us/en/our-offer/clinical-products/biofire-spotfire-respiratory-panels.html",
+    "https://www.accessdata.fda.gov/cdrh_docs/clia_waivers/CW240014.pdf",
+    "https://www.barchart.com/story/news/30137156/orasure-technologies-acquires-sherlock-biosciences",
+    "https://www.quanterix.com/",
+    "https://www.mhlw.go.jp/content/10808000/001665281.pdf"
+  ]
+}

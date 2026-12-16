@@ -1,0 +1,39 @@
+{
+  "verdict": "pass",
+  "scores": {"research": 4, "novelty": 4, "market_data": 4, "differentiation": 4, "viability": 4, "beginner_friendly": 5, "no_hype": 5, "product_concrete": 5, "figures": 4},
+  "previous_issues_check": [
+    {"previous": "must: 前置きトークンの仕組みが「公開されていない」と書かれ、射影・イベント印・凍結が抜けていた", "status": "fixed", "note": "手順2〜5に凍結エンコーダ、射影で1トークン化、文が指す時点の二値イベント印、全層が参照、を追記。合成イベントの定型文での学習も追記。how-it-works に射影の箱、凍結、12/20以降の旗と「文が指す日に印」の注記が入った。HF モデルカード（射影・全層 attend）とブログ（frozen encoder、binary event markers、synthetic events）に一致"},
+    {"previous": "should: 比較表の「これまで」列に LLM 3方式の数字が混ざっていた", "status": "fixed", "note": "別表「翻訳役 / 修正 / 直接」に分け、Opus 5.5 で比べた別の比較と明記"},
+    {"previous": "should: skill score の説明に分位点損失がない", "status": "fixed", "note": "「確率的な予測の誤差（分位点損失）」を追記"},
+    {"previous": "should: 基盤モデルの定義が「追加の学習なしで」と言い過ぎ", "status": "fixed", "note": "「少しの調整や追加学習なしでも」に修正"},
+    {"previous": "should: screen.svg の曜日", "status": "fixed", "note": "12/16（水）に修正"},
+    {"previous": "should: architecture.svg に販売履歴の経路がない", "status": "fixed", "note": "データベースから Chronos-3 Small へ「販売履歴」の矢印を追加。PNG で確認"},
+    {"previous": "should: TRL・GMV・デット調達・ホワイトラベルのホバーがない", "status": "fixed", "note": "4語ともホバーを追加。定義は正確"}
+  ],
+  "issues": [
+    {
+      "severity": "should",
+      "where": "### ここが新しい の3方式の表「速さ」行の「直接（direct）: 出典に記載なし」",
+      "problem": "発表元の図の説明には、Chronos-3 は Opus 5.5 に修正させる場合にも直接予測させる場合にも約12倍速い、とある。直接方式の速さは出典に記載がある。",
+      "fix": "直接の列を「基準（翻訳役はこれより約12倍速い）」のように直すか、翻訳役の列を「修正・直接より約12倍速い」とする。",
+      "evidence": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language（about 12 times as fast as having Opus 5.5 revise a Chronos-3 forecast or forecast directly）"
+    },
+    {
+      "severity": "should",
+      "where": "同表「費用（1,000予測）: 約$27（翻訳役込み）」",
+      "problem": "発表元は「Opus 5.5 を翻訳役にした 1,000予測で約$27（Bedrock オンデマンド価格、2026年12月時点）」と書くだけで、Chronos-3 自体の計算費用を含むかは書いていない。「翻訳役込み」は全体費用のように読める。",
+      "fix": "「約$27（翻訳役 Opus 5.5 の Bedrock 料金、2026年12月時点。Chronos-3 の計算費用を含むかは記載なし）」とする。",
+      "evidence": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language（at Amazon Bedrock on-demand pricing as of December 2026）"
+    }
+  ],
+  "notes": [
+    "射影・全層が参照する点は HF モデルカード、凍結エンコーダ・イベント印・合成イベントでの学習はブログに記載があり、原稿の「HF のモデルカードと発表元ブログで公開されている仕組み」という出典の書き分けとも合う。",
+    "skill score 59.1 / 62.1 / 61.7、$27 / $1,120、約12倍、直接方式の費用が出典にないことは一次情報と一致。",
+    "新しいホバー（凍結、射影、イベント印、前置きトークン、TRL、GMV、デット調達、ホワイトラベル、ファインチューニング）は定義として正確。",
+    "check_article.py は OK。how-it-works と architecture を PNG にして確認し、PNG は削除済み。文字のはみ出し・小さすぎる文字はなし。"
+  ],
+  "checked_urls": [
+    "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+    "https://huggingface.co/amazon/chronos-3"
+  ]
+}

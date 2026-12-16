@@ -1,0 +1,82 @@
+{
+  "_comment": "事業アイデアの元になる研究の探し先。research-scout が使う。追加・削除はここだけで行う。信頼できる発表元（公的機関、日米の大学・研究機関、企業の研究所、査読付き論文）に限る。",
+  "lookback_days": 120,
+  "_lookback_comment": "研究の発表日がこの日数以内のものを候補にする。直近の研究を優先し、古いものは社会実装が少ないと確かめられた時だけ。",
+  "groups": {
+    "jp_public": {
+      "label": "日本の公的機関・大学",
+      "sites": [
+        "https://www.jst.go.jp/pr/",
+        "https://www.nedo.go.jp/news/press/",
+        "https://www.aist.go.jp/aist_j/press_release/",
+        "https://www.riken.jp/press/",
+        "https://www.nii.ac.jp/news/release/",
+        "https://www.nict.go.jp/press/",
+        "https://www.u-tokyo.ac.jp/focus/ja/press/",
+        "https://www.kyoto-u.ac.jp/ja/research-news",
+        "https://www.titech.ac.jp/news",
+        "https://www.osaka-u.ac.jp/ja/news/topics"
+      ],
+      "search_hints": ["site:jst.go.jp プレスリリース 世界初", "site:aist.go.jp プレスリリース 開発", "site:riken.jp プレスリリース", "大学 研究成果 世界初 実証 2026"]
+    },
+    "jp_corporate": {
+      "label": "日本の企業研究所",
+      "sites": [
+        "https://group.ntt/jp/newsrelease/",
+        "https://jpn.nec.com/press/",
+        "https://pr.fujitsu.com/jp/news/",
+        "https://www.hitachi.co.jp/New/cnews/",
+        "https://www.toshiba.co.jp/rdc/rd/topics/",
+        "https://www.sony.com/ja/SonyInfo/News/",
+        "https://www.preferred.jp/ja/news/",
+        "https://sakana.ai/"
+      ],
+      "search_hints": ["研究所 世界初 開発 実証 2026", "技術を開発 実証実験 成功 2026"]
+    },
+    "us_public": {
+      "label": "米国の公的機関・大学",
+      "sites": [
+        "https://www.nist.gov/news-events/news",
+        "https://www.darpa.mil/news",
+        "https://www.energy.gov/science/listings/science-highlights",
+        "https://www.nsf.gov/news",
+        "https://www.nih.gov/news-events/news-releases",
+        "https://news.mit.edu/topic/research",
+        "https://news.stanford.edu/",
+        "https://www.berkeley.edu/news/",
+        "https://www.cmu.edu/news/"
+      ],
+      "search_hints": ["researchers develop first breakthrough 2026 site:news.mit.edu", "site:nist.gov news new method", "university researchers demonstrate new technique 2026"]
+    },
+    "us_corporate": {
+      "label": "米国の企業研究所",
+      "sites": [
+        "https://research.google/blog/",
+        "https://deepmind.google/discover/blog/",
+        "https://www.microsoft.com/en-us/research/blog/",
+        "https://ai.meta.com/blog/",
+        "https://www.anthropic.com/research",
+        "https://openai.com/research/",
+        "https://research.ibm.com/blog",
+        "https://blogs.nvidia.com/blog/category/research/",
+        "https://www.amazon.science/blog"
+      ],
+      "search_hints": ["research blog new model paper 2026", "lab announces new technique paper results 2026"]
+    },
+    "papers": {
+      "label": "査読付き論文・論文誌",
+      "sites": [
+        "https://www.nature.com/nature/research-articles",
+        "https://www.science.org/journal/science",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40"
+      ],
+      "search_hints": ["Nature 2026 new method published deployment", "Science journal 2026 breakthrough technology"]
+    }
+  },
+  "market_research_sources": {
+    "_comment": "市場規模・実装例を調べる時に優先する出典。業界団体・官公庁の統計 > 調査会社 > スタートアップの資金調達ニュース の順に信頼する。",
+    "government": ["経済産業省", "総務省 情報通信白書", "内閣府", "U.S. Census Bureau", "U.S. Bureau of Labor Statistics", "OECD"],
+    "research_firms": ["IDC", "Gartner", "富士経済", "矢野経済研究所", "MM総研", "IMARC", "Grand View Research", "MarketsandMarkets", "Fortune Business Insights", "Statista"],
+    "startup_signals": ["TechCrunch", "Crunchbase News", "日経クロステック", "INITIAL", "THE BRIDGE", "Y Combinator Companies"]
+  }
+}

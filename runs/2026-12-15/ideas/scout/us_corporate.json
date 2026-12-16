@@ -1,0 +1,71 @@
+{
+  "group": "us_corporate",
+  "collected_at": "2026-12-15",
+  "candidates": [
+    {
+      "id": "chronos3-text-steered-forecast",
+      "research_title": "Introducing Chronos-3: Steering forecasts with natural language",
+      "org": "Amazon Science",
+      "country": "US",
+      "published": "2026-12-04",
+      "primary_url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+      "paper_url": "",
+      "what_is_new": "時系列基盤モデルが自然言語の文脈（祝日、新店舗、モデル移行など）を予測に取り込める。任意の期間の合計・最大・最小を直接予測する集約層も加わった。重みは Apache 2.0 で公開されている。",
+      "evidence_of_usefulness": "ブログ記載: 新ベンチマーク fev-text でテキスト文脈により予測誤差が平均約30%減。シナリオ例で誤差が53%（イースターマンデーの電力負荷）、79%（新店舗）、92%（モデル移行）減。LLMに予測を修正させる方式と比べ、1,000予測あたり約$27対約$1,120と記載（数値は記事の主張で、独立検証は未確認）。論文リンクは記事に無い。",
+      "existing_products": [
+        {"name": "Nixtla TimeGPT", "url": "https://www.nixtla.io", "note": "時系列基盤モデルのAPI。自然言語の文脈での予測調整が同等にあるかは未確認"},
+        {"name": "Azure AI TimeGEN-1", "url": "https://ai.azure.com/catalog/models/TimeGPT-1", "note": "数値のみの時系列予測。文脈テキスト対応は確認できず"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "小売・飲食・EC の現場担当者が『来週は近隣でイベントあり』『新店オープン』などの一文を書くだけで需要予測を補正できる、中小事業者向け需要予測SaaS。",
+      "scale_guess": "small",
+      "notes": "Apache 2.0 のためAPI/自社運用とも可能。数値は発表元の自己報告で、実データでの再現は要検証。テキスト文脈対応の競合製品の有無は追加調査が必要。"
+    },
+    {
+      "id": "hrl-icephobic-coating",
+      "research_title": "Dual-Component Passive Icephobic Coatings (HRL Laboratories, IBM Research blog: How next-gen icephobic surface coatings keep machines running)",
+      "org": "HRL Laboratories (IBM)",
+      "country": "US",
+      "published": "2026-12-08",
+      "primary_url": "https://research.ibm.com/blog/how-next-gen-icephobic-surface-coatings-keep-machines-running",
+      "paper_url": "https://pubs.acs.org/aamick/article/13/35/42005/412744/Dual-Component-Passive-Icephobic-Coatings-with",
+      "what_is_new": "親水性のPEGと疎水性のPFPEを約75:25で組み合わせた厚さ約100マイクロメートルの受動型の着氷防止コーティング。上層が摩耗しても性能を保つ設計とされる。",
+      "evidence_of_usefulness": "IBMのブログ記載: 未コーティングのアルミ比で氷の付着力が1,000倍超低下。耐久性の数値は記事に無い。航空宇宙顧客と実機大のロール状コーティングを製造済みで、次は試験車両での実証。",
+      "existing_products": [
+        {"name": "TWI icelip", "url": "https://www.twi-global.com/media-and-events/insights/icelip-ice-phobic-coating-for-aerospace", "note": "航空宇宙向け着氷防止コーティングの研究プロジェクト"},
+        {"name": "NASA Durable Anti-Icing Coatings (特許ライセンス)", "url": "https://technology.nasa.gov/patent/LAR-TOPS-381", "note": "ライセンス提供の技術段階"},
+        {"name": "Fraunhofer IGB anti-ice coatings", "url": "https://www.igb.fraunhofer.de/en/research/functional-surfaces-and-materials/coatings/anti-ice.html", "note": "研究機関の開発"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "風力発電事業者や航空・鉄道・送電の運用会社が、冬季の着氷による停止や除氷コストを減らすための塗布サービス。",
+      "scale_guess": "large",
+      "notes": "材料開発・認証・実機試験に大きな資金が必要。PFPE は PFAS 規制の対象になり得る点に注意（要調査）。耐久性の数値は未公開。HRL（IBM傘下）の特許・ライセンス状況は未確認。"
+    },
+    {
+      "id": "tokeneconomizer-agent-cost",
+      "research_title": "TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents",
+      "org": "Microsoft Research",
+      "country": "US",
+      "published": "2026-11-16",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "paper_url": "https://www.microsoft.com/en-us/research/publication/tokeneconomizer-experience-driven-black-box-cost-control-for-coding-agents/",
+      "what_is_new": "過去セッションのログから、リポジトリ固有の短いメモ、不要ツールの削除、行き詰まり検知時の介入を学び、エージェント本体やモデルを変えずにコストを下げる。OSSプラグインとして公開。",
+      "evidence_of_usefulness": "ブログ記載: 6リポジトリ277件のSWE-Benchタスクで平均コスト18.4〜30.9%減、成功率はほぼ維持。Web-Benchで16.0〜21.2%減、セキュリティ監査で6.4〜19.6%減。",
+      "existing_products": [
+        {"name": "JFrog Boost", "url": "https://jfrog.com/blog/jfrog-boost-saves-ai-coding-tokens", "note": "AIコーディングのトークン節約（公開プレビュー）"},
+        {"name": "GitHub Copilot cost efficiency", "url": "https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/", "note": "自社内の効率化"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "AIコーディングエージェントの利用料が膨らんだ開発チーム向けに、利用履歴からコストを自動で下げ、削減額を可視化する管理サービス。",
+      "scale_guess": "small",
+      "notes": "ライセンスは記事に明記なし（GitHub リポジトリで要確認）。大手が同種機能を取り込む可能性が高く、差別化が難しい。"
+    }
+  ],
+  "errors": [
+    {"url": "https://deepmind.google/discover/blog/", "reason": "今回は取得を試みていない（時間配分のため）"},
+    {"url": "https://ai.meta.com/blog/", "reason": "今回は取得を試みていない"},
+    {"url": "https://www.anthropic.com/research", "reason": "今回は取得を試みていない"},
+    {"url": "https://openai.com/research/", "reason": "今回は取得を試みていない"},
+    {"url": "https://blogs.nvidia.com/blog/category/research/", "reason": "今回は取得を試みていない"}
+  ]
+}

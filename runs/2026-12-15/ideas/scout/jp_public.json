@@ -1,0 +1,68 @@
+{
+  "group": "jp_public",
+  "collected_at": "2026-12-15",
+  "candidates": [
+    {
+      "id": "riken-digital-bioanalysis-direct-satori",
+      "research_title": "COWFISH2A+: A Versatile and Accessible Platform for Digital Bioanalysis (全自動デジタルバイオ分析装置の試作機)",
+      "org": "理化学研究所（東京都健康長寿医療センター、Biotec、東京科学大、京都大、いすみ医療センターと共同）",
+      "country": "JP",
+      "published": "2026-10-02",
+      "primary_url": "https://www.riken.jp/press/2026/20261002_1/index.html",
+      "paper_url": "https://doi.org/10.1016/j.xcrp.2026.103587",
+      "what_is_new": "試料の投入から測定・解析・結果表示までを全自動で行う卓上型のデジタルバイオ分析装置の試作機。約100万個の微小チューブ配列で1分子計測を行い、核酸精製なしで鼻咽頭ぬぐい液を直接測定する迅速遺伝子検査 Direct-SATORI を実装した。",
+      "evidence_of_usefulness": "リリース記載: 呼吸器感染症（SARS-CoV-2含む）検査で感度・特異度とも約90%、試料投入から結果まで約15分、装置は約50cm×50cm、1回6チップ（各4アレイ）。コストの数値は記載なし。",
+      "existing_products": [
+        {"name": "Quanterix Simoa（デジタルELISA）", "url": "https://www.quanterix.com/", "note": "1分子計測のデジタル免疫測定の既存製品。ただし研究・専門検査向けで、約15分の核酸直接検査とは異なる。未確認（検索で個別確認できず、要追加調査）"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "検査室・小規模医療機関が、精製工程なしで短時間に感染症などを検査できる自家調製検査（LDT）向けの受託・装置サービス。",
+      "scale_guess": "large",
+      "notes": "診断機器は薬事承認が必要で時間・資金がかかる。感度・特異度約90%は商用の遺伝子検査より低い可能性があり、比較は未確認。製品化の時期はリリースに記載なし。社会実装の少なさはWebSearchで十分に確認できていない。"
+    },
+    {
+      "id": "nict-inkjet-mems-rb-gas-cell",
+      "research_title": "高性能な超小型原子時計を実現するMEMSガスセル製造プラットフォーム技術を確立 (Nitrogen-Pressure Dependence of CPT Signal Characteristics in Microfabricated Rubidium Vapor Cells)",
+      "org": "情報通信研究機構（NICT）、京都大学、東京都立大学、東洋紡MC、ネオアーク",
+      "country": "JP",
+      "published": "2026-11-19",
+      "primary_url": "https://www.nict.go.jp/press/2026/11/19-1.html",
+      "paper_url": "https://doi.org/10.1109/OJUFFC.2026.3739231",
+      "what_is_new": "インクジェットで RbN3 粒子をガラスウエハ上に高精度に塗布し、加熱でルビジウムと窒素を封入セル内に生成する。ウエハ単位で窒素分圧を制御でき、セルごとのばらつきを製造段階で抑えられる。",
+      "evidence_of_usefulness": "RbN3 の塗布量と窒素分圧の間に比例の良い直線関係があること、1枚のウエハ上で塗布量違いのセルを作り CPT 共鳴で最適な窒素圧を探せたこと、フィードバック制御で時計動作を示したこと。具体的な数値はリリースに記載なし。",
+      "existing_products": [
+        {"name": "Microchip CSAC SA65", "url": "https://microchip.com/en-us/product/CSAC-SA65", "note": "チップスケール原子時計の既存製品。少数の海外メーカーが供給し、高価な部類（価格は未確認）。"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "衛星測位のバックアップや通信網の時刻同期に使う、小型で安価な原子時計の部品（ガスセル）や時計モジュールを供給する。",
+      "scale_guess": "large",
+      "notes": "MEMS 製造設備が必要で小資本では難しい。性能の数値が公開されておらず、既存品との優劣は未確認。商用化の時期は記載なし。"
+    },
+    {
+      "id": "nict-lensless-duv-microled-owc",
+      "research_title": "Optics-free deep-ultraviolet micro-LED for Gbps-class optical wireless communication (世界初、レンズ不要の深紫外マイクロLEDによるGbps級光無線通信に成功)",
+      "org": "情報通信研究機構（NICT）",
+      "country": "JP",
+      "published": "2026-11-17",
+      "primary_url": "https://www.nict.go.jp/press/2026/11/17-1.html",
+      "paper_url": "",
+      "what_is_new": "発光面にナノ構造のフレネルゾーンプレートを設け、外部レンズなしでビームを制御する深紫外マイクロLEDを作った。論文は Optics Express に2026-11-16に掲載（DOI は未確認）。",
+      "evidence_of_usefulness": "リリース記載: ビーム広がり約117度から約14度、SN比約10dBから約35dB、最大伝送速度469Mbpsから2.1Gbps（約4.5倍）。実験は実験室内で、屋外の実証は今回の結果には含まれない。",
+      "existing_products": [],
+      "implementation_level": "none",
+      "business_hint": "太陽光の影響を受けにくい深紫外光で、屋外や見通しのない場所の機器間を高速・低コストにつなぐ光無線通信モジュール。",
+      "scale_guess": "large",
+      "notes": "深紫外LEDの製造が必要で小資本では難しい。市販の製品は検索では確認できなかったが、学術研究（ストラスクライド大学の1.5Gbps報告など）は複数ある。製品化の時期や特許は記載なし。"
+    }
+  ],
+  "errors": [
+    {"url": "https://www.aist.go.jp/aist_j/press_release/", "reason": "WebFetch が client_error で取得できなかった"},
+    {"url": "https://www.jst.go.jp/pr/", "reason": "WebFetch が robots.txt を読めず取得できなかった"},
+    {"url": "https://www.nedo.go.jp/news/press/", "reason": "時間の都合で未取得"},
+    {"url": "https://www.nii.ac.jp/news/release/", "reason": "時間の都合で未取得"},
+    {"url": "https://www.u-tokyo.ac.jp/focus/ja/press/", "reason": "時間の都合で未取得"},
+    {"url": "https://www.kyoto-u.ac.jp/ja/research-news", "reason": "時間の都合で未取得"},
+    {"url": "https://www.titech.ac.jp/news", "reason": "時間の都合で未取得"},
+    {"url": "https://www.osaka-u.ac.jp/ja/news/topics", "reason": "時間の都合で未取得"}
+  ]
+}

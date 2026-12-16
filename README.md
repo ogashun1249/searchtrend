@@ -1,7 +1,8 @@
 # Search Trend Weekly
 
-3日に1回、ソフトウェアや OSS の公式アップデート、AIの研究と公式発表、ITニュース、Qiita・Zenn・はてなブックマーク、Reddit を確認してトレンドを把握し、
-話題の技術を実際に動かして検証したうえで、日本語の解説記事（HTML）として Cloudflare Pages（qwer.date）に公開する仕組みです。
+2日に1回、次の2種類の日本語記事を作り、Cloudflare（qwer.date）に公開する仕組みです。
+- 事業アイデア（/ideas）: 公的機関や日米の企業・研究機関の新しい研究から、市場・競合・ビジネスモデル・提供形態まで検証した新規事業アイデア（`/idea-run`）。
+- 試してみた（/articles）: OSS の公式アップデート、AIの研究と公式発表、ITニュース、Qiita・Zenn・はてなブックマーク、Reddit から話題の技術を拾い、実際に動かして解説（`/daily-run`）。
 記事の作成は Claude Code のサブエージェントが分担して行います。
 
 ## 使い方
@@ -10,9 +11,10 @@
 pip install -r requirements.txt
 claude "/daily-run"        # 記事 3 本（既定）
 claude "/daily-run 2"      # 記事 2 本
+claude "/idea-run"         # 事業アイデア 最大 3 本
 ```
 
-3日に1回の定期実行は Claude Code の scheduled task（クラウド）で `/daily-run` を呼びます。
+2日に1回の定期実行は Claude Code の scheduled task（クラウド）で `/idea-run` と `/daily-run` を順に呼びます。
 途中で止まった日は同じコマンドで、`runs/<日付>/progress.json` の続きから再開します。
 
 ## 構成（グラフ）
@@ -81,7 +83,7 @@ flowchart LR
 - `sitemap.xml`（lastmod つき）と `robots.txt`。記事が1本だけのタグページと空のカテゴリーは `noindex` にして sitemap から外します。
 - `python3 scripts/check_site.py` が全ページを機械的に検査します（html-builder が毎回実行）。
 
-定期実行の中（`/daily-run` の seo 工程、3日に1回）:
+定期実行の中（`/daily-run` の seo 工程、2日に1回）:
 1. `scripts/fetch_search_console.py` が Search Console の直近28日の数値を取る（認証情報がある時だけ）。
 2. `scripts/seo_audit.py` が記事ごとの問題（keyword・title・description・内部リンク・クリック率・順位）を点数順に出す。
 3. `seo-editor` エージェントが、新しい記事への内部リンクを足し、既存記事を最大3本だけ直す。事実は変えない。

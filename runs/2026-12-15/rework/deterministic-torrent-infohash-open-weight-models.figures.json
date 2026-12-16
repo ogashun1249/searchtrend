@@ -1,0 +1,46 @@
+[
+  {
+    "name": "how-it-works",
+    "section": "技術のしくみ",
+    "kind": "仕組み",
+    "must_show": [
+      "左端: モデルのフォルダ mymodel/ と中の5ファイル（config.json、tokenizer.json、model-00001-of-00002.safetensors、model-00002-of-00002.safetensors、.gitattributes）",
+      "(1) ファイルを並べる（パスを区切りごとに UTF-8 のバイト順）",
+      "(2) 各ファイルの終わりに pad ファイル（中身がゼロだけ）を足して piece の境目にそろえる",
+      "(3) piece に区切り、piece ごとにハッシュ。v1 は SHA-1 → pieces、v2 は SHA-256 → file tree",
+      "(4) info 辞書の箱。中のキー6つ: name / files / piece length / pieces / file tree / meta version",
+      "(5) 右端: info 辞書のハッシュ = infohash。btih（v1, SHA-1）と btmh（v2, SHA-256）の2つ",
+      "info 辞書の外に置く小さな注記: 作成順・mtime・トラッカーの URL は info に入らないので infohash は変わらない"
+    ],
+    "novelty": [
+      "ずれる箇所を赤の破線で4か所囲む: piece サイズ（16 KiB か 256 KiB か）、v1 だけかハイブリッドか、dotfile（.gitattributes）を入れるか、pad ファイルの名前（.pad/<長さ> か .pad/<番号>-<長さ> か）",
+      "吹き出し「ここでずれる」: pad 名は中身がゼロだけなのに files に入るので、名前1つで infohash が変わる（pad ファイルの箱を指す）",
+      "吹き出し「Packing Standard v1.1 が固定」: 順番・piece サイズ（合計サイズだけで決める、256 KiB〜256 MiB）・padding・入れるファイルを決める"
+    ],
+    "facts": [
+      "キー6つ（ハイブリッド）と4つ（v1 だけの torf）: verify_dir の log.md 37〜39行、REPORT.md のツール比較表",
+      "piece サイズ 256 KiB〜256 MiB、500 MiB まで 256 KiB: REPORT.md「記事で使える事実」",
+      "pad 名の形式 .pad/<n>-<len>（pirateface）と .pad/<len>（libtorrent）: REPORT.md のツール比較表",
+      "作成順・mtime は infohash に影響しない: REPORT.md「記事で使える事実」"
+    ]
+  },
+  {
+    "name": "libtorrent-steps",
+    "section": "実践",
+    "kind": "比較",
+    "must_show": [
+      "上に3ツールの既定値の btih を横並び: pirateface 138323db...（256 KiB、ハイブリッド）、torf cc6a608b...（16 KiB、v1 のみ）、libtorrent c77268a4...（16 KiB、ハイブリッド）",
+      "下に libtorrent を1段ずつ pirateface に寄せる4段の階段: 既定 c77268a4... → piece を 256 KiB に 440bceb7... → dotfile を除く 56c17a82... → pad 名を .pad/<番号>-<長さ> に 138323db...",
+      "最後の段から pirateface の 138323db... へ「一致」の線",
+      "脇に torf: 256 KiB にしても a6e57780...（v1 だけで pad も file tree もないため一致しない）"
+    ],
+    "novelty": [
+      "3段目の注記: pieces と file tree は pirateface と一致、files（pad 名）だけが違う",
+      "吹き出し「ゼロだけの仮ファイルの名前1つで infohash が変わる」を4段目に付ける"
+    ],
+    "facts": [
+      "btih の値すべて: REPORT.md「ツール間の比較」「原因の切り分け」、log.md 62〜64行",
+      "テストに使ったダミーは5ファイル、計 1.9MB: REPORT.md「試したこと」2"
+    ]
+  }
+]

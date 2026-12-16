@@ -1,0 +1,49 @@
+[
+  {
+    "name": "how-it-works",
+    "section": "技術のしくみ",
+    "kind": "仕組み",
+    "goal": "ボタンを押してから Install ダイアログが出るまでに、ブラウザがどの条件をどの順で調べ、どこでどのエラーが返るかが分かる",
+    "must_show": [
+      "左: ページ（http://localhost:8123/ の index.html）。中に <link rel=\"manifest\"> と <button>、クリック処理の await navigator.install()",
+      "ページの横に manifest.webmanifest（id \"/\"、name \"Web Install Demo\"、icons 192x192）。ページからの矢印「link で参照」",
+      "中央: ブラウザ（Chromium 158）の判定の列を上から順に。1 secure context か（HTTPS / localhost）→ いいえ: navigator.install が undefined。2 直前にクリックがあったか → いいえ: NotAllowedError。3 最上位のページか（iframe でない）→ いいえ: InvalidStateError。4 manifest を読めて id が合うか → いいえ: DataError（manifest 未指定の install({}) は TypeError）",
+      "別オリジン指定（manifest: http://127.0.0.1:8124/manifest.webmanifest）のときだけ通る枝: 権限プロンプト「Be able to install web apps」→ Allow（権限名 web-app-installation が granted）",
+      "右: ブラウザが描くダイアログ「Install app / Web Install Demo localhost:8123」と [Cancel] [Install] ボタン",
+      "出力: Install → Promise が {} で resolve（ページのログに installed）。Cancel → AbortError",
+      "エラーは各判定の横から赤ではなく補助線色の矢印で「Promise の reject」へ集める"
+    ],
+    "novelty": [
+      "ここが新しい: クリック処理から直接呼べる。ブラウザの判断（beforeinstallprompt）を待たない（ページ内の await navigator.install() を指す）",
+      "実測: NotAllowedError と InvalidStateError は同期の例外ではなく Promise の reject で返った（MDN は同期的に投げると記載）。try/catch で await を囲めば両方拾える（エラーの集まる所を指す）"
+    ],
+    "facts": [
+      "Chrome for Testing 158.0.8127.88、フラグなしで typeof navigator.install が function（REPORT.md 結果・記事で使える事実）",
+      "about:blank と http://demo.test は isSecureContext false で undefined（REPORT.md 結果）",
+      "エラー名とメッセージ: NotAllowedError / InvalidStateError / TypeError / DataError / AbortError: The user aborted a request.（REPORT.md 結果）",
+      "成功時の戻り値 {}（REPORT.md 結果）",
+      "自ページは確認ダイアログ1回だけ、別オリジンは権限プロンプトが先（REPORT.md 記事で使える事実）"
+    ]
+  },
+  {
+    "name": "before-after",
+    "section": "技術のしくみ",
+    "kind": "比較",
+    "goal": "従来はブラウザが条件を満たしたと判断するまで待つ必要があり、新しい API ではユーザーのクリックがきっかけになる、という違いが分かる",
+    "must_show": [
+      "上段「これまで: beforeinstallprompt」: ページ読み込み → ブラウザが『インストール可能』と判断 → beforeinstallprompt イベントがページに届く → e.preventDefault() で保留 → あとで表示。きっかけはブラウザ側（青）",
+      "下段「Chromium 158: navigator.install()」: 利用者がボタンをクリック → ページが navigator.install() を呼ぶ → 確認ダイアログ → {} または AbortError。きっかけは利用者の操作（緑）",
+      "下段にもう1本の入口: <install> 要素（JavaScript なしでブラウザが描くボタン、lang=\"ja\" で「インストール」と表示）→ 同じ Install app ダイアログ",
+      "右端に注記: 158 では同じページで両方が動く（ログ navigator.install: function / beforeinstallprompt fired）"
+    ],
+    "novelty": [
+      "ここが新しい: インストールを始めるタイミングをページ側が決められる（下段の「クリック → navigator.install()」を赤破線で囲む）",
+      "<install> 要素は JS なしで同じダイアログを出せた（下段の <install> を指す）"
+    ],
+    "facts": [
+      "beforeinstallprompt は 158 の永続プロファイル・headful でも発火した（REPORT.md 結果）",
+      "<install> 要素はブラウザ描画のボタン、代替テキストは対応ブラウザでは非表示、クリックで同じダイアログ（REPORT.md 結果）",
+      "ページを開いたときのログ2行（REPORT.md 追加検証の生出力）"
+    ]
+  }
+]

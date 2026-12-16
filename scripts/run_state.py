@@ -7,7 +7,8 @@
   python3 scripts/run_state.py topic <slug> <stage> <status> [--note "..."]
   python3 scripts/run_state.py --week 2026-12-15 show
 
-stage: collect, select, verify, draft, review, seo, build, publish
+stage: collect, select, verify, draft, review, seo, build, publish（試してみた: /daily-run）
+       scout, idea_select, analyze, idea_draft, idea_review, idea_build, idea_publish（事業アイデア: /idea-run）
 status: pending, in_progress, done, failed, skipped
 """
 import argparse
@@ -17,7 +18,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-STAGES = ["collect", "select", "verify", "draft", "review", "seo", "build", "publish"]
+STAGES = ["collect", "select", "verify", "draft", "review", "seo", "build", "publish",
+          "scout", "idea_select", "analyze", "idea_draft", "idea_review", "idea_build", "idea_publish"]
 STATUSES = ["pending", "in_progress", "done", "failed", "skipped"]
 
 
@@ -66,7 +68,8 @@ def main() -> int:
     week = a.week
     if a.cmd == "init":
         d = ROOT / "runs" / week
-        for sub_dir in ["collect", "verify", "drafts", "reviews", "seo"]:
+        for sub_dir in ["collect", "verify", "drafts", "reviews", "seo",
+                        "ideas/scout", "ideas/analysis", "ideas/drafts", "ideas/reviews"]:
             (d / sub_dir).mkdir(parents=True, exist_ok=True)
         if not path_for(week).exists():
             save(week, {"week": week, "created_at": now(),

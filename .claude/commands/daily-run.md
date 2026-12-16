@@ -104,7 +104,8 @@ collect（5並列: oss_releases / ai_research（AIの研究・公式発表） / 
 
 ### 3b. draft
 `writer` に「topic=<slug>、日付=<日付>、出力 runs/<日付>/drafts/<slug>.md」と依頼する。
-戻ったら `python3 scripts/check_article.py runs/<日付>/drafts/<slug>.md` を実行する。
+続けて `diagram-maker` に「原稿 runs/<日付>/drafts/<slug>.md、図の指示 runs/<日付>/drafts/<slug>.figures.json、出力 content/figures/<slug>/」と依頼する。
+戻ったら `python3 scripts/check_article.py runs/<日付>/drafts/<slug>.md` を実行する（図の NG は diagram-maker に直させる）。
 NG なら、出力をそのまま writer に渡して直させる（最大2回）。
 
 ### 3c. review（評価と改善のループ）

@@ -1,0 +1,50 @@
+{
+  "group": "papers",
+  "collected_at": "2026-12-15",
+  "candidates": [
+    {
+      "id": "optical-convolutional-spectrometer",
+      "research_title": "Optical convolutional spectrometer",
+      "org": "University of Cambridge (Department of Engineering)",
+      "country": "other",
+      "published": "2026-04-15",
+      "primary_url": "https://www.eng.cam.ac.uk/node/8420",
+      "paper_url": "https://www.nature.com/articles/s41566-026-01891-6",
+      "what_is_new": "入射光に対して、周期的なスペクトル応答を持つ素子（非平衡マッハ・ツェンダー干渉計やマイクロリング共振器）を縦続接続して光学的に畳み込みを行い、FFTでスペクトルを復元する新しい分光器の方式。チップ上に集積でき量産に向く。",
+      "evidence_of_usefulness": "大学のニュースページによると、コスト約10ドル、センチメートル級、1200-1700nm、サブ秒で処理、材料・食品の分類成功率100%、溶液濃度の精度約0.01%、動作温度-20〜80度C（Cambridge工学部のページ。論文本体は未精読）。",
+      "existing_products": [
+        {"name": "SCiO (Consumer Physics) 携帯型分子スキャナ", "url": "https://spectrum.ieee.org/handheld-spectroscopy-tool-lets-you-examine-the-molecular-composition-of-your-food", "note": "近赤外の小型分光器。消費者向けは過去に出荷されたが、低価格チップ集積型ではない。現在の販売状況は未確認"},
+        {"name": "GlitterinTech（同研究グループのスタートアップ）", "url": "https://www.eng.cam.ac.uk/node/8420", "note": "ページ上で関与が示されているのみ。製品の有無は不明"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "食品・農産物の検査担当者や小規模事業者が、約10ドル級の近赤外センサで現場で成分や品質を安く測れるようになる。",
+      "scale_guess": "small",
+      "notes": "発表が4月で lookback_days(120日)を超える（ニュース記事は6月）。社会実装が少ない点は確認したが、SCiO等の既存近赤外分光製品の現況は追加確認が必要。チップ製造にはファウンドリ連携が必要で、ハード事業化は小資本でも解析ソフト・用途特化なら可能。特許・ライセンスは未確認。分類100%の条件（サンプル数など）は未確認。"
+    },
+    {
+      "id": "mof-h2s-wireless-sensor",
+      "research_title": "A robust high-performance H2S sensor enabling real-world wireless monitoring",
+      "org": "TU Dresden (Chair of Materials Science and Nanotechnology, Cuniberti group ほか)",
+      "country": "other",
+      "published": "unknown (2026, Nature Communications; ページに正確な日付なし)",
+      "primary_url": "https://doi.org/10.1038/s41467-026-76707-w",
+      "paper_url": "https://doi.org/10.1038/s41467-026-76707-w",
+      "what_is_new": "Au界面を持つMOF由来の感応構造で、ショットキー障壁と粒界を同時に制御する硫化水素センサ。超低消費電力の無線監視プラットフォームとして実証。",
+      "evidence_of_usefulness": "応答10,000%超、検出限界0.328ppb（計算値）、室温で応答7秒、消費電力0.7マイクロW未満。市販H2Sセンサ比で応答4〜5倍速、動作電力最大105分の1。食品腐敗、配管漏れ、閉鎖空間の蓄積の監視を実証（TU Dresdenの論文ページの要約。論文本体は未精読）。",
+      "existing_products": [
+        {"name": "Figaro FECS50-100 硫化水素センサ", "url": "https://jp.rs-online.com/web/p/gas-detectors/1346611", "note": "市販の電気化学式。応答30秒未満"},
+        {"name": "SGX Sensors PS4-H2S-500", "url": "https://jp.rs-online.com/web/p/environmental-sensor-ics/2541568", "note": "市販の電気化学式。応答10秒"}
+      ],
+      "implementation_level": "many",
+      "business_hint": "下水・配管・食品倉庫の保守担当者が、電池交換の手間なく長期間H2S漏れを無線監視できる。",
+      "scale_guess": "large",
+      "notes": "H2S検知器自体は既存製品が多く、新規性は低消費電力・高感度。実証の長期安定性・選択性は論文本体で要確認。材料開発・量産の設備が要り、小資本では難しい可能性。発表日が不明なため lookback 判定は未確認。"
+    }
+  ],
+  "errors": [
+    {"url": "https://www.nature.com/nature/research-articles", "reason": "WebFetch が認証ページ(idp.nature.com)へのリダイレクトで失敗"},
+    {"url": "https://www.science.org/journal/science", "reason": "WebFetch が client_error で失敗"},
+    {"url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40", "reason": "WebFetch が robots_disallowed で拒否"},
+    {"url": "https://www.alphagalileo.org/en-gb/Item-Display/ItemId/271025", "reason": "エンバーゴ・ログイン必須で本文が読めず（クレアチニンセンサ候補は不採用）"}
+  ]
+}

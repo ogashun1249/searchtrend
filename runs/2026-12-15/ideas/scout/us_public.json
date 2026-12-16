@@ -1,0 +1,67 @@
+{
+  "group": "us_public",
+  "collected_at": "2026-12-15",
+  "candidates": [
+    {
+      "id": "meridian-gps-denied-nav",
+      "research_title": "Meridian: Metric-Semantic Primitive Matching for Cross-View Geo-Localization Beyond Urban Environments",
+      "org": "MIT (Aerospace Controls Lab / LIDS), UPenn, U.S. Army Research Laboratory",
+      "country": "US",
+      "published": "2026-12-10",
+      "primary_url": "https://news.mit.edu/2026/no-gps-no-problem-1210",
+      "paper_url": "https://ieeexplore.ieee.org/document/11802971",
+      "what_is_new": "地上カメラの映像と航空写真をそれぞれ線（畑の縁・小道）と点（木・ベンチ）の地図に変換し、ロボットの走行軌跡と照合して自己位置を推定する。事前学習が不要で、市街地以外の自然環境を対象にしている。",
+      "evidence_of_usefulness": "公園・野営地・ボストン近郊の森で四輪ローバーを走らせ、全環境で実位置から約2m以内に自己位置推定できた。衛星画像が別の季節（葉あり/なし）でも動作。出典: MITニュース記事本文。",
+      "existing_products": [
+        {"name": "CMU Robotics Institute: GPS-denied localization using ground and air vehicles (研究)", "url": "https://www.ri.cmu.edu/project/gps-denied-localization-using-ground-and-air-vehicles", "note": "研究段階。製品ではない。"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "農林業・測量・警備で自律走行ロボットやドローンを運用する事業者の、GPSが不安定な場所での位置喪失を、追加センサー無しの航空写真照合で補う。",
+      "scale_guess": "small",
+      "notes": "製品名の網羅的調査は未実施（検索では研究・報道のみ確認）。精度は約2mでセンチ級ではない。商業パートナー記載なし。軍関連の資金で、利用許諾は未確認。"
+    },
+    {
+      "id": "sleep-radio-antidepressant-adherence",
+      "research_title": "Non-invasive AI biomarker for detecting antidepressant exposure and supporting remote adherence monitoring",
+      "org": "MIT CSAIL (Dina Katabi group)",
+      "country": "US",
+      "published": "2026-12-01",
+      "primary_url": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209",
+      "paper_url": "https://www.nature.com/articles/s41551-026-01830-4",
+      "what_is_new": "寝室に置く非接触の電波センサーで睡眠中の呼吸を取得し、脳波を呼吸から予測するモデル経由で抗うつ薬の服用を推定する。患者の記録操作が不要。",
+      "evidence_of_usefulness": "20,552人・62,606夜・6データセット。服用あり/なしの2夜の判別は約84%、未学習データで約87%。SSRIで約90%、SNRIで約95%。用量変化は約4夜で検出（1名の記録で確認）。出典: MITニュース記事本文。",
+      "existing_products": [
+        {"name": "Emerald Innovations (同研究室発の非接触睡眠・健康モニタリング)", "url": "https://www.technologyreview.com/2018/09/12/140293/dina-katabi-emerald-walls/", "note": "非接触の健康モニタリングは存在するが、服薬推定は確認できず。"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "治療の継続が課題の精神科・遠隔診療や治験の運営者が、患者の自己申告に頼らず服薬の継続状況を把握できる。",
+      "scale_guess": "large",
+      "notes": "後ろ向き研究で服薬は主に自己申告。外部の専門家は実用段階でないと評価。同意・プライバシー・医療機器規制の壁が大きい。資金元にPanasonic等。"
+    },
+    {
+      "id": "quantum-position-verification",
+      "research_title": "Quantum position verification with remote untrusted devices",
+      "org": "NIST (Boulder) and collaborators",
+      "country": "US",
+      "published": "2026-11-18",
+      "primary_url": "https://www.nist.gov/news-events/news/2026/11/quantum-physics-can-verify-persons-location-nist-researchers-show",
+      "paper_url": "https://www.nature.com/articles/s41586-026-11247-3",
+      "what_is_new": "量子もつれ光子を使い、人が主張する場所に実際にいることを検証する量子位置検証の初の完全な実証。",
+      "evidence_of_usefulness": "NIST Boulderキャンパスで195m離れた2つの検証局で実証し、数分間に数百万回の試行を繰り返した。出典: NISTニュース記事。",
+      "existing_products": [],
+      "implementation_level": "none",
+      "business_hint": "取引認証や機密データの入室者限定アクセスなどに使える位置の証明。",
+      "scale_guess": "large",
+      "notes": "NIST自身が実用化は10年以上先とし、高忠実度の量子ネットワークが前提。小資本での事業化は難しい。既存製品の調査は未実施。"
+    }
+  ],
+  "errors": [
+    {"url": "https://www.darpa.mil/news", "reason": "時間配分のため未取得"},
+    {"url": "https://www.energy.gov/science/listings/science-highlights", "reason": "未取得"},
+    {"url": "https://www.nsf.gov/news", "reason": "未取得"},
+    {"url": "https://www.nih.gov/news-events/news-releases", "reason": "未取得"},
+    {"url": "https://news.stanford.edu/", "reason": "未取得"},
+    {"url": "https://www.berkeley.edu/news/", "reason": "未取得"},
+    {"url": "https://www.cmu.edu/news/", "reason": "未取得"}
+  ]
+}

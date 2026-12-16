@@ -29,6 +29,20 @@
     }
   }
 
+  // 用語の説明が画面の右端からはみ出さないようにずらす
+  const place = t => {
+    const tip = t.querySelector('.tip');
+    if (!tip) return;
+    tip.style.left = '0px';
+    const r = tip.getBoundingClientRect();
+    const over = r.right - (document.documentElement.clientWidth - 8);
+    if (over > 0) tip.style.left = (-over) + 'px';
+  };
+  for (const t of document.querySelectorAll('.term')) {
+    t.addEventListener('mouseenter', () => place(t));
+    t.addEventListener('focus', () => place(t));
+  }
+
   // 読み進めた量
   const bar = document.createElement('div');
   bar.className = 'bar';

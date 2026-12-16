@@ -1,0 +1,156 @@
+{
+  "id": "ntt-das-water-leak",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "給水管の漏水を熟練者並みに点で特定できる点は新しく、熟練者不足という課題も強い。しかしセンサヘッドとAIはNTT独自で、提供・ライセンス方針や時期は公表されておらず、小さな事業者がこの研究を使って差別化する道を出典で確かめられない。自前で作るには光学ハードウェアと掘削で確かめた漏水データが要り、知財と資金の2項目が×のため no-go とする。",
+  "market": [
+    {
+      "figure": "2024年 5億4,280万米ドル → 2033年 10億1,060万米ドル（CAGR 7.15%）",
+      "scope": "日本の漏水検知市場（石油・ガスや化学などを含む全用途）IMARC",
+      "source": "https://newscast.jp/news/5705485"
+    },
+    {
+      "figure": "2025年 12.8億米ドル → 2030年 20.8億米ドル（CAGR 10.21%）",
+      "scope": "世界の水道NRWスマート漏水管理（ソフトウェア・検知サービス・検知技術）Mordor Intelligence",
+      "source": "https://www.mordorintelligence.com/industry-reports/global-nrw-smart-leak-management-market"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "天地人 宇宙水道局",
+      "url": "https://thebridge.jp/2025/07/satellite-data-aging-infrastructure-tenchijin-space-water-department",
+      "difference": "衛星で範囲を絞り込むもの。研究は路上で給水管の漏水を点で特定するもので、補い合う関係"
+    },
+    {
+      "name": "RESTEC mizuiro",
+      "url": "https://www.mlit.go.jp/mizukokudo/watersupply_sewerage/jyouge_dx/pdf/jitsuyo/W24.pdf",
+      "difference": "衛星SARによる10mメッシュのスクリーニング。点の特定は従来の音聴調査に頼る"
+    },
+    {
+      "name": "日本ウォーターソリューション TSリークチェッカー",
+      "url": "https://www.mlit.go.jp/mizukokudo/watersupply_sewerage/jyouge_dx/pdf/jitsuyo/W-64.pdf",
+      "difference": "メーターでのスクリーニングで、位置は特定しない"
+    },
+    {
+      "name": "フジテコム 相関式漏水探知器 LC-5000",
+      "url": "https://mono.ipros.com/product/detail/2000438470",
+      "difference": "相関式の位置探査機器。研究は熟練者なしで約15分・誤差75cm以内（正解率88%）を示した"
+    },
+    {
+      "name": "Openreach + Lightsonic（英国）",
+      "url": "https://www.ispreview.co.uk/index.php/2026/03/openreach-trial-uses-uk-broadband-network-to-detect-100-water-leaks.html",
+      "difference": "既存の通信ファイバで配水網を常時監視し、位置は数メートル以内。研究は持ち運び型で給水管の点特定"
+    },
+    {
+      "name": "FIDO AI（英国）",
+      "url": "https://www.wateronline.com/doc/fido-ai-raises-series-b-investment-scale-innovative-water-management-technology-0001",
+      "difference": "既存の音響センサのデータをAIで解析するソフトウェア。研究は専用の光ファイバセンサヘッドを使う"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "自治体向け調査サービス（初期費用＋運用費）",
+      "example": "RESTEC mizuiro（初期約700万円・運用約500万円の試算）",
+      "url": "https://www.mlit.go.jp/mizukokudo/watersupply_sewerage/jyouge_dx/pdf/jitsuyo/W24.pdf"
+    },
+    {
+      "name": "機器販売＋保守",
+      "example": "フジテコム クアトロコア（定価437.8万円）",
+      "url": "https://mono.ipros.com/product/detail/2000438470"
+    },
+    {
+      "name": "便益連動型SaaS",
+      "example": "FIDO Plus（VWB会計で節水量を検証）",
+      "url": "https://www.wateronline.com/doc/fido-ai-raises-series-b-investment-scale-innovative-water-management-technology-0001"
+    }
+  ],
+  "delivery": [
+    "調査業者向けにセンサヘッドと計測器を貸し出し、AIをクラウドで従量課金で解析。路上で15分以内に位置を報告",
+    "衛星・メーターのスクリーニングと組み合わせ、範囲の絞り込みから点の特定まで一括で受ける調査サービス",
+    "水道事業者の管路台帳やGISへの結果連携プラグイン"
+  ],
+  "stack": [
+    "DASインテロゲータ",
+    "平面状の高密度光ファイバ・センサヘッド",
+    "振動時系列の信号処理と機械学習（漏水の振動の抽出・位置推定）",
+    "現場用端末とクラウド解析",
+    "管路GISデータ",
+    "掘削で確かめた正解ラベルのデータ"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "水道職員はピークから約3割減、管路経年化率14.8%（H28）、熟練者の退職で担い手が不足",
+      "source": "https://www.mhlw.go.jp/content/10601000/000476640.pdf"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "隣の市場は年7〜10%で成長。給水管の点特定に絞った規模は不明",
+      "source": "https://newscast.jp/news/5705485"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "点特定の自動化は新しい。スクリーニングは衛星・メーター勢が先行し、点特定は相関式機器と熟練者が担っている",
+      "source": "https://www.mlit.go.jp/mizukokudo/watersupply_sewerage/jyouge_dx/pdf/jitsuyo/W24.pdf"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "△",
+      "why": "TRL5〜6の目安（福岡市の実地で実証）。実用化の時期は書かれていない",
+      "source": "https://group.ntt/jp/newsrelease/2026/10/21/261021a.html"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "×",
+      "why": "NTT独自デバイスに頼らず作るなら、光学ハードウェアと掘削確認データが要り、小資本では難しい",
+      "source": "https://group.ntt/jp/newsrelease/2026/10/21/261021a.html"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "路上作業の道路使用手続きと自治体の入札調達が見込まれる（詳細は未確認）",
+      "source": ""
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "×",
+      "why": "デバイスとAIはNTT独自。第三者への提供条件は公表されていない",
+      "source": "https://group.ntt/jp/newsrelease/2026/10/21/261021a.html"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "自治体と管工事組合が窓口。NTTはすでに管工事組合と組んでいる",
+      "source": "https://group.ntt/jp/newsrelease/2026/10/21/261021a.html"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "自治体の委託調査は継続性があるが、単価は不明",
+      "source": "https://www.mlit.go.jp/mizukokudo/watersupply_sewerage/jyouge_dx/pdf/jitsuyo/W24.pdf"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "NTT自身の商用化で置き換えられるリスク。連携で参加する道はあるが、主導権はNTTが持つ",
+      "source": ""
+    }
+  ],
+  "sources": [
+    "https://group.ntt/jp/newsrelease/2026/10/21/261021a.html",
+    "https://newscast.jp/news/5705485",
+    "https://www.mordorintelligence.com/industry-reports/global-nrw-smart-leak-management-market",
+    "https://www.mhlw.go.jp/content/10601000/000476640.pdf",
+    "https://www.mlit.go.jp/hakusyo/mlit/r06/hakusho/r07/html/n1222c04.html",
+    "https://thebridge.jp/2025/07/satellite-data-aging-infrastructure-tenchijin-space-water-department",
+    "https://www.mlit.go.jp/mizukokudo/watersupply_sewerage/jyouge_dx/pdf/jitsuyo/W24.pdf",
+    "https://www.mlit.go.jp/mizukokudo/watersupply_sewerage/jyouge_dx/pdf/jitsuyo/W-64.pdf",
+    "https://mono.ipros.com/product/detail/2000438470",
+    "https://www.city.fukuoka.lg.jp/mizu/h_chosei/life/0043_3.html",
+    "https://www.ispreview.co.uk/index.php/2026/03/openreach-trial-uses-uk-broadband-network-to-detect-100-water-leaks.html",
+    "https://www.wateronline.com/doc/fido-ai-raises-series-b-investment-scale-innovative-water-management-technology-0001"
+  ]
+}

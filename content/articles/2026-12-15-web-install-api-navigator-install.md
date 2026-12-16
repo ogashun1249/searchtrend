@@ -1,11 +1,14 @@
 ---
 title: Web Install APIを試す navigator.installの条件とエラー
+keyword: Web Install API
 slug: web-install-api-navigator-install
 date: 2026-12-15
+updated: 2026-12-15
 level: 初級
 description: Chrome/Edge 158 で既定有効になった Web Install API を Chromium 158 で動かし、使える条件、エラーの種類、beforeinstallprompt との違いを実測で確かめました。
 category: web
 tags: [web install api, pwa, chrome, edge, javascript]
+stack: [Web Install API, Chromium 158, Web App Manifest, Node.js 22, Playwright 1.63]
 sources:
   - https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/
   - https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html
@@ -15,42 +18,32 @@ verify_dir: runs/2026-12-15/verify/web-install-api-navigator-install
 ---
 
 > **この記事のポイント**
-> - ボタンのクリック処理から `navigator.install()` を呼ぶだけで、PWA のインストール確認を出せるようになりました。
-> - Chromium 158.0.8127.88 ではフラグなしで動き、成功時は `{}`、キャンセル時は `AbortError` が返りました。
+> - ボタンのクリック処理から `navigator.install()` を呼ぶだけで、{{PWA|インストールしてアプリのように使える Web サイト}} のインストール確認を出せるようになりました。
+> - Chromium 158.0.8127.88 では{{フラグ|試験中の機能を手動で有効にするブラウザの設定。chrome://flags などで切り替える}}なしで動き、成功時は `{}`、キャンセル時は `AbortError` が返りました。
 > - PWA に「インストール」ボタンを置きたい開発者が、今すぐ試せます。
 
 ## 解説：ボタン1つで PWA をインストールできる API
 
 Microsoft Edge の開発者ブログが 2026年12月10日、Web Install API が Chrome と Edge の 158 以降で既定で有効になったと発表しました。Publickey も日本語で報じています。
 
-これまでサイト側は `beforeinstallprompt` が来るのを待つしかありませんでした。新しい API では、ブラウザの判断を待たずに、ボタンを押したタイミングで確認ダイアログを出せます。
+これまでサイト側は {{beforeinstallprompt|インストール可能になると届く従来のイベント}} が来るのを待つしかありませんでした。新しい API なら、ボタンを押した時点で確認ダイアログを出せます。
 
-筆者は Playwright（ブラウザをプログラムから操作するツール）同梱の Chromium 158 で、使える条件とエラーの出方を一通り確かめました。Edge と Windows/macOS では試していません。
+筆者は {{Playwright|ブラウザをプログラムから操作するツール}} 同梱の Chromium 158 で、使える条件とエラーの出方を一通り確かめました。Edge と Windows/macOS では試していません。
 
 ## 技術のしくみ：呼べる条件と返ってくるもの
 
-| 用語 | 意味 |
-|---|---|
-| PWA | インストールしてアプリのように使える Web サイト |
-| manifest | アプリ名やアイコンを書いた JSON ファイル |
-| manifest の id | アプリを見分けるための識別子 |
-| secure context | HTTPS か localhost で開いたページ |
-| ユーザー操作 | クリックなど、人が直前に行った操作 |
-| オリジン | プロトコル、ホスト名、ポートの組み合わせ |
-| beforeinstallprompt | インストール可能になると届く従来のイベント |
-| Promise | あとで成功か失敗が決まる、非同期処理の結果 |
-| resolve / reject | Promise が成功 / 失敗で終わること |
-| シークレットモード | 履歴を残さないブラウザの窓。英語では Incognito |
-| headless | 画面を出さずにブラウザを動かすこと |
-| Xvfb | 画面のない環境で使う仮想ディスプレイ。xvfb-run はその起動コマンド |
-| 127.0.0.1 | 自分の PC だけを指すアドレス |
+![ボタンのクリックから Install ダイアログまでに、ブラウザが判定する条件と返る結果](fig:how-it-works)
+
+ページは {{Web App Manifest|アプリ名、アイコン、id を書いた JSON ファイル}} を持ち、ボタンの処理から呼びます。条件を満たせば {{Promise|あとで成功か失敗が決まる非同期処理の結果}} が {{resolve|Promise が成功の値を持って終わること}} し、満たさなければ失敗で終わります。
 
 呼び出し方は2通りです。
 
 - 引数なし `navigator.install()` で、いま開いているページ自身をインストールする
-- `{ manifest, manifestId }` を渡すと、別オリジンのアプリもインストールできる
+- `{ manifest, manifestId }` を渡すと、別{{オリジン|URL のプロトコル、ホスト名、ポート番号の組み合わせ}}のアプリもインストールできる
 
-手元で確かめた条件とエラーは次の通りです。
+手元で確かめた条件とエラーです。{{secure context|HTTPS か localhost で開いたページ}} で、直前に{{ユーザー操作|クリックなど、人が直前に行った操作}}がある時だけ使えました。{{about:blank|中身のない空のページ。新しいタブが最初に開く URL}} や localhost 以外の http では、`navigator.install` 自体がありません。
+
+{{iframe|ページの中に別のページを埋め込む枠。HTML の iframe 要素で作る}} の中からは、クリックの有無に関係なく `InvalidStateError` でした。条件を調べる順番そのものは確かめていません。
 
 | 状況 | 結果 |
 |---|---|
@@ -62,7 +55,9 @@ Microsoft Edge の開発者ブログが 2026年12月10日、Web Install API が 
 | ダイアログで Cancel | `AbortError` |
 | ダイアログで Install | `{}` で resolve |
 
-意外だったのは、MDN が「同期的に投げる」としている `NotAllowedError` と `InvalidStateError` です。実測では同期の例外ではなく、Promise の reject で返りました。`await` を try/catch で囲めば、どちらでも拾えます。
+意外だったのは、MDN が「同期的に投げる」としている `NotAllowedError` と `InvalidStateError` です。実測では同期の例外ではなく、Promise の {{reject|Promise が失敗で終わること}} で返りました。`await` を {{try/catch|エラーを受け止めて処理を続けるための JavaScript の構文}} で囲めば、どちらでも拾えます。
+
+![従来の beforeinstallprompt と navigator.install の、インストールを始めるきっかけの違い](fig:before-after)
 
 権限の扱いも2つで違います。自ページなら確認ダイアログ1回だけでした。別オリジンを指定すると「Be able to install web apps」という権限プロンプトが先に出ます。許可した後は `navigator.permissions.query({name:'web-app-installation'})` が `granted` になりました。
 
@@ -79,7 +74,7 @@ Microsoft Edge の開発者ブログが 2026年12月10日、Web Install API が 
 
 ### 手順
 
-1. アプリ名とアイコンを書いた manifest を作ります。同じフォルダーに 192x192 の `icon.png` も置きます。手元の好きな PNG を、画像編集ソフトやオンラインツールで 192x192 に縮小すれば足ります。
+1. アプリ名とアイコンを書いた manifest を作ります。同じフォルダーに 192x192 の `icon.png` も置きます。手元の PNG を 192x192 に縮小すれば足ります。
 
 ```{ .json title="manifest.webmanifest" }
 {
@@ -149,7 +144,7 @@ http.createServer((req, rsp) => {
 }).listen(8123, '127.0.0.1');
 ```
 
-元の版は、`..` を含む生のリクエストでフォルダーの外が読め、`/..` でサーバーが落ちました。上の版は 127.0.0.1 だけで待ち受け、外は 403、ファイル以外は 404 を返します。
+元の版は、`..` を含む生のリクエストでフォルダーの外が読め、`/..` でサーバーが落ちました。上の版は {{127.0.0.1|自分の PC だけを指す IP アドレス。外の機械からは届かない}} だけで待ち受け、外は 403、ファイル以外は 404 を返します。
 
 4. サーバーを起動します。
 
@@ -170,7 +165,7 @@ await navigator.install({
 
 ### 結果
 
-ページを開いたときのログです。新旧2つの仕組みが共存しています。
+ページを開いたときのログです。新旧の仕組みが共存しています。
 
 ```text
 navigator.install: function
@@ -186,11 +181,11 @@ beforeinstallprompt fired
 
 `<install>` 要素は、JavaScript なしでブラウザ描画のボタンになり、`lang="ja"` では「インストール」と表示されました。中に書いた代替テキストは対応ブラウザでは出ません。非対応ブラウザでの見え方は未確認です。
 
-自動テストでは、ここで少し詰まりました。
+自動テストでは少し詰まりました。
 
-- **Playwright の `newContext()` はシークレット扱い**で、「Web app installs aren't supported in Incognito mode」が出て Promise が解決しません。`launchPersistentContext()` を使います。
-- 既定の `chromium.launch()` は headless shell を起動します。この場合は `DataError` さえ返らず、Promise が保留のままでした。`headless: false` と `xvfb-run` で解決しました。
-- ブラウザのダイアログは Playwright のキー操作では閉じられません。筆者は Xvfb 上で画面座標をクリックして操作しました。
+- Playwright の `newContext()` は{{シークレットモード|履歴を残さない窓。英語では Incognito}}扱いで、「Web app installs aren't supported in Incognito mode」が出て Promise が解決しません。`launchPersistentContext()` を使います。
+- 既定の `chromium.launch()` は {{headless|画面を出さずにブラウザを動かすこと}} shell を起動します。この場合は `DataError` さえ返らず、Promise が保留のままでした。`headless: false` と `xvfb-run`（{{Xvfb|画面のない環境で使う仮想ディスプレイ}}の起動コマンド）で解決しました。
+- ブラウザのダイアログは Playwright のキー操作では閉じられません。Xvfb 上で画面座標をクリックしました。
 
 デスクトップのショートカットやアプリ窓など、OS 側への登録は確認していません。確認できたのは、プロファイルに `Web Applications/Manifest Resources` が作られたところまでです。
 

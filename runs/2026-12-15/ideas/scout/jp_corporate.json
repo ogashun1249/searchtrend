@@ -1,0 +1,63 @@
+{
+  "group": "jp_corporate",
+  "collected_at": "2026-12-15",
+  "candidates": [
+    {
+      "id": "ntt-das-water-leak",
+      "research_title": "世界初、光ファイバセンシングとAIにより熟練者並みの水道管漏水位置特定に成功",
+      "org": "NTT（福岡市管工事協同組合と共同）",
+      "country": "JP",
+      "published": "2026-10-21",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/10/21/261021a.html",
+      "paper_url": "",
+      "what_is_new": "路上に敷設した集積化光ファイバデバイスで5分間振動を測り、AIで漏水の微弱振動を抽出して給水管の漏水位置を自動推定する。従来は熟練者が耳で聞いて推定していた。",
+      "evidence_of_usefulness": "福岡市内の実証で水平誤差75cm以内・正解率88%（目安は80cm以内・80%以上）、測定からAI解析まで約15分（NTTプレスリリース本文）。",
+      "existing_products": [
+        {"name": "Openreach 光ファイバによる漏水検知トライアル（英国）", "url": "https://www.ispreview.co.uk/index.php/2026/03/openreach-trial-uses-uk-broadband-network-to-detect-100-water-leaks.html", "note": "既存通信ファイバ利用の実証。配水網の漏水検知で、給水管の位置特定とは用途が異なる可能性。未精読"},
+        {"name": "Viavi Nitro Fiber Sensing 漏水検知", "url": "https://upsun.viavisolutions.com/en-us/literature/nitro-fiber-sensing-pipeline-leak-detection-brochures-en.pdf", "note": "パイプライン向け光ファイバ漏水検知。未精読"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "熟練の漏水調査員が不足する中小の水道事業者・管工事業者向けに、漏水位置特定を短時間で行う調査サービス。",
+      "scale_guess": "small",
+      "notes": "実用化時期はプレスリリースに記載なし。デバイスはNTT独自で、小資本事業者が使えるかはNTTの提供方針次第。海外の光ファイバ漏水検知との差は未精査。"
+    },
+    {
+      "id": "ntt-physical-world-model-palletizing",
+      "research_title": "ロボットが「動く前に未来を予測」、失敗を回避するフィジカルAI技術",
+      "org": "NTT",
+      "country": "JP",
+      "published": "2026-11-11",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/11/11/261111b.html",
+      "paper_url": "",
+      "what_is_new": "物体の重さ・向き・速さなどの物理量を明示的に扱い運動方程式に基づき状態変化を予測するワールドモデル。独自の物理制御アダプタを映像生成モデルに統合し、行動前に荷崩れ・落下を評価して行動を選ぶ。",
+      "evidence_of_usefulness": "小型ロボットの棚積みタスクで成功率が73.1%から92.3%に向上（プレスリリース本文）。公開ベンチ OBJ3D の LPIPS で従来手法を上回る（数値は画像のみで未確認）。",
+      "existing_products": [
+        {"name": "Mujin（NTTが連携予定の先）", "url": "https://mujin-corp.com/", "note": "既存の物流ロボット制御企業。連携先であり競合でもある。製品詳細は未確認"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "形状・重量が不揃いな荷物を扱う物流・空港手荷物現場向けに、荷崩れを事前に予測してロボット積付けの失敗を減らす。",
+      "scale_guess": "large",
+      "notes": "社会実証は Mujin と進める予定で、小資本での参入余地は小さい。成功率は小型ロボットでの実験室条件。現状の市場の類似製品調査は十分でない。"
+    },
+    {
+      "id": "ntt-4k-small-object-lsi",
+      "research_title": "遠方小物体の検知可能距離を従来比3倍以上に拡大する映像監視技術",
+      "org": "NTT（NTTイノベーティブデバイスが製品化予定）",
+      "country": "JP",
+      "published": "2026-10-27",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/10/27/261027b.html",
+      "paper_url": "",
+      "what_is_new": "超高精細映像AI推論LSIで4K映像を縮小せず30fpsで検出・追跡し、詳細判断が必要な時だけ対象周辺の切り出し画像をVLMに入力する。",
+      "evidence_of_usefulness": "検知可能距離は従来の縮小方式の3倍以上。1800フレームの事故映像（公開データセットを4Kにアップスケール）でVLM入力を34回に抑え、約98.1%削減。LSI消費電力20W以下（プレスリリース本文）。",
+      "existing_products": [],
+      "implementation_level": "few",
+      "business_hint": "道路・空港などの広域監視で、カメラ台数を減らしながら遠方の異常をVLMで判断したい事業者向けの監視ソリューション。",
+      "scale_guess": "large",
+      "notes": "独自LSIに依存し、2026年度内にEngineering Sample提供予定。実証は上書き拡大した公開映像で、実環境の評価ではない。既存の監視AI製品は未調査（existing_products は空だが『なし』の確認ではない）。"
+    }
+  ],
+  "errors": [
+    {"url": "https://pr.fujitsu.com/jp/news/", "reason": "WebFetch が client_error（info.archives.global.fujitsu へリダイレクトして失敗）"},
+    {"url": "https://jpn.nec.com/press/", "reason": "時間の都合で未取得（NEC・日立・東芝・Sony・PFN・Sakana は未巡回）"}
+  ]
+}

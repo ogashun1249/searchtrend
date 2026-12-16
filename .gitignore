@@ -10,3 +10,4 @@ site/
 runs/*/verify/**/.next/
 runs/*/verify/**/bench/node_modules/
 runs/*/seo/gsc.json
+content/figures/**/*.png

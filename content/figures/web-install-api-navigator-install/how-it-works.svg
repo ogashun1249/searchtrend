@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 864" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" fill="#14181f">
+<title>navigator.install() を呼んでから Install ダイアログが出るまでの判定</title>
+<desc>Chromium 158 で navigator.install() が使える条件と、満たさないときの結果の一覧。secure context でないと navigator.install 自体が無く、それ以外の条件を満たさないと Promise の reject でエラーが返る。条件を調べる順番は未確認。すべて満たすと Install app ダイアログが出て、Install で {}、Cancel で AbortError。別オリジン指定のときはダイアログの前に権限プロンプトが出る。</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+  <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/></marker>
+  <marker id="argr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7b4f"/></marker>
+</defs>
+
+<!-- 見出し -->
+<text x="14" y="32" font-size="17" font-weight="700" fill="#0b57d0">ページ（あなたのコード）</text>
+<text x="268" y="32" font-size="17" font-weight="700" fill="#0f7b4f">ブラウザが確かめる条件</text>
+<text x="516" y="32" font-size="17" font-weight="700" fill="#5b6472">満たさないとき</text>
+
+<!-- manifest -->
+<rect x="14" y="50" width="230" height="112" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="26" y="76" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, monospace">manifest.webmanifest</text>
+<text x="26" y="100" font-size="14" font-family="ui-monospace, Menlo, monospace">id: "/"</text>
+<text x="26" y="122" font-size="14" font-family="ui-monospace, Menlo, monospace">name: "Web Install Demo"</text>
+<text x="26" y="144" font-size="14" font-family="ui-monospace, Menlo, monospace">icons: 192x192</text>
+
+<!-- page → manifest -->
+<line x1="70" y1="200" x2="70" y2="166" stroke="#0b57d0" stroke-width="2" marker-end="url(#ar)"/>
+<text x="82" y="188" font-size="14" fill="#0b57d0">link で参照</text>
+
+<!-- page -->
+<rect x="14" y="200" width="230" height="212" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="26" y="226" font-size="16" font-weight="700">index.html</text>
+<text x="26" y="248" font-size="14" font-family="ui-monospace, Menlo, monospace" fill="#5b6472">localhost:8123/</text>
+<text x="26" y="278" font-size="14" font-family="ui-monospace, Menlo, monospace">&lt;link rel="manifest"&gt;</text>
+<text x="26" y="302" font-size="14" font-family="ui-monospace, Menlo, monospace">&lt;button id="btn"&gt;</text>
+<text x="26" y="330" font-size="14">クリックの処理で:</text>
+<rect x="22" y="340" width="214" height="62" rx="6" fill="#fff1a8" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="32" y="364" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, monospace">await</text>
+<text x="32" y="390" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, monospace">navigator.install()</text>
+
+<!-- 呼び出し矢印 page → ① -->
+<polyline points="236,371 252,371" fill="none" stroke="#14181f" stroke-width="2"/>
+<line x1="252" y1="89" x2="252" y2="371" stroke="#14181f" stroke-width="2"/>
+<g stroke="#14181f" stroke-width="2" marker-end="url(#ar)">
+<line x1="252" y1="89" x2="264" y2="89"/><line x1="252" y1="177" x2="264" y2="177"/><line x1="252" y1="265" x2="264" y2="265"/><line x1="252" y1="353" x2="264" y2="353"/>
+</g>
+
+<!-- 吹き出し1 -->
+<rect x="14" y="440" width="230" height="104" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M96,441 L110,404 L128,441" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="98" y1="441" x2="126" y2="441" stroke="#fff1a8" stroke-width="3"/>
+<text x="26" y="466" font-size="16" font-weight="700">ここが新しい</text>
+<text x="26" y="490" font-size="15">クリック処理から直接呼べる</text>
+<text x="26" y="514" font-size="14">beforeinstallprompt を待たない</text>
+<text x="26" y="534" font-size="14">（ブラウザの判定待ちが不要）</text>
+
+<!-- 判定 ①〜④ -->
+<g font-size="15">
+<rect x="268" y="60" width="200" height="58" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="280" y="84" font-weight="700">secure context か</text>
+<text x="280" y="106" font-size="14" fill="#5b6472">HTTPS か localhost</text>
+<rect x="268" y="148" width="200" height="58" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="280" y="172" font-weight="700">直前にクリックしたか</text>
+<text x="280" y="194" font-size="14" fill="#5b6472">ユーザー操作の直後だけ</text>
+<rect x="268" y="236" width="200" height="58" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="280" y="260" font-weight="700">最上位のページか</text>
+<text x="280" y="282" font-size="14" fill="#5b6472">iframe の中ではない</text>
+<rect x="268" y="324" width="200" height="58" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="280" y="348" font-weight="700">manifest を読めて</text>
+<text x="280" y="370" font-weight="700">id が合うか</text>
+</g>
+<text x="280" y="138" font-size="14" fill="#5b6472">（4つの条件は順不同で並べた）</text>
+
+<!-- いいえ → エラー -->
+<g stroke="#8a94a3" stroke-width="2" marker-end="url(#arg)">
+<line x1="468" y1="89" x2="512" y2="89"/>
+<line x1="468" y1="177" x2="512" y2="177"/>
+<line x1="468" y1="265" x2="512" y2="265"/>
+<line x1="468" y1="353" x2="512" y2="353"/>
+</g>
+<g font-size="14" fill="#5b6472" text-anchor="middle"><text x="490" y="107">いいえ</text><text x="490" y="195">いいえ</text><text x="490" y="283">いいえ</text><text x="490" y="371">いいえ</text></g>
+
+<rect x="516" y="60" width="214" height="58" rx="6" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="526" y="84" font-size="14">navigator.install が</text>
+<text x="526" y="106" font-size="14">undefined（about:blank 等）</text>
+<g font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="15">
+<rect x="516" y="154" width="214" height="46" rx="6" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="2"/>
+<text x="528" y="182">NotAllowedError</text>
+<rect x="516" y="242" width="214" height="46" rx="6" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="2"/>
+<text x="528" y="270">InvalidStateError</text>
+<rect x="516" y="324" width="214" height="58" rx="6" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="2"/>
+<text x="528" y="348">DataError</text>
+</g>
+<text x="528" y="370" font-size="14">install({}) は TypeError</text>
+
+<!-- エラーの集まる線 -->
+<g stroke="#8a94a3" stroke-width="2" fill="none">
+<line x1="730" y1="177" x2="766" y2="177"/>
+<line x1="730" y1="265" x2="766" y2="265"/>
+<line x1="730" y1="353" x2="766" y2="353"/>
+<line x1="766" y1="177" x2="766" y2="686" marker-end="url(#arg)"/>
+</g>
+
+<!-- 吹き出し2 -->
+<rect x="540" y="414" width="204" height="146" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M743,474 L764,488 L743,502" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="743" y1="476" x2="743" y2="500" stroke="#fff1a8" stroke-width="3"/>
+<text x="552" y="440" font-size="16" font-weight="700">実測で分かったこと</text>
+<text x="552" y="464" font-size="14">同期の例外ではなく</text>
+<text x="552" y="486" font-size="14">Promise の reject で返った</text>
+<text x="552" y="508" font-size="14">（MDN の記載は「同期」）</text>
+<text x="552" y="532" font-size="14">await を try/catch で</text>
+<text x="552" y="552" font-size="14">囲めば拾える</text>
+
+<!-- 順番は未確認の注記 -->
+<rect x="268" y="400" width="264" height="120" rx="6" fill="#fff1a8" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="280" y="424" font-size="15" font-weight="700">調べる順番は未確認</text>
+<text x="280" y="448" font-size="14">分かったのは1点だけ。</text>
+<text x="280" y="470" font-size="14">iframe の中ではクリックの</text>
+<text x="280" y="492" font-size="14">有無に関係なく</text>
+<text x="280" y="512" font-size="14" font-family="ui-monospace, Menlo, monospace">InvalidStateError</text>
+
+<!-- すべて満たす -->
+<line x1="500" y1="520" x2="500" y2="620" stroke="#0f7b4f" stroke-width="2" marker-end="url(#argr)"/>
+<text x="492" y="576" font-size="14" fill="#0f7b4f" text-anchor="end">条件をすべて満たす</text>
+
+<!-- ダイアログ -->
+<text x="268" y="616" font-size="14" fill="#5b6472">ブラウザが描くダイアログ</text>
+<rect x="268" y="624" width="272" height="132" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="282" y="650" font-size="16" font-weight="700">Install app</text>
+<rect x="282" y="664" width="34" height="34" rx="6" fill="#ECF0F5" stroke="#0b57d0" stroke-width="2"/>
+<text x="326" y="680" font-size="15" font-weight="700">Web Install Demo</text>
+<text x="326" y="698" font-size="14" fill="#5b6472">localhost:8123</text>
+<rect x="352" y="712" width="80" height="32" rx="16" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="392" y="733" font-size="14" text-anchor="middle" fill="#0b57d0">Cancel</text>
+<rect x="446" y="712" width="80" height="32" rx="16" fill="#0b57d0" stroke="#0b57d0" stroke-width="2"/>
+<text x="486" y="733" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700">Install</text>
+
+<!-- 結果 -->
+<rect x="572" y="600" width="166" height="62" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="584" y="626" font-size="15" font-weight="700">{} で resolve</text>
+<text x="584" y="648" font-size="14">ログに installed</text>
+<polyline points="526,722 552,722 552,631 568,631" fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#ar)"/>
+
+<rect x="572" y="690" width="214" height="66" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="2"/>
+<text x="584" y="716" font-size="16" font-weight="700">Promise の reject</text>
+<text x="584" y="740" font-size="14" font-family="ui-monospace, Menlo, monospace">catch (e) → e.name</text>
+<polyline points="392,744 392,776 556,776 556,740 568,740" fill="none" stroke="#8a94a3" stroke-width="2" marker-end="url(#arg)"/>
+<text x="404" y="798" font-size="14" fill="#5b6472">Cancel → AbortError</text>
+
+<!-- 別オリジンの権限プロンプト -->
+<rect x="14" y="600" width="230" height="182" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="26" y="626" font-size="15" font-weight="700">別オリジン指定のときだけ</text>
+<text x="26" y="648" font-size="14">ダイアログの前に</text>
+<text x="26" y="668" font-size="14">権限プロンプトが出る</text>
+<text x="26" y="692" font-size="14">"Be able to install</text>
+<text x="26" y="712" font-size="14">web apps" → Allow で</text>
+<text x="26" y="736" font-size="14" font-family="ui-monospace, Menlo, monospace">web-app-installation</text>
+<text x="26" y="758" font-size="14">が granted に</text>
+<line x1="244" y1="690" x2="264" y2="690" stroke="#0f7b4f" stroke-width="2" marker-end="url(#argr)"/>
+
+<!-- 検証環境 -->
+<rect x="14" y="806" width="772" height="44" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="2"/>
+<text x="26" y="834" font-size="14"><tspan font-weight="700">検証した環境</tspan>　Chrome for Testing 158.0.8127.88、フラグなしで typeof navigator.install が "function"</text>
+</svg>
