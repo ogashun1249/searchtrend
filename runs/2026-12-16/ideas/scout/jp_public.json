@@ -1,0 +1,49 @@
+{
+  "group": "jp_public",
+  "collected_at": "2026-12-16",
+  "candidates": [
+    {
+      "id": "nii-jmed-llm-causal-diagram-agent",
+      "research_title": "国産基盤モデルに医療特化の学習を施した SIP-jmed-llm-4 と、疾患因果ダイアグラムを参照する医療AIエージェントの開発",
+      "org": "国立情報学研究所（自治医科大学、株式会社プレシジョン、京都大学、東京科学大学と共同）",
+      "country": "JP",
+      "published": "2026-10-26",
+      "primary_url": "https://www.nii.ac.jp/news/release/2026/1026.html",
+      "paper_url": "",
+      "what_is_new": "国産基盤モデル LLM-jp-4-33b-base に医療特化の継続事前学習と事後学習を行った約332億パラメータのモデルを作った。約3万例の症例に基づく疾患因果ダイアグラム（知識グラフ）を推論時の外部ツールとして参照するエージェントと、症例報告検索を組み合わせた臨床意思決定支援Webアプリを実装した。",
+      "evidence_of_usefulness": "プレスリリース本文: 医師国家試験ベンチマークJMedQAで外部ツールなしで90%超の正答率。鑑別診断ベンチマークPMC-Patients-JA-DDx（3点満点）で知識グラフあり1.97、なし1.74、gpt-oss-120bは1.93、gpt-oss-20bは1.67。臨床での安全性・有用性は未検証で、研究段階のプロトタイプと明記。",
+      "existing_products": [
+        {"name": "ClinicalKey AI (Elsevier)", "url": "https://www.elsevier.com/ja-jp/about/press-releases/clinicalkey-ai-launch", "note": "医療者向け生成AI検索。因果ダイアグラムによる鑑別診断支援とは設計が異なる"},
+        {"name": "UpToDate Expert AI (Wolters Kluwer)", "url": "https://www.wolterskluwer.com/ja-jp/solutions/uptodate/uptodate-expert-ai", "note": "エンタープライズ向け医療生成AI。日本語特化の因果知識グラフ参照ではない"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "診断に迷う中小病院・診療所の医師に、根拠となる疾患因果の筋道つきで鑑別診断の候補を示す支援ツールを提供できそう。",
+      "scale_guess": "large",
+      "notes": "プロトタイプ段階で、2026年度内に医師向け限定公開を目指す。モデルのライセンスは未記載。医療機器プログラム（SaMD）の規制対応が必要になりうる。知識グラフの権利は自治医科大学・プレシジョン側にあり、事業化は共同研究先との調整が前提。汎用の医療AIは多数あり、「一般的な医療AI」では差が出ない点に注意。"
+    },
+    {
+      "id": "nedo-ai-ceramic-microstructure-strength",
+      "research_title": "AIでセラミックスの微細組織画像から強度を予測する新技術",
+      "org": "NEDO、産業技術総合研究所、横浜国立大学、中京大学",
+      "country": "JP",
+      "published": "2026-12-01",
+      "primary_url": "https://www.nedo.go.jp/news/press/AA5_101981.html",
+      "paper_url": "",
+      "what_is_new": "2次元のSEM画像から Mask R-CNN で粒子・粒界・気孔を自動認識し、ステレオロジー法で3次元構造を推定して、曲げ強度の平均とばらつきをシミュレーションで予測する。従来は人手による識別や試験片作製に頼っていた。",
+      "evidence_of_usefulness": "プレスリリース本文: アルミナ焼結体で、AIと手動測定の粒径・気孔径分布がおおむね同様の傾向、予測強度も実験値と同程度の平均強度・分布傾向。具体的な精度の数値や従来比は記載なし。",
+      "existing_products": [
+        {"name": "AIを活用したセラミック製品の高精度解析手法の共同開発（解析期間を10分の1）", "url": "https://monoist.itmedia.co.jp/mn/spv/2406/26/news044.html", "note": "同種のAI解析の先行事例。詳細は未確認"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "セラミック部材メーカーの品質管理担当に、試験片を壊さず断面画像から強度のばらつきを見積もる検査支援サービスを提供できそう。",
+      "scale_guess": "small",
+      "notes": "精度の数値が公表されておらず、証拠は弱い。対象はアルミナのみ。製品化予定の記載なし。nano tech 2026（2026-12-16〜18）でパネル展示。社会実装状況の調査は浅く、要追加確認。"
+    }
+  ],
+  "errors": [
+    {"url": "https://www.aist.go.jp/aist_j/press_release/", "reason": "WebFetch が client_error で取得できず"},
+    {"url": "https://www.jst.go.jp/pr/", "reason": "robots.txt が読めず取得不可"},
+    {"url": "https://www.nedo.go.jp/news/press/", "reason": "一覧ページは client_error。個別ページは取得できた"},
+    {"url": "（未取得）nict, u-tokyo, kyoto-u, titech, osaka-u", "reason": "WebFetch 回数の上限のため未巡回。NICTの2件は前日 scout 済み（nict-inkjet-mems-rb-gas-cell, nict-lensless-duv-microled-owc。未選定）"}
+  ]
+}

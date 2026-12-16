@@ -29,6 +29,14 @@
     "publish": {
       "status": "done",
       "note": "a351f54 pushed; qwer.date unreachable from env, deploy unconfirmed"
+    },
+    "scout": {
+      "status": "done",
+      "note": "13 candidates from 5 groups"
+    },
+    "idea_select": {
+      "status": "done",
+      "note": "4 selected (2 small, 2 large)"
     }
   },
   "topics": {
@@ -215,7 +223,25 @@
       "stage": "publish",
       "status": "done",
       "note": "a351f54 pushed; qwer.date unreachable from env, deploy unconfirmed"
+    },
+    {
+      "at": "2026-12-16T23:01:10+00:00",
+      "stage": "scout",
+      "status": "in_progress",
+      "note": "5 groups parallel"
+    },
+    {
+      "at": "2026-12-16T23:03:17+00:00",
+      "stage": "scout",
+      "status": "done",
+      "note": "13 candidates from 5 groups"
+    },
+    {
+      "at": "2026-12-16T23:03:17+00:00",
+      "stage": "idea_select",
+      "status": "done",
+      "note": "4 selected (2 small, 2 large)"
     }
   ],
-  "updated_at": "2026-12-15T04:13:49+00:00"
+  "updated_at": "2026-12-16T23:03:17+00:00"
 }

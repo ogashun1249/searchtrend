@@ -1,0 +1,65 @@
+{
+ "group": "jp_corporate",
+ "collected_at": "2026-12-16",
+ "candidates": [
+  {
+   "id": "ntt-credit-ai-number-condition",
+   "research_title": "多様な顧客・契約データから貸し倒れリスクを高精度に予測するAI与信審査技術を確立",
+   "org": "NTT（NTT・TCリースと共同実験）",
+   "country": "JP",
+   "published": "2026-11-12",
+   "primary_url": "https://group.ntt/jp/newsrelease/2026/11/12/261112c.html",
+   "paper_url": "",
+   "what_is_new": "数値の大小関係を保ったまま外れ値や偏りを扱う「数値表現技術」と、契約期間のどの時点で貸し倒れが起きたかを考慮し期間・返済条件の異なる契約を共通尺度で比べる「条件表現技術」を組み合わせた。",
+   "evidence_of_usefulness": "法人向けリース与信の約150万件のデータ（訓練は最大17年分、テストは翌1年分）で、勾配ブースティング決定木系や表形式Transformerと比べ貸し倒れ予測精度（AR値）が最大約3割向上（同プレスリリース）。最終判断は人が行うと明記。",
+   "existing_products": [
+    {"name": "オリコ/マネーフォワードエックス 法人向けAI与信審査モデル", "url": "https://paymentnavi.com/paymentnews/158276.html", "note": "法人向けAI与信の既存サービス。契約条件の違いを扱う点が今回の研究との差"},
+    {"name": "Fimple Credit（H.I.F.）", "url": "https://voix.jp/biz/?p=31342", "note": "AI企業与信サービス。汎用の与信スコア"}
+   ],
+   "implementation_level": "few",
+   "business_hint": "リース・割賦・BNPLなど返済条件が契約ごとに違う中小金融事業者の、与信モデルの精度不足と前処理の手間を減らす。",
+   "scale_guess": "small",
+   "notes": "NTT・TCリースは2027年度以降の導入を目指す。手法は非公開で、再現は自社データでの検証が必要。論文の記載なし。類似の既存与信AIはあるため差別化の確認が要る。"
+  },
+  {
+   "id": "ntt-sovereign-vuln-analysis-ai",
+   "research_title": "ソブリン型でフロンティアAIに迫るサイバーセキュリティAI技術を開発",
+   "org": "NTT",
+   "country": "JP",
+   "published": "2026-11-16",
+   "primary_url": "https://group.ntt/jp/newsrelease/2026/11/16/261116a.html",
+   "paper_url": "",
+   "what_is_new": "複数のオープンウェイトモデルに、脆弱性研究の知見を入れた解析技術と独自のワークフロー制御を組み合わせ、ソースコードを外部AIサービスに出さず自組織の環境で脆弱性を解析できるようにした。",
+   "evidence_of_usefulness": "CyberGym（約1,500課題）からメモリ破壊に関する150件を選び、解析成功率が既存手法48%から63%へ15ポイント向上（同プレスリリース）。",
+   "existing_products": [
+    {"name": "NTT発表の紹介記事", "url": "https://book.st-hakky.com/news/ntt-sovereign-cybersecurity-ai", "note": "NTT自身の発表のみで、同種の製品は未確認"}
+   ],
+   "implementation_level": "few",
+   "business_hint": "ソースコードを外に出せない製造・金融・防衛関連の開発会社が、自社内で脆弱性診断を回せるようにする。",
+   "scale_guess": "small",
+   "notes": "製品化の時期・形態は未定。ベンチマークは150件と限定的で、実コードでの性能は不明。社会実装の調査は日本語検索のみで、英語での調査（既存のコード脆弱性AI製品）は不十分。論文の記載なし。"
+  },
+  {
+   "id": "ntt-self-generated-data-llm-tuning",
+   "research_title": "少量データから特定の専門性を有したLLMにチューニングする技術を確立",
+   "org": "NTT",
+   "country": "JP",
+   "published": "2026-11-12",
+   "primary_url": "https://group.ntt/jp/newsrelease/2026/11/12/261112a.html",
+   "paper_url": "",
+   "what_is_new": "LLM自身が業務マニュアルから FAQ・仕様書・数学問題・表問題・手順書など多様な形式の学習データを生成し、それで学習することで、少量データでも業務知識を定着させる。",
+   "evidence_of_usefulness": "tsuzumi 2で業務マニュアルの問題の正答率が学習前65.3%、先行研究の最大73.3%、本技術83.1%（同プレスリリース）。Llama 3（3B）でも先行研究を上回ると記載。",
+   "existing_products": [],
+   "implementation_level": "few",
+   "business_hint": "社内マニュアルしかデータがない中小企業向けに、自社専用の小型LLMを少ない手間で作って運用する受託・SaaS。",
+   "scale_guess": "small",
+   "notes": "NTTグループ各社に導入予定。社会実装の調査（既存のLLM自動データ生成・ファインチューニングサービス）は未実施で、合成データ生成を使う製品は多い可能性がある。事業化前に要確認。"
+  }
+ ],
+ "errors": [
+  {"url": "https://pr.fujitsu.com/jp/news/", "reason": "取得失敗（client_error、リダイレクト先も失敗）"},
+  {"url": "https://www.toshiba.co.jp/rdc/rd/topics/", "reason": "取得失敗（client_error）"},
+  {"url": "https://jpn.nec.com/press/", "reason": "一覧が空で、2026年10〜12月の記載なし"},
+  {"url": "https://sakana.ai/", "reason": "2026年9月以降の研究発表の記載なし"}
+ ]
+}

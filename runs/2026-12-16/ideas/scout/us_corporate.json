@@ -1,0 +1,22 @@
+{
+ "group":"us_corporate","collected_at":"2026-12-16",
+ "candidates":[
+ {"id":"mitra-v2-tabular-fm","research_title":"Mitra-v2: Scaling synthetic pretraining for tabular foundation models","org":"Amazon Science (AutoGluon team)","country":"US","published":"2026-11-10",
+  "primary_url":"https://www.amazon.science/blog/mitra-v2-scaling-synthetic-pretraining-for-tabular-foundation-models","paper_url":"https://arxiv.org/pdf/2609.04540",
+  "what_is_new":"Same architecture as v1 but pretrained on synthetic tables with about 10x rows and 3x columns, using a new hybrid structural-causal-model prior (edges can be NN, tree, GP, autoregressive) and a hybrid optimizer. SVD handles very wide tables and a hierarchical tree handles >10 classes. Released Apache-2.0 on Hugging Face with fine-tuning code.",
+  "evidence_of_usefulness":"Blog: on TabArena (51 datasets, 1h budget) beats v1 on 32 of 33 shared datasets, completes all 51, leads single-model field; top-tier on TALENT (~300 datasets); first on ScoringBench regression. Exact Elo only in figures.",
+  "existing_products":[{"name":"Prior Labs TabPFN (acquired by SAP)","url":"https://thenextweb.com/news/sap-prior-labs-acquisition-tabular-foundation-model","note":"Same category (tabular foundation model), commercial; Mitra-v2 itself has no known product"}],
+  "implementation_level":"few",
+  "business_hint":"Small and mid-sized firms with small spreadsheets/CRM data (churn, defect, credit, demand) get accurate prediction without data scientists via a no-code, pay-per-use service built on the open Mitra-v2 weights.",
+  "scale_guess":"small","notes":"Only the blog was read; numbers are not exact in text. Competes with TabPFN and AutoML. Check Hugging Face model license per checkpoint."},
+ {"id":"mapf-ot-schrodinger","research_title":"Optimal and Scalable MAPF via Multi-Marginal Optimal Transport and Schrodinger Bridges","org":"Amazon Science (ICML 2026)","country":"US","published":"2026-11-24",
+  "primary_url":"https://www.amazon.science/blog/lazy-gas-hot-gas-and-a-thousand-robots","paper_url":"https://www.amazon.science/publications/optimal-and-scalable-mapf-via-multi-marginal-optimal-transport-and-schrodinger-bridges",
+  "what_is_new":"Multi-robot pathfinding is cast as multimarginal optimal transport keeping total unimodularity, giving provably optimal integer paths; an entropic Schrodinger-bridge relaxation (Sinkhorn) scales it up.",
+  "evidence_of_usefulness":"Blog: 150x150 grid, 1,125 robots, ~3.4M variables, T=30: non-TU formulation often infeasible in 12h; TU MMOT optimal in 478s; Schrodinger pipeline 67s within 6.5% of optimal; scaling ~O(n^1.15) vs O(n^1.68).",
+  "existing_products":[{"name":"Symbotic traffic management (general)","url":"https://www.symbotic.com/blog/the-bottleneck-for-dense-storage-isnt-robot-performance-its-the-traffic/","note":"Proprietary fleet traffic control; no product known using this OT method"}],
+  "implementation_level":"few",
+  "business_hint":"Mid-sized warehouses and AMR vendors lacking in-house planners could license an optimal-traffic planning engine to cut robot congestion.",
+  "scale_guess":"small","notes":"No deployment claimed; optimal version may be too slow for real time; no code release confirmed; value must be validated on real warehouses, not grids."}
+ ],
+ "errors":[{"url":"https://www.microsoft.com/en-us/research/blog/","reason":"Read OK; excluded PDD Kit (no benchmarks, single case study) and TokenEconomizer (already in 12-15 scout, not selected)"}]
+}

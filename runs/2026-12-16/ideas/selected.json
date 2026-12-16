@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-16",
+  "selected": [
+    {
+      "id": "iceberg2-msms-unknown-molecule-id",
+      "slug_idea": "iceberg-unknown-peak-identification",
+      "research_title": "Neural Spectral Prediction for Structure Elucidation with Tandem Mass Spectrometry (ICEBERG 2.0)",
+      "org": "MIT (Coley lab), Broad Institute, Northeastern Univ., ETH Zurich, UC Riverside",
+      "published": "2026-12-09",
+      "primary_url": "https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209",
+      "why": "直近（12-09, Nature Methods）の研究で、未知ピークの構造推定という社会での有用性が明確、商用実装はまだ少ない",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-16/ideas/scout/us_public.json"
+    },
+    {
+      "id": "algopilot-llm-solver-strategy-selection",
+      "slug_idea": "algopilot-plain-language-scheduling",
+      "research_title": "AlgoPilot: Cross-Paradigm Reasoning in Language Models via Strategy Selection and Guidance",
+      "org": "MIT (Chuchu Fan group), Harvard, MIT-IBM Computing Research Lab",
+      "published": "2026-12-10",
+      "primary_url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+      "why": "直近（12-10）の研究。数理最適化を自然言語で使えるようにする新しい性質で、中小の現場に既存製品がない価値を出せる可能性",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-16/ideas/scout/us_public.json"
+    },
+    {
+      "id": "stanford-telecom-fiber-structures-as-sensors",
+      "slug_idea": "telecom-fiber-structure-monitoring",
+      "research_title": "Structures as sensors: telecom fiber-optic cables as city-scale vibration sensors (Nature Communications 2026 bridge monitoring)",
+      "org": "Stanford University (Hae Young Noh, Biondo Biondi, Ettore Biondi)",
+      "published": "2026-12-07",
+      "primary_url": "https://news.stanford.edu/stories/2026/12/structures-as-sensors-health",
+      "why": "直近（12-07, Nature Communications）。既設の通信光ファイバを都市規模の構造物センサーにする。通信事業者との連携が要る大規模型。前回 NTT 漏水とは対象と提供者が違う",
+      "scale_guess": "large",
+      "scout_file": "runs/2026-12-16/ideas/scout/us_public.json"
+    },
+    {
+      "id": "pet-textile-to-polyamide-diamine-ecoli",
+      "slug_idea": "waste-polyester-to-nylon-monomer",
+      "research_title": "Robust cellular transformations of PET deconstruction products by import of glycol esters",
+      "org": "University of Delaware (Kunjapur Lab), funded by DOE Center for Plastics Innovation",
+      "published": "2026-11-30",
+      "primary_url": "https://www.energy.gov/science/ber/articles/repurposing-plastic-waste-engineered-bacteria-make-industrial-precursors",
+      "why": "直近（11-30）、DOE 支援。低品位の再生 PET を高付加価値のポリアミド原料に変える新しい代謝経路。プラント投資が要る大規模型",
+      "scale_guess": "large",
+      "scout_file": "runs/2026-12-16/ideas/scout/us_public.json"
+    }
+  ],
+  "rejected": [
+    "ntt-credit-ai-number-condition: 手法非公開、与信AIは既存多数で差別化を確かめにくい",
+    "ntt-sovereign-vuln-analysis-ai: ベンチマーク150件のみ、製品形態未定、手法非公開",
+    "ntt-self-generated-data-llm-tuning: 合成データでの微調整は既存サービスが多く新規性が弱い",
+    "nii-jmed-llm-causal-diagram-agent: 知識グラフの権利が共同研究先にあり第三者の事業化の道が見えない、SaMD 規制",
+    "nedo-ai-ceramic-microstructure-strength: 精度の数値が未公表で証拠が弱い",
+    "bioresorbable-mg-moo3-battery: 動物実験段階、ヒト臨床まで約2年、承認前提で今回は見送り",
+    "rf-mems-room-temp-ir-sensor: 発表が 8 月で古め、製品化計画なし",
+    "mitra-v2-tabular-fm: TabPFN 等の表形式基盤モデルと AutoML が既に多く、差別化が弱い（次点）",
+    "mapf-ot-schrodinger: コード未公開、実時間性が不明"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "group": "us_public",
+  "collected_at": "2026-12-16",
+  "candidates": [
+    {
+      "id": "iceberg2-msms-unknown-molecule-id",
+      "research_title": "Neural Spectral Prediction for Structure Elucidation with Tandem Mass Spectrometry (ICEBERG 2.0)",
+      "org": "MIT (Coley lab), Broad Institute, Northeastern Univ., ETH Zurich, UC Riverside",
+      "country": "US",
+      "published": "2026-12-09",
+      "primary_url": "https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209",
+      "paper_url": "https://www.nature.com/articles/s41592-026-03376-4",
+      "what_is_new": "A deep-learning model predicts how an unknown molecule fragments in tandem mass spectrometry, with built-in physical and chemical knowledge, and ranks candidate structures by matching predicted and measured spectra. Version 2.0 adds collision-energy modeling, better handling of small fragments and a revised training method. The related GLACIER architecture is presented at NeurIPS 2026.",
+      "evidence_of_usefulness": "MIT News: top-10 accuracy up to 92%; first-attempt structure accuracy +15% over the prior approach; reported to beat a state-of-the-art commercial method (not named, no absolute baseline numbers). Case studies: depression and TB-meningitis biomarkers, a pesticide breakdown product in water, Ashwagandha building blocks. GLACIER is reported as 8x faster (no figures on the page).",
+      "existing_products": [
+        {"name": "SIRIUS / CSI:FingerID (academic software, Boecker lab)", "url": "https://en.wikipedia.org/wiki/SIRIUS_(software)", "note": "Existing MS/MS structure annotation tool; different (fingerprint-based) approach. Not verified whether it is the unnamed commercial baseline."},
+        {"name": "Thermo Fisher Compound Discoverer / mass spectral libraries", "url": "https://thermofisher.com/hk/zt/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-software/mass-spectral-libraries.html", "note": "Instrument-vendor workflow with library matching; no ICEBERG-style generative spectrum prediction confirmed."}
+      ],
+      "implementation_level": "few",
+      "business_hint": "Environmental testing labs, CROs and metabolomics groups that cannot identify unknown peaks from library matches alone could use a cloud service that ranks candidate structures from their MS/MS data.",
+      "scale_guess": "small",
+      "notes": "Code and license were not confirmed on the MIT page (the 'open access' remark is a quote; check the Nature Methods paper and repository before planning). Search did not exhaustively confirm that no startup uses ICEBERG. Funding includes NIH and DSO (Singapore)."
+    },
+    {
+      "id": "algopilot-llm-solver-strategy-selection",
+      "research_title": "AlgoPilot: Cross-Paradigm Reasoning in Language Models via Strategy Selection and Guidance",
+      "org": "MIT (Chuchu Fan group), Harvard, MIT-IBM Computing Research Lab",
+      "country": "US",
+      "published": "2026-12-10",
+      "primary_url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+      "paper_url": "https://arxiv.org/abs/2611.04079",
+      "what_is_new": "A three-part LLM system (SteerLLM picks the paradigm: natural language, code, or an engineering solver; GuideLLM writes formulation guidance; ExecuteLLM formulates and runs the solver) so that an LLM chooses the right solving strategy before solving multistep planning and optimization problems.",
+      "evidence_of_usefulness": "MIT News: on 13 benchmark datasets across 66 domains, average LLM accuracy rose from about 38% to 72%; nearly 12% better than a state-of-the-art prompting method; also better on paraphrased problems and unseen domains (no figures). Venue: NeurIPS.",
+      "existing_products": [
+        {"name": "OptimAI (arXiv 2504.16918)", "url": "https://arxiv.org/abs/2504.16918", "note": "Research on optimization from natural language with LLM agents; not a product."},
+        {"name": "Strategy-Aware Optimization Modeling with Reasoning LLMs (arXiv 2605.02545)", "url": "https://arxiv.org/pdf/2605.02545", "note": "Related research, not a product."}
+      ],
+      "implementation_level": "few",
+      "business_hint": "Small manufacturers, logistics and shift-scheduling operators who cannot write optimization models could describe a problem in plain language and get a solver-backed plan.",
+      "scale_guess": "small",
+      "notes": "Code release not confirmed (only a project page). Commercial products in natural-language-to-optimization (e.g. solver vendors' assistants) were not checked; business-analyst should search for them. Benchmark gains do not prove real-world reliability."
+    },
+    {
+      "id": "pet-textile-to-polyamide-diamine-ecoli",
+      "research_title": "Robust cellular transformations of PET deconstruction products by import of glycol esters",
+      "org": "University of Delaware (Kunjapur Lab), funded by DOE Center for Plastics Innovation",
+      "country": "US",
+      "published": "2026-11-30",
+      "primary_url": "https://www.energy.gov/science/ber/articles/repurposing-plastic-waste-engineered-bacteria-make-industrial-precursors",
+      "paper_url": "https://www.osti.gov/pages/biblio/3576567",
+      "what_is_new": "An engineered E. coli strain (ROAR.Δ22, 22 oxidoreductase genes deleted) imports PET breakdown products MHET and BHET without dedicated transporters and converts them to para-xylylenediamine, a diamine for polyamides.",
+      "evidence_of_usefulness": "DOE highlight: combined catalytic deconstruction plus the bacterial step gave over 80% overall yield of a polyamide building block from real post-consumer polyester textiles and PET bottles (Science Advances, 2026).",
+      "existing_products": [
+        {"name": "No product found for this specific route", "url": "https://www.energy.gov/node/4861669", "note": "A search for startups making xylylenediamine from PET by engineered E. coli returned only the research pages. Chemical PET recycling firms exist but were not checked."}
+      ],
+      "implementation_level": "none",
+      "business_hint": "Textile and bottle recyclers that cannot sell low-grade recycled PET could turn waste polyester into higher-value polyamide monomers.",
+      "scale_guess": "large",
+      "notes": "Lab-scale yield only. Needs fermentation and deconstruction plants. Scale-up costs, price versus petrochemical diamines and IP/licensing from the University of Delaware are unverified."
+    },
+    {
+      "id": "stanford-telecom-fiber-structures-as-sensors",
+      "research_title": "Structures as sensors: telecom fiber-optic cables as city-scale vibration sensors (Nature Communications 2026 bridge monitoring)",
+      "org": "Stanford University (Hae Young Noh, Biondo Biondi, Ettore Biondi)",
+      "country": "US",
+      "published": "2026-12-07",
+      "primary_url": "https://news.stanford.edu/stories/2026/12/structures-as-sensors-health",
+      "paper_url": "https://www.nature.com/articles/s41467-026-76935-0",
+      "what_is_new": "Existing telecom fiber plus an interrogator becomes tens of thousands of virtual vibration sensors. The team reads infrastructure and crowd/traffic states from it with no new sensors, and has started offshore work on submarine cables to wind turbines.",
+      "evidence_of_usefulness": "Stanford Report: Nature Communications study tracked six bridges under everyday traffic with existing cables; field tests at three sold-out BTS concerts (50,000+ fans each) and a month during the FIFA World Cup in San Jose with the city DOT and partners Sintela and Silixa.",
+      "existing_products": [
+        {"name": "Sintela (DAS vendor)", "url": "https://news.stanford.edu/stories/2026/12/structures-as-sensors-health", "note": "Named as industry partner; sells fiber sensing hardware and analytics."},
+        {"name": "Silixa (DAS vendor)", "url": "https://news.stanford.edu/stories/2026/12/structures-as-sensors-health", "note": "Named as industry partner; same."},
+        {"name": "AI-backed distributed acoustic sensing to monitor cities (eeNews Europe)", "url": "https://www.eenewseurope.com/en/ai-backed-distributed-acoustic-sensing-to-monitor-cities/", "note": "Related city-DAS effort; details not checked."}
+      ],
+      "implementation_level": "few",
+      "business_hint": "Municipalities and bridge owners that cannot afford sensors on every structure could buy a monitoring service run on telecom operators' dark or lit fiber.",
+      "scale_guess": "large",
+      "notes": "DAS hardware vendors exist, so the value is in analytics and telecom partnerships. Needs fiber access agreements and interrogators. Overlaps in theme with the NTT water-leak fiber idea already covered on 2026-12-15 but differs in target (structures and crowds). No startup was mentioned in the article."
+    }
+  ],
+  "errors": [
+    {"url": "https://www.berkeley.edu/news/", "reason": "Page returned an unrelated library page, no news content"},
+    {"url": "https://www.darpa.mil/news", "reason": "Not fetched (fetch budget)"},
+    {"url": "https://www.nsf.gov/news", "reason": "Not fetched (fetch budget)"},
+    {"url": "https://www.nih.gov/news-events/news-releases", "reason": "Not fetched (fetch budget)"}
+  ]
+}

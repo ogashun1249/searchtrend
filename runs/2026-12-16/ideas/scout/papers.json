@@ -1,0 +1,47 @@
+{
+  "group": "papers",
+  "collected_at": "2026-12-16",
+  "candidates": [
+    {
+      "id": "bioresorbable-mg-moo3-battery",
+      "research_title": "Bioresorbable batteries for transient ingestible bioelectronics",
+      "org": "MIT (Traverso lab) / Brigham and Women's Hospital",
+      "country": "US",
+      "published": "2026-09-21",
+      "primary_url": "https://news.mit.edu/2026/batteries-safely-break-down-in-gi-tract-could-improve-ingestible-devices-0921",
+      "paper_url": "https://www.natureasia.com/ja-jp/research/highlight/15624",
+      "what_is_new": "マグネシウム（負極）と三酸化モリブデン（正極）、イオン液体ゲル電解質でできた、体内で完全に分解される電池。紙ベースで、7.5mm径の円盤型と24mm長の棒型を作った。",
+      "evidence_of_usefulness": "出力1.84V。酸性液中で約3日動作し、数週間で完全に分解（MITニュース）。1.5m離れた受信機と通信するRFIDタグに給電。動物実験で20分の刺激によりグレリンが約50%増加。",
+      "existing_products": [
+        {"name": "Atmo Biosciences ガス検知カプセル", "url": "https://www.rmit.edu.au/research/impact/gas-sensing-capsule-for-better-gut-health", "note": "飲み込み型センサーの製品例。分解する電池ではなく既存電池を使うと思われる（要確認）。分解性電池そのものの製品は検索では見つからず。"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "飲み込み型の検査カプセルや服薬確認タグを作る医療機器メーカーに、体内に残らない電源を供給する。",
+      "scale_guess": "large",
+      "notes": "動物実験と試験管内のみ。刺激用の回路基板は分解せず排出される。ヒト臨床は約2年後の見込み。医療機器の承認が必要で大規模投資向き。資金は Novo Nordisk と ARPA-H。特許・ライセンスは未確認。WebFetch の上限のため市場の製品調査は浅い。"
+    },
+    {
+      "id": "rf-mems-room-temp-ir-sensor",
+      "research_title": "Room-temperature infrared sensor using MEMS membrane with radio-frequency reflectometry readout (UC Davis, Nature Communications)",
+      "org": "UC Davis College of Engineering",
+      "country": "US",
+      "published": "2026-08-18",
+      "primary_url": "https://www.ucdavis.edu/news/infrared-sensor-opens-new-possibilities-medicine-and-industry",
+      "paper_url": "https://engineering.ucdavis.edu/news/uc-davis-infrared-sensor-opens-new-possibilities-medicine-and-industry",
+      "what_is_new": "光で MEMS の膜が振動し、その変化を無線周波数の反射測定で読む赤外センサー。従来の光検出器式は低雑音のため極低温の冷却が要るが、これは室温で動く。",
+      "evidence_of_usefulness": "調整により 740 ピコワットの弱い信号から 100 マイクロワットの強い信号まで検出可能（UC Davis の記事）。",
+      "existing_products": [
+        {"name": "非冷却ボロメータ型赤外カメラ（FLIR 等）", "url": "https://www.flir.com/", "note": "室温動作の赤外センサーは既にあるが、感度は冷却型より低いとされる。同じ原理の製品は見つかっていない（調べは浅い）。"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "冷却なしで高感度の赤外分光が要る環境ガス計測や工業検査の機器メーカーに、安価な検出器を提供する。",
+      "scale_guess": "large",
+      "notes": "発表日は lookback の上限（120日）ぎりぎり。弱信号に合わせると強信号は測れず、光検出器式より遅い。製品化の計画は記事に無い。MEMS の製造設備が要る。論文の題名と数値は記事経由で、論文本体は未確認。"
+    }
+  ],
+  "errors": [
+    {"url": "https://www.science.org/journal/science", "reason": "WebFetch で client_error、取得できず"},
+    {"url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40", "reason": "robots_disallowed で取得不可"},
+    {"url": "https://www.nature.com/articles/s41586-026-11372-z", "reason": "client_error（リグニン安定化の論文本体を取得できず）"}
+  ]
+}
