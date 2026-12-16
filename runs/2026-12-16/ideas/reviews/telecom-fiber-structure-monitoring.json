@@ -1,0 +1,56 @@
+{
+  "verdict": "pass",
+  "scores": {"research": 4, "novelty": 3, "market_data": 4, "differentiation": 4, "viability": 3, "beginner_friendly": 4, "no_hype": 5, "product_concrete": 4, "figures": 4},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "技術のしくみ「データは1台で毎秒数GB級になりえます」／how-it-works.svg「データは1台で毎秒数GB級に なりうるため」",
+      "problem": "データ量の数値に出典がない。Stanford Report にもデータ量やサンプリングレートの記載はなく、検討メモ（6. 技術スタック）にも出典がない。",
+      "fix": "DAS 機器メーカーの仕様など、データ量の出典を付ける。見つからなければ「データ量が大きいため、局舎で間引く」のように数値を消す（本文と図の両方）。",
+      "evidence": "https://news.stanford.edu/stories/2026/12/structures-as-sensors-health（データ量の記載なし）／検討メモ md 6. 技術スタック"
+    },
+    {
+      "severity": "should",
+      "where": "ビジネスモデル「FiberSense も価格は非公開で、実例がないため金額は未定とします」・プラン表",
+      "problem": "誰が払うか（自治体の道路部門、高速道路会社、鉄道会社）は書かれているが、いくら払うかの目安がまったくない。そのため読者は収益性を判断できない。",
+      "fix": "従来の橋ごとのセンサー監視の費用など、比べる基準があればその出典を示す。そのうえで「仮の値段」と明記した年額の目安（例: 1路線あたり、1橋あたり）を置く。基準がなければ、価格の決め方（路線長・橋数・比較対象）だけでも具体的に書く。",
+      "evidence": "https://www.prosus.com/news-insights/2024/fibersense-raises-us-dollar-14m-round-led-by-prosus-ventures（価格の記載なし）"
+    },
+    {
+      "severity": "should",
+      "where": "市場の表「2025年 44億ドル → 2033年 178億ドル（年19.4%）」",
+      "problem": "GVR の年率19.4%は2026〜2033年の値。表には期間が書かれておらず、DAS の行（2024〜30年）と書き方がそろっていない。",
+      "fix": "「（2026〜33年 年19.4%）」と期間を書き足す。",
+      "evidence": "https://www.grandviewresearch.com/industry-analysis/structural-health-monitoring-shm-market"
+    },
+    {
+      "severity": "should",
+      "where": "研究の節・技術の比較表（ミリ単位の変位、数値は未確認）",
+      "problem": "Nature Communications 論文の本文が取れず、有用性を示す数値（変位の誤差など）がない。新規性の根拠は、Stanford の二次的な紹介ページにある定性的な説明だけになっている。原稿は未確認と正直に書いているが、技術成熟度の判断は弱い。",
+      "fix": "公開前にもう一度論文の要旨か本文を取りにいき、取れたら精度の数値（推定誤差、比較に使った正解データ）を1つ入れる。",
+      "evidence": "https://www.nature.com/articles/s41467-026-76935-0（取得失敗）／https://sustainabilityforum.stanford.edu/ideas-hall-project/telecomdas-scalable-vibration-sensing-with-existing-telecommunication-fiber-optic-cables/"
+    },
+    {
+      "severity": "should",
+      "where": "{{光ファイバ|ガラスの細い線の中に光を通して、データを送る通信ケーブルのこと}}",
+      "problem": "光ファイバはガラスの線そのもので、ケーブルはそれを束ねて被覆したもの。本文で「ケーブルの中のファイバ」と区別しているのに、説明がケーブルと同じものとして扱っている。",
+      "fix": "「光を通してデータを送る、ガラスなどでできた髪の毛ほどの細い線のこと。通信ケーブルの中に何本も入っている」とする。",
+      "evidence": "原稿 38行目と55行目の用法の違い"
+    }
+  ],
+  "checked_urls": [
+    "https://news.stanford.edu/stories/2026/12/structures-as-sensors-health",
+    "https://www.nature.com/articles/s41467-026-76935-0",
+    "https://sustainabilityforum.stanford.edu/ideas-hall-project/telecomdas-scalable-vibration-sensing-with-existing-telecommunication-fiber-optic-cables/",
+    "https://arxiv.org/abs/2409.05820v5",
+    "https://www.grandviewresearch.com/industry-analysis/structural-health-monitoring-shm-market",
+    "https://www.marketsandmarkets.com/PressReleases/structural-health-monitoring.asp",
+    "https://www.grandviewresearch.com/press-release/global-distributed-acoustic-sensing-market",
+    "https://www.marketsandmarkets.com/PressReleases/distributed-acoustic-sensing.asp",
+    "https://www.mlit.go.jp/road/sisaku/yobohozen/pdf/r07/r07_08maint.pdf",
+    "https://www.nec.com/en/global/solutions/ofs/",
+    "https://news.livedoor.com/article/detail/27283311/",
+    "https://www.prosus.com/news-insights/2024/fibersense-raises-us-dollar-14m-round-led-by-prosus-ventures",
+    "https://www.newswire.ca/news-releases/prisma-photonics-raises-30m-to-scale-ai-driven-fiber-sensing-platform-for-power-grid-and-security-infrastructure-856773375.html"
+  ]
+}

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>既設の通信ファイバで橋の揺れを読むしくみ</title>
+<desc>橋A・B・Cに添架された1本の通信ケーブルに、通信事業者の局舎でDASインタロゲータを1台つなぐ。反射の変化を局舎のエッジで信号処理して間引き、クラウドの構造解析と機械学習で橋ごとの振動モード、変位、異常の兆し、交通量を出す。</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+  <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7b4f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="560" fill="#ffffff"/>
+
+<text x="16" y="30" font-size="16" font-weight="700" fill="#0b57d0">① 橋と既設の通信ケーブル</text>
+
+<!-- ground -->
+<line x1="60" y1="160" x2="540" y2="160" stroke="#AEB8C6" stroke-width="2"/>
+<!-- bridges -->
+<g>
+  <text x="135" y="74" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">橋A</text>
+  <rect x="70" y="104" width="130" height="8" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+  <line x1="95" y1="112" x2="95" y2="160" stroke="#14181f" stroke-width="2"/>
+  <line x1="175" y1="112" x2="175" y2="160" stroke="#14181f" stroke-width="2"/>
+  <rect x="118" y="90" width="30" height="12" rx="3" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+  <circle cx="125" cy="103" r="2.5" fill="#14181f"/><circle cx="141" cy="103" r="2.5" fill="#14181f"/>
+  <path d="M160,86 q4,-6 8,0 t8,0" fill="none" stroke="#14181f" stroke-width="1.5"/>
+</g>
+<g>
+  <text x="305" y="74" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">橋B</text>
+  <rect x="240" y="104" width="130" height="8" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+  <line x1="265" y1="112" x2="265" y2="160" stroke="#14181f" stroke-width="2"/>
+  <line x1="345" y1="112" x2="345" y2="160" stroke="#14181f" stroke-width="2"/>
+  <rect x="288" y="90" width="30" height="12" rx="3" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+  <circle cx="295" cy="103" r="2.5" fill="#14181f"/><circle cx="311" cy="103" r="2.5" fill="#14181f"/>
+  <path d="M330,86 q4,-6 8,0 t8,0" fill="none" stroke="#14181f" stroke-width="1.5"/>
+</g>
+<g>
+  <text x="475" y="74" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">橋C</text>
+  <rect x="410" y="104" width="130" height="8" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+  <line x1="435" y1="112" x2="435" y2="160" stroke="#14181f" stroke-width="2"/>
+  <line x1="515" y1="112" x2="515" y2="160" stroke="#14181f" stroke-width="2"/>
+  <rect x="458" y="90" width="30" height="12" rx="3" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+  <circle cx="465" cy="103" r="2.5" fill="#14181f"/><circle cx="481" cy="103" r="2.5" fill="#14181f"/>
+  <path d="M500,86 q4,-6 8,0 t8,0" fill="none" stroke="#14181f" stroke-width="1.5"/>
+</g>
+<!-- cable -->
+<path d="M30,272 L30,120 L536,120" fill="none" stroke="#0b57d0" stroke-width="4"/>
+<!-- new: red dashed -->
+<rect x="22" y="54" width="526" height="116" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+
+<line x1="90" y1="186" x2="120" y2="186" stroke="#0b57d0" stroke-width="4"/>
+<text x="128" y="191" font-size="15" fill="#14181f">通信ケーブル1本（中に光ファイバ）</text>
+<text x="90" y="214" font-size="15" fill="#14181f">車で揺れる → ファイバがひずむ → 反射波形が変わる</text>
+
+<!-- light arrows -->
+<line x1="48" y1="262" x2="48" y2="226" stroke="#0f7b4f" stroke-width="2" marker-end="url(#arg)"/>
+<line x1="62" y1="226" x2="62" y2="262" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="74" y="250" font-size="14" fill="#14181f">光を送り、反射を読む</text>
+
+<!-- callout 1 -->
+<path d="M562,98 L548,110 L562,122 z" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="560" y="56" width="228" height="112" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<line x1="561" y1="100" x2="561" y2="120" stroke="#fff1a8" stroke-width="3"/>
+<text x="574" y="82" font-size="16" font-weight="700" fill="#14181f">ここが新しい</text>
+<text x="574" y="106" font-size="15" fill="#14181f">新しいセンサーを付けず、</text>
+<text x="574" y="128" font-size="15" fill="#14181f">既設の通信ケーブル1本で</text>
+<text x="574" y="150" font-size="15" fill="#14181f">複数の橋を同時に測る</text>
+
+<!-- 局舎 -->
+<rect x="14" y="272" width="240" height="196" rx="10" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="28" y="294" font-size="15" font-weight="700" fill="#0f7b4f">② 通信事業者の局舎</text>
+<rect x="28" y="304" width="212" height="62" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="40" y="328" font-size="16" font-weight="700" fill="#14181f">DAS インタロゲータ 1台</text>
+<text x="40" y="352" font-size="14" fill="#14181f">ダークファイバか空き波長へ</text>
+<line x1="134" y1="366" x2="134" y2="380" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="28" y="382" width="212" height="76" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="40" y="404" font-size="16" font-weight="700" fill="#14181f">エッジ計算機：信号処理</text>
+<text x="40" y="426" font-size="14" fill="#14181f">時空間フィルタ・ノイズ除去</text>
+<text x="40" y="448" font-size="14" fill="#14181f">結合の補正</text>
+<text x="18" y="492" font-size="14" fill="#14181f">データ量が大きいため、</text>
+<text x="18" y="512" font-size="14" fill="#14181f">局舎で間引いて送る</text>
+
+<!-- edge to cloud -->
+<line x1="240" y1="410" x2="290" y2="410" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="258" y="400" font-size="14" fill="#14181f">間引く</text>
+
+<!-- cloud -->
+<rect x="292" y="272" width="250" height="196" rx="10" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="306" y="294" font-size="15" font-weight="700" fill="#0f7b4f">③ クラウドで解析</text>
+<rect x="306" y="304" width="222" height="80" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="318" y="326" font-size="16" font-weight="700" fill="#14181f">構造解析</text>
+<text x="318" y="348" font-size="15" fill="#14181f">運用時モーダル解析で</text>
+<text x="318" y="370" font-size="15" fill="#14181f">振動モードを同定・変位を推定</text>
+<rect x="306" y="394" width="222" height="64" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="318" y="416" font-size="16" font-weight="700" fill="#14181f">機械学習</text>
+<text x="318" y="440" font-size="15" fill="#14181f">異常検知・交通や群衆の分類</text>
+
+<line x1="542" y1="370" x2="578" y2="370" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- output -->
+<rect x="580" y="272" width="208" height="196" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="594" y="294" font-size="15" font-weight="700" fill="#c2410c">④ 橋ごとの出力</text>
+<polyline points="598,312 620,316 642,314 664,318 686,330 708,342" fill="none" stroke="#c2410c" stroke-width="2"/>
+<line x1="596" y1="348" x2="770" y2="348" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="594" y="372" font-size="15" fill="#14181f">・振動モード周波数の推移</text>
+<text x="594" y="396" font-size="15" fill="#14181f">・変位</text>
+<text x="594" y="420" font-size="15" fill="#14181f">・異常の兆し</text>
+<text x="594" y="444" font-size="15" fill="#14181f">・交通量</text>
+
+<!-- callout 2 -->
+<line x1="292" y1="512" x2="240" y2="446" stroke="#14181f" stroke-width="2"/>
+<rect x="292" y="484" width="496" height="66" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="306" y="506" font-size="15" fill="#14181f"><tspan font-weight="700">ポイント</tspan>　結合が不完全なノイズを補正し、ミリ単位の</text>
+<text x="306" y="526" font-size="15" fill="#14181f">変位と構造パラメータを推定（6橋で現地試験）</text>
+<text x="306" y="544" font-size="14" fill="#14181f">出典: Stanford Sustainability Forum の概要。精度の数値は未確認</text>
+</svg>

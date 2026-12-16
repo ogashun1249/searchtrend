@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 570" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>従来の橋梁監視と既設ファイバ型の比較</title>
+<desc>上段は橋A・B・Cそれぞれに加速度計と配線、記録装置を付ける従来型。下段はこの研究で、3つの橋に沿う既設の通信ケーブル1本を局舎のインタロゲータ1台で読み、新しいセンサーは付けない。ケーブルから離れた橋Dは見られない。</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="570" fill="#ffffff"/>
+
+<!-- upper band -->
+<rect x="10" y="10" width="780" height="222" rx="10" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="24" y="38" font-size="17" font-weight="700" fill="#0b57d0">これまで（専用センサー型）</text>
+<line x1="30" y1="150" x2="540" y2="150" stroke="#AEB8C6" stroke-width="2"/>
+<!-- bridge A -->
+<text x="110" y="84" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">橋A</text>
+<rect x="40" y="96" width="140" height="8" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<line x1="60" y1="104" x2="60" y2="150" stroke="#14181f" stroke-width="2"/><line x1="160" y1="104" x2="160" y2="150" stroke="#14181f" stroke-width="2"/>
+<rect x="101" y="108" width="18" height="14" fill="#0b57d0"/>
+<text x="110" y="140" font-size="14" fill="#14181f" text-anchor="middle">加速度計</text>
+<path d="M119,115 L172,115 L172,174" fill="none" stroke="#0b57d0" stroke-width="1.5"/>
+<rect x="110" y="174" width="90" height="32" rx="6" fill="#ECF0F5" stroke="#0b57d0" stroke-width="2"/>
+<text x="155" y="196" font-size="15" fill="#14181f" text-anchor="middle">記録装置</text>
+<!-- bridge B -->
+<text x="280" y="84" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">橋B</text>
+<rect x="210" y="96" width="140" height="8" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<line x1="230" y1="104" x2="230" y2="150" stroke="#14181f" stroke-width="2"/><line x1="330" y1="104" x2="330" y2="150" stroke="#14181f" stroke-width="2"/>
+<rect x="271" y="108" width="18" height="14" fill="#0b57d0"/>
+<text x="280" y="140" font-size="14" fill="#14181f" text-anchor="middle">加速度計</text>
+<path d="M289,115 L342,115 L342,174" fill="none" stroke="#0b57d0" stroke-width="1.5"/>
+<rect x="280" y="174" width="90" height="32" rx="6" fill="#ECF0F5" stroke="#0b57d0" stroke-width="2"/>
+<text x="325" y="196" font-size="15" fill="#14181f" text-anchor="middle">記録装置</text>
+<!-- bridge C -->
+<text x="450" y="84" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">橋C</text>
+<rect x="380" y="96" width="140" height="8" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<line x1="400" y1="104" x2="400" y2="150" stroke="#14181f" stroke-width="2"/><line x1="500" y1="104" x2="500" y2="150" stroke="#14181f" stroke-width="2"/>
+<rect x="441" y="108" width="18" height="14" fill="#0b57d0"/>
+<text x="450" y="140" font-size="14" fill="#14181f" text-anchor="middle">加速度計</text>
+<path d="M459,115 L512,115 L512,174" fill="none" stroke="#0b57d0" stroke-width="1.5"/>
+<rect x="450" y="174" width="90" height="32" rx="6" fill="#ECF0F5" stroke="#0b57d0" stroke-width="2"/>
+<text x="495" y="196" font-size="15" fill="#14181f" text-anchor="middle">記録装置</text>
+
+<rect x="570" y="62" width="206" height="144" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="584" y="90" font-size="16" font-weight="700" fill="#14181f">橋ごとに一式</text>
+<text x="584" y="116" font-size="15" fill="#14181f">センサー・配線・</text>
+<text x="584" y="138" font-size="15" fill="#14181f">記録装置 × 3</text>
+<text x="584" y="166" font-size="15" fill="#14181f">設置した橋だけが見える</text>
+<text x="584" y="190" font-size="15" fill="#14181f">橋の数だけ設置費がかかる</text>
+
+<!-- lower band -->
+<rect x="10" y="244" width="780" height="318" rx="10" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="24" y="272" font-size="17" font-weight="700" fill="#6d28d9">この研究（既設ファイバ型）</text>
+<line x1="30" y1="364" x2="540" y2="364" stroke="#AEB8C6" stroke-width="2"/>
+<text x="110" y="304" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">橋A</text>
+<rect x="40" y="316" width="140" height="8" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<line x1="60" y1="324" x2="60" y2="364" stroke="#14181f" stroke-width="2"/><line x1="160" y1="324" x2="160" y2="364" stroke="#14181f" stroke-width="2"/>
+<text x="280" y="304" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">橋B</text>
+<rect x="210" y="316" width="140" height="8" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<line x1="230" y1="324" x2="230" y2="364" stroke="#14181f" stroke-width="2"/><line x1="330" y1="324" x2="330" y2="364" stroke="#14181f" stroke-width="2"/>
+<text x="450" y="304" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">橋C</text>
+<rect x="380" y="316" width="140" height="8" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<line x1="400" y1="324" x2="400" y2="364" stroke="#14181f" stroke-width="2"/><line x1="500" y1="324" x2="500" y2="364" stroke="#14181f" stroke-width="2"/>
+<!-- cable -->
+<line x1="30" y1="332" x2="594" y2="332" stroke="#0b57d0" stroke-width="4"/>
+<!-- station -->
+<rect x="580" y="290" width="196" height="90" rx="10" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="594" y="312" font-size="15" font-weight="700" fill="#0f7b4f">通信事業者の局舎</text>
+<rect x="594" y="320" width="168" height="50" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="606" y="341" font-size="15" font-weight="700" fill="#14181f">DAS インタロゲータ</text>
+<text x="606" y="362" font-size="15" fill="#14181f">1台</text>
+<line x1="40" y1="388" x2="70" y2="388" stroke="#0b57d0" stroke-width="4"/>
+<text x="78" y="393" font-size="15" fill="#14181f">既設の通信ケーブル1本（各橋に新しいセンサーなし）</text>
+<rect x="20" y="282" width="768" height="122" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+
+<!-- bridge D -->
+<text x="90" y="432" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">橋D</text>
+<rect x="30" y="442" width="120" height="8" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<line x1="48" y1="450" x2="48" y2="484" stroke="#AEB8C6" stroke-width="2"/><line x1="132" y1="450" x2="132" y2="484" stroke="#AEB8C6" stroke-width="2"/>
+<line x1="24" y1="484" x2="156" y2="484" stroke="#AEB8C6" stroke-width="2"/>
+<text x="170" y="448" font-size="15" fill="#14181f">ケーブルから離れた橋は</text>
+<text x="170" y="470" font-size="15" fill="#14181f">見られない</text>
+
+<!-- callout -->
+<path d="M600,422 L612,406 L624,422 z" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="452" y="420" width="324" height="78" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<line x1="602" y1="421" x2="622" y2="421" stroke="#fff1a8" stroke-width="3"/>
+<text x="466" y="444" font-size="16" font-weight="700" fill="#14181f">ここが新しい</text>
+<text x="466" y="466" font-size="15" fill="#14181f">装置1台で、ファイバ沿いの</text>
+<text x="466" y="488" font-size="15" fill="#14181f">多数の橋を同時に見る</text>
+
+<text x="24" y="526" font-size="15" fill="#14181f">実証は6橋（米国・韓国）。先行研究では既設ファイバ50kmを地震計アレイとして使用</text>
+<text x="24" y="550" font-size="15" fill="#14181f">弱点: ケーブルが近くにない橋は見られない。ファイバと橋の結合ノイズがある</text>
+</svg>

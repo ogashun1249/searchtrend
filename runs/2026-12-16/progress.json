@@ -43,6 +43,18 @@
       "note": "1 go / 3 no-go"
     },
     "idea_draft": {
+      "status": "done",
+      "note": ""
+    },
+    "idea_review": {
+      "status": "done",
+      "note": "1 pass"
+    },
+    "idea_build": {
+      "status": "done",
+      "note": "check_site 0 issues"
+    },
+    "idea_publish": {
       "status": "in_progress",
       "note": ""
     }
@@ -96,6 +108,14 @@
       "analyze": {
         "status": "done",
         "note": "conditional go, large"
+      },
+      "idea_draft": {
+        "status": "done",
+        "note": ""
+      },
+      "idea_review": {
+        "status": "done",
+        "note": "pass, shoulds applied"
       }
     },
     "pet-textile-to-polyamide-diamine-ecoli": {
@@ -347,7 +367,57 @@
       "stage": "idea_draft",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-16T23:17:41+00:00",
+      "topic": "stanford-telecom-fiber-structures-as-sensors",
+      "stage": "idea_draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-16T23:17:41+00:00",
+      "stage": "idea_draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-16T23:17:41+00:00",
+      "stage": "idea_review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-16T23:19:59+00:00",
+      "topic": "stanford-telecom-fiber-structures-as-sensors",
+      "stage": "idea_review",
+      "status": "done",
+      "note": "pass, shoulds applied"
+    },
+    {
+      "at": "2026-12-16T23:19:59+00:00",
+      "stage": "idea_review",
+      "status": "done",
+      "note": "1 pass"
+    },
+    {
+      "at": "2026-12-16T23:19:59+00:00",
+      "stage": "idea_build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-16T23:20:53+00:00",
+      "stage": "idea_build",
+      "status": "done",
+      "note": "check_site 0 issues"
+    },
+    {
+      "at": "2026-12-16T23:20:53+00:00",
+      "stage": "idea_publish",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-16T23:08:32+00:00"
+  "updated_at": "2026-12-16T23:20:53+00:00"
 }

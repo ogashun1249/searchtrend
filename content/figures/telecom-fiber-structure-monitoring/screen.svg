@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>ハシミルのダッシュボード画面（例）</title>
+<desc>PCのブラウザで、地図上の通信ケーブル沿いの橋のピンを選ぶと、1次振動モードの周波数の推移、変位の推移、点検優先度の表が並ぶ。橋名や数値はすべて画面の例。</desc>
+<rect x="0" y="0" width="800" height="600" fill="#ffffff"/>
+
+<!-- callout -->
+<rect x="200" y="8" width="420" height="78" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="214" y="32" font-size="16" font-weight="700" fill="#14181f">ポイント</text>
+<text x="214" y="54" font-size="15" fill="#14181f">5年ごとの定期点検のあいだも、揺れ方の変化で</text>
+<text x="214" y="76" font-size="15" fill="#14181f">見に行く橋の順番を決められる</text>
+
+<!-- browser -->
+<rect x="10" y="94" width="780" height="496" rx="10" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<line x1="10" y1="122" x2="790" y2="122" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="30" cy="108" r="5" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="48" cy="108" r="5" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="66" cy="108" r="5" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="26" y="152" font-size="17" font-weight="700" fill="#14181f">ハシミル　〇〇市 道路維持課</text>
+<rect x="612" y="134" width="164" height="28" rx="6" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="624" y="153" font-size="14" fill="#14181f">期間 2026年11月 ▾</text>
+
+<!-- map -->
+<rect x="24" y="176" width="360" height="366" rx="6" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<path d="M24,230 C120,240 180,200 384,214" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M120,176 C130,280 90,380 110,542" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M24,420 C150,400 260,470 384,440" fill="none" stroke="#ffffff" stroke-width="8"/>
+<polyline points="34,250 150,282 240,330 320,420 372,500" fill="none" stroke="#0b57d0" stroke-width="2.5"/>
+<text x="32" y="244" font-size="14" font-weight="700" fill="#0b57d0">通信ケーブル</text>
+<!-- pins -->
+<circle cx="200" cy="305" r="8" fill="#0f7b4f" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="120" cy="273" r="8" fill="#0f7b4f" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="347" cy="462" r="8" fill="#0f7b4f" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="276" cy="370" r="15" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="276" cy="370" r="9" fill="#c2410c" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="60" cy="330" r="8" fill="#AEB8C6" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="350" cy="250" r="8" fill="#AEB8C6" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="220" cy="470" r="8" fill="#AEB8C6" stroke="#14181f" stroke-width="1.5"/>
+<!-- popup -->
+<path d="M226,388 L262,374 L226,404 z" fill="#ffffff" stroke="#14181f" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="66" y="370" width="162" height="82" rx="6" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<line x1="227" y1="390" x2="227" y2="402" stroke="#ffffff" stroke-width="3"/>
+<text x="78" y="392" font-size="15" font-weight="700" fill="#14181f">川端橋（例）</text>
+<text x="78" y="414" font-size="15" fill="#14181f">建設 1971年</text>
+<text x="78" y="436" font-size="15" fill="#14181f">前回判定 III</text>
+<!-- legend -->
+<circle cx="42" cy="503" r="6" fill="#0f7b4f" stroke="#14181f" stroke-width="1"/>
+<text x="54" y="508" font-size="14" fill="#14181f">監視中</text>
+<circle cx="120" cy="503" r="6" fill="#c2410c" stroke="#14181f" stroke-width="1"/>
+<text x="132" y="508" font-size="14" fill="#14181f">揺れ方が変化</text>
+<circle cx="42" cy="526" r="6" fill="#AEB8C6" stroke="#14181f" stroke-width="1"/>
+<text x="54" y="531" font-size="14" fill="#14181f">監視対象外（ケーブルが近くにない）</text>
+
+<!-- chart 1 -->
+<rect x="400" y="176" width="376" height="134" rx="6" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="412" y="198" font-size="15" font-weight="700" fill="#14181f">1次振動モードの周波数</text>
+<rect x="676" y="188" width="18" height="12" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1"/>
+<text x="700" y="199" font-size="14" fill="#14181f">過去の幅</text>
+<rect x="420" y="222" width="340" height="32" fill="#ECF0F5"/>
+<line x1="420" y1="290" x2="760" y2="290" stroke="#AEB8C6" stroke-width="1.5"/>
+<polyline points="430,236 460,240 490,234 520,242 550,238 580,244 610,236 640,240 670,238 700,242" fill="none" stroke="#14181f" stroke-width="2"/>
+<polyline points="700,242 730,266 754,280" fill="none" stroke="#c2410c" stroke-width="2.5"/>
+<circle cx="730" cy="266" r="4" fill="#c2410c"/><circle cx="754" cy="280" r="4" fill="#c2410c"/>
+<text x="420" y="306" font-size="14" fill="#14181f">2025年12月</text>
+<text x="760" y="306" font-size="14" fill="#14181f" text-anchor="end">2026年11月</text>
+
+<!-- chart 2 -->
+<rect x="400" y="318" width="376" height="80" rx="6" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="412" y="340" font-size="15" font-weight="700" fill="#14181f">変位の推移</text>
+<line x1="420" y1="390" x2="760" y2="390" stroke="#AEB8C6" stroke-width="1.5"/>
+<g fill="#AEB8C6">
+<rect x="424" y="376" width="16" height="14"/><rect x="452" y="374" width="16" height="16"/><rect x="480" y="377" width="16" height="13"/>
+<rect x="508" y="375" width="16" height="15"/><rect x="536" y="376" width="16" height="14"/><rect x="564" y="374" width="16" height="16"/>
+<rect x="592" y="377" width="16" height="13"/><rect x="620" y="375" width="16" height="15"/><rect x="648" y="376" width="16" height="14"/>
+<rect x="676" y="374" width="16" height="16"/>
+</g>
+<rect x="704" y="364" width="16" height="26" fill="#c2410c"/><rect x="732" y="358" width="16" height="32" fill="#c2410c"/>
+
+<!-- table -->
+<rect x="400" y="406" width="376" height="136" rx="6" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="412" y="430" font-size="15" font-weight="700" fill="#14181f">点検優先度</text>
+<rect x="664" y="412" width="102" height="26" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="715" y="430" font-size="14" fill="#c2410c" text-anchor="middle" font-weight="700">CSV で出力</text>
+<text x="412" y="460" font-size="14" font-weight="700" fill="#14181f">橋名</text>
+<text x="546" y="460" font-size="14" font-weight="700" fill="#14181f">前回判定</text>
+<text x="618" y="460" font-size="14" font-weight="700" fill="#14181f">揺れ方の変化</text>
+<text x="716" y="460" font-size="14" font-weight="700" fill="#14181f">建設年</text>
+<line x1="408" y1="468" x2="768" y2="468" stroke="#AEB8C6" stroke-width="1.5"/>
+<rect x="404" y="471" width="368" height="22" fill="#fff1a8"/>
+<text x="412" y="488" font-size="15" fill="#14181f">川端橋（例）</text><text x="566" y="488" font-size="15" fill="#14181f">III</text><text x="618" y="488" font-size="15" font-weight="700" fill="#c2410c">大きい</text><text x="716" y="488" font-size="15" fill="#14181f">1971</text>
+<text x="412" y="512" font-size="15" fill="#14181f">南町橋（例）</text><text x="566" y="512" font-size="15" fill="#14181f">II</text><text x="618" y="512" font-size="15" fill="#14181f">やや</text><text x="716" y="512" font-size="15" fill="#14181f">1968</text>
+<text x="412" y="534" font-size="15" fill="#14181f">中央大橋（例）</text><text x="566" y="534" font-size="15" fill="#14181f">III</text><text x="618" y="534" font-size="15" fill="#14181f">なし</text><text x="716" y="534" font-size="15" fill="#14181f">1983</text>
+
+<!-- leader lines -->
+<line x1="300" y1="86" x2="280" y2="354" stroke="#14181f" stroke-width="2"/>
+<line x1="540" y1="86" x2="600" y2="176" stroke="#14181f" stroke-width="2"/>
+
+<text x="400" y="570" font-size="15" fill="#14181f" text-anchor="middle">判定区分は出しません。次に見に行く橋を決めるための材料です</text>
+</svg>
