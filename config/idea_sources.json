@@ -44,7 +44,8 @@
         "https://news.mit.edu/topic/research",
         "https://news.stanford.edu/",
         "https://www.berkeley.edu/news/",
-        "https://www.cmu.edu/news/"
+        "https://www.cmu.edu/news/",
+        "https://hai.stanford.edu/news"
       ],
       "search_hints": ["researchers develop first breakthrough 2026 site:news.mit.edu", "site:nist.gov news new method", "university researchers demonstrate new technique 2026"]
     },
@@ -59,7 +60,9 @@
         "https://openai.com/research/",
         "https://research.ibm.com/blog",
         "https://blogs.nvidia.com/blog/category/research/",
-        "https://www.amazon.science/blog"
+        "https://www.amazon.science/blog",
+        "https://confidentialcomputing.io/blog/",
+        "https://developer.nvidia.com/blog/tag/confidential-computing/"
       ],
       "search_hints": ["research blog new model paper 2026", "lab announces new technique paper results 2026"]
     },

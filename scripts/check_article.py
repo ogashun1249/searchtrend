@@ -19,7 +19,7 @@ import frontmatter  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = ["title", "slug", "date", "level", "description", "category", "tags", "sources", "verify_dir", "keyword", "stack"]
 REQUIRED_HEADINGS = ["## 解説", "## 技術のしくみ", "## 実践", "### 環境と依存関係", "### 手順", "### 結果", "## まとめ", "## 参考リンク"]
-MAX_CHARS = 4500
+MAX_CHARS = 5000
 # 事業アイデア（type: idea）
 IDEA_REQUIRED = ["title", "product", "slug", "date", "description", "scale", "tags", "sources", "analysis", "keyword", "stack"]
 IDEA_H2 = ["## 研究", "## 技術のしくみ", "## 市場", "## ビジネスモデル", "## プロダクト", "## 検証", "## まとめ", "## 参考リンク"]
@@ -37,6 +37,9 @@ AI_WORDS = ["革新的", "画期的", "強力な", "シームレス", "包括的
             "を実現します", "重要なポイント", "ことが重要です", "注目すべき", "を示しています", "を象徴しています",
             "を物語っています", "—", "――"]
 MAX_BOLD = 3
+# 2026-12-18 以降の原稿に求める見出し（応用・取り入れ方。ユーザーの方針 2026-12-17）。古い記事には求めない
+APPLY_SINCE = "2026-12-18"
+APPLY_HEADING = {"trial": ("## まとめ", "### 活かし方"), "idea": ("## プロダクト", "### 応用と取り入れ方")}
 MIN_CHARS = 1800
 BANNED = ["TODO", "TBD", "lorem ipsum", "（ここに", "XXX"]
 
@@ -79,6 +82,11 @@ def check(path: Path) -> list[str]:
     for h in (IDEA_HEADINGS if idea else REQUIRED_HEADINGS):
         if h not in body:
             problems.append(f"見出し「{h}」がない")
+    if meta.get("date", "") >= APPLY_SINCE:
+        parent, h3 = APPLY_HEADING["idea" if idea else "trial"]
+        sec = re.search(rf"^{parent}.*?(?=^## |\Z)", body, flags=re.M | re.S)
+        if not sec or h3 not in sec.group(0):
+            problems.append(f"「{parent}」の中に「{h3}」がない（応用先・既存製品への取り入れ方・試し方を書く）")
     plain = re.sub(r"```.*?```", "", body, flags=re.S)
     plain = TERM_RE.sub(lambda m: m.group(1), plain)  # ホバーの説明文は数えない
     lo, hi = (IDEA_MIN_CHARS, IDEA_MAX_CHARS) if idea else (MIN_CHARS, MAX_CHARS)

@@ -10,11 +10,11 @@ argument-hint: "[記事数（省略時 1）]"
 ## 全体の流れ（グラフ）
 
 ```
-collect（5並列: oss_releases / ai_research（AIの研究・公式発表） / it_news / qiita（Qiita・Zenn・はてブ） / reddit）
+collect（6並列: oss_releases / global_platforms（Linux・Kubernetes・OpenStack・OpenShift・Web標準・Confidential Computing） / ai_research（AI企業と研究機関の発表） / it_news / qiita（Qiita・Zenn・はてブ） / reddit）
    └─> select（あなた: トレンドを統合して題材を決める）
          └─> 題材ごとに並列: verify ─> draft ─> [check_article.py] ─> review ─(差し戻し最大2回)─> draft
                                                                          └─ 合格
-   └─> seo（seo-editor: 新しい記事への内部リンク + 既存記事を最大3本改善）─> build（html-builder）─> publish（publisher）
+   └─> seo（seo-editor: 新しい記事への内部リンク + 既存記事を最大3本改善）─> build（html-builder: 英語版の翻訳 + 日英のビルド）─> publish（publisher）
 ```
 
 エージェント同士は会話しない。受け渡しはすべて `runs/<日付>/` のファイルで行い、
@@ -36,40 +36,51 @@ collect（5並列: oss_releases / ai_research（AIの研究・公式発表） / 
 
 ## 1. collect
 
-`config/sources.json` の group ごとに `collector` サブエージェントを **1つのメッセージで5つ同時に** 起動する。
+`config/sources.json` の group ごとに `collector` サブエージェントを **1つのメッセージで6つ同時に** 起動する。
 依頼文: 「group=<名前>、日付=<日付>、出力=runs/<日付>/collect/<group>.json」。
-5つ揃ったら各ファイルが JSON として読めるか `python3 -m json.tool` で確かめる。
+6つ揃ったら各ファイルが JSON として読めるか `python3 -m json.tool` で確かめる。
 1つの group が全滅しても、残りで続けてよい（note に書く）。2つ以上全滅したら failed にして止まる。
 
 ## 2. select（あなたの仕事）
 
 5つの collect ファイルを読み、`runs/<日付>/topics.json` を書く。
 
-**編集方針（最優先）**: 読者は「IT初心者」と「最先端の技術に興味がある中堅エンジニア」。
-出す記事は**日本の開発者の間ですでに話題になっている（または確実になる）題材**にする。
-マイナーすぎる題材（仕様の細部、ごく一部の人しか使わないツール、日本で誰も話題にしていない海外の話）は選ばない。
-そのうえで、既存の記事にない切り口（実際に動かした結果、初心者向けの図解、他との比較・実測）を出す。
+**編集方針（最優先。2026-12-17 にユーザーが見直したもの）**: 読者は日本と英語圏の「IT初心者」と「最先端の技術に興味がある中堅エンジニア」。
+記事は日本語と英語の両方で出す。**世界的に大きな影響を持つ技術の、話題性の高い動き**を中心にする:
+Linux カーネル・Kubernetes・OpenStack・OpenShift など世界中の基盤を支える OSS の大型アップデート、
+Anthropic・OpenAI・Google DeepMind などの AI 企業の発表、MIT・Stanford・Berkeley などの著名な教育・研究機関の AI 研究、
+Confidential Computing、Web 標準とブラウザの新機能。マイナーすぎる題材（仕様の細部、ごく一部の人しか使わないツール）は選ばない。
+そのうえで、既存の記事にない切り口（実際に動かした結果、初心者向けの図解、他との比較・実測）と、
+**その技術をどこに応用でき、既存の製品にどう取り入れられるか**まで書ける題材を選ぶ。
+`data/meeting/agenda.json` があれば読む。会議（/meeting）で承認された「次に狙う題材・切り口・やり方の変更」が入っている。
+有効期限内の項目は、この select で優先して検討し、採否を topics.json の `agenda_used` に記録する。
 
 選び方:
-1. 候補を 6〜8 個に絞る。各候補の**話題性**を次の手がかりで点数にし、`buzz` に記録する:
-   - 日本の技術コミュニティでの反応: Qiita（LGTM・ストック）、Zenn（いいね）、はてなブックマーク（ブクマ数）、
-     Publickey・gihyo.jp・@IT などの国内メディアの記事 → **1つ以上あることを必須**にする
-     （公式発表から 48 時間以内の、誰もが知る製品の大型アップデートだけは例外として、国内の反応がまだ無くてもよい）
-   - 誰もが知る製品・言語・サービス（例: ChatGPT/Claude/Gemini、VS Code、GitHub、Next.js、React、Python、TypeScript、
-     Docker、AWS、Cloudflare など）の新機能か
-   - 海外での反応（HN、Reddit、GitHub スター）
-2. 各候補について、日本語の既存記事を WebSearch で調べる
-   （例: `"<製品名> <新機能名>"`、`<製品名> <バージョン> 使い方`、`site:qiita.com <製品名> <新機能名>`、`site:zenn.dev ...`）。
-   見つかった日本語の解説記事の数と URL、その記事に**足りないもの**（実測が無い、初心者には難しい、比較が無い 等）を `competition` に記録する。
+1. 候補を 6〜8 個に絞る。各候補を次の2つの軸で点数にする。
+   - `impact`（世界的な影響、0〜5）: 使う人・企業・クラウドの規模、基盤技術か、AI の大きな転換点か、標準になるか。
+     手がかりは config/sources.json の `impact_signals`。
+   - `buzz`（話題性、0〜5）: HN・Reddit の上位、GitHub スター、国際メディア（LWN、The Register、InfoQ、TechCrunch）、
+     日本の反応（Qiita LGTM、Zenn いいね、はてブ、Publickey・gihyo.jp・@IT）。
+     日本の反応は加点で、必須ではない（世界で話題の大型アップデートは、国内の反応がまだ無くても選んでよい）。
+   - さらに `value`（読者と社会への価値）を次の5項目で ○△× を付ける: 世界の技術革新への貢献、新しい応用先が見えるか、
+     ユーザーが手元で試しやすいか、事業化しやすいか、既存の製品・システムに取り入れやすいか。
+2. 各候補について、日本語と英語の既存記事を WebSearch で調べる
+   （例: `"<製品名> <新機能名>"`、`<製品名> <バージョン> 使い方`、`site:qiita.com <製品名> <新機能名>`、`site:zenn.dev ...`、
+   `<product> <feature> tutorial`、`<product> <version> benchmark`）。
+   見つかった実践記事の数と URL、その記事に**足りないもの**（実測が無い、初心者には難しい、比較が無い、応用の話が無い 等）を `competition` に記録する。
 3. 次の順で選ぶ:
-   - 国内で話題になっていて、日本語の実践記事が 1〜10 本あり、足りないものがはっきりしている → 最優先（検索する人がいて、勝てる切り口がある）
-   - 誰もが知る製品の大型アップデートで、まだ日本語の実践記事が 0 本 → 優先
-   - 実践記事が 10 本を超える → 既存記事にない実測や比較が明確な時だけ
-   - 国内の反応が無く、海外でも一部でしか話題になっていない → 選ばない（新しくても読まれない）
+   - impact が 4 以上で、手元で動かして検証でき、既存記事に足りないものがはっきりしている → 最優先
+   - impact 3 以上、buzz 3 以上で、日本語の実践記事が 10 本以下 → 優先
+   - 実践記事が多い題材 → 既存記事にない実測・比較・応用の切り口が明確な時だけ
+   - impact も buzz も 2 以下 → 選ばない（新しくても読まれない）
+   - 同点なら value の ○ が多いものを選ぶ。
 - AI の研究（論文）は、コード・モデル・デモが公開されていて手元で動かせるか、仕組みを小さなコードで再現できるものだけ選ぶ。
   論文だけで動かせないもの、GPU が必要で CPU では試せないものは選ばない。AI 企業の公式発表（新モデル、新 API、新機能）は
   「誰もが知る製品の大型アップデート」として扱い、API キーが要らない範囲（公開モデル、無料の CLI、公式のサンプル）で検証する。
 - 実際に手元で動かして検証できるもの（OSS、CLI、ライブラリ、API の新機能、AI ツールの新機能）を優先する。
+  Linux カーネル・Kubernetes・OpenStack・OpenShift・Confidential Computing のように手元で全体を動かしにくい題材は、
+  新機能の部分だけを小さく再現できるか（コンテナ、kind・k3s のような軽量クラスター、QEMU、公式のサンプル、カーネルの新しい API を叩く小さなプログラム）を verify_plan に書き、
+  再現できないものは選ばない。
   動かせない話題（買収、人事、訴訟）は選ばない。
 - 過去記事と重複させない: `ls content/articles/` と、直近 7 日分の `runs/*/topics.json` を見て、同じ題材・同じバージョンは避ける。
   前回までの runner_up は有力な候補になる（ただし話題性の確認はやり直す）。
@@ -83,14 +94,18 @@ collect（5並列: oss_releases / ai_research（AIの研究・公式発表） / 
       "slug": "deno-2-6-new-features",
       "title_idea": "Deno 2.6 の新機能を実際に試した",
       "why_trending": "公式リリース + Qiita 3記事 + r/programming 上位",
-      "buzz": {"ja": ["Qiita LGTM 120: https://...", "はてブ 340: https://..."], "global": ["HN 500pt"], "well_known_product": true},
+      "impact": {"score": 4, "why": "世界中のクラウドが使う基盤の大型リリース"},
+      "buzz": {"score": 4, "ja": ["Qiita LGTM 120: https://...", "はてブ 340: https://..."], "global": ["HN 500pt", "LWN"], "well_known_product": true},
+      "value": {"innovation": "○", "applications": "○ 〇〇や△△に使える", "easy_to_try": "○", "business": "△", "easy_to_adopt": "○ 既存の××に設定1行で入る"},
       "evidence": [{"source": "oss_releases", "url": "https://..."}, {"source": "qiita", "url": "https://..."}],
       "verify_plan": "Docker なしで deno をインストールし、新しい○○コマンドで小さな API サーバーを作り、旧版との差を確かめる",
       "search_keywords": ["Deno 2.6", "deno 新機能"],
       "competition": {"ja_hands_on_articles": 4, "urls": ["https://..."], "gaps": "既存記事は導入だけで実測が無い", "our_angle": "既存記事にない切り口"},
-      "affiliate_angle": "関連書籍 / 学習サービス"
+      "affiliate_angle": "関連書籍 / 学習サービス",
+      "apply_angle": "記事の「活かし方」で書く応用先・既存製品への取り入れ方・小さなプロダクトの種（1〜2文）"
     }
   ],
+  "agenda_used": [{"id": "会議の決定 id", "used": true, "note": "採用した・見送った理由"}],
   "runner_up": ["次点の題材と理由（1行ずつ）"]
 }
 ```
@@ -127,20 +142,25 @@ NG なら、出力をそのまま writer に渡して直させる（最大2回�
 
 ## 5. build
 
-`html-builder` に「日付=<日付>、対象 slug=<...>」と依頼する。完了条件: `python3 scripts/build_site.py` が成功し、
-`python3 scripts/check_site.py` の問題が 0 件で、html-builder の検査で問題が 0 件。
+`html-builder` に「日付=<日付>、対象 slug=<...>。英語版（原稿と図）の翻訳も行う」と依頼する。完了条件: `python3 scripts/build_site.py` が成功し、
+`python3 scripts/check_translations.py` と `python3 scripts/check_site.py` の問題が 0 件で、html-builder の検査で問題が 0 件。
 
 ## 6. publish
 
 `publisher` に「日付=<日付>」と依頼する。publisher が commit と push を行い、Cloudflare のデプロイ結果を確認する。
 
-## 7. 終わりに
+## 7. meeting（自己改善の会議）
 
-`runs/<日付>/SUMMARY.md` に、今日のトレンド上位5件（1行ずつ）、公開した記事の URL、SEO で直した記事と項目（changes.md から1行ずつ）、見送った題材と理由、
+/idea-run と /daily-run の両方が終わった後に、`.claude/commands/meeting.md` の手順で会議を1回開く
+（定期実行では、この3つを続けて実行する。手動の /daily-run だけの時は、meeting は任意）。
+
+## 8. 終わりに
+
+`runs/<日付>/SUMMARY.md` に、今日のトレンド上位5件（1行ずつ）、公開した記事の URL（日本語版と英語版）、SEO で直した記事と項目（changes.md から1行ずつ）、見送った題材と理由、
 次回への申し送り（情報源が読めなかった等）を書き、publisher にもう一度 commit と push を依頼するか、自分で
 `git add runs/<日付>/SUMMARY.md && git commit -m "..." && git push` する。最後に SUMMARY.md の内容を返す。
 
 ## してはいけないこと
 - サブエージェントの仕事を自分で代わりにやる（失敗したら依頼文を直して再依頼する）。
 - 検査（check_article.py, fact-checker）を通っていない原稿を content/ に入れる。
-- `config/` と `.claude/` をこの実行の中で書き換える（改善案は SUMMARY.md の申し送りに書く）。
+- `config/` と `.claude/` をこの実行の中で書き換える（改善案は SUMMARY.md の申し送りに書く。書き換えは /meeting の承認を経て行う）。

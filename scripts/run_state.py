@@ -19,7 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STAGES = ["collect", "select", "verify", "draft", "review", "seo", "build", "publish",
-          "scout", "idea_select", "analyze", "idea_draft", "idea_review", "idea_build", "idea_publish"]
+          "scout", "idea_select", "analyze", "idea_draft", "idea_review", "idea_build", "idea_publish",
+          "meeting_brief", "meeting_propose", "meeting_critique", "meeting_rebut", "meeting_decide", "meeting_apply",
+          "meeting_publish"]
 STATUSES = ["pending", "in_progress", "done", "failed", "skipped"]
 
 
