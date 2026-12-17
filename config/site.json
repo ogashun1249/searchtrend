@@ -4,6 +4,25 @@
   "description": "公的機関や日米の企業・研究機関が発表した新しい研究をもとに、市場とビジネスモデルまで検討した新規事業アイデアを紹介します。公開されたばかりの技術を実際に動かした解説記事もあわせて掲載しています。",
   "base_url": "https://qwer.date",
   "language": "ja",
+  "en": {
+    "_comment": "英語版（/en/）で上書きする値。ここに無いものは上の日本語版と同じ値を使う。",
+    "title": "Search Trend Weekly",
+    "tagline": "Business ideas from new research. New tech, run for real",
+    "description": "Business ideas built on new research from institutions, companies and labs in Japan and the US, plus hands-on articles where we run new technology ourselves.",
+    "author": "Search Trend Editorial Team",
+    "affiliate_disclosure": "This article may contain affiliate links (promotions)."
+  },
+  "schedule": {
+    "_comment": "次回の更新予定の表示に使う。定期実行（日本時間 8:00、毎月の奇数日 = cron 0 8 */2 * *）と合わせる。days は odd / even / daily。",
+    "ideas": {
+      "days": "odd",
+      "hour": 8
+    },
+    "articles": {
+      "days": "odd",
+      "hour": 8
+    }
+  },
   "author": "Search Trend 編集部",
   "adsense_client": "",
   "_adsense_comment": "AdSense の審査に通ったら ca-pub-XXXXXXXXXXXXXXXX をここに入れる。空なら広告コードは出力しない。",
@@ -27,32 +46,44 @@
     {
       "slug": "ai",
       "name": "AI・機械学習",
-      "desc": "生成AI、LLM、エージェント、機械学習ライブラリ"
+      "desc": "生成AI、LLM、エージェント、機械学習ライブラリ",
+      "name_en": "AI & Machine Learning",
+      "desc_en": "Generative AI, LLMs, agents and machine learning libraries"
     },
     {
       "slug": "web",
       "name": "Web開発",
-      "desc": "フロントエンド、バックエンド、フレームワーク"
+      "desc": "フロントエンド、バックエンド、フレームワーク",
+      "name_en": "Web Development",
+      "desc_en": "Frontend, backend, frameworks and web standards"
     },
     {
       "slug": "devtools",
       "name": "開発ツール",
-      "desc": "エディター、CLI、言語ランタイム、ビルドツール"
+      "desc": "エディター、CLI、言語ランタイム、ビルドツール",
+      "name_en": "Developer Tools",
+      "desc_en": "Editors, CLIs, language runtimes and build tools"
     },
     {
       "slug": "cloud",
       "name": "クラウド・インフラ",
-      "desc": "クラウド、コンテナ、Kubernetes、運用"
+      "desc": "クラウド、コンテナ、Kubernetes、OpenStack、運用",
+      "name_en": "Cloud & Infrastructure",
+      "desc_en": "Cloud, containers, Kubernetes, OpenStack and operations"
     },
     {
       "slug": "security",
       "name": "セキュリティ",
-      "desc": "脆弱性、認証、安全な開発"
+      "desc": "脆弱性、認証、Confidential Computing、安全な開発",
+      "name_en": "Security",
+      "desc_en": "Vulnerabilities, authentication, confidential computing and secure development"
     },
     {
       "slug": "oss",
       "name": "OSS・コミュニティ",
-      "desc": "注目のオープンソースと開発者コミュニティの話題"
+      "desc": "Linux など注目のオープンソースと開発者コミュニティの話題",
+      "name_en": "Open Source",
+      "desc_en": "Notable open source projects such as Linux and the developer community"
     }
   ],
   "site_verification": {

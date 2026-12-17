@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" font-family="'Noto Sans JP', 'Hiragino Sans', Arial, sans-serif" fill="#14181f">
+<title>How route.go becomes one binary and runs as a separate process under next start</title>
+<desc>Top: build time. Turbopack and the Go compiler process two route.go files and next.config.ts, producing one binary go-routes-&lt;hash&gt; with every Go route plus a route.native.json per route. Bottom: run time. Node.js next-server receives the curl request, and Go routes are handled by the separate go-routes-&lt;hash&gt; process, which returns the response.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#14181f"/></marker>
+</defs>
+
+<!-- ===== 上段：ビルド時 ===== -->
+<rect x="0" y="0" width="800" height="42" fill="#ECF0F5"/>
+<text x="20" y="28" font-size="19" font-weight="700">1. Build time <tspan font-family="ui-monospace, Menlo, Consolas, monospace">next dev / next build</tspan></text>
+
+<text x="20" y="72" font-size="17" font-weight="700" fill="#0b57d0">Files you write</text>
+<text x="290" y="72" font-size="17" font-weight="700" fill="#0f7b4f">Build parts</text>
+<text x="490" y="72" font-size="17" font-weight="700" fill="#c2410c">Output (.next/server/)</text>
+
+<g font-size="17">
+  <rect x="20" y="84" width="230" height="62" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+  <text x="34" y="109" font-family="ui-monospace, Menlo, Consolas, monospace">app/api/hello/</text>
+  <text x="34" y="133" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">route.go</text>
+
+  <rect x="20" y="158" width="230" height="62" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+  <text x="34" y="183" font-family="ui-monospace, Menlo, Consolas, monospace">app/api/items/</text>
+  <text x="34" y="207" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">[slug]/route.go</text>
+
+  <rect x="20" y="232" width="230" height="62" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+  <text x="34" y="257" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">next.config.ts</text>
+  <text x="34" y="281" font-family="ui-monospace, Menlo, Consolas, monospace">goRoutes: true</text>
+</g>
+
+<!-- 入力 → Turbopack -->
+<g stroke="#14181f" stroke-width="2" fill="none">
+  <path d="M250 115 L286 124" marker-end="url(#a)"/>
+  <path d="M250 189 L286 136" marker-end="url(#a)"/>
+  <path d="M250 263 L286 146" marker-end="url(#a)"/>
+</g>
+
+<!-- 部品 -->
+<rect x="290" y="94" width="170" height="70" rx="8" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="375" y="123" font-size="18" font-weight="700" text-anchor="middle">Turbopack</text>
+<text x="375" y="149" font-size="17" text-anchor="middle">required build tool</text>
+
+<path d="M375 164 L375 196" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+<rect x="290" y="200" width="170" height="112" rx="8" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="375" y="226" font-size="18" font-weight="700" text-anchor="middle">Go compiler</text>
+<text x="375" y="251" font-size="17" text-anchor="middle">Go 1.24+</text>
+<text x="375" y="275" font-size="17" text-anchor="middle">found via PATH or</text>
+<text x="375" y="299" font-size="17" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">TURBOPACK_GO</text>
+
+<!-- 出力：route.native.json ×2 -->
+<g font-size="17">
+  <rect x="490" y="84" width="230" height="54" rx="8" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+  <text x="504" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">route.native.json</text>
+  <text x="504" y="129">for /api/hello</text>
+
+  <rect x="490" y="148" width="230" height="54" rx="8" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+  <text x="504" y="170" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">route.native.json</text>
+  <text x="504" y="193">for /api/items/[slug]</text>
+</g>
+<path d="M460 129 L486 129" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+<!-- 2本とも同じ実行ファイルを指す -->
+<g stroke="#14181f" stroke-width="2" fill="none">
+  <path d="M720 111 L762 111 L762 230" marker-end="url(#a)"/>
+  <path d="M720 175 L762 175"/>
+</g>
+<text x="490" y="226" font-size="17" fill="#14181f">↓ both point to the same binary</text>
+
+<!-- 実行ファイル（ここが新しい） -->
+<rect x="482" y="236" width="306" height="132" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="490" y="244" width="290" height="116" rx="8" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+<text x="506" y="270" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">go-routes-&lt;hash&gt;</text>
+<text x="506" y="294" font-size="17">One binary with every Go route</text>
+<text x="506" y="322" font-size="22" font-weight="700" fill="#c2410c">8,559,445 <tspan font-size="17" fill="#14181f" font-weight="400">bytes</tspan></text>
+<text x="506" y="348" font-size="17">Linux, built with go1.24.7</text>
+
+<path d="M460 290 L486 290" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+<!-- 吹き出し1 -->
+<path d="M612 368 L600 386 L628 386 z" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="490" y="385" width="290" height="80" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M602 386 L626 386" stroke="#fff1a8" stroke-width="3"/>
+<text x="504" y="410" font-size="18" font-weight="700">What's new</text>
+<text x="504" y="434" font-size="17">Every route.go ends up</text>
+<text x="504" y="456" font-size="17">in a single binary</text>
+
+<!-- route.native.json の中身 -->
+<rect x="20" y="330" width="440" height="150" rx="8" fill="#ECF0F5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="34" y="355" font-size="17" font-weight="700"><tspan font-family="ui-monospace, Menlo, Consolas, monospace">route.native.json</tspan> contents (real, trimmed)</text>
+<rect x="30" y="389" width="420" height="26" fill="#fff1a8"/>
+<g font-size="17" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <text x="34" y="383">{"executable":"go-routes-…",</text>
+  <text x="34" y="408">"goos":"linux","goarch":"amd64",</text>
+  <text x="34" y="433">"config":{},"route":"/api/hello"}</text>
+</g>
+<text x="34" y="464" font-size="17">↑ records the build machine's OS and CPU</text>
+
+<!-- 境目 -->
+<line x1="0" y1="492" x2="800" y2="492" stroke="#AEB8C6" stroke-width="2"/>
+
+<!-- ===== 下段：実行時 ===== -->
+<rect x="0" y="502" width="800" height="42" fill="#ECF0F5"/>
+<text x="20" y="530" font-size="19" font-weight="700">2. Run time <tspan font-family="ui-monospace, Menlo, Consolas, monospace">next start</tspan></text>
+
+<rect x="20" y="572" width="140" height="100" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="90" y="601" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">curl</text>
+<text x="90" y="627" font-size="17" text-anchor="middle">GET</text>
+<text x="90" y="651" font-size="17" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">/api/hello</text>
+
+<rect x="210" y="562" width="230" height="140" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="226" y="589" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">next-server</text>
+<text x="226" y="614" font-size="17">Node.js process</text>
+<rect x="224" y="628" width="202" height="62" rx="6" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="236" y="653" font-size="17" font-family="ui-monospace, Menlo, Consolas, monospace">route.ts</text>
+<text x="236" y="677" font-size="17" font-family="ui-monospace, Menlo, Consolas, monospace">/api/hello-ts</text>
+
+<rect x="532" y="554" width="256" height="156" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="540" y="562" width="240" height="140" rx="8" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="556" y="589" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">go-routes-&lt;hash&gt;</text>
+<text x="556" y="614" font-size="17">Separate Go process</text>
+<rect x="554" y="628" width="212" height="62" rx="6" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="566" y="653" font-size="17" font-family="ui-monospace, Menlo, Consolas, monospace">/api/hello</text>
+<text x="566" y="677" font-size="17" font-family="ui-monospace, Menlo, Consolas, monospace">/api/items/[slug]</text>
+
+<!-- 矢印 -->
+<g stroke="#14181f" stroke-width="2" fill="none">
+  <path d="M160 600 L206 600" marker-end="url(#a)"/>
+  <path d="M208 650 L164 650" marker-end="url(#a)"/>
+  <path d="M440 600 L528 600" marker-end="url(#a)"/>
+  <path d="M530 650 L444 650" marker-end="url(#a)"/>
+</g>
+<text x="486" y="590" font-size="17" text-anchor="middle">pass</text>
+<text x="486" y="674" font-size="17" text-anchor="middle">result</text>
+
+<!-- 応答 -->
+<text x="20" y="740" font-size="17">Response returned to curl</text>
+<text x="20" y="766" font-size="17" font-family="ui-monospace, Menlo, Consolas, monospace"><tspan font-weight="700" fill="#0f7b4f">200</tspan> {"go":"go1.24.7",…,"name":"Taro"}</text>
+
+<!-- 吹き出し2 -->
+<path d="M650 710 L638 728 L666 728 z" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="522" y="727" width="266" height="64" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M640 728 L664 728" stroke="#fff1a8" stroke-width="3"/>
+<text x="536" y="751" font-size="18" font-weight="700">What's new</text>
+<text x="536" y="776" font-size="17">runs apart from Node.js</text>
+</svg>

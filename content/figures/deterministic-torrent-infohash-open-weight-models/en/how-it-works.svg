@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 820" font-family="'Noto Sans JP', 'Hiragino Sans', Arial, sans-serif" fill="#14181f">
+<title>From a model folder to a torrent infohash, and the 4 places where tools disagree</title>
+<desc>A 5-file model folder is processed in order: (1) sort, (2) add pad files, (3) split into pieces and hash them, (4) build the info dictionary, (5) hash the info dictionary (btih and btmh). Piece size, whether to make v2, whether to include dotfiles, and pad names are boxed in red, and a callout shows that Packing Standard v1.1 pins them down.</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+</defs>
+
+<!-- 凡例 -->
+<rect x="16" y="14" width="34" height="20" rx="3" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="60" y="30" font-size="15">= where tools differ (1-4)</text>
+<text x="788" y="30" font-size="15" text-anchor="end" fill="#3a4250">Built in numbered order</text>
+
+<!-- A0 フォルダ -->
+<rect x="12" y="50" width="290" height="240" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="26" y="78" font-size="18" font-weight="700" fill="#0b57d0">mymodel/</text>
+<text x="118" y="78" font-size="15">Model folder</text>
+<g font-size="14">
+  <rect x="22" y="94" width="270" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="30" y="113">config.json</text>
+  <rect x="22" y="128" width="270" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="30" y="147">tokenizer.json</text>
+  <rect x="22" y="162" width="270" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="30" y="181">model-00001-of-00002.safetensors</text>
+  <rect x="22" y="196" width="270" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="30" y="215">model-00002-of-00002.safetensors</text>
+  <rect x="22" y="240" width="270" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="30" y="259">.gitattributes</text>
+</g>
+<text x="152" y="259" font-size="14" fill="#b91c1c" font-weight="700">include? exclude?</text>
+<rect x="17" y="234" width="280" height="40" rx="5" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="296" cy="234" r="13" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/><text x="296" y="241" font-size="20" font-weight="700" fill="#b91c1c" text-anchor="middle">③</text>
+
+<line x1="302" y1="170" x2="324" y2="170" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- A1 並べる -->
+<rect x="326" y="50" width="190" height="240" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="340" y="78" font-size="18" font-weight="700" fill="#0f7b4f">(1) Sort</text>
+<text x="340" y="102" font-size="15">per path segment,</text>
+<text x="340" y="122" font-size="15">UTF-8 byte order</text>
+<g font-size="15">
+  <text x="340" y="154">1 .gitattributes</text>
+  <text x="340" y="178">2 config.json</text>
+  <text x="340" y="202">3 model-00001…</text>
+  <text x="340" y="226">4 model-00002…</text>
+  <text x="340" y="250">5 tokenizer.json</text>
+</g>
+<text x="340" y="278" font-size="14" fill="#3a4250">"." sorts before letters</text>
+
+<line x1="516" y1="170" x2="538" y2="170" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- A2 pad -->
+<rect x="540" y="50" width="248" height="240" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="554" y="78" font-size="18" font-weight="700" fill="#0f7b4f">(2) Add pads</text>
+<text x="556" y="104" font-size="14">file</text>
+<text x="772" y="104" font-size="14" text-anchor="end">pad (all zeros)</text>
+<rect x="556" y="112" width="52" height="28" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<rect x="608" y="112" width="152" height="28" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="684" y="131" font-size="14" text-anchor="middle" fill="#3a4250">0 0 0 0 0 0 …</text>
+<line x1="760" y1="106" x2="760" y2="148" stroke="#0f7b4f" stroke-width="3"/>
+<text x="772" y="164" font-size="14" text-anchor="end">aligned to piece edges</text>
+<text x="554" y="186" font-size="15" font-weight="700">Pad names (go into files)</text>
+<rect x="550" y="194" width="228" height="84" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="560" y="218" font-size="15">libtorrent: .pad/&lt;len&gt;</text>
+<text x="560" y="242" font-size="15">pirateface: .pad/&lt;n&gt;-&lt;len&gt;</text>
+<text x="560" y="266" font-size="14" fill="#3a4250">(length depends on piece size)</text>
+<circle cx="778" cy="194" r="13" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/><text x="778" y="201" font-size="20" font-weight="700" fill="#b91c1c" text-anchor="middle">④</text>
+
+<!-- (2) から (3) へ -->
+<line x1="740" y1="290" x2="740" y2="406" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- info の外 -->
+<rect x="12" y="306" width="300" height="86" rx="6" fill="#ffffff" stroke="#AEB8C6" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="26" y="330" font-size="15" font-weight="700">Not part of info</text>
+<text x="26" y="354" font-size="15">creation order, mtime, tracker URL</text>
+<text x="26" y="378" font-size="15">→ infohash unchanged</text>
+
+<!-- 吹き出し ここでずれる -->
+<rect x="330" y="306" width="330" height="86" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M600,307 L612,276 L626,307" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="601" y1="306" x2="625" y2="306" stroke="#fff1a8" stroke-width="3"/>
+<text x="344" y="330" font-size="16" font-weight="700">This is where it breaks</text>
+<text x="344" y="354" font-size="15">Pads are all zeros, but their names go</text>
+<text x="344" y="378" font-size="15">into files, so one name changes the hash</text>
+
+<!-- (3) piece とハッシュ -->
+<rect x="540" y="410" width="248" height="262" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="554" y="438" font-size="18" font-weight="700" fill="#0f7b4f">(3) Split into pieces</text>
+<text x="554" y="460" font-size="18" font-weight="700" fill="#0f7b4f">and hash</text>
+<g fill="#ffffff" stroke="#0f7b4f" stroke-width="1.5">
+  <rect x="556" y="472" width="36" height="24"/><rect x="592" y="472" width="36" height="24"/><rect x="628" y="472" width="36" height="24"/>
+  <rect x="664" y="472" width="36" height="24"/><rect x="700" y="472" width="36" height="24"/><rect x="736" y="472" width="36" height="24"/>
+</g>
+<rect x="552" y="504" width="226" height="56" rx="5" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="562" y="527" font-size="15" font-weight="700">Piece size</text>
+<text x="562" y="550" font-size="15">16 KiB or 256 KiB</text>
+<circle cx="778" cy="504" r="13" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/><text x="778" y="511" font-size="20" font-weight="700" fill="#b91c1c" text-anchor="middle">①</text>
+<text x="562" y="590" font-size="15">v1: SHA-1 → pieces</text>
+<rect x="552" y="602" width="226" height="34" rx="5" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="562" y="625" font-size="15">v2: SHA-256 → file tree</text>
+<circle cx="778" cy="602" r="13" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/><text x="778" y="609" font-size="20" font-weight="700" fill="#b91c1c" text-anchor="middle">②</text>
+<text x="562" y="660" font-size="14" fill="#3a4250">v1-only tools skip v2</text>
+
+<line x1="540" y1="540" x2="512" y2="540" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- (4) info 辞書 -->
+<rect x="290" y="410" width="220" height="262" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="304" y="438" font-size="18" font-weight="700" fill="#0f7b4f">(4) info dict</text>
+<g font-size="15">
+  <rect x="302" y="452" width="196" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="310" y="471">name</text>
+  <rect x="302" y="486" width="196" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="310" y="505">files</text><text x="490" y="505" font-size="14" text-anchor="end" fill="#b91c1c">incl. pad names (4)</text>
+  <rect x="302" y="520" width="196" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="310" y="539">piece length</text><text x="490" y="539" font-size="14" text-anchor="end" fill="#b91c1c">①</text>
+  <rect x="302" y="554" width="196" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="310" y="573">pieces</text><text x="490" y="573" font-size="14" text-anchor="end" fill="#3a4250">v1</text>
+  <rect x="302" y="588" width="196" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="310" y="607">file tree</text><text x="490" y="607" font-size="14" text-anchor="end" fill="#b91c1c">v2 ②</text>
+  <rect x="302" y="622" width="196" height="28" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="310" y="641">meta version</text><text x="490" y="641" font-size="14" text-anchor="end" fill="#b91c1c">v2 ②</text>
+</g>
+<text x="400" y="666" font-size="14" text-anchor="middle" fill="#3a4250">6 keys (4 if v1 only)</text>
+
+<line x1="290" y1="540" x2="262" y2="540" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- (5) infohash -->
+<rect x="12" y="410" width="248" height="262" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="26" y="438" font-size="18" font-weight="700" fill="#c2410c">(5) infohash</text>
+<text x="26" y="462" font-size="15">= hash of info dict</text>
+<rect x="24" y="476" width="224" height="72" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="36" y="502" font-size="17" font-weight="700">btih</text>
+<text x="86" y="502" font-size="14" fill="#3a4250">v1, SHA-1</text>
+<text x="36" y="532" font-size="16">138323db…</text>
+<rect x="24" y="560" width="224" height="72" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="36" y="586" font-size="17" font-weight="700">btmh</text>
+<text x="92" y="586" font-size="14" fill="#3a4250">v2, SHA-256</text>
+<text x="36" y="616" font-size="16">e75d5139…</text>
+<text x="26" y="660" font-size="14" fill="#3a4250">values measured with pirateface</text>
+
+<!-- 吹き出し Packing Standard -->
+<rect x="12" y="692" width="776" height="116" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M386,693 L400,674 L414,693" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="387" y1="692" x2="413" y2="692" stroke="#fff1a8" stroke-width="3"/>
+<text x="28" y="718" font-size="17" font-weight="700">What's new: Packing Standard v1.1 pins down every difference</text>
+<text x="28" y="744" font-size="15">Order = UTF-8 byte order (step 1) / pad name = .pad/&lt;index&gt;-&lt;length&gt; (4)</text>
+<text x="28" y="768" font-size="15">Piece size = from total size only, 256 KiB to 256 MiB (1)</text>
+<text x="28" y="792" font-size="15">Format = always hybrid (2) / files = pf submit drops dotfiles (3)</text>
+</svg>

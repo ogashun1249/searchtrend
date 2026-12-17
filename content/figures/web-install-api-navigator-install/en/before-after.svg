@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="'Noto Sans JP', 'Hiragino Sans', Arial, sans-serif" fill="#14181f">
+<title>beforeinstallprompt vs navigator.install()</title>
+<desc>Top: with the old approach, the page has to wait until the browser decides the app is installable and fires beforeinstallprompt. Bottom: in Chromium 158, a user click lets the page call navigator.install() and show the confirmation dialog. The install element, with no JavaScript, opens the same dialog.</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+</defs>
+
+<!-- 上段 -->
+<rect x="8" y="10" width="606" height="186" rx="10" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="20" y="38" font-size="17" font-weight="700" fill="#0b57d0">Before: beforeinstallprompt</text>
+<text x="20" y="60" font-size="14" fill="#0b57d0">The browser decides when (the page can't choose)</text>
+<g font-size="15">
+<rect x="20" y="76" width="130" height="84" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="32" y="110">Page</text><text x="32" y="132">loads</text>
+<rect x="172" y="76" width="130" height="84" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="4"/>
+<text x="184" y="100" font-weight="700">Browser</text><text x="184" y="122" font-weight="700">deems app</text><text x="184" y="144" font-weight="700">installable</text>
+<rect x="324" y="76" width="130" height="84" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="336" y="100" font-size="14" font-family="ui-monospace, Menlo, monospace">beforeinstall</text><text x="336" y="120" font-size="14" font-family="ui-monospace, Menlo, monospace">prompt</text><text x="336" y="144">reaches the page</text>
+<rect x="476" y="76" width="130" height="84" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="488" y="100" font-size="14">preventDefault()</text><text x="488" y="122">defers it,</text><text x="488" y="144">shown later</text>
+</g>
+<g stroke="#14181f" stroke-width="2" marker-end="url(#ar)">
+<line x1="150" y1="118" x2="168" y2="118"/><line x1="302" y1="118" x2="320" y2="118"/><line x1="454" y1="118" x2="472" y2="118"/>
+</g>
+<text x="184" y="184" font-size="14" fill="#0b57d0">Timing is up to the browser</text>
+
+<!-- 下段 -->
+<rect x="8" y="210" width="606" height="282" rx="10" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="20" y="238" font-size="17" font-weight="700" fill="#0f7b4f">Chromium 158: navigator.install()</text>
+<text x="20" y="260" font-size="14" fill="#0f7b4f">Triggered by the user</text>
+<rect x="12" y="268" width="298" height="104" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<g font-size="15">
+<rect x="20" y="278" width="130" height="84" rx="8" fill="#fff1a8" stroke="#0f7b4f" stroke-width="2"/>
+<text x="32" y="312" font-weight="700">User</text><text x="32" y="334" font-weight="700">clicks button</text>
+<rect x="172" y="278" width="130" height="84" rx="8" fill="#fff1a8" stroke="#0f7b4f" stroke-width="2"/>
+<text x="184" y="304" font-size="14" font-family="ui-monospace, Menlo, monospace">navigator</text><text x="184" y="324" font-size="14" font-family="ui-monospace, Menlo, monospace">.install()</text><text x="184" y="348">is called</text>
+<rect x="324" y="278" width="130" height="84" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="336" y="304">Confirm dialog</text><text x="336" y="328" font-size="14" font-weight="700">Install app</text><text x="336" y="350" font-size="14" fill="#5b6472">Cancel / Install</text>
+<rect x="476" y="278" width="130" height="84" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="488" y="298" font-size="14">Install:</text><text x="488" y="316" font-size="14" font-weight="700">resolves with {}</text><text x="488" y="338" font-size="14">Cancel:</text><text x="488" y="356" font-size="14" font-weight="700">AbortError</text>
+</g>
+<g stroke="#14181f" stroke-width="2" marker-end="url(#ar)">
+<line x1="150" y1="320" x2="168" y2="320"/><line x1="302" y1="320" x2="320" y2="320"/><line x1="454" y1="320" x2="472" y2="320"/>
+</g>
+
+<!-- 吹き出し: ここが新しい -->
+<rect x="20" y="396" width="270" height="84" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M120,397 L140,374 L160,397" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="122" y1="397" x2="158" y2="397" stroke="#fff1a8" stroke-width="3"/>
+<text x="32" y="422" font-size="16" font-weight="700">What's new</text>
+<text x="32" y="446" font-size="15">The page decides</text>
+<text x="32" y="468" font-size="15">when to start</text>
+
+<!-- install 要素 -->
+<rect x="324" y="398" width="282" height="88" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="336" y="422" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, monospace">&lt;install&gt; element</text>
+<text x="336" y="444" font-size="14">No JS. Browser-drawn button</text>
+<rect x="334" y="452" width="104" height="26" rx="13" fill="#ECF0F5" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="386" y="470" font-size="14" text-anchor="middle" fill="#0b57d0">Install</text>
+<text x="446" y="470" font-size="14" fill="#5b6472">shown with lang="ja"</text>
+<line x1="389" y1="398" x2="389" y2="366" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="398" y="390" font-size="14" fill="#0f7b4f">Another entry point</text>
+
+<!-- 右: 両方動く -->
+<rect x="628" y="10" width="164" height="270" rx="10" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="2"/>
+<text x="640" y="38" font-size="16" font-weight="700">In 158</text>
+<text x="640" y="60" font-size="16" font-weight="700">both work</text>
+<text x="640" y="88" font-size="14">Log after opening</text>
+<text x="640" y="108" font-size="14">the same page:</text>
+<rect x="638" y="120" width="146" height="148" rx="6" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<g font-size="14" font-family="ui-monospace, Menlo, monospace">
+<text x="646" y="144">navigator</text><text x="646" y="164">.install:</text><text x="646" y="184">function</text>
+<text x="646" y="216">beforeinstall</text><text x="646" y="236">prompt fired</text>
+</g>
+
+<!-- 吹き出し: install 要素 -->
+<rect x="628" y="380" width="164" height="100" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M629,430 L608,440 L629,450" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="629" y1="432" x2="629" y2="448" stroke="#fff1a8" stroke-width="3"/>
+<text x="640" y="406" font-size="16" font-weight="700">Key point</text>
+<text x="640" y="430" font-size="14">Same dialog</text>
+<text x="640" y="450" font-size="14">without any JS</text>
+<text x="640" y="470" font-size="14">(measured)</text>
+</svg>
