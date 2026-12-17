@@ -43,9 +43,15 @@ scout の候補を読み、`runs/<日付>/ideas/selected.json` を書く。
 - 小資本で始められるもの（small）と、大規模な資産が要り大企業でないと難しいもの（large）は分けて扱う。
 - 手本: 視覚情報を言語にする VLM で LLM が大きく伸びた例、決定論的なデータ処理で AI アクセラレータを作った Groq の例のように、
   研究で分かった新しい性質が、既存の製品にない価値になって事業になったもの。
+- （2026-12-17 追加）世界の技術革新にどう貢献できるか、その技術がほかにどこへ応用できるか、利用者が試しやすく、
+  事業化しやすく、既存の製品に取り入れやすく、新しいアイデアを形にしやすいかを重視する。AI（Anthropic・OpenAI・著名な研究機関の研究）、
+  Confidential Computing、世界規模の基盤 OSS のように、世界的な影響が大きい分野の研究を優先する。
+- `data/meeting/agenda.json` があれば読む。会議（/meeting）で承認された、事業アイデアで次に狙う分野・切り口が入っている。
+  有効期限内の項目は優先して検討し、採否を selected.json の `agenda_used` に記録する。
 
 選び方:
 1. 候補から、上の方針を満たすものを 2〜5 件選ぶ（公開の最大本数より少し多めに。analyze で no-go が出るため）。
+   各候補に `value`（innovation / applications / easy_to_try / business / easy_to_adopt を ○△×）を付け、○ が多いものを優先する。
 2. 過去と重複させない: `ls content/ideas/` と直近の `runs/*/ideas/selected.json` を見る。
 3. 選んだ時点で small と large が両方入るとよい（片方しかなければそれでよい）。
 4. 選んだらすぐ `git add runs/<日付>/ideas/selected.json && git commit -m "ideas(<日付>): select" && git push origin main` で
@@ -56,8 +62,10 @@ scout の候補を読み、`runs/<日付>/ideas/selected.json` を書く。
   "date": "YYYY-MM-DD",
   "selected": [
     {"id": "...", "slug_idea": "記事の slug 案", "research_title": "...", "org": "...", "published": "YYYY-MM-DD",
-     "primary_url": "...", "why": "方針のどれを満たすか", "scale_guess": "small | large", "scout_file": "runs/<日付>/ideas/scout/<group>.json"}
+     "primary_url": "...", "why": "方針のどれを満たすか", "scale_guess": "small | large", "scout_file": "runs/<日付>/ideas/scout/<group>.json",
+     "value": {"innovation": "○", "applications": "○ 応用先", "easy_to_try": "△", "business": "○", "easy_to_adopt": "○ 取り入れ先"}}
   ],
+  "agenda_used": [{"id": "会議の決定 id", "used": true, "note": "採用した・見送った理由"}],
   "rejected": ["見送った候補と理由（1行ずつ）"]
 }
 ```
@@ -78,17 +86,17 @@ revise なら idea-writer に reviews のパスを渡して直させ、再度 re
 pass した原稿のうち、最大本数までを `content/ideas/<date>-<slug>.md` にコピーする（多ければ方針に合う順）。
 
 ## 4. idea_build
-`html-builder` に「日付=<日付>、対象 /ideas/<slug>...」と依頼する。完了条件: `python3 scripts/build_site.py` が成功し、
-`python3 scripts/check_site.py` の問題が 0 件。
+`html-builder` に「日付=<日付>、対象 /ideas/<slug>...。英語版（原稿と図）の翻訳も行う」と依頼する。完了条件: `python3 scripts/build_site.py` が成功し、
+`python3 scripts/check_translations.py` と `python3 scripts/check_site.py` の問題が 0 件。
 
 ## 5. idea_publish
 `publisher` に「日付=<日付>、事業アイデア <slug>...」と依頼する（commit メッセージは `ideas(<日付>): ...`）。
 
 ## 6. 終わりに
-`runs/<日付>/ideas/SUMMARY.md` に、公開した記事の URL（規模つき）、no-go や見送りになった研究と理由、
+`runs/<日付>/ideas/SUMMARY.md` に、公開した記事の URL（規模つき、日本語版と英語版）、no-go や見送りになった研究と理由、
 読めなかった情報源、次回への申し送りを書き、commit と push する。最後に SUMMARY.md の内容を返す。
 
 ## してはいけないこと
 - サブエージェントの仕事を自分で代わりにやる（失敗したら依頼文を直して再依頼する）。
 - no-go や review を通っていない原稿を content/ideas/ に入れる（図は先に content/figures/<slug>/ に置いてよい。記事が出なければ消す）。
-- `config/` と `.claude/` をこの実行の中で書き換える（改善案は SUMMARY.md の申し送りに書く）。
+- `config/` と `.claude/` をこの実行の中で書き換える（改善案は SUMMARY.md の申し送りに書く。書き換えは /meeting の承認を経て行う）。

@@ -1,0 +1,5 @@
+{
+  "_comment": "自己改善の会議（/meeting）で承認された、次の実行で優先して検討する題材と型。approver が更新し、/idea-run と /daily-run の select が読む。expires を過ぎた項目は使わない。",
+  "updated": "2026-12-17",
+  "items": []
+}

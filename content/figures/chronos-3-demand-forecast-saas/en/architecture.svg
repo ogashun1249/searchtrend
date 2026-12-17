@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" font-family="'Noto Sans JP', 'Hiragino Sans', Arial, sans-serif">
+<title>YomiMemo system architecture (our proposal)</title>
+<desc>Data flows from the store manager's phone browser, POS CSV files and Shopify into a web app and database in the company's own AWS account. A nightly batch sends only the memo text to Claude on Amazon Bedrock, feeds the encoded sentence and the sales history into Chronos-3 Small, and writes the forecast back to the database.</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="470" fill="#ffffff"/>
+
+<!-- 左: 利用者とデータ元 -->
+<text x="20" y="30" font-size="15" font-weight="700" fill="#0b57d0">Users and data sources</text>
+<rect x="20" y="50" width="150" height="76" rx="10" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<rect x="34" y="62" width="26" height="46" rx="4" fill="none" stroke="#0b57d0" stroke-width="1.8"/>
+<line x1="42" y1="102" x2="52" y2="102" stroke="#0b57d0" stroke-width="1.8"/>
+<text x="68" y="82" font-size="15" font-weight="700" fill="#14181f">Manager</text>
+<text x="68" y="102" font-size="15" font-weight="700" fill="#14181f">phone / PC</text>
+<text x="68" y="118" font-size="14" fill="#14181f">browser</text>
+
+<rect x="20" y="186" width="150" height="62" rx="10" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="34" y="212" font-size="15" font-weight="700" fill="#14181f">POS CSV</text>
+<text x="34" y="234" font-size="14" fill="#14181f">uploaded weekly</text>
+
+<rect x="20" y="274" width="150" height="62" rx="10" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="34" y="300" font-size="15" font-weight="700" fill="#14181f">Shopify</text>
+<text x="34" y="322" font-size="14" fill="#14181f">sales history via API</text>
+
+<!-- 自社の AWS 環境 -->
+<rect x="192" y="14" width="370" height="392" rx="12" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="206" y="36" font-size="15" font-weight="700" fill="#0f7b4f">Your own AWS account</text>
+
+<rect x="208" y="50" width="160" height="76" rx="10" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="222" y="76" font-size="16" font-weight="700" fill="#14181f">Web app</text>
+<text x="222" y="98" font-size="14" fill="#14181f">Memo input</text>
+<text x="222" y="116" font-size="14" fill="#14181f">Forecast board</text>
+
+<!-- データベース（円柱） -->
+<path d="M208,186 L208,322 A80,14 0 0 0 368,322 L368,186" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<ellipse cx="288" cy="186" rx="80" ry="14" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="222" y="228" font-size="16" font-weight="700" fill="#14181f">Database</text>
+<text x="222" y="252" font-size="14" fill="#14181f">Sales</text>
+<text x="222" y="272" font-size="14" fill="#14181f">Memos</text>
+<text x="222" y="292" font-size="14" fill="#14181f">Forecasts</text>
+
+<rect x="394" y="50" width="156" height="76" rx="10" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="408" y="76" font-size="16" font-weight="700" fill="#14181f">Nightly batch</text>
+<text x="408" y="98" font-size="14" fill="#14181f">runs at 2:00 a.m.</text>
+<text x="408" y="116" font-size="14" fill="#14181f">reads data</text>
+
+<rect x="390" y="180" width="166" height="76" rx="10" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="400" y="204" font-size="15" font-weight="700" fill="#14181f">Text encoder</text>
+<text x="400" y="226" font-size="14" fill="#14181f">Qwen3-Embedding</text>
+<text x="400" y="246" font-size="14" fill="#14181f">-0.6B (text→numbers)</text>
+<rect x="394" y="290" width="156" height="76" rx="10" fill="#0f7b4f" stroke="#0f7b4f" stroke-width="2"/>
+<text x="408" y="316" font-size="16" font-weight="700" fill="#ffffff">Chronos-3 Small</text>
+<text x="408" y="338" font-size="14" fill="#ffffff">runs on CPU</text>
+<text x="408" y="356" font-size="14" fill="#ffffff">daily + weekly total</text>
+
+<!-- 矢印（左 → 中央） -->
+<line x1="170" y1="88" x2="206" y2="88" stroke="#14181f" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="170" y1="217" x2="206" y2="217" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="170" y1="305" x2="206" y2="305" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<!-- Web アプリ ⇔ DB -->
+<line x1="288" y1="126" x2="288" y2="170" stroke="#14181f" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<!-- DB → 夜間バッチ -->
+<polyline points="368,200 381,200 381,100 392,100" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<!-- 夜間バッチ → エンコーダ → Chronos-3 -->
+<line x1="472" y1="126" x2="472" y2="178" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="480" y="158" font-size="14" fill="#14181f">clean text</text>
+<line x1="472" y1="256" x2="472" y2="288" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="480" y="278" font-size="14" fill="#14181f">embedding</text>
+<!-- DB → Chronos-3（販売履歴） -->
+<polyline points="368,262 382,262 382,300 392,300" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#ar)"/>
+<text x="398" y="280" font-size="14" font-weight="700" fill="#0b57d0">Sales</text>
+<!-- Chronos-3 → DB -->
+<line x1="394" y1="330" x2="370" y2="330" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="208" y="392" font-size="14" fill="#14181f">Forecasts are written back for the morning board</text>
+
+<!-- 外部サービス -->
+<text x="652" y="30" font-size="15" font-weight="700" fill="#14181f">External service</text>
+<rect x="580" y="38" width="210" height="122" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="666" y="50" width="116" height="100" rx="10" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="676" y="74" font-size="15" font-weight="700" fill="#14181f">Amazon</text>
+<text x="676" y="92" font-size="15" font-weight="700" fill="#14181f">Bedrock</text>
+<text x="676" y="114" font-size="14" fill="#14181f">Claude on</text>
+<text x="676" y="134" font-size="14" fill="#14181f">Translator LLM</text>
+<line x1="550" y1="78" x2="664" y2="78" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar)"/>
+<text x="588" y="70" font-size="14" fill="#b91c1c">memo text</text>
+<line x1="664" y1="112" x2="552" y2="112" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="588" y="134" font-size="14" fill="#14181f">clean text</text>
+
+<!-- 吹き出し: ポイント -->
+<path d="M588,196 L666,196 L680,162 L694,196 L782,196 Q790,196 790,204 L790,358 Q790,366 782,366 L588,366 Q580,366 580,358 L580,204 Q580,196 588,196 Z" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="594" y="220" font-size="16" font-weight="700" fill="#14181f">Key point</text>
+<text x="594" y="244" font-size="15" fill="#14181f">Only the memo text</text>
+<text x="594" y="264" font-size="15" fill="#14181f">leaves your account.</text>
+<text x="594" y="284" font-size="15" fill="#14181f">Data stays in-house.</text>
+<text x="594" y="314" font-size="15" fill="#14181f">Called only on memo days</text>
+<text x="594" y="334" font-size="15" fill="#14181f">to keep costs low</text>
+
+<text x="20" y="450" font-size="14" fill="#14181f">* Architecture is our proposal. Chronos-3 Base and larger need a GPU.</text>
+</svg>

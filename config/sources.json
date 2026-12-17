@@ -1,11 +1,15 @@
 {
-  "_comment": "収集先の一覧。group ごとに collector を1つ並列で起動する。method: github_releases は scripts/fetch_github_releases.py、web は WebFetch / WebSearch で読む。",
+  "_comment": "収集先の一覧。group ごとに collector を1つ並列で起動する。method: github_releases は scripts/fetch_github_releases.py、web は WebFetch / WebSearch で読む。話題選びは「世界的な影響力」を重視する（2026-12-17 の方針）。",
   "lookback_days": 3,
   "groups": {
     "oss_releases": {
       "label": "OSS・ソフトウェアの公式アップデート",
       "method": "github_releases",
       "repos": [
+        "torvalds/linux",
+        "kubernetes/kubernetes",
+        "openshift/origin",
+        "openstack/nova",
         "anthropics/claude-code",
         "microsoft/vscode",
         "nodejs/node",
@@ -25,15 +29,55 @@
         "ollama/ollama",
         "langchain-ai/langchain",
         "modelcontextprotocol/specification",
-        "kubernetes/kubernetes",
         "docker/compose",
         "hashicorp/terraform",
         "supabase/supabase",
-        "tailwindlabs/tailwindcss"
+        "tailwindlabs/tailwindcss",
+        "containerd/containerd",
+        "cilium/cilium",
+        "envoyproxy/envoy",
+        "vllm-project/vllm",
+        "llvm/llvm-project"
       ],
       "extra_urls": [
         "https://github.blog/changelog/",
         "https://aws.amazon.com/new/"
+      ]
+    },
+    "global_platforms": {
+      "label": "世界規模の基盤OSS・Web技術・Confidential Computing",
+      "method": "web",
+      "_comment": "Linux、Kubernetes、OpenStack、OpenShift のように世界中の基盤を支える OSS の大型リリースと、Web 標準、Confidential Computing の動き。リリースノートの「何が変わったか」と、その変更が世界の利用者（クラウド、企業、開発者）にどう効くかを記録する。",
+      "linux": [
+        "https://www.kernel.org/",
+        "https://lwn.net/",
+        "https://kernelnewbies.org/LinuxChanges",
+        "https://www.phoronix.com/"
+      ],
+      "cloud_native": [
+        "https://kubernetes.io/blog/",
+        "https://www.cncf.io/blog/",
+        "https://releases.openstack.org/",
+        "https://www.openstack.org/blog/",
+        "https://www.redhat.com/en/blog/channel/red-hat-openshift",
+        "https://docs.redhat.com/en/documentation/openshift_container_platform/",
+        "https://www.linuxfoundation.org/blog"
+      ],
+      "confidential_computing": [
+        "https://confidentialcomputing.io/blog/",
+        "https://www.amd.com/en/developer/sev.html",
+        "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/overview.html",
+        "https://developer.nvidia.com/blog/tag/confidential-computing/",
+        "https://github.com/confidential-containers/confidential-containers/releases"
+      ],
+      "web_platform": [
+        "https://developer.chrome.com/blog",
+        "https://webkit.org/blog/",
+        "https://hacks.mozilla.org/",
+        "https://web.dev/blog",
+        "https://www.w3.org/news/",
+        "https://github.com/tc39/proposals",
+        "https://developer.mozilla.org/en-US/blog/"
       ]
     },
     "ai_research": {
@@ -41,21 +85,35 @@
       "method": "web",
       "official": [
         "https://www.anthropic.com/news",
+        "https://www.anthropic.com/research",
         "https://openai.com/news/",
+        "https://openai.com/research/",
         "https://deepmind.google/discover/blog/",
+        "https://research.google/blog/",
         "https://blog.google/technology/developers/",
         "https://ai.meta.com/blog/",
         "https://www.microsoft.com/en-us/research/blog/",
         "https://mistral.ai/news",
         "https://huggingface.co/blog",
-        "https://sakana.ai/blog/"
+        "https://sakana.ai/blog/",
+        "https://blogs.nvidia.com/blog/category/deep-learning/"
       ],
       "research": [
         "https://huggingface.co/papers",
         "https://rss.arxiv.org/rss/cs.AI",
         "https://rss.arxiv.org/rss/cs.CL"
       ],
-      "_comment": "official は直近 lookback_days 日の発表を全部拾う。research は Hugging Face Papers の upvote 上位を主にし、arXiv の RSS は件数が多いので、Papers や他グループで話題の論文の確認と補足にだけ使う。論文はコード・モデル・デモが公開されているか（hands_on_possible の根拠）を必ず記録する。"
+      "_comment": "official は直近 lookback_days 日の発表を全部拾う（Anthropic・OpenAI・Google DeepMind は最優先で必ず読む）。institutions は世界的な大学・研究機関の AI 研究の発表。research は Hugging Face Papers の upvote 上位を主にし、arXiv の RSS は件数が多いので、Papers や他グループで話題の論文の確認と補足にだけ使う。論文はコード・モデル・デモが公開されているか（hands_on_possible の根拠）を必ず記録する。",
+      "institutions": [
+        "https://news.mit.edu/topic/artificial-intelligence2",
+        "https://hai.stanford.edu/news",
+        "https://bair.berkeley.edu/blog/",
+        "https://blog.ml.cmu.edu/",
+        "https://allenai.org/blog",
+        "https://www.ox.ac.uk/news/science-blog",
+        "https://www.riken.jp/en/news_pubs/research_news/",
+        "https://www.nii.ac.jp/en/news/"
+      ]
     },
     "it_news": {
       "label": "ITニュース",
@@ -96,5 +154,20 @@
       ],
       "fallback": "URL が読めない時は WebSearch で `site:reddit.com <subreddit> this week` を使い、取れなかったことを notes に書く"
     }
+  },
+  "impact_signals": {
+    "_comment": "話題性（buzz）とは別に、世界的な影響の大きさを測る手がかり。collector は items[].impact に記録し、select は buzz と合わせて点数にする。",
+    "global": [
+      "Linux カーネル、Kubernetes、OpenStack、OpenShift などの大型リリース（メジャー・マイナー）",
+      "Anthropic・OpenAI・Google DeepMind・Meta の新モデル・新 API・研究",
+      "MIT・Stanford・Berkeley・CMU など著名な研究機関の AI 研究",
+      "Confidential Computing（TEE、GPU の機密計算、Confidential Containers）の標準・製品化",
+      "W3C・WHATWG・TC39 の Web 標準と、主要ブラウザの新機能"
+    ],
+    "signals": [
+      "HN 上位・Reddit 上位・GitHub スター",
+      "複数の国際メディア（The Register、InfoQ、LWN、TechCrunch）での報道",
+      "採用するクラウド・企業の数、影響を受ける利用者の規模"
+    ]
   }
 }

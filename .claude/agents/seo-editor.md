@@ -47,5 +47,7 @@ model: sonnet
    `metrics_before` は audit の `gsc` の値。数値が無い時は `null`。
 3. `runs/<日付>/seo/changes.md` に、記事ごとに「何を、なぜ、どう変えたか」を before / after で書く。変更が無い時もその旨を1行書く。
 
+英語版（content/en/）は直接直さない。日本語版を直すと英語版が「古い」と判定され、次の build 工程で html-builder が訳し直す。
+
 ## 返すもの
 直した記事の slug と変更した項目、check_article.py の結果、変更しなかった候補とその理由、仕組みへの改善案（あれば）だけ。

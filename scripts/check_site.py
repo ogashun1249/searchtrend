@@ -11,6 +11,7 @@
   - sitemap.xml の URL がすべて存在し、canonical と一致し、noindex でない
   - 記事ページに BlogPosting と BreadcrumbList がある
   - style.css にグラデーション・ぼかし・文字の影がない（デザイン規約）
+  - 英語版（content/en/）の原稿と図が日本語版とそろっている（check_translations.py）
 """
 import json
 import re
@@ -101,7 +102,7 @@ def main() -> int:
                 types.append(json.loads(raw).get("@type"))
             except json.JSONDecodeError as e:
                 problems.append(f"{rel}: JSON-LD が壊れている ({e})")
-        if rel.parts[0] in ("articles", "ideas"):
+        if (rel.parts[1] if rel.parts[0] == "en" and len(rel.parts) > 2 else rel.parts[0]) in ("articles", "ideas"):
             for t in ("BlogPosting", "BreadcrumbList"):
                 if t not in types:
                     problems.append(f"{rel}: JSON-LD の {t} がない")
@@ -137,6 +138,11 @@ def main() -> int:
     css = (SITE / "style.css").read_text() if (SITE / "style.css").exists() else ""
     if re.search(r"gradient|blur\(|text-shadow", css):
         problems.append("style.css にデザイン規約違反（gradient / blur / text-shadow）")
+
+    # 英語版の原稿と図が日本語版とそろっているか（翻訳がない・古いも問題として数える）
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import check_translations  # noqa: E402
+    problems += check_translations.run()
 
     for p in problems:
         print(p)
