@@ -1,0 +1,66 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 4, "verification": 5, "sources": 4, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 3, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "解説・実践・結果の各所（「衝突攻撃」「reftable」「git gc」「pack」「blob」「CI」）",
+      "problem": "level: 初級 の記事で、ホバー説明のない専門用語が3つ以上ある。衝突攻撃（解説2段落目）、reftable（解説3段落目）、gc（容量の表「git gc」）、pack / .pack 本体（.idx の説明はあるが pack ファイル自体の説明はない）、blob（出力と「同じ内容のハッシュ（blob と commit）」）、CI（ポイント・まとめ・活かし方）。基準7の「説明なしの用語が3つ以上なら revise」に当たる。",
+      "fix": "初出で {{用語|説明}} を付ける。例: {{衝突攻撃|中身の違う2つのデータから同じハッシュ値を作り出す攻撃}}、{{reftable|ブランチやタグの情報をまとめて1つの形式で保存する、Git の新しい参照の保存方式}}、{{gc|不要なデータを片付け、オブジェクトを pack ファイルにまとめる Git のコマンド}}、{{pack|多数のオブジェクトを圧縮して1つにまとめたファイル}}、{{blob|ファイルの中身を保存する Git のオブジェクト}}、{{CI|コードを push するたびにビルドやテストを自動で走らせる仕組み}}。",
+      "evidence": "原稿 26行目・28行目・87行目・161〜182行目・20行目・191行目"
+    },
+    {
+      "severity": "should",
+      "where": "「500 バイトのランダムなテキストを 20,000 個（計 79MB）」",
+      "problem": "500 B × 20,000 は約 10MB なので、79MB と書くと計算が合わない。79M は log.md の値だが、ファイルシステムのブロック単位で数えたディスク使用量（du）とみられる。読者には誤りに見える。",
+      "fix": "「計約 10MB（ディスク上では 79MB）」のように、何の値か分かる書き方にする。あるいは 79MB を削る。",
+      "evidence": "log.md 6節「ランダムな 500 バイトのテキスト 20,000 ファイル、計 79M」"
+    },
+    {
+      "severity": "should",
+      "where": "ホバー {{オブジェクト|…ファイル本体、フォルダー構成、コミットの3種類が基本}}",
+      "problem": "Git のオブジェクトは blob・tree・commit・tag（注釈付きタグ）の4種類。「3種類が基本」は不正確に読める。",
+      "fix": "「ファイル本体、フォルダー構成、コミット、タグの4種類がある」に直す。",
+      "evidence": "Git のオブジェクトモデル（blob/tree/commit/tag）"
+    },
+    {
+      "severity": "should",
+      "where": "ホバー {{repositoryformatversion|…SHA-1 では 0、SHA-256 では 1 が書かれる}}",
+      "problem": "1 になるのは何かの extensions を使うリポジトリすべてで、SHA-256 だけではない（SHA-1 でも別の拡張があれば 1 になる）。定義としては少し狭い。",
+      "fix": "「リポジトリの形式の版。拡張（extensions）を使うと 1 になり、SHA-256 リポジトリでは必ず 1」のように直す。",
+      "evidence": "log.md 4節の出力（SHA-1=0、SHA-256=1）は事実どおりだが、一般化しすぎている"
+    },
+    {
+      "severity": "should",
+      "where": "結果の表「既存リポジトリの形式変更 | … で不可」",
+      "problem": "試したのは `git init --object-format=sha256` のやり直しだけ。表の書き方だと、形式の変換そのものができないように読める（fast-export / fast-import などで作り直す手は試していない）。",
+      "fix": "項目名を「init のやり直しで形式を変える」にするか、「その場での変換は不可（作り直しは未検証）」と書く。",
+      "evidence": "REPORT.md「既存リポジトリは init のやり直しで形式を変えられない」"
+    },
+    {
+      "severity": "should",
+      "where": "環境の表「`--object-format` は 2.29 以降で使える」、スクリプト冒頭コメント「git 2.29 以降」",
+      "problem": "2.29 という版番号に出典がない（sources は BreakingChanges と Phoronix だけで、検証も 2.43 だけ）。",
+      "fix": "Git 2.29 のリリースノートなどの出典を足す。足せなければ「2.43 で確認」とだけ書く。",
+      "evidence": "frontmatter sources と REPORT.md にない"
+    },
+    {
+      "severity": "should",
+      "where": "活かし方 最終段落「世界の流れで見ると、SHA-256 化は…土台として使い続けられるようにする変更です。」",
+      "problem": "解説で書いた理由（衝突攻撃、SHA-1 の非推奨化）を、検証と関係のない意義付けとして言い直している。定型文に見える。",
+      "fix": "段落を削り、「ホスティングや CI の対応は未検証」という注意だけ前の段落の最後に移す。",
+      "evidence": "原稿 26行目と 201行目が同じ内容"
+    },
+    {
+      "severity": "should",
+      "where": "図 how-it-works.svg の「ポイント」ボックス",
+      "problem": "ポイントのボックスの上の端から fetch の矢印の近くの点まで縦線が伸びていて、何を指すのか分からない。",
+      "fix": "線を消すか、fetch の × 印までつなげる。",
+      "evidence": "render_figures.js で PNG にして目で確認"
+    }
+  ],
+  "checked_urls": [
+    "https://git-scm.com/docs/BreakingChanges",
+    "https://phoronix.com/news/Git-2.98-rc0"
+  ]
+}

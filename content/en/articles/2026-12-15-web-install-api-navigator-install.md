@@ -1,5 +1,5 @@
 ---
-title: "Trying the Web Install API: navigator.install conditions and errors"
+title: "Trying the Web Install API: conditions and errors, measured"
 keyword: Web Install API
 slug: web-install-api-navigator-install
 date: 2026-12-15
@@ -15,7 +15,7 @@ sources:
   - https://developer.mozilla.org/docs/Web/API/Navigator/install
   - https://developer.mozilla.org/docs/Web/API/Window/beforeinstallprompt_event
 verify_dir: runs/2026-12-15/verify/web-install-api-navigator-install
-source_sha: 1a36818e0609
+source_sha: 0e00c7e0504a
 ---
 
 > **Key points**
@@ -196,6 +196,7 @@ We did not check OS-level registration such as desktop shortcuts or app windows.
 - You no longer need to wait for `beforeinstallprompt`, although the old event still fires in 158.
 - Feature detection is just `'install' in navigator`, and it only works on HTTPS or localhost.
 - Start by adding one button with try/catch to an existing PWA, and decide how to handle `AbortError` and `DataError`.
+- On a related web development topic, we also ran [Trying Go support in Next.js 16.5: route.go and real benchmarks](/articles/nextjs-16-5-go-support) by hand.
 
 ## References
 

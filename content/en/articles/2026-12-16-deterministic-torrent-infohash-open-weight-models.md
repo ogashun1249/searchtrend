@@ -1,11 +1,11 @@
 ---
-title: "Deterministic torrent infohash: why one AI model gets different IDs"
+title: "Deterministic torrent infohash: why values drift, measured"
 keyword: torrent infohash deterministic
 slug: deterministic-torrent-infohash-open-weight-models
 date: 2026-12-16
 updated: 2026-12-15
 level: Beginner
-description: Torrents of one open-weight model get a different infohash per tool. We compared pirateface 0.3.2, torf and libtorrent and measured the four causes.
+description: We tested the deterministic torrent infohash spec and measured four causes of mismatch in pirateface, torf and libtorrent. Three settings align libtorrent.
 category: ai
 tags: [pirateface, bittorrent, open-weight models, python, libtorrent]
 stack: [pirateface 0.3.2, libtorrent 2.1.3, torf 4.3.1, Python 3.13, uv 0.11.32]
@@ -13,7 +13,7 @@ sources:
   - https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md
   - https://pypi.org/project/pirateface/
 verify_dir: runs/2026-12-16/verify/deterministic-torrent-infohash-open-weight-models
-source_sha: 13ca421b140b
+source_sha: bc56c860283b
 ---
 
 > **Key points**
@@ -25,7 +25,7 @@ source_sha: 13ca421b140b
 
 {{Open-weight models|AI models whose trained weights (the numbers inside) anyone can download}} are large, and some people want to share them over {{BitTorrent|A system that splits files into small parts that users send to each other}}. But the same folder gets a different infohash depending on the tool, so the result is not deterministic (same input, same output).
 
-When the IDs differ, users split into separate {{swarms|The group of users exchanging a torrent with the same infohash}}.
+When the IDs differ, users split into separate {{swarms|The group of users exchanging a torrent with the same infohash}}. In systems that use a hash as the ID, Git behaves the same way: a different format gives the same file a different ID ([Trying Git 3.0's SHA-256 default early: compatibility and size measured on 2.43](/articles/git-3-sha256-default-migration)).
 
 The pirateface project published the "Packing Standard" to prevent this. The version we fetched is v1.1, and pirateface on PyPI is 0.3.2.
 

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" fill="#14181f">
+<title>Differences between the existing SHA-1 repository and the SHA-256 repository planned as the default in Git 3.0</title>
+<desc>Top: a SHA-1 repository, where .git/config has repositoryformatversion = 0 and IDs are 20 bytes, 40 digits. Bottom: a SHA-256 repository, where repositoryformatversion = 1 and [extensions] objectformat = sha256 are present and IDs are 32 bytes, 64 digits. In a test with 20,000 files, .idx grew 42.8%, .git/index 15.8% and .pack 4.4%, and speed was within noise.</desc>
+
+<!-- 凡例 -->
+<rect x="16" y="14" width="34" height="20" rx="3" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="60" y="30" font-size="15">= the line that sets the format</text>
+
+<!-- 上段 -->
+<rect x="8" y="46" width="784" height="160" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="24" y="74" font-size="17" font-weight="700" fill="#0b57d0">Until now (SHA-1 repository)</text>
+<rect x="24" y="88" width="288" height="104" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="36" y="108" font-size="15" fill="#3a4250">.git/config</text>
+<g font-family="'DejaVu Sans Mono', monospace" font-size="15">
+  <text x="36" y="132">[core]</text>
+  <text x="52" y="154">repositoryformatversion = 0</text>
+</g>
+<text x="36" y="180" font-size="15" fill="#3a4250">(no extensions section)</text>
+
+<text x="324" y="110" font-size="15" fill="#3a4250">ID length</text>
+<rect x="324" y="120" width="160" height="32" rx="4" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="334" y="142" font-size="15" font-family="'DejaVu Sans Mono', monospace">4ed453da…</text>
+<text x="324" y="180" font-size="16" font-weight="700">20 bytes = 40 digits</text>
+
+<!-- 下段 -->
+<rect x="8" y="222" width="784" height="250" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="24" y="250" font-size="17" font-weight="700" fill="#0f7b4f">Planned default in Git 3.0 (SHA-256 repository)</text>
+<rect x="24" y="264" width="288" height="150" rx="6" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="36" y="284" font-size="15" fill="#3a4250">.git/config</text>
+<g font-family="'DejaVu Sans Mono', monospace" font-size="15">
+  <text x="36" y="308">[core]</text>
+  <text x="52" y="330">repositoryformatversion = 1</text>
+  <text x="36" y="356">[extensions]</text>
+  <text x="52" y="380">objectformat = sha256</text>
+</g>
+<rect x="30" y="363" width="236" height="26" rx="4" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+
+<text x="324" y="286" font-size="15" fill="#3a4250">ID length</text>
+<rect x="324" y="296" width="256" height="32" rx="4" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="334" y="318" font-size="15" font-family="'DejaVu Sans Mono', monospace">1b689734…</text>
+<text x="324" y="354" font-size="16" font-weight="700">32 bytes = 64 digits</text>
+
+<!-- 吹き出し -->
+<path d="M324,402 L266,378" stroke="#14181f" stroke-width="2" fill="none"/>
+<rect x="320" y="370" width="264" height="74" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="334" y="394" font-size="16" font-weight="700">Key point</text>
+<text x="334" y="414" font-size="15">With this line,</text>
+<text x="334" y="434" font-size="15">it is a SHA-256 repository</text>
+
+<!-- 実測 -->
+<rect x="600" y="264" width="180" height="196" rx="6" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="612" y="288" font-size="15" font-weight="700">20,000 files tested</text>
+<rect x="608" y="298" width="164" height="32" rx="4" fill="#fff1a8"/>
+<text x="614" y="322" font-size="16" font-weight="700">.idx</text>
+<text x="656" y="323" font-size="24" font-weight="700">+42.8%</text>
+<text x="612" y="350" font-size="15">Files that hold</text>
+<text x="612" y="368" font-size="15">lists of IDs grow most</text>
+<text x="612" y="394" font-size="15">.git/index +15.8%</text>
+<text x="612" y="416" font-size="15">.pack +4.4%</text>
+<text x="612" y="438" font-size="15">add+commit speed</text>
+<text x="612" y="455" font-size="15">and gc: same</text>
+
+<text x="792" y="492" font-size="15" text-anchor="end" fill="#3a4250">Compared with SHA-1. Measured on git 2.43.0 (this article)</text>
+</svg>

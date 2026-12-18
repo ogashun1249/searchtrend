@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-19",
+  "has_gsc": false,
+  "gsc_range": null,
+  "articles": [
+    {
+      "slug": "nextjs-16-5-go-support",
+      "path": "content/articles/2026-12-14-nextjs-16-5-go-support.md",
+      "title": "Next.js 16.5のGoサポートを試した：route.goと性能の実測",
+      "keyword": "Next.js 16.5 Go",
+      "description": "Next.js 16.5の実験的機能「Go Route Handler」を手元のLinuxで動かした記録です。route.goの書き方、ビルド時間と生成物、TypeScript版との速度差、Goが無い環境で起きたビルド失敗と回避方法をまとめました。",
+      "score": 4,
+      "cooling_down": false,
+      "last_seo_edit": "",
+      "links_out": [],
+      "links_in": [],
+      "link_candidates": [
+        "web-install-api-navigator-install"
+      ],
+      "issues": [
+        "description が 124 文字（目安 80〜120）",
+        "ほかの記事から内部リンクが張られていない（孤立）",
+        "本文の内部リンクが 0 本。候補: ['web-install-api-navigator-install']"
+      ],
+      "gsc": null,
+      "past_effects": []
+    },
+    {
+      "slug": "web-install-api-navigator-install",
+      "path": "content/articles/2026-12-15-web-install-api-navigator-install.md",
+      "title": "Web Install APIを試す navigator.installの条件とエラー",
+      "keyword": "Web Install API",
+      "description": "Chrome/Edge 158 で既定有効になった Web Install API を Chromium 158 で動かし、使える条件、エラーの種類、beforeinstallprompt との違いを実測で確かめました。",
+      "score": 4,
+      "cooling_down": false,
+      "last_seo_edit": "",
+      "links_out": [],
+      "links_in": [],
+      "link_candidates": [
+        "nextjs-16-5-go-support"
+      ],
+      "issues": [
+        "title が 43 文字（目安 25〜40）",
+        "ほかの記事から内部リンクが張られていない（孤立）",
+        "本文の内部リンクが 0 本。候補: ['nextjs-16-5-go-support']"
+      ],
+      "gsc": null,
+      "past_effects": []
+    },
+    {
+      "slug": "deterministic-torrent-infohash-open-weight-models",
+      "path": "content/articles/2026-12-16-deterministic-torrent-infohash-open-weight-models.md",
+      "title": "torrentのinfohashを決定的にする仕様 同じAIモデルで値がずれる理由を実測",
+      "keyword": "torrent infohash 決定的",
+      "description": "オープンウェイトモデルを BitTorrent で配る時、ツールごとに infohash が変わる問題を pirateface 0.3.2、torf、libtorrent で比べ、ツール間で infohash がずれる4つの原因を実測で確かめました。",
+      "score": 3,
+      "cooling_down": false,
+      "last_seo_edit": "",
+      "links_out": [],
+      "links_in": [
+        "git-3-sha256-default-migration"
+      ],
+      "link_candidates": [],
+      "issues": [
+        "description に keyword「torrent infohash 決定的」がない",
+        "title が 44 文字（目安 25〜40）",
+        "description が 125 文字（目安 80〜120）"
+      ],
+      "gsc": null,
+      "past_effects": []
+    },
+    {
+      "slug": "git-3-sha256-default-migration",
+      "path": "content/articles/2026-12-19-git-3-sha256-default-migration.md",
+      "title": "Git 3.0のSHA-256既定化を先取り 2.43で互換性と容量を実測",
+      "keyword": "Git SHA-256",
+      "description": "Git 3.0で新規リポジトリの既定がSHA-256になる予定です。Git SHA-256のリポジトリをgit 2.43で作り、IDの長さ、SHA-1側とのfetch/pushの失敗、容量の増え方を実測しました。",
+      "score": 0,
+      "cooling_down": true,
+      "last_seo_edit": "",
+      "links_out": [
+        "deterministic-torrent-infohash-open-weight-models"
+      ],
+      "links_in": [],
+      "link_candidates": [],
+      "issues": [
+        "ほかの記事から内部リンクが張られていない（孤立）"
+      ],
+      "gsc": null,
+      "past_effects": []
+    }
+  ]
+}

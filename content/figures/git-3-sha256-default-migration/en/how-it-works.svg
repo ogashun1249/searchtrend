@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" fill="#14181f">
+<title>The same file gets a 40-digit ID with SHA-1 and a different 64-digit ID with SHA-256, and repositories of different formats can neither fetch nor push</title>
+<desc>Git assembles README.md (content: hello git 3.0) into "blob 14\0 + content". With SHA-1 the blob ID is 4ed453da… (40 digits); with SHA-256 it is 1b689734… (64 digits), each stored in its own .git/objects. The SHA-256 flow is circled with a red dashed line as the planned default for new repositories in Git 3.0. Fetch and push between repo-sha1 and repo-sha256 fail, and a clone of repo-sha256 succeeds.</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+  <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7b4f"/></marker>
+</defs>
+
+<!-- 凡例 -->
+<rect x="16" y="14" width="34" height="20" rx="3" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="60" y="30" font-size="15">= what changes in Git 3.0</text>
+<text x="784" y="30" font-size="15" text-anchor="end" fill="#3a4250">Results from git 2.43.0</text>
+
+<!-- 入力ファイル -->
+<rect x="12" y="160" width="142" height="120" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="83" y="188" font-size="17" font-weight="700" fill="#0b57d0" text-anchor="middle">README.md</text>
+<rect x="22" y="202" width="122" height="34" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="83" y="224" font-size="15" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">hello git 3.0</text>
+<text x="83" y="262" font-size="15" text-anchor="middle">14-byte content</text>
+
+<path d="M154,220 L170,220" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+
+<!-- 組み立て -->
+<rect x="174" y="160" width="148" height="120" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="248" y="188" font-size="16" font-weight="700" fill="#0f7b4f" text-anchor="middle">Git assembles</text>
+<rect x="186" y="200" width="124" height="30" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="248" y="221" font-size="15" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">blob 14\0</text>
+<text x="248" y="250" font-size="15" text-anchor="middle">+ content</text>
+<text x="248" y="270" font-size="15" text-anchor="middle" fill="#3a4250">type size\0 content</text>
+
+<!-- 分岐 -->
+<path d="M322,220 L332,220 L332,120 L342,120" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<path d="M332,220 L332,320 L342,320" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+
+<!-- Hash function -->
+<rect x="346" y="90" width="110" height="60" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="401" y="116" font-size="18" font-weight="700" fill="#0f7b4f" text-anchor="middle">SHA-1</text>
+<text x="401" y="138" font-size="15" text-anchor="middle">Hash function</text>
+<rect x="346" y="290" width="110" height="60" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="401" y="316" font-size="18" font-weight="700" fill="#0f7b4f" text-anchor="middle">SHA-256</text>
+<text x="401" y="338" font-size="15" text-anchor="middle">Hash function</text>
+
+<path d="M456,120 L476,120" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<path d="M456,320 L476,320" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+
+<!-- リポジトリ -->
+<rect x="480" y="65" width="180" height="110" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="570" y="89" font-size="16" font-weight="700" fill="#c2410c" text-anchor="middle">repo-sha1</text>
+<text x="570" y="110" font-size="15" text-anchor="middle">blob ID</text>
+<text x="570" y="132" font-size="17" font-weight="700" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">4ed453da…</text>
+<text x="570" y="152" font-size="15" text-anchor="middle">40 digits (20 bytes)</text>
+<text x="570" y="169" font-size="15" text-anchor="middle" fill="#3a4250">Stored in .git/objects</text>
+
+<rect x="480" y="265" width="180" height="110" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="570" y="289" font-size="16" font-weight="700" fill="#c2410c" text-anchor="middle">repo-sha256</text>
+<text x="570" y="310" font-size="15" text-anchor="middle">blob ID</text>
+<text x="570" y="332" font-size="17" font-weight="700" font-family="'DejaVu Sans Mono', monospace" text-anchor="middle">1b689734…</text>
+<text x="570" y="352" font-size="15" text-anchor="middle">64 digits (32 bytes)</text>
+<text x="570" y="369" font-size="15" text-anchor="middle" fill="#3a4250">Stored in .git/objects</text>
+
+<!-- 新しい流れの囲み -->
+<rect x="338" y="256" width="330" height="128" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+
+<!-- fetch / push（失敗） -->
+<path d="M660,300 L690,300 L690,140 L664,140" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<text x="697" y="196" font-size="15" font-weight="700">fetch</text>
+<path d="M660,345 L770,345 L770,100 L664,100" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<text x="717" y="93" font-size="15" font-weight="700">push</text>
+<g stroke="#b91c1c" stroke-width="3">
+  <circle cx="690" cy="230" r="13" fill="#ffffff"/>
+  <path d="M683,223 L697,237 M697,223 L683,237"/>
+  <circle cx="770" cy="200" r="13" fill="#ffffff"/>
+  <path d="M763,193 L777,207 M777,193 L763,207"/>
+</g>
+
+<!-- clone（成功） -->
+<path d="M570,384 L570,416" stroke="#0f7b4f" stroke-width="2" fill="none" marker-end="url(#arg)"/>
+<text x="580" y="406" font-size="15" font-weight="700" fill="#0f7b4f">clone succeeds</text>
+<rect x="480" y="420" width="180" height="44" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="570" y="448" font-size="15" text-anchor="middle">Clone is sha256 too</text>
+
+<!-- 吹き出し1 -->
+<path d="M300,420 L380,384" stroke="#14181f" stroke-width="2" fill="none"/>
+<rect x="12" y="410" width="320" height="76" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="26" y="436" font-size="16" font-weight="700">What's new</text>
+<text x="26" y="458" font-size="15">In Git 3.0, the default for</text>
+<text x="26" y="477" font-size="15">new repos is planned: SHA-256</text>
+
+<!-- 吹き出し2 -->
+<path d="M730,488 L692,243" stroke="#14181f" stroke-width="2" fill="none"/>
+<rect x="340" y="488" width="448" height="102" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="354" y="514" font-size="16" font-weight="700">Key point: different formats cannot exchange</text>
+<text x="354" y="536" font-size="15">Checked on git 2.43. Fetch error:</text>
+<text x="354" y="558" font-size="15" font-family="'DejaVu Sans Mono', monospace">fatal: mismatched algorithms:</text>
+<text x="354" y="578" font-size="15" font-family="'DejaVu Sans Mono', monospace">client sha1; server sha256</text>
+</svg>

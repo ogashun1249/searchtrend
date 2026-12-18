@@ -1,5 +1,5 @@
 ---
-title: Web Install APIを試す navigator.installの条件とエラー
+title: Web Install APIを試す 使える条件とエラーを実測
 keyword: Web Install API
 slug: web-install-api-navigator-install
 date: 2026-12-15
@@ -195,6 +195,7 @@ beforeinstallprompt fired
 - `beforeinstallprompt` を待つ必要はありませんが、158 でも従来のイベントは届きます。
 - 機能検出は `'install' in navigator` で済み、HTTPS か localhost でないと使えません。
 - まずは既存の PWA に try/catch 付きのボタンを1つ足し、`AbortError` と `DataError` の扱いを決めておきましょう。
+- 同じ Web 開発の話題として、[Next.js 16.5のGoサポートを試した：route.goと性能の実測](/articles/nextjs-16-5-go-support)も手元で動かして確かめています。
 
 ## 参考リンク
 

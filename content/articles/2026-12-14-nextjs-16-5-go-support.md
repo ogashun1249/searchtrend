@@ -4,7 +4,7 @@ slug: nextjs-16-5-go-support
 date: 2026-12-14
 level: 初級
 keyword: Next.js 16.5 Go
-description: Next.js 16.5の実験的機能「Go Route Handler」を手元のLinuxで動かした記録です。route.goの書き方、ビルド時間と生成物、TypeScript版との速度差、Goが無い環境で起きたビルド失敗と回避方法をまとめました。
+description: Next.js 16.5のGo Route Handlerを手元のLinuxで動かした記録です。route.goの書き方、ビルド時間、TypeScript版との速度差、Goが無い環境のビルド失敗と回避方法をまとめました。
 category: web
 tags: [next.js, go, typescript, バックエンド]
 stack: [Next.js 16.5.1, Go 1.24.7, Node.js 22, Turbopack, autocannon 9]
@@ -271,6 +271,7 @@ Vercel への{{デプロイ|作ったアプリを公開用のサーバーに置�
 - {{CI|コードの変更ごとに、ビルドやテストを自動で実行するしくみ}}のビルド手順に `TURBOPACK_GO` を入れておきます。
 - ビルドする機械と動かす機械の OS・CPU はそろえます。
 - 本番は正式版を待ち、まず手元に `route.go` を 1 つ置いて `next dev` で動かします。
+- Web 側の新機能では、[Web Install APIを試す 使える条件とエラーを実測](/articles/web-install-api-navigator-install)で、Chromium 158 の `navigator.install()` を同じように手元で確かめています。
 
 ## 参考リンク
 

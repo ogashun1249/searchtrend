@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" fill="#14181f">
+<title>これまでの SHA-1 リポジトリと Git 3.0 で既定になる予定の SHA-256 リポジトリの違い</title>
+<desc>上段は SHA-1 リポジトリで、.git/config は repositoryformatversion = 0、ID は20バイト40桁。下段は SHA-256 リポジトリで、repositoryformatversion = 1 と [extensions] objectformat = sha256 が入り、ID は32バイト64桁。20,000ファイルの実測では .idx が42.8%、.git/index が15.8%、.pack が4.4%増え、速度は誤差の範囲だった。</desc>
+
+<!-- 凡例 -->
+<rect x="16" y="14" width="34" height="20" rx="3" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="60" y="30" font-size="15">＝形式を決める1行</text>
+
+<!-- 上段 -->
+<rect x="8" y="46" width="784" height="160" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="24" y="74" font-size="17" font-weight="700" fill="#0b57d0">これまで（SHA-1 リポジトリ）</text>
+<rect x="24" y="88" width="288" height="104" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="36" y="108" font-size="15" fill="#3a4250">.git/config</text>
+<g font-family="'DejaVu Sans Mono', monospace" font-size="15">
+  <text x="36" y="132">[core]</text>
+  <text x="52" y="154">repositoryformatversion = 0</text>
+</g>
+<text x="36" y="180" font-size="15" fill="#3a4250">（extensions 節なし）</text>
+
+<text x="324" y="110" font-size="15" fill="#3a4250">ID の長さ</text>
+<rect x="324" y="120" width="160" height="32" rx="4" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="334" y="142" font-size="15" font-family="'DejaVu Sans Mono', monospace">4ed453da…</text>
+<text x="324" y="180" font-size="16" font-weight="700">20バイト ＝ 40桁</text>
+
+<!-- 下段 -->
+<rect x="8" y="222" width="784" height="250" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="24" y="250" font-size="17" font-weight="700" fill="#0f7b4f">Git 3.0 で既定になる予定（SHA-256 リポジトリ）</text>
+<rect x="24" y="264" width="288" height="150" rx="6" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="36" y="284" font-size="15" fill="#3a4250">.git/config</text>
+<g font-family="'DejaVu Sans Mono', monospace" font-size="15">
+  <text x="36" y="308">[core]</text>
+  <text x="52" y="330">repositoryformatversion = 1</text>
+  <text x="36" y="356">[extensions]</text>
+  <text x="52" y="380">objectformat = sha256</text>
+</g>
+<rect x="30" y="363" width="236" height="26" rx="4" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+
+<text x="324" y="286" font-size="15" fill="#3a4250">ID の長さ</text>
+<rect x="324" y="296" width="256" height="32" rx="4" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="334" y="318" font-size="15" font-family="'DejaVu Sans Mono', monospace">1b689734…</text>
+<text x="324" y="354" font-size="16" font-weight="700">32バイト ＝ 64桁</text>
+
+<!-- 吹き出し -->
+<path d="M324,402 L266,378" stroke="#14181f" stroke-width="2" fill="none"/>
+<rect x="320" y="370" width="264" height="74" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="334" y="394" font-size="16" font-weight="700">ポイント</text>
+<text x="334" y="414" font-size="15">この1行があると</text>
+<text x="334" y="434" font-size="15">SHA-256 形式のリポジトリ</text>
+
+<!-- 実測 -->
+<rect x="600" y="264" width="180" height="196" rx="6" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="612" y="288" font-size="15" font-weight="700">20,000ファイルで実測</text>
+<rect x="608" y="298" width="164" height="32" rx="4" fill="#fff1a8"/>
+<text x="614" y="322" font-size="16" font-weight="700">.idx</text>
+<text x="656" y="323" font-size="24" font-weight="700">+42.8%</text>
+<text x="612" y="350" font-size="15">ID を並べて持つ</text>
+<text x="612" y="368" font-size="15">ファイルほど増える</text>
+<text x="612" y="394" font-size="15">.git/index +15.8%</text>
+<text x="612" y="416" font-size="15">.pack +4.4%</text>
+<text x="612" y="438" font-size="15">add+commit・gc の</text>
+<text x="612" y="455" font-size="15">速度は誤差の範囲</text>
+
+<text x="792" y="492" font-size="15" text-anchor="end" fill="#3a4250">SHA-1 との比較。git 2.43.0 で実測（本記事の検証）</text>
+</svg>

@@ -4,7 +4,7 @@ slug: nextjs-16-5-go-support
 date: 2026-12-14
 level: Beginner
 keyword: Next.js 16.5 Go
-description: We ran the experimental Go Route Handler in Next.js 16.5: how to write route.go, build output, speed vs TypeScript, and a build failure without Go.
+description: We ran the Go Route Handler in Next.js 16.5 locally: how to write route.go, build time, speed vs TypeScript, and the build failure without Go and its fix.
 category: web
 tags: [next.js, go, typescript, backend]
 stack: [Next.js 16.5.1, Go 1.24.7, Node.js 22, Turbopack, autocannon 9]
@@ -14,7 +14,7 @@ sources:
   - https://nextjs.org/docs/app/api-reference/file-conventions/route-go
   - https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html
 verify_dir: runs/2026-W51/verify/nextjs-16-5-go-support
-source_sha: 56ca522032a3
+source_sha: 024813dcd5b0
 ---
 
 > **Key points**
@@ -272,6 +272,7 @@ We did not try {{deploying|Putting a finished app on a public server so people c
 - Add `TURBOPACK_GO` to the build steps of your {{CI|A system that automatically builds and tests every code change}}.
 - Build and run on the same OS and CPU.
 - Wait for the stable release before production. Start by adding one `route.go` locally and running it with `next dev`.
+- For a new web feature, [Trying the Web Install API: navigator.install conditions and errors](/articles/web-install-api-navigator-install) checks Chromium 158's `navigator.install()` by hand in the same way.
 
 ## References
 

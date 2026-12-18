@@ -1,11 +1,11 @@
 ---
-title: torrentのinfohashを決定的にする仕様 同じAIモデルで値がずれる理由を実測
+title: torrent infohashを決定的にする仕様 値がずれる理由を実測
 keyword: torrent infohash 決定的
 slug: deterministic-torrent-infohash-open-weight-models
 date: 2026-12-16
 updated: 2026-12-15
 level: 初級
-description: オープンウェイトモデルを BitTorrent で配る時、ツールごとに infohash が変わる問題を pirateface 0.3.2、torf、libtorrent で比べ、ツール間で infohash がずれる4つの原因を実測で確かめました。
+description: torrent の infohash を決定的にする仕様を検証し、pirateface 0.3.2、torf、libtorrent でずれる4つの原因を実測しました。libtorrent は3点を合わせると pirateface と一致します。
 category: ai
 tags: [pirateface, bittorrent, オープンウェイトモデル, python, libtorrent]
 stack: [pirateface 0.3.2, libtorrent 2.1.3, torf 4.3.1, Python 3.13, uv 0.11.32]
@@ -24,7 +24,7 @@ verify_dir: runs/2026-12-16/verify/deterministic-torrent-infohash-open-weight-mo
 
 {{オープンウェイトモデル|学習済みの重み（中身の数値）を誰でもダウンロードできる AI モデル}}はファイルが大きく、{{BitTorrent|ファイルを細かく分け、利用者どうしで送り合って配るしくみ}}で配ろうという動きがあります。ところが同じフォルダでも、作るツールによって torrent の infohash が変わり、決定的（同じ入力なら必ず同じ出力）になりません。
 
-ID が違うと、利用者が別の{{swarm|同じ infohash の torrent をやり取りする利用者の集まり}}に分かれます。
+ID が違うと、利用者が別の{{swarm|同じ infohash の torrent をやり取りする利用者の集まり}}に分かれます。ハッシュを ID にする仕組みでは、Git でも形式が違えば同じファイルの ID が別になります（[Git 3.0のSHA-256既定化を先取り 2.43で互換性と容量を実測](/articles/git-3-sha256-default-migration)）。
 
 これを防ぐ仕様「Packing Standard」を pirateface プロジェクトが公開しました。筆者が取得した版は v1.1、PyPI の pirateface は 0.3.2 です。
 

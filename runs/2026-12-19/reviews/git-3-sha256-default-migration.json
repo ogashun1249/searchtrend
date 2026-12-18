@@ -1,0 +1,31 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 4, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 4, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "解説 3段落目「3.0 では既定ブランチ名 main、reftable の既定化、Rust 必須化も予定されています。」",
+      "problem": "BreakingChanges では、Rust の必須化は下流のディストリビューションへの影響を見てから決めるとされ、「その後のマイナーリリースに延ばすかもしれない」とも書かれている。main と reftable と同じ確かさの「予定」に読める。",
+      "fix": "「Rust 必須化も予定されています（後の版に延ばす可能性も書かれています）」のように条件付きにする。",
+      "evidence": "https://git-scm.com/docs/BreakingChanges 「we may decide to defer this change to a subsequent minor release」"
+    },
+    {
+      "severity": "should",
+      "where": "ポイント・解説・結果の fetch / push / clone",
+      "problem": "level: 初級 なのに、記事の中心の結論（fetch も push も失敗）に出てくる fetch・push・clone にホバー説明がない。Git を使う読者には基本語なので must にはしないが、初めての人には結論が分かりにくい。",
+      "fix": "初出（ポイントの2つ目）で {{fetch|別のリポジトリから新しいコミットを取り込む操作}}、{{push|自分のコミットを別のリポジトリへ送る操作}} を付ける。clone は結果の表で {{clone|リポジトリを丸ごと複製する操作}}。",
+      "evidence": "原稿「この記事のポイント」2つ目、結果の表"
+    },
+    {
+      "severity": "should",
+      "where": "example/sha256_demo.sh 2行目のコメント",
+      "problem": "記事のコードは「git 2.43.0 で確認」に直されたが、example/ 側は「git 2.29 以降」のまま。動作は同じだが、出典のない版番号が検証記録に残っている。",
+      "fix": "example/sha256_demo.sh のコメントも記事に合わせる。",
+      "evidence": "diff の結果、2行目のコメントだけが違う"
+    }
+  ],
+  "checked_urls": [
+    "https://git-scm.com/docs/BreakingChanges",
+    "https://phoronix.com/news/Git-2.98-rc0"
+  ]
+}

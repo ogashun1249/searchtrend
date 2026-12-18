@@ -1,0 +1,39 @@
+[
+  {
+    "name": "how-it-works",
+    "section": "技術のしくみ",
+    "kind": "仕組み",
+    "must_show": [
+      "左: 同じファイル README.md（中身 \"hello git 3.0\\n\"）",
+      "中央: Git が「blob 14\\0 + 中身」を組み立ててハッシュ関数に渡す。上段 SHA-1（repo-sha1）、下段 SHA-256（repo-sha256）の2本の流れ",
+      "右: 上段の blob ID 4ed453da…（40桁）、下段の blob ID 1b689734…（64桁）。それぞれの .git/objects に保存される",
+      "右端: repo-sha1 と repo-sha256 の間に fetch / push の矢印を描き、×印で失敗を示す。エラー文 'mismatched algorithms: client sha1; server sha256'（fetch）",
+      "補足: repo-sha256 を clone した先は自動で sha256（成功の矢印）"
+    ],
+    "novelty": [
+      "下段の SHA-256 の流れを赤の破線で囲み「Git 3.0 で新規リポジトリの既定（予定）」",
+      "形式の違うリポジトリ間の fetch/push 失敗に吹き出し「形式が違うとやり取りできない（git 2.43 で確認）」"
+    ],
+    "facts": [
+      "blob ID と桁数、エラー文: REPORT.md の『結果』と example/sha256_demo.sh の出力",
+      "Git 3.0 の既定化は予定（BreakingChanges）。2.98/3.0 の実物は未検証なので『予定』と書く"
+    ]
+  },
+  {
+    "name": "before-after",
+    "section": "技術のしくみ",
+    "kind": "比較",
+    "must_show": [
+      "上段『これまで（SHA-1 リポジトリ）』: .git/config に repositoryformatversion = 0、extensions 節なし。ID 20バイト = 40桁",
+      "下段『Git 3.0 で既定になる予定（SHA-256 リポジトリ）』: .git/config に repositoryformatversion = 1 と [extensions] objectformat = sha256。ID 32バイト = 64桁",
+      "下段の横に、20,000ファイルでの実測: pack の .idx +42.8%、.git/index +15.8%、.pack +4.4%、add+commit と gc の速度は誤差の範囲"
+    ],
+    "novelty": [
+      "下段の .git/config の objectformat = sha256 の行を赤の破線で囲む",
+      "数値強調: .idx +42.8%（ID を並べて持つファイルほど増える、git 2.43 で実測）"
+    ],
+    "facts": [
+      "設定値・桁数・サイズ比: REPORT.md の『結果』の objectformat と性能・サイズの項"
+    ]
+  }
+]

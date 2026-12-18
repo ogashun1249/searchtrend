@@ -11,27 +11,27 @@
       "note": "git-3-sha256-default-migration"
     },
     "verify": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "partial: git 2.43 only"
     },
     "draft": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "review": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "pass on r2"
     },
     "seo": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "3 existing articles tuned"
     },
     "build": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "scout": {
@@ -113,6 +113,16 @@
     "radio-sleep-antidepressant-adherence": {
       "analyze": {
         "status": "skipped",
+        "note": ""
+      }
+    },
+    "git-3-sha256-default-migration": {
+      "verify": {
+        "status": "done",
+        "note": ""
+      },
+      "review": {
+        "status": "done",
         "note": ""
       }
     }
@@ -223,7 +233,81 @@
       "stage": "verify",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-18T23:18:24+00:00",
+      "topic": "git-3-sha256-default-migration",
+      "stage": "verify",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:18:24+00:00",
+      "stage": "verify",
+      "status": "done",
+      "note": "partial: git 2.43 only"
+    },
+    {
+      "at": "2026-12-18T23:18:24+00:00",
+      "stage": "draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:22:45+00:00",
+      "stage": "draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:22:45+00:00",
+      "stage": "review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:25:46+00:00",
+      "topic": "git-3-sha256-default-migration",
+      "stage": "review",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:25:46+00:00",
+      "stage": "review",
+      "status": "done",
+      "note": "pass on r2"
+    },
+    {
+      "at": "2026-12-18T23:25:46+00:00",
+      "stage": "seo",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:26:41+00:00",
+      "stage": "seo",
+      "status": "done",
+      "note": "3 existing articles tuned"
+    },
+    {
+      "at": "2026-12-18T23:26:41+00:00",
+      "stage": "build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:28:34+00:00",
+      "stage": "build",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:28:34+00:00",
+      "stage": "publish",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-18T23:15:20+00:00"
+  "updated_at": "2026-12-18T23:28:34+00:00"
 }
