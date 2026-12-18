@@ -1,0 +1,44 @@
+{
+ "group": "papers",
+ "collected_at": "2026-12-19",
+ "candidates": [
+  {
+   "id": "ucl-iodine-aqueous-battery",
+   "research_title": "Electrolyte design suppressing reactive iodine species for four-electron aqueous iodine batteries (Nature, UCL News: breakthrough opens new possibilities for safer water-based batteries)",
+   "org": "University College London (Prof. Guanjie He group)",
+   "country": "other",
+   "published": "2026-11-13",
+   "primary_url": "https://www.ucl.ac.uk/news/2026/nov/breakthrough-opens-new-possibilities-safer-water-based-batteries",
+   "paper_url": "https://www.nature.com/articles/s41586-026-11282-0",
+   "what_is_new": "新しい電解液設計で、反応性ヨウ素種による副反応を、腐食性の高濃度ハロゲン電解液なしで抑えた。ヨウ素が1サイクルで2電子でなく4電子を移動し、蓄えられるエネルギーが増える。",
+   "evidence_of_usefulness": "UCLのニュースによると、亜鉛-ヨウ素電池で何千サイクル後もほぼ全容量を維持し、パウチ型・コイン型の両方で動作（数値の詳細は論文側。未確認）。",
+   "existing_products": [{"name": "PNNL Advanced Aqueous Redox Flow Battery (zinc polyiodide, ライセンス技術)", "url": "https://www.pnnl.gov/available-technologies/advanced-aqueous-redox-flow-battery", "note": "同系統の亜鉛ヨウ素フロー電池。この4電子電解液とは別"}],
+   "implementation_level": "few",
+   "business_hint": "火災リスクを嫌うデータセンター・商業ビルの蓄電事業者に、水系で安全な長寿命電池セルを提供する。",
+   "scale_guess": "large",
+   "notes": "事業者名・製品は未確認（商用化の検索は十分でない）。大学の特許・ライセンス状況は未調査。エネルギー密度の数値はニュース記事に無く、論文本文での確認が必要。"
+  },
+  {
+   "id": "ucdavis-room-temp-mems-ir-sensor",
+   "research_title": "Room-temperature MEMS infrared sensor using critical-coupling RF reflectometry (Nature Communications)",
+   "org": "UC Davis College of Engineering",
+   "country": "US",
+   "published": "2026-08-18",
+   "primary_url": "https://www.ucdavis.edu/news/infrared-sensor-opens-new-possibilities-medicine-and-industry",
+   "paper_url": "https://www.nature.com/articles/s41467-026-74152-3",
+   "what_is_new": "光検出器でなく振動する膜を高周波の反射測定で読み出し、冷却なしの室温で動く赤外センサーを作った。臨界結合という動作点に合わせて感度を出す。",
+   "evidence_of_usefulness": "UC Davis発表で、740ピコワットの微弱信号から100マイクロワットまで検出（記事中の唯一の数値）。弱点は、強い信号に向かないことと、光検出器式より遅いこと。",
+   "existing_products": [{"name": "Fraunhofer IMS microbolometer", "url": "https://www.ims.fraunhofer.de/en/Core-Competence/Technology/MEMS-Technologies/Microbolometer.html", "note": "非冷却の赤外センサーは既にあるが方式が異なり、感度と速度のトレードオフも別"}],
+   "implementation_level": "few",
+   "business_hint": "冷却装置が使えない環境センサーや体液ベースのがん検査機器メーカーに、低コストの高感度赤外モジュールを提供する。",
+   "scale_guess": "large",
+   "notes": "発表は8月18日で lookback の120日をわずかに超える（約122日）。商用化の発表なし。既存の非冷却センサーとの定量比較は未確認で、事業性は弱い可能性あり。"
+  }
+ ],
+ "errors": [
+  {"url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40", "reason": "プロキシが403で拒否（このセッションでは許可されていないホスト）"},
+  {"url": "https://www.optics.org/news/chicago-scientists-create-new-inexpensive-infrared-sensor", "reason": "ボット対策で本文が取得できなかった"},
+  {"url": "https://www.nature.com/nature/research-articles", "reason": "WebFetch回数の上限(6回)のため未取得。WebSearchで代替"},
+  {"url": "https://www.science.org/journal/science", "reason": "WebFetch回数の上限(6回)のため未取得。WebSearchで代替"}
+ ]
+}

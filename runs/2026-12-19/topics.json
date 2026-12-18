@@ -1,0 +1,27 @@
+{
+  "week": "2026-12-19",
+  "topics": [
+    {
+      "slug": "git-3-sha256-default-migration",
+      "title_idea": "Git 3.0 で SHA-256 が既定に。SHA-1 と SHA-256 のリポジトリを実際に作って違いと互換性を試した",
+      "why_trending": "Git 2.98-rc0（2026-12）が Git 3.0 直前の版として告知され、Phoronix・LWN が報道。Git 3.0 では新規リポジトリのハッシュが SHA-256 既定になる（BreakingChanges）",
+      "impact": {"score": 5, "why": "世界中のほぼすべての開発者が使うバージョン管理の、20年ぶりの既定ハッシュ変更。ホスティング・CI・ツールすべてに波及する"},
+      "buzz": {"score": 4, "ja": [], "global": ["Phoronix: https://phoronix.com/news/Git-2.98-rc0", "LWN: https://lwn.net/SubscriberLink/1094575/2385e98583715c2b/", "git-packagers ANNOUNCE: https://groups.google.com/g/git-packagers/c/Efd9_RIIyOo", "Machine Herald: https://machineherald.io/article/2026-12/16-git-jumps-from-256-to-298-rc0-signaling-git-30-is-near-plans-a-299-lts-release-first/"], "well_known_product": true},
+      "value": {"innovation": "○ SHA-1 衝突攻撃への根本対策", "applications": "○ 署名・サプライチェーン検証、監査ログ、コンテンツアドレス型のストレージ", "easy_to_try": "○ 手元の Git で --object-format=sha256 を指定するだけ", "business": "△", "easy_to_adopt": "△ ホスティングや CI ツールの対応状況に左右される"},
+      "evidence": [{"source": "global_platforms", "url": "https://lwn.net/"}, {"source": "websearch", "url": "https://git-scm.com/docs/BreakingChanges"}, {"source": "websearch", "url": "https://phoronix.com/news/Git-2.98-rc0"}],
+      "verify_plan": "手元の git（2.43）で SHA-1 と SHA-256 のリポジトリを作り、オブジェクトID の長さ、.git/config の objectformat、同じ内容でのハッシュの違い、SHA-1 リポジトリとの間の fetch/push/clone が失敗する様子（エラー文）を記録する。可能なら code.googlesource.com/git などの公式ミラーから v2.98.0-rc0 を取得してビルドし、init の既定ハッシュと警告を確かめる（取得できなければ 2.43 での検証として partial）。この repo（ogashun1249/searchtrend）自体が SHA-256 で actions/checkout が失敗した事実は、出典がないため記事に書かない",
+      "search_keywords": ["Git 3.0", "Git SHA-256", "git sha256 移行", "Git 3.0 変更点"],
+      "competition": {"ja_hands_on_articles": 0, "urls": [], "gaps": "日本語では Git 3.0 の SHA-256 既定化を実際に動かした記事が見つからない。英語も予告の解説が中心で、SHA-1 リポジトリとの相互運用の失敗例を出力つきで示したものは少ない", "our_angle": "初心者向けにハッシュの役割を図解し、実際のコマンド出力で何が変わり何が壊れるかを見せ、移行前の確認リストを付ける"},
+      "affiliate_angle": "Git 入門書・Pro Git 日本語版",
+      "apply_angle": "社内の Git ホスティング、CI、デプロイツール、git を内部で使う製品（静的サイト生成、ドキュメント管理）が SHA-256 の ID 長（64桁）に対応しているかを点検するチェックリストとして使える"
+    }
+  ],
+  "agenda_used": [],
+  "runner_up": [
+    "kubernetes-v1-38（in-place Pod resize・GPU 分割が Stable、Workload-Aware Scheduling がベータ。impact 5）: dl.k8s.io は読めるが、kind・k3s・etcd の配布元（GitHub）がブロックされ、docker デーモンも無く手元でクラスターを立てられないため見送り",
+    "firefox-161-css-random / chrome-157-html-in-canvas: 手元の Chromium の版が古い可能性があり、Firefox も取得手段が無いため見送り",
+    "mistral-5-nano（HN 1544pt）: huggingface.co がブロックされ重みを取得できないため見送り",
+    "linux-privesc-v4.20+: 権限昇格の再現は記事の題材にしない",
+    "linux-7.4: 正式版は 12/20 予定で未公開"
+  ]
+}

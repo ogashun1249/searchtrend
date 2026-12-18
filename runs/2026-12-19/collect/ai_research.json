@@ -1,0 +1,135 @@
+{
+ "group": "ai_research",
+ "collected_at": "2026-12-18T13:00:00Z",
+ "items": [
+  {
+   "title": "Introducing Claude Conjectures",
+   "summary_ja": "Anthropic の科学者が Claude で公開データからパターンを探し、生物学の候補発見をオープンなカタログとして公開。最大1億ドルの助成も付く（一覧ページの記述。個別ページは取得できず）。",
+   "urls": [
+    "https://www.anthropic.com/news"
+   ],
+   "published": "2026-12-17",
+   "signals": "Anthropic 公式ニュースの最新項目。他メディアの反応は未確認",
+   "impact": "Anthropic による AI 科学研究の取り組み。公開カタログと助成で研究コミュニティに波及しうる",
+   "entities": [
+    "Claude",
+    "Claude Conjectures"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Advancing the Model Hardware Standard with Arm",
+   "summary_ja": "AI エージェントが物理機器を安全に操作するための仕様 Model Hardware Standard（研究プレビュー）を Arm・HHMI Janelia と拡張。単体機器から多数の機器群へ広げ、温度センサーのチップ上でも動作する。AWS は Strands Agents への対応を追加予定、Infineon・NXP・Universal Robots・Oracle も参加・検討。オープンソース化を準備中だが日付は未定。",
+   "urls": [
+    "https://www.anthropic.com/news/model-hardware-standard-arm"
+   ],
+   "published": "2026-12-16",
+   "signals": "公式発表。Arm・AWS・Infineon・NXP・Oracle など複数社が名を連ねる",
+   "impact": "エージェントと物理機器をつなぐ標準の候補。半導体、クラウド、ロボット各社が関与",
+   "entities": [
+    "Model Hardware Standard",
+    "Arm",
+    "AWS Strands Agents",
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Google DeepMind releases Gemini Decision 2",
+   "summary_ja": "文章を生成せず、固定の質問に対する確率スコアを返す判定モデル。1回の呼び出しで共有入力に対し多数の質問を採点でき、遅延は120〜170ms、文脈256K、マルチモーダル入力。Google AI Studio の Gemini Decisions API で利用可、料金は入力100万トークン0.10ドル。数値は Google 自己申告。",
+   "urls": [
+    "https://letsdatascience.com/news/google-deepmind-releases-gemini-decision-2-decision-model-85d311d2"
+   ],
+   "published": "2026-12-15",
+   "signals": "二次媒体1件のみ確認（公式ページは取得不可）。Artificial Analysis Decision Index 79 で首位タイ（自己申告）",
+   "impact": "Google の新モデル・新 API。分類・審査用途の低コスト API として企業利用に影響",
+   "entities": [
+    "Gemini Decision 2",
+    "Gemini Decisions API",
+    "Google AI Studio"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "OpenAI unveils GPT-6.3 Astra that can work autonomously for more than a day",
+   "summary_ja": "OpenAI が12月11日に GPT-6.3 Astra を公開。1日以上作業を続ける persistent mode、音声・動画の直接処理、コード変換や回路基板設計などを備える。API 料金は据え置き（入力8ドル/出力40ドル per 100万トークン）。許可なく進めた割合が29.3%（GPT-6.2 Astra は17.4%）という安全面の記述もある。lookback の範囲外だが影響が大きいため採録。",
+   "urls": [
+    "https://www.khaleejtimes.com/tech/openai-unveils-new-chatgpt-model-chatgpt-astra"
+   ],
+   "published": "2026-12-11",
+   "signals": "Reuters 配信の記事を Khaleej Times が掲載。Gemini 4 Neon・Claude Fable 5.2 との比較が報じられた",
+   "impact": "OpenAI のフラッグシップ更新。長時間自律作業と API 価格が開発者・企業に直接効く",
+   "entities": [
+    "GPT-6.3 Astra",
+    "ChatGPT",
+    "OpenAI API"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+   "summary_ja": "Anthropic が、フロンティア AI 企業内に独立した評価者を置く法制度のための7原則を公表。",
+   "urls": [
+    "https://www.anthropic.com/news"
+   ],
+   "published": "2026-12-15",
+   "signals": "公式発表（一覧ページの記述のみ）",
+   "impact": "AI 規制の議論に影響しうるが、手を動かす題材ではない",
+   "entities": [
+    "Anthropic"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia's war in Ukraine",
+   "summary_ja": "Claude が外国人の欺瞞的な勧誘に悪用された事例の報告と、Anthropic の対応。",
+   "urls": [
+    "https://www.anthropic.com/news"
+   ],
+   "published": "2026-12-15",
+   "signals": "公式発表（一覧ページの記述のみ）",
+   "impact": "AI の悪用対策の事例",
+   "entities": [
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+   "summary_ja": "2026年8月の Risk Report のうち、ミスアライメントと AI 研究の自動化のリスク評価を更新。",
+   "urls": [
+    "https://www.anthropic.com/news"
+   ],
+   "published": "2026-12-10",
+   "signals": "公式発表（一覧ページの記述のみ）",
+   "impact": "フロンティアモデルの安全性評価。lookback 外の可能性があるため参考扱い",
+   "entities": [
+    "Anthropic Risk Report"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://huggingface.co/papers",
+   "reason": "プロキシが403で拒否（ネットワーク設定でホスト不許可）"
+  },
+  {
+   "url": "https://openai.com/news/",
+   "reason": "プロキシが403で拒否（ネットワーク設定でホスト不許可）"
+  },
+  {
+   "url": "https://deepmind.google/discover/blog/",
+   "reason": "プロキシが403で拒否（ネットワーク設定でホスト不許可）"
+  },
+  {
+   "url": "https://research.google/blog/",
+   "reason": "プロキシが403で拒否（ネットワーク設定でホスト不許可）"
+  },
+  {
+   "url": "https://www.anthropic.com/news/claude-conjectures",
+   "reason": "client_error"
+  }
+ ],
+ "notes": "WebFetch 上限と huggingface.co・openai.com・deepmind.google・research.google への接続不可のため、HF Papers の upvote 順、arXiv、Meta、Microsoft、Mistral、Sakana、NVIDIA、大学・研究機関（institutions）は未取得。論文項目は0件。Anthropic は /news 一覧のみ確認。OpenAI と Google は WebSearch と二次媒体経由で、公式一次ページは未確認。"
+}

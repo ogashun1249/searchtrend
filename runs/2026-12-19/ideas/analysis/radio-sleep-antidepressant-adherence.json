@@ -1,0 +1,145 @@
+{
+  "id": "radio-sleep-antidepressant-adherence",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "抗うつ薬の早期中止という課題と、服薬アドヒアランス市場（2026年に53.9億〜60.8億ドル）は確かにある。ただし研究は後ろ向きで、服薬は自己申告、夜単位の精度は約84%にとどまり、外部の専門家も実臨床にはまだ早いとしている。研究者本人の会社 Emerald Innovations が同じセンサーで治験市場にいて、知財も研究者側にあるとみられるため、第三者がこの研究で差をつける余地は確かめられなかった。",
+  "market": [
+    {
+      "figure": "2025年 48.0億ドル、2026年 53.9億ドル、2031年 102.6億ドル（年平均成長率 13.72%）",
+      "scope": "服薬アドヒアランスの世界市場（ソフト、接続センサー、スマート包装、サービス）",
+      "source": "https://www.mordorintelligence.com/industry-reports/medication-adherence"
+    },
+    {
+      "figure": "2025年 54.5億ドル、2026年 60.8億ドル、2035年 153.5億ドル（年平均成長率 10.92%）",
+      "scope": "服薬アドヒアランスの世界市場（スマートピル、ディスペンサーなどのハードとソフト）",
+      "source": "https://www.rootsanalysis.com/reports/medication-adherence-market.html"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Emerald Innovations",
+      "url": "https://www.biospace.com/article/releases/aspen-neuroscience-to-partner-with-rune-labs-and-emerald-innovations-to-incorporate-both-active-and-passive-digital-health-monitoring-in-trial-ready-cohort-screening-study/",
+      "difference": "研究者本人（Katabi 教授）の会社で、同じ電波センサーを治験向けに提供している。第三者がこの研究を使っても差は出ない"
+    },
+    {
+      "name": "AiCure",
+      "url": "https://www.mobihealthnews.com/news/aicures-adherence-behavior-tracker-clinical-trials-therapy-collects-245m",
+      "difference": "AiCure はスマホのカメラで服薬の場面を確認する。この研究は患者の操作が要らないが、夜単位で約84%の確率的な推定にとどまる"
+    },
+    {
+      "name": "Proteus Digital Health / Abilify MyCite",
+      "url": "https://www.mobihealthnews.com/news/digital-pill-maker-proteus-digital-health-files-bankruptcy",
+      "difference": "錠剤に入れたセンサーで記録する方式。この研究は飲み込むものが要らない非接触の方式。Proteus は 5 億ドル超を調達したが 2020 年に破産法11条を申請した"
+    },
+    {
+      "name": "Sleepiz One+",
+      "url": "https://aasm.org/sleepiz-one-bedside-monitoring-device-receives-fda-clearance/",
+      "difference": "レーダーで心拍・呼吸を測り FDA 510(k) を取得済み。この研究の違いは服薬を推定するモデルだけで、その権利は研究者側にある"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "治験向けデジタルバイオマーカー（試験ごとの契約＋被験者1人あたりの料金）",
+      "example": "Emerald Innovations、AiCure",
+      "url": "https://www.mobihealthnews.com/news/aicures-adherence-behavior-tracker-clinical-trials-therapy-collects-245m"
+    },
+    {
+      "name": "製薬企業と組み、薬に付けて提供する服薬確認プログラム",
+      "example": "Abilify MyCite（大塚製薬 / Proteus）",
+      "url": "https://www.mobihealthnews.com/news/digital-pill-maker-proteus-digital-health-files-bankruptcy"
+    },
+    {
+      "name": "医療機器としての在宅モニタリング（機器販売＋月額）",
+      "example": "Sleepiz One+",
+      "url": "https://aasm.org/sleepiz-one-bedside-monitoring-device-receives-fda-clearance/"
+    }
+  ],
+  "delivery": [
+    "治験の被験者宅に置く据え置きの電波センサー＋クラウドの解析画面（CRA が服薬していない可能性のある被験者を確認）",
+    "精神科・オンライン診療向けに、本人の同意を前提とした服薬相談の補助ダッシュボード（前向き検証の後）",
+    "既存のレーダー型睡眠・見守り機器向けのモデルのライセンス（API／組み込み）"
+  ],
+  "stack": [
+    "FMCW/UWB/ドップラーのレーダー（技適を取った機器）",
+    "呼吸波形の抽出と睡眠段階の推定",
+    "時系列の深層学習（呼吸から薬の暴露を推定）",
+    "大規模な睡眠データ（PSG とレーダーの組み合わせ）と、正しい服薬の正解ラベル",
+    "医療情報のガイドラインに沿ったクラウドと、21 CFR Part 11 対応の EDC 連携"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "抗うつ薬を最初の30日で中止する人が42.4%、90日を超えて続ける人は27.6%",
+      "source": "https://ajp.psychiatryonline.org/doi/abs/10.1176/appi.ajp.163.1.101"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "○",
+      "why": "2026年に53.9億〜60.8億ドル、年11〜14%で伸びる（2社）",
+      "source": "https://www.mordorintelligence.com/industry-reports/medication-adherence"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "研究者本人の会社 Emerald が同じセンサーで治験市場にいて、第三者が差をつける余地が確かめられない",
+      "source": "https://www.biospace.com/article/releases/aspen-neuroscience-to-partner-with-rune-labs-and-emerald-innovations-to-incorporate-both-active-and-passive-digital-health-monitoring-in-trial-ready-cohort-screening-study/"
+    },
+    {
+      "item": "技術の成熟度（TRL）",
+      "grade": "×",
+      "why": "TRL 3〜4 の目安。後ろ向きの研究で服薬は自己申告。外部の専門家も実臨床にはまだ早いとしている",
+      "source": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "×",
+      "why": "前向き試験、機器、承認で数年・大規模な資金が要ると見込まれる（推定で、出典のある数字はない）",
+      "source": ""
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "治験での利用は FDA の DHT ガイダンス（2023年12月）に沿えばよい。診療で使うなら SaMD の承認、要配慮個人情報の扱い、電波法の技適が要る",
+      "source": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/digital-health-technologies-remote-data-acquisition-clinical-investigations"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "×",
+      "why": "権利は MIT と Emerald 側にあるとみられ、商用で使える条件は確かめられなかった。関連する学位論文も CC ではない",
+      "source": "https://dspace.mit.edu/handle/1721.1/164027"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "製薬企業や CRO へ直販する形になるが、既存の会社がすでに関係を作っている",
+      "source": "https://www.mobihealthnews.com/news/aicures-adherence-behavior-tracker-clinical-trials-therapy-collects-245m"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "治験の契約は試験ごとで途切れやすい。臨床向けの前例 Proteus は破綻している",
+      "source": "https://www.mobihealthnews.com/news/digital-pill-maker-proteus-digital-health-files-bankruptcy"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "監視されているように感じられる倫理面のリスクと誤判定。打ち手は、同意を前提にした補助信号としての位置づけと、治験に限ること",
+      "source": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209"
+    }
+  ],
+  "sources": [
+    "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209",
+    "https://www.nature.com/articles/s41551-026-01830-4",
+    "https://www.csail.mit.edu/news/wireless-health-monitoring-system-shows-promise-clinical-trials",
+    "https://www.biospace.com/article/releases/aspen-neuroscience-to-partner-with-rune-labs-and-emerald-innovations-to-incorporate-both-active-and-passive-digital-health-monitoring-in-trial-ready-cohort-screening-study/",
+    "https://dspace.mit.edu/handle/1721.1/164027",
+    "https://www.mordorintelligence.com/industry-reports/medication-adherence",
+    "https://www.rootsanalysis.com/reports/medication-adherence-market.html",
+    "https://ajp.psychiatryonline.org/doi/abs/10.1176/appi.ajp.163.1.101",
+    "https://www.mobihealthnews.com/news/aicures-adherence-behavior-tracker-clinical-trials-therapy-collects-245m",
+    "https://www.mobihealthnews.com/news/digital-pill-maker-proteus-digital-health-files-bankruptcy",
+    "https://aasm.org/sleepiz-one-bedside-monitoring-device-receives-fda-clearance/",
+    "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/digital-health-technologies-remote-data-acquisition-clinical-investigations"
+  ]
+}

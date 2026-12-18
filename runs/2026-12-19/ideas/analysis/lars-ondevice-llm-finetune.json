@@ -1,0 +1,163 @@
+{
+  "id": "lars-ondevice-llm-finetune",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "LARS の効果ははっきりしている（LoRA 比でメモリが GPU 23%・CPU 47.8% 少なく、CPU のエネルギーは 22% 減）。しかし、端末やローカルでの LoRA 微調整は無料の OSS（Unsloth、Tether QVAC Fabric）で既にでき、LARS はそこに後から組み込める一機能にとどまる。コード公開と商用ライセンスも確認できず、精度もわずかに下がるため、独立した事業としての差別化（参入の余地）が確かめられなかった。",
+  "market": [
+    {
+      "figure": "2025年 107億ドル → 2033年 755億ドル（CAGR 27.8%、2026〜2033年）",
+      "scope": "世界のオンデバイス AI（ハードとソフトの合計。端末上での学習に限らない）",
+      "source": "https://www.grandviewresearch.com/industry-analysis/on-device-ai-market-report"
+    },
+    {
+      "figure": "2025年 25億ドル → 2033年 197億ドル（CAGR 29.9%）",
+      "scope": "世界のエッジ AI ソフトウェア",
+      "source": "https://www.grandviewresearch.com/industry-analysis/edge-ai-software-market-report"
+    },
+    {
+      "figure": "2024年 1兆3,412億円 → 2029年 4兆1,873億円（CAGR 25.6%）",
+      "scope": "国内 AI システム市場（支出額ベース）",
+      "source": "https://www.idc.com/resource-center/press-releases/%E5%9B%BD%E5%86%85ai%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B8%82%E5%A0%B4%E4%BA%88%E6%B8%AC%E3%82%92%E7%99%BA%E8%A1%A8/"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Unsloth",
+      "url": "https://www.ycombinator.com/companies/unsloth-ai",
+      "difference": "無料の OSS で「メモリ 90% 減」と主張。LARS は Unsloth に組み込める部品にとどまり、独自の差は長文脈・CPU での活性化メモリの削減だけ"
+    },
+    {
+      "name": "Tether QVAC Fabric LLM",
+      "url": "https://tether.io/news/tether-data-introduces-qvac-fabric-llm-the-edge-first-llm-inference-runtime-and-generalized-llm-lora-fine-tuning-framework-for-modern-ai-models-on-heterogeneous-gpus-smartphones-laptops-and-server/",
+      "difference": "Apache 2.0 で、スマホ GPU での LoRA 微調整に既に対応。LARS を使えば CPU や長文脈でメモリと電力を減らせるが、機能の上乗せにとどまる"
+    },
+    {
+      "name": "Together AI（クラウドの微調整）",
+      "url": "https://together.ai/fine-tuning",
+      "difference": "データを外に出さずに済む点は違うが、それはローカルで学習すること自体の差で、LARS 固有の差ではない"
+    },
+    {
+      "name": "EdgeRunner AI",
+      "url": "https://vmblog.com/bylines/edgerunner-ai-emerges-from-stealth-with-5-5m-seed-funding-to-build-generative-ai-for-the-edge/",
+      "difference": "オフライン・機密向けの小型 LLM で、シードで 550万ドルを調達済み。LARS は内部の効率化にとどまる"
+    },
+    {
+      "name": "Apple Foundation Models adapter training",
+      "url": "https://developer.apple.com/apple-intelligence/foundation-models-adapter",
+      "difference": "OS ベンダーがアダプタ学習を提供しており、端末内の個人化は OS 側に取り込まれやすい"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "オープンソース＋有償 UI・サポート",
+      "example": "Unsloth（コアは Apache 2.0、Studio は AGPL-3.0）",
+      "url": "https://resources.rework.com/tools/ai-data-infra/best-llm-fine-tuning-platforms-2026"
+    },
+    {
+      "name": "学習トークンの従量課金",
+      "example": "Together AI（100万トークンあたり 0.34ドルから）",
+      "url": "https://together.ai/fine-tuning"
+    },
+    {
+      "name": "受託（オンプレの導入支援）→ プロダクト化",
+      "example": "EdgeRunner AI（企業・政府向けのオフライン LLM）",
+      "url": "https://vmblog.com/bylines/edgerunner-ai-emerges-from-stealth-with-5-5m-seed-funding-to-build-generative-ai-for-the-edge/"
+    }
+  ],
+  "delivery": [
+    "中小の医療機関や士業事務所の IT 担当が、手元の PC で自社文書を使って小型 LLM を微調整するデスクトップアプリ／CLI",
+    "PEFT や Unsloth 向けのプラグイン（長文脈の微調整で GPU メモリが足りない ML エンジニア向け）",
+    "工場やオフラインの現場端末で、現場の記録を使って再学習する組み込み SDK"
+  ],
+  "stack": [
+    "オープンウェイトの小型 LLM（Llama 3 / Qwen3 / Gemma 3、1〜8B）",
+    "PyTorch + Hugging Face PEFT（LoRA）+ LARS の再実装",
+    "量子化（bitsandbytes、GGUF）",
+    "llama.cpp / QVAC Fabric / Apple MLX / ONNX Runtime",
+    "CPU の PC、Raspberry Pi 5 級の小型機、Apple Silicon、Snapdragon 搭載スマホ",
+    "顧客の社内文書（端末内で処理し、暗号化して保存）"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "機密データでのローカル LLM 需要はあるが、多くは RAG と推論で足り、端末での学習の必然性は限られる",
+      "source": "https://vmblog.com/bylines/edgerunner-ai-emerges-from-stealth-with-5-5m-seed-funding-to-build-generative-ai-for-the-edge/"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "隣接市場は年 28〜30% で成長しているが、端末上での学習ツールの SAM は数字にできない",
+      "source": "https://www.grandviewresearch.com/industry-analysis/on-device-ai-market-report"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "無料 OSS（Unsloth、QVAC Fabric）が既にローカル・端末での微調整を提供している。LARS は後から組み込める機能にとどまり、独立した製品として差別化できない",
+      "source": "https://www.ycombinator.com/companies/unsloth-ai"
+    },
+    {
+      "item": "技術の成熟度（TRL）",
+      "grade": "△",
+      "why": "TRL 3〜4 の目安（論文での実証）。精度は LoRA よりわずかに低く、製品で使える実装はない",
+      "source": "https://arxiv.org/abs/2604.22783"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "○",
+      "why": "ソフトウェアのみで小資本の MVP が可能（推定）",
+      "source": ""
+    },
+    {
+      "item": "規制・法務",
+      "grade": "○",
+      "why": "データが端末から出ないので個人情報保護の面では有利。診断に使う医療用途は別途規制がかかる",
+      "source": ""
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "コード公開、ライセンス、特許のいずれも未確認",
+      "source": "https://huggingface.co/papers/2604.22783"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "開発者向けは OSS 経由で無料が前提。中小企業向けは SIer 経由で営業コストが重い",
+      "source": ""
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "競合がほぼ無料で単価を取りにくい",
+      "source": "https://resources.rework.com/tools/ai-data-infra/best-llm-fine-tuning-platforms-2026"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "OSS や OS ベンダーに機能ごと取り込まれるリスクがある。打ち手は OSS への寄稿で名前を売り、受託を取る程度",
+      "source": "https://developer.apple.com/apple-intelligence/foundation-models-adapter"
+    }
+  ],
+  "sources": [
+    "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+    "https://arxiv.org/abs/2604.22783",
+    "https://aclanthology.org/2026.aacl-long.255/",
+    "https://huggingface.co/papers/2604.22783",
+    "https://www.grandviewresearch.com/industry-analysis/on-device-ai-market-report",
+    "https://www.grandviewresearch.com/industry-analysis/edge-ai-software-market-report",
+    "https://www.idc.com/resource-center/press-releases/%E5%9B%BD%E5%86%85ai%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B8%82%E5%A0%B4%E4%BA%88%E6%B8%AC%E3%82%92%E7%99%BA%E8%A1%A8/",
+    "https://resources.rework.com/tools/ai-data-infra/best-llm-fine-tuning-platforms-2026",
+    "https://together.ai/fine-tuning",
+    "https://www.ycombinator.com/companies/unsloth-ai",
+    "https://tether.io/news/tether-data-introduces-qvac-fabric-llm-the-edge-first-llm-inference-runtime-and-generalized-llm-lora-fine-tuning-framework-for-modern-ai-models-on-heterogeneous-gpus-smartphones-laptops-and-server/",
+    "https://huggingface.co/blog/qvac/fabric-llm-finetune",
+    "https://trysignalbase.com/news/funding/predibase-secures-28m-in-series-a-funding-to-revolutionize-reinforcement-fine-tuning-for-ai-teams",
+    "https://vmblog.com/bylines/edgerunner-ai-emerges-from-stealth-with-5-5m-seed-funding-to-build-generative-ai-for-the-edge/",
+    "https://developer.apple.com/apple-intelligence/foundation-models-adapter",
+    "https://arxiv.org/html/2410.15352v2",
+    "https://arxiv.org/abs/2509.23472v1",
+    "https://arxiv.org/pdf/2308.03303",
+    "https://arxiv.org/pdf/2607.11940"
+  ]
+}

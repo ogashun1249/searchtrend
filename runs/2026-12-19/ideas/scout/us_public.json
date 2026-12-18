@@ -1,0 +1,20 @@
+{
+ "group":"us_public","collected_at":"2026-12-19",
+ "candidates":[
+ {"id":"lars-ondevice-llm-finetune","research_title":"Activation-Efficient Fine-Tuning via Sequence-Compressed Low-Rank Subspaces (LARS)","org":"MIT CSAIL with Harvard collaborators","country":"US","published":"2026-12-17","primary_url":"https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217","paper_url":"https://arxiv.org/abs/2604.22783",
+ "what_is_new":"LLM の LoRA 等の微調整で保存される中間の活性値を、系列方向に圧縮した低ランク部分空間にまとめ、ピークメモリを下げる手法。他のメモリ削減手法（量子化など）と併用できるとされる。APCL（アジア太平洋 ACL）で11月に発表。",
+ "evidence_of_usefulness":"MIT News 記事: 最良の PEFT ベースライン比でメモリ使用 GPU 約77%・CPU 約53%、Raspberry Pi 5 (8GB) で 128k トークン文脈時に LoRA より9%少ない、CPU で消費電力・エネルギー約88%。精度は詳細な質問で LoRA よりわずかに低い。",
+ "existing_products":[{"name":"Tether QVAC Fabric LLM finetune (edge LoRA framework)","url":"https://huggingface.co/blog/qvac/fabric-llm-finetune","note":"端末側 LoRA 微調整の枠組み。LARS の手法自体は未採用と思われるが用途は近い"},{"name":"MobileFineTuner","url":"https://arxiv.org/html/2512.08211v1","note":"スマホ上の微調整の研究フレームワーク（製品ではない）"}],
+ "implementation_level":"few",
+ "business_hint":"機密データを社外に出せない中小の医療・士業・工場が、手元の安価な PC や小型機で自社用の小型 LLM を微調整できる導入支援・ツールとして提供できそう。",
+ "scale_guess":"small","notes":"コード公開は記事から未確認。arXiv 番号と発表日が記事と整合するか一次確認が必要。精度低下のトレードオフあり。競合（端末側微調整ツール）が増加中で差別化が要検討。"},
+ {"id":"radio-sleep-antidepressant-adherence","research_title":"Non-invasive AI biomarker for detecting antidepressant exposure and supporting remote adherence monitoring","org":"MIT CSAIL (Dina Katabi lab), Mass General Brigham, Harvard Medical School ほか","country":"US","published":"2026-12-01","primary_url":"https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209","paper_url":"https://www.nature.com/articles/s41551-026-01830-4",
+ "what_is_new":"寝室に置く非接触の電波センサーで測った睡眠中の呼吸から、脳波を予測し、抗うつ薬の服用の有無を推定する。患者の記録が不要。Nature Biomedical Engineering 掲載（記事上の日付は12/1と12/9で食い違う）。",
+ "evidence_of_usefulness":"MIT News 記事: 6データセット 20,552人・62,606夜（抗うつ薬服用者約1,800人）。服用夜と非服用夜の判別の対比較精度は約84%、未学習データで87%。SSRI 約90%、SNRI 約95%。用量変更は約4夜で検出。",
+ "existing_products":[{"name":"Emerald Innovations (Katabi 氏の電波センサー)","url":"https://www.technologyreview.com/2018/09/12/140293/dina-katabi-emerald-walls/","note":"同じ研究室系の非接触センサー事業。服薬の推定は未製品化とみられる"}],
+ "implementation_level":"few",
+ "business_hint":"服薬中断が多い精神科の治療で、医療機関や治験企業が患者に負担をかけず服薬継続を把握するための遠隔モニタリングに使える。",
+ "scale_guess":"large","notes":"後ろ向き研究で服薬は自己申告中心。第三者は『実用段階ではない』と評価。同意・悪用防止が必須、医療機器の規制（FDA/PMDA）と大規模な臨床検証が要る。企業系センサー事業との競合・特許要確認。"}
+ ],
+ "errors":[{"url":"https://www.nist.gov/news-events/news/rss.xml","reason":"プロキシで403（nist.gov, news.stanford.edu, cmu.edu 等へ curl 不可）。NIST は検索結果経由のみ"},{"url":"https://news.mit.edu/rss/research","reason":"curl で内容が取れず。代わりにトピックページを WebFetch で読んだ"},{"url":"other sites in us_public","reason":"DARPA, DOE, NSF, NIH, Berkeley, Stanford HAI は WebFetch 上限のため未確認。MIT の12月分から 12-15/12-16 に未採用の候補のみ採用。NIST マイクロコムは数値なし・大規模設備で除外、Georgia Tech のヒューマノイド歩行は数値・論文なしで除外、MIT 海藻膜は脆く水溶性で除外"}]
+}

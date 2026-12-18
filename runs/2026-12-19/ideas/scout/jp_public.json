@@ -1,0 +1,28 @@
+{
+ "group":"jp_public","collected_at":"2026-12-19",
+ "candidates":[
+ {"id":"aist-paramylon-pfas-free-binder","research_title":"ミドリムシ由来材料で作るフッ素フリーのリチウムイオン電池正極用バインダー（パラミロンエステル）","org":"産業技術総合研究所（産総研）","country":"JP","published":"2026-11-16",
+  "primary_url":"https://kyodonewsprwire.jp/release/202611120078","paper_url":"",
+  "what_is_new":"正極用バインダーの主流であるフッ素系高分子PVDFの代替として、ミドリムシ由来多糖パラミロンに脂肪酸を結合させたパラミロンエステル（最適はオクタノエート）を開発。NMPに溶解し従来の電極製造工程に適用できるとされる。",
+  "evidence_of_usefulness":"コバルト酸リチウム正極のパウチ電池で100回充放電後の容量維持率97%以上、PVDFとほぼ同等（検討条件内。ITmedia EE Times 2026-11-18と北海道新聞記事で確認）。発表は第67回電池討論会（2026-11-25）で査読論文ではない。",
+  "existing_products":[{"name":"Nanoramic（Thermo Fisher）PFASフリー電池製造","url":"https://www.thermofisher.com/ar/en/home/chemicals/learning-center/resource-library/battery-articles/nanoramic.html","note":"PFASフリー電極の商用提供。パラミロン系ではない"},{"name":"JKU（リンツ大）フッ素フリーバインダー研究","url":"https://www.jku.at/en/news-events/press-releases/detail/news/jku-forschung-macht-lithium-akkus-giftstofffrei-und-die-herstellung-energiesparender/","note":"研究段階、近い方向"}],
+  "implementation_level":"few",
+  "business_hint":"PFAS規制強化に備える電池・電極メーカーに、PVDFの代わりに既存ラインでそのまま使えるバイオ由来バインダーを供給する。",
+  "scale_guess":"large","notes":"一次情報は産総研ページ（取得不可）で共同通信PRワイヤー転載経由で確認。ミドリムシ原料の供給元（ユーグレナ等）、産総研の特許・ライセンス、負極や高電圧正極での性能は未確認。"},
+ {"id":"aist-cnt-near-pure-silicon-anode","research_title":"Decoupling Surface Coverage and Electrode Connectivity in Near-Pure Silicon Anodes","org":"産業技術総合研究所（産総研）","country":"JP","published":"2026-12-16",
+  "primary_url":"https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261216/pr20261216.html","paper_url":"https://doi.org/10.1016/j.ensm.2026.105702",
+  "what_is_new":"化学修飾した細いCNTでシリコン粒子表面を覆い、長く結晶性の高いCNTで粒子間をつなぐ二種CNT構造を考案。分散剤・バインダー無しで、市販シリコン原料と少量CNTのみで電極化する。",
+  "evidence_of_usefulness":"Si含有率95%で約3,300 mAh/g（ハーフセル、200回後80%以上維持）。フルセル面積容量20〜30 mAh/cm²で100サイクル以上80%以上維持、先行研究の約3〜4倍。Energy Storage Materials掲載（2026-12-01）。数値はKyodo PRワイヤー転載経由で確認、本文表記に3,200/3,300の差あり。",
+  "existing_products":[{"name":"Sila Nanotechnologies（シリコン負極工場）","url":"https://techcrunch.com/2025/09/23/sila-opens-u-s-factory-to-make-silicon-anodes-for-energy-dense-ev-batteries","note":"シリコン負極材を量産。CNT二種構造ではない"},{"name":"Berzelius + OCSiAl SWCNT 純シリコン負極","url":"https://ocsial.com/news/berzelius-unveils-high-performance-pure-silicon-anode-enhanced-by-ocsial-single-wall-carbon-nanotubes/","note":"CNTで純シリコン負極を狙う近い取り組み"},{"name":"Group14","url":"https://www.energy-storage.news/us-startup-group14-positions-silicon-carbon-composite-anodes-for-ai-data-centre-stationary-bess-applications/","note":"Si-C複合負極を商用化"}],
+  "implementation_level":"few",
+  "business_hint":"小型・高容量電池を求めるドローンやウェアラブル等の電池メーカーに、バインダー不要で高容量なシリコン負極の電極設計を提供する。",
+  "scale_guess":"large","notes":"競合（Sila、Group14等）は資金力が大きい。実験室スケールで、量産時のCNT分散・コスト・体積膨張対策は未確認。一次情報URLは取得不可（403）でPR転載から確認。"}
+ ],
+ "errors":[
+  {"url":"https://www.jst.go.jp/pr/","reason":"curlはプロキシで403。個別記事のWebFetchのみ可"},
+  {"url":"https://www.nedo.go.jp/news/press/","reason":"プロキシ403"},
+  {"url":"https://www.aist.go.jp/aist_j/press_release/","reason":"プロキシ403（共同通信PRワイヤー転載で代替）"},
+  {"url":"https://www.riken.jp/press/","reason":"curlで空応答。検索結果のみ使用"},
+  {"url":"https://www.nii.ac.jp/news/release/ ほか未取得（NICT、東大、京大、東工大、阪大）","reason":"WebFetch上限のため未取得"}
+ ]
+}

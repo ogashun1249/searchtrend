@@ -1,0 +1,86 @@
+{
+  "group": "jp_corporate",
+  "collected_at": "2026-12-18",
+  "candidates": [
+    {
+      "id": "ntt-toshiba-cloud-plc-900km",
+      "research_title": "IOWN APN とクラウド型PLCによる900km/1,500km遠隔の工場設備制御の実証（NTT・東芝）",
+      "org": "NTT株式会社、株式会社東芝",
+      "country": "JP",
+      "published": "2026-12-07",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/12/07/261207a.html",
+      "paper_url": "",
+      "what_is_new": "前回(2025年11月)は約300kmだった20ms以内の制御距離を約3倍に拡大した。工場の生産設備からデータセンター上のクラウドPLCまでをエンド・ツー・エンドで評価した。",
+      "evidence_of_usefulness": "900km相当で制御応答最大19.5ms、1,500km相当で最大25.4ms。10Gbps超の高負荷でもQoS制御で安定、長時間連続稼働で20ms超の遅延なし（一次情報ページ）。",
+      "existing_products": [
+        {"name": "東芝 Meister Controller Cloud PLCパッケージ typeN1", "url": "https://group.ntt/jp/newsrelease/2026/12/07/261207a.html", "note": "実証に使われた東芝側製品。APN連携での実用化は2027年度以降の予定"},
+        {"name": "前回実証(約300km, AI外観検査)", "url": "https://monoist.itmedia.co.jp/mn/articles/2511/21/news080.html", "note": "同じ組の前段の実証。商用サービスではない"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "地方・中小の工場が、設備ごとのPLC更新や保守人員を持たずに、データセンターの制御機能を月額で使える遠隔制御サービス（SIer向け）。",
+      "scale_guess": "large",
+      "notes": "APN回線の提供はNTT側で、小資本の事業者は回線の上のSI・運用層に限られる。論文なし(プレスリリースと実証のみ)。実用化は2027年度以降でNTT・東芝が先行する。"
+    },
+    {
+      "id": "open-apn-multivendor-optical-controller",
+      "research_title": "Open APNに対応する光ネットワークコントローラ技術と100万パス規模の大規模実証（NTT・1FINITY・NEC）",
+      "org": "NTT、1FINITY、NEC（NICT助成事業）",
+      "country": "JP",
+      "published": "2026-12-01",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/12/01/261201a.html",
+      "paper_url": "",
+      "what_is_new": "ベンダや管理方式が混在する光伝送装置の光パスを、TAPI/OpenROADMベースの公開インタフェース仕様で一元管理するコントローラ。1FINITYがコントローラ基盤の一部機能をOSSとして公開した。",
+      "evidence_of_usefulness": "100万パス規模の環境で大規模障害の復旧オペレーションの運用工数を従来比50%削減（実証期間 2026-08-26〜11-20）。IOWN GFのRecognized PoCに認定（一次情報ページ）。",
+      "existing_products": [
+        {"name": "Light Reading: NTT, 1Finity and NEC to build optical network controllers in 2027", "url": "https://lightreading.com/optical-networking/ntt-1finity-and-nec-to-develop-commercial-open-apn-controller-in-2027", "note": "2027年に商用システム開発に着手。現時点で製品なし"},
+        {"name": "NEC APN装置(WXシリーズ)", "url": "https://www.nec.com/en/global/techrep/journal/g23/n01/230117.html", "note": "装置側。マルチベンダ制御層は未製品化"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "地域ISPやデータセンター事業者の、混在する光装置の障害復旧・運用作業を減らす運用自動化ツール。",
+      "scale_guess": "large",
+      "notes": "通信キャリア向けでB2B営業の壁が高い。公開仕様とOSS部分があるので、周辺ツール(可視化・運用自動化)なら小規模でも入り込める余地はあるが未検証。"
+    },
+    {
+      "id": "fujitsu-kozuchi-photon",
+      "research_title": "Fujitsu Kozuchi PHOTON（階層型AIアーキテクチャによる長文推論の高速化）",
+      "org": "富士通 / 富士通研究所",
+      "country": "JP",
+      "published": "2026-12-04",
+      "primary_url": "https://global.fujitsu/ja-JP/pr/news/2026/12/04-02",
+      "paper_url": "",
+      "what_is_new": "文章を意味のまとまりとして階層的に扱い、既存のTransformer系モデルを変換して推論時の計算量とメモリを減らす。富士通は世界初と説明。6月に同アーキテクチャの技術記事あり(Transformer比でGPUあたり最大475倍の出力トークン)。",
+      "evidence_of_usefulness": "約100万トークンの並列処理で推論スループットが変換前の約10倍（11.4倍/9.3倍の例）。必要GPUサーバーが10台から1台。独自の35B A3Bモデルは26ベンチの幾何平均56.5%（報道記事より。公式ページでの確認は未了）。",
+      "existing_products": [
+        {"name": "Fujitsu Takane（企業向け生成AI）", "url": "https://global.fujitsu/en-global/technology/research/kozuchi-takane-tech-library/photon-and-orchestrator", "note": "顧客との実証実験として2026-12-04開始。一般提供ではない"},
+        {"name": "HPCwire報道", "url": "https://www.hpcwire.com/aiwire/2026/12/08/fujitsu-reports-roughly-tenfold-gain-in-llm-inference-throughput-on-million-token-inputs/", "note": "第三者報道"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "社内文書・ログなど超長文をオンプレの少数GPUで処理したい企業向けの、長文処理特化の推論サービスや変換支援。",
+      "scale_guess": "large",
+      "notes": "手法とコードが公開されているか未確認で、小資本で再現できるかは不明。数値は富士通自社条件。一次情報(公式プレス)本文は未精読、報道記事とタイトルのみ確認。business-analystでの精査が必要。"
+    },
+    {
+      "id": "ntt-programmable-optical-circuit-dsp",
+      "research_title": "プログラマブル光回路による光ファイバー伝送の受信側DSP負荷削減（Nature Photonics）",
+      "org": "NTT",
+      "country": "JP",
+      "published": "2026-09-25",
+      "primary_url": "https://monoist.itmedia.co.jp/mn/articles/2611/16/news049.html",
+      "paper_url": "",
+      "what_is_new": "マッハツェンダー干渉計のアレーで任意のユニタリ変換を光のまま行う光回路(石英PLC)を試作。伝送路全体をニューラルネットに見立てて最適化する手法を考案。",
+      "evidence_of_usefulness": "約1300km空間/波長多重伝送実験で信号処理負荷を60%以上削減、挿入損失2.1dB、C帯40nm、忠実度96%超、8ポート、25x50mm（MONOist記事。論文はNature Photonics 2026-09-25付）。",
+      "existing_products": [
+        {"name": "Lightmatter Passage", "url": "https://venturebeat.com/business/lightmatter-details-passage-a-light-based-chip-interconnect-that-enables-1tbps-data-transfers", "note": "光インターコネクト。目的は違うが近い領域"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "データセンター間・海底ケーブルの受信機の消費電力と遅延を減らす光部品。",
+      "scale_guess": "large",
+      "notes": "二次情報(MONOist)のみ確認、NTTの一次プレスと論文URLは未確認。実用化時期の記載なし。事業化は設備・資金が重く、新規事業としては弱い。"
+    }
+  ],
+  "errors": [
+    {"url": "https://sakana.ai/feed", "reason": "プロキシで403（許可されていないホスト）。Sakana AIは検索結果のみで、候補化できなかった"},
+    {"url": "https://realsound.jp/tech/2026/12/post-2603924.html", "reason": "二次情報のみで一次情報へのリンクなし。富士通の公式プレスはWebSearchで特定したがWebFetch上限のため未精読"},
+    {"url": "https://jpn.nec.com/press/, https://www.hitachi.co.jp/New/cnews/, https://www.preferred.jp/ja/news/ ほか", "reason": "WebFetch上限(6回)のため未取得。WebSearchのみで確認"}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+ "group": "us_corporate",
+ "collected_at": "2026-12-19",
+ "candidates": [
+  {
+   "id": "commitment-tuning-garl",
+   "research_title": "Commitment tuning: Training reasoning models without annotated rationales (GARL / JQ losses)",
+   "org": "Google Research",
+   "country": "US",
+   "published": "2026-12-04",
+   "primary_url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+   "paper_url": "https://arxiv.org/abs/2604.25907",
+   "what_is_new": "JQ損失(Tsallis q-対数ベース、commitmentパラメータq)とGARL(Gradient-Amplified RL)により、正解の入出力ペアだけから1段階で推論モデルを学習できる。理由付き注釈や事前のプロンプト誘導が要らない。",
+   "evidence_of_usefulness": "ブログ本文: 素のcold-start GRPOはFinQA/HotPotQA/MuSiQueで全3モデル精度0だが、GARLは脱出(Qwen3 0.6Bはq>=0.75、8Bはq=0.85)。プロンプト付き報酬整形GRPO比でmajority-vote@16が+1.5〜+29.7、pass@16が+3.6〜+43.6。回答20%誤りのラベルノイズでq=0.75なら低下は3%以内(q=1は相対29%低下)。",
+   "existing_products": [
+    {"name": "一般的なRLVR/GRPOファインチューニングサービス(例: OpenAI RFT等)", "url": "https://www.google.com/search?q=reinforcement+fine-tuning+service", "note": "本手法そのものを使う製品は未確認。近い用途の汎用RL微調整サービスは存在するが、URLは検索用の仮置き。要確認"}
+   ],
+   "implementation_level": "none",
+   "business_hint": "注釈付き推論過程を作れない中小企業・専門職向けに、社内のQ&A正解データだけで小型の業務特化推論モデルを作る受託・SaaS。",
+   "scale_guess": "small",
+   "notes": "実験はテキストQAのみ(ロボット・科学分野は未検証)。コード・重みの公開有無はブログに記載なし。製品化状況の個別WebSearchは未実施で、implementation_levelは暫定。"
+  },
+  {
+   "id": "communitykv-long-context-decoding",
+   "research_title": "CommunityKV: Efficient long-context decoding via graph partitioning",
+   "org": "Amazon Science",
+   "country": "US",
+   "published": "2026-12-18",
+   "primary_url": "https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference",
+   "paper_url": "https://www.amazon.science/publications/communitykv-efficient-long-context-decoding-via-graph-partitioning",
+   "what_is_new": "学習不要のスパースアテンション。トークンをクエリ-キーの共起グラフにしてLeiden法でコミュニティ化し、重心で選んだコミュニティだけ厳密アテンションを計算する。グラフのメモリを複数ヘッドで共有しKVキャッシュ比最大82%から約15%に削減。",
+   "evidence_of_usefulness": "ブログ本文: LongBench v2(予算4096)でQwen3-8Bは31.1%(全注意31.4%、Quest 24.7%)。Qwen3-14Bは全注意と同等。13万トークン文脈から3.2万トークン生成で1.55〜1.71倍、スループット最大71%増、トークンあたり64ms→34ms。prefillは約7%増。",
+   "existing_products": [
+    {"name": "Quest / RetroInfer 等の長文脈スパースアテンション研究", "url": "https://arxiv.org/abs/2505.02922", "note": "同分野の先行手法。推論エンジン組込みは進んでいるが、CommunityKV自体の実装は未確認"}
+   ],
+   "implementation_level": "few",
+   "business_hint": "長文書を自社GPUで処理する企業向けに、推論コストを下げる推論高速化の導入支援・プラグイン。",
+   "scale_guess": "small",
+   "notes": "競合手法が多く差別化は弱い。コード公開・ライセンスの記載なし(Amazon特許の可能性)。取得した情報はブログのみ。社会実装の個別調査は不十分。"
+  },
+  {
+   "id": "magnetar-pq-zkvm",
+   "research_title": "Magnetar: High-Speed Post-Quantum RV64 zkVM from Standard Hashes",
+   "org": "Microsoft Research",
+   "country": "US",
+   "published": "2026-10-15",
+   "primary_url": "https://www.microsoft.com/en-us/research/blog/proof-based-general-purpose-computing-with-magnetar/",
+   "paper_url": "https://www.microsoft.com/en-us/research/publication/magnetar-high-speed-post-quantumrv64-zkvm-from-standard-hashes/",
+   "what_is_new": "標準ハッシュ関数だけを使い(楕円曲線・格子・trusted setup無し)、Rust/Go/C等のRISC-Vプログラムの実行を証明するポスト量子耐性のzkVM。",
+   "evidence_of_usefulness": "ブログ本文: ノートPCで毎秒720万〜870万命令を証明、最適化版で950万〜1280万。15ベンチマークで既存最速zkVM比平均10〜39倍、トークン転送ベンチで他2システム比300倍超。検証は約12ms。証明サイズは記載なし。",
+   "existing_products": [
+    {"name": "RISC Zero", "url": "https://www.cbinsights.com/company/risc-zero", "note": "ハッシュベースzkVMの商用先行例"},
+    {"name": "Succinct SP1", "url": "https://dzone.com/articles/succinct-sp1-the-latest-tooling-for-zero-knowledge-proofs", "note": "RISC-V zkVMの商用先行例"}
+   ],
+   "implementation_level": "many",
+   "business_hint": "計算結果を第三者に証明したい金融・監査・AI推論の検証事業者向けの検証可能な計算サービス。",
+   "scale_guess": "large",
+   "notes": "zkVM自体は既に多数のスタートアップがあり新規性は速度面のみ。コード公開・ライセンス不明で再現困難。候補としては弱い(数合わせを避け参考扱い)。"
+  }
+ ],
+ "errors": [
+  {"url": "https://research.google/blog/rss/", "reason": "プロキシで403（curl不可）"},
+  {"url": "https://www.amazon.science/index.rss", "reason": "プロキシで403（curl不可。WebFetchで代替）"},
+  {"url": "https://research.ibm.com/blog", "reason": "プロキシで403"},
+  {"url": "deepmind/meta/anthropic/openai/nvidia/confidentialcomputing", "reason": "WebFetch上限6回のため未読。WebSearchのみで、日付・成果の確認できる候補なし"}
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "group": "reddit",
+  "collected_at": "2026-12-18T12:00:00Z",
+  "items": [],
+  "unreachable": [
+    {"url": "https://www.reddit.com/r/programming/top/.rss?t=week", "reason": "curl で取得しようとしたが実行環境の権限判定で拒否され未取得"},
+    {"url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week", "reason": "同上"},
+    {"url": "https://www.reddit.com/r/webdev/top/.rss?t=week", "reason": "同上"},
+    {"url": "https://www.reddit.com/r/selfhosted/top/.rss?t=week", "reason": "同上"},
+    {"url": "https://www.reddit.com/r/ClaudeAI/top/.rss?t=week", "reason": "同上"},
+    {"url": "https://www.reddit.com/r/devops/top/.rss?t=week", "reason": "同上"}
+  ],
+  "notes": "Reddit RSS は取得できなかったため、WebSearch で代替を試した。結果は日付不明・古い投稿のミラー（t.me）や他月のまとめばかりで、直近3日(2026-12-16以降)の投稿・upvote数を確認できる情報は得られなかった。latent.space/best/reddit も12/9時点で対象期間外。確認できない話題は捏造せず items を空にした。次工程は他グループ(HN・Zenn等)の信号で補うこと。"
+}

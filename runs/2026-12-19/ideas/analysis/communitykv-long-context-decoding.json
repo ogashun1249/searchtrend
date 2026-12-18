@@ -1,0 +1,62 @@
+{
+  "id": "communitykv-long-context-decoding",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "長文脈デコードの原価という課題は強く、推論ソフトウェア市場（2025年175億ドル、CAGR 21.1%）も伸びている。ただし CommunityKV は公開済みの学習不要のスパースアテンション手法で、NVIDIA TensorRT-LLM のスパースアテンションの仕組みや kvpress（Apache-2.0）、vLLM が無償で取り込める位置にあり、第三者が続けてお金を取れる差別化と収益性が成り立たない。公式コードのライセンスも確かめられなかった。",
+  "market": [
+    {"figure": "2025年 1,061.5億ドル → 2030年 2,549.8億ドル（CAGR 19.2%）", "scope": "AI 推論市場全体（ハードウェア中心）", "source": "https://www.marketsandmarkets.com/PressReleases/ai-inference.asp"},
+    {"figure": "2025年 1,135億ドル → 2033年 4,218億ドル（2026〜33年 CAGR 18.0%）", "scope": "AI 推論市場全体（メモリ・演算・用途別）", "source": "https://www.grandviewresearch.com/industry-analysis/artificial-intelligence-ai-inference-market-report"},
+    {"figure": "2025年 175億ドル、2026年 211億ドル → 2033年 809億ドル（CAGR 21.1%）", "scope": "AI 推論ソフトウェア市場", "source": "https://www.grandviewresearch.com/industry-analysis/ai-inference-software-market-report"}
+  ],
+  "competitors": [
+    {"name": "Tensormesh（LMCache）", "url": "https://www.businesswire.com/news/home/20260527958597/en/Tensormesh-Raises-$20M-from-Investors-Including-AMD-Ventures-CoreWeave-NVentures-Launches-Tensormesh-Inference-to-Fix-AIs-Most-Expensive-Problem", "difference": "Tensormesh はリクエストをまたいだ KV の再利用、CommunityKV は1回のリクエストの中のデコードの高速化で、補い合う関係。ただし資金調達計 2,450 万ドルの既存企業が機能として取り込める。"},
+    {"name": "NVIDIA TensorRT-LLM のスパースアテンション（RocketKV・DSA・BLASST）", "url": "https://nvidia.github.io/TensorRT-LLM/1.3.0/blogs/tech_blog/blog17_Sparse_Attention_in_TensorRT-LLM.html", "difference": "LongBench v2 で Quest より精度が高いという報告はあるが、RocketKV との比較はない。新しい手法を差し込む無償の仕組みがあり、同じものを誰でも実装できる。"},
+    {"name": "NVIDIA kvpress", "url": "https://github.com/NVIDIA/kvpress", "difference": "kvpress はトークンを捨てる圧縮、CommunityKV は全部の KV を残して読むものを選ぶ。違いはあるが、Apache-2.0 の無償 OSS と並ぶ。"},
+    {"name": "vLLM（DeepSeek V3.2/V4 のスパースアテンション）", "url": "https://vllm.ai/blog/2026-04-24-deepseek-v4", "difference": "モデルに組み込まれたスパース化が広がると、学習不要で使える価値は密なアテンションのモデルに限られる。"},
+    {"name": "CentML（NVIDIA が買収）", "url": "https://betakit.com/nvidia-acquires-canadian-ai-efficiency-startup-centml/", "difference": "推論最適化の単独スタートアップが GPU ベンダーに吸収された例。直接の差別化の比較ではない。"}
+  ],
+  "business_models": [
+    {"name": "推論 API の従量課金（KV 最適化を原価の優位に変える）", "example": "Tensormesh Inference（cached input $0、専有デプロイは個別見積もり）", "url": "https://www.businesswire.com/news/home/20260527958597/en/Tensormesh-Raises-$20M-from-Investors-Including-AMD-Ventures-CoreWeave-NVentures-Launches-Tensormesh-Inference-to-Fix-AIs-Most-Expensive-Problem"},
+    {"name": "オープンソース＋商用サポート", "example": "LMCache（OSS）と Tensormesh", "url": "https://www.businesswire.com/news/home/20260527958597/en/Tensormesh-Raises-$20M-from-Investors-Including-AMD-Ventures-CoreWeave-NVentures-Launches-Tensormesh-Inference-to-Fix-AIs-Most-Expensive-Problem"},
+    {"name": "推論最適化ソフト（GPU ベンダーへの売却が出口）", "example": "CentML", "url": "https://betakit.com/nvidia-acquires-canadian-ai-efficiency-startup-centml/"}
+  ],
+  "delivery": [
+    "vLLM / SGLang / TensorRT-LLM 向けのアテンションバックエンドのプラグイン（推論基盤のエンジニアが、長文脈の RAG やコード解析の API の原価を下げる）",
+    "長文脈に特化した OpenAI 互換の推論 API（議事録・契約書・リポジトリ全体を読む SaaS の開発者向け）",
+    "自社でホストする企業向けの導入・チューニング支援"
+  ],
+  "stack": [
+    "密なアテンションのオープンウェイト LLM（論文で検証済みなのは Qwen3 系）",
+    "vLLM / SGLang / TensorRT-LLM のアテンションバックエンド",
+    "Leiden によるコミュニティ検出、重心での検索、Triton/CUDA のスパースアテンションカーネル",
+    "LongBench v2 などの長文脈ベンチマーク",
+    "H100/H200 級の GPU クラウド、Kubernetes、OpenAI 互換の API ゲートウェイ"
+  ],
+  "checks": [
+    {"item": "顧客の課題の強さ", "grade": "○", "why": "長文脈のデコードは KV の読み出しが律速で、原価に直結する。KV キャッシュ関連に大手がお金を出している。", "source": "https://www.businesswire.com/news/home/20260527958597/en/Tensormesh-Raises-$20M-from-Investors-Including-AMD-Ventures-CoreWeave-NVentures-Launches-Tensormesh-Inference-to-Fix-AIs-Most-Expensive-Problem"},
+    {"item": "市場規模と成長", "grade": "○", "why": "推論ソフトウェア市場は 2025年 175億ドル、CAGR 21.1%。", "source": "https://www.grandviewresearch.com/industry-analysis/ai-inference-software-market-report"},
+    {"item": "競合と差別化", "grade": "×", "why": "手法は公開済み。NVIDIA や vLLM が無償で取り込める仕組みがあり、モデル組み込みのスパース化も広がっている。", "source": "https://nvidia.github.io/TensorRT-LLM/1.3.0/blogs/tech_blog/blog17_Sparse_Attention_in_TensorRT-LLM.html"},
+    {"item": "技術の成熟度（TRL）", "grade": "△", "why": "TRL 4 前後が目安。Qwen3 の3サイズと3ベンチマークでの研究段階の実証のみ。", "source": "https://neurips.cc/virtual/2026/poster/154739"},
+    {"item": "必要な資金と期間", "grade": "△", "why": "プラグインの MVP は小規模で作れる見込み（出典なし）。API 事業には GPU 調達の資本が要る。", "source": ""},
+    {"item": "規制・法務", "grade": "○", "why": "推論の最適化ソフトで、特別な規制はない。API 事業にする場合は預かったデータの個人情報の扱いだけ。", "source": ""},
+    {"item": "知財とライセンス", "grade": "△", "why": "公式リポジトリ（amazon-science/community-kv）のライセンスを確かめられなかった。特許の有無も不明。", "source": "https://neurips.cc/virtual/2026/poster/154739"},
+    {"item": "販売チャネル", "grade": "△", "why": "OSS で採用を取れても、お金に換える経路は推論 API 事業者や GPU ベンダーと競合する。", "source": "https://betakit.com/nvidia-acquires-canadian-ai-efficiency-startup-centml/"},
+    {"item": "収益性（単価・継続性）", "grade": "×", "why": "手法1つでは継続課金の根拠が弱く、無償の OSS に置き換えられやすい。", "source": "https://github.com/NVIDIA/kvpress"},
+    {"item": "主なリスクと打ち手", "grade": "△", "why": "エンジン側の標準機能化とライセンスがリスク。打ち手は手法を限らない最適化の受託だが、その場合 CommunityKV は差別化の源ではなくなる。", "source": ""}
+  ],
+  "sources": [
+    "https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference",
+    "https://neurips.cc/virtual/2026/poster/154739",
+    "https://www.amazon.science/publications/communitykv-efficient-long-context-decoding-via-graph-partitioning",
+    "https://www.marketsandmarkets.com/PressReleases/ai-inference.asp",
+    "https://www.grandviewresearch.com/industry-analysis/artificial-intelligence-ai-inference-market-report",
+    "https://www.grandviewresearch.com/industry-analysis/ai-inference-software-market-report",
+    "https://www.technavio.com/report/ai-inference-optimization-software-market-industry-analysis",
+    "https://www.businesswire.com/news/home/20260527958597/en/Tensormesh-Raises-$20M-from-Investors-Including-AMD-Ventures-CoreWeave-NVentures-Launches-Tensormesh-Inference-to-Fix-AIs-Most-Expensive-Problem",
+    "https://nvidia.github.io/TensorRT-LLM/1.3.0/blogs/tech_blog/blog17_Sparse_Attention_in_TensorRT-LLM.html",
+    "https://github.com/NVIDIA/kvpress",
+    "https://vllm.ai/blog/deepseek-v3-2",
+    "https://vllm.ai/blog/2026-04-24-deepseek-v4",
+    "https://betakit.com/nvidia-acquires-canadian-ai-efficiency-startup-centml/"
+  ]
+}

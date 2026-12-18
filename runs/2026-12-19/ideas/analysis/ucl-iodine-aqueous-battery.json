@@ -1,0 +1,64 @@
+{
+  "id": "ucl-iodine-aqueous-battery",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "ハロゲンを多く含む電解液を使わずに4電子 Zn-I2 反応を安定させた（理論容量 211→422 mAh/g、2,000サイクルで94%維持）のは化学として新しい。ただし実証はコインセルとパウチセルまで（TRL 3〜4 程度）で、エネルギー密度とコストの公開データがない。定置用 LFP パックが 70ドル/kWh まで下がり、亜鉛系の先行企業も赤字や事業停止が出ている中で、顧客にとっての差別化と収益性を出典で確かめられなかった。",
+  "market": [
+    {"figure": "2025年の世界の蓄電池導入量 108 GW（前年比 約+40%）", "scope": "世界の蓄電池導入量（IEA）", "source": "https://www.iea.org/commentaries/battery-storage-is-scaling-up-and-taking-on-a-larger-system-role"},
+    {"figure": "2025年 1,206.9億ドル → 2034年 2,621.5億ドル（CAGR 10.18%、2026〜34年）", "scope": "定置用エネルギー貯蔵の全体（揚水・リチウムイオン等を含む）", "source": "https://www.fortunebusinessinsights.com/stationary-energy-storage-market-110450"},
+    {"figure": "2024年 10億ドル → 2029年 20億ドル（CAGR 13.6%）", "scope": "亜鉛電池の全体（一次電池を含み、定置用に限らない）", "source": "https://www.marketsandmarkets.com/PressReleases/zinc-battery.asp"},
+    {"figure": "2025年の定置用 Li-ion パックの平均 70ドル/kWh、最安の LFP セル 36ドル/kWh", "scope": "競合技術の価格水準（BNEF 価格調査）", "source": "https://about.bnef.com/insights/clean-energy/new-record-lows-for-battery-prices/"}
+  ],
+  "competitors": [
+    {"name": "Eos Energy Enterprises", "url": "https://investors.eose.com/news-releases/news-release-details/eos-energy-enterprises-delivers-highest-company-quarterly", "difference": "量産と受注（受注残6.4億ドル）で先行している。研究には正極容量の倍増とハロゲン電解液が要らないという化学上の利点があるが、セル単位での優位は未実証"},
+    {"name": "LFP 定置用蓄電池（CATL・BYD 等）", "url": "https://about.bnef.com/insights/clean-energy/new-record-lows-for-battery-prices/", "difference": "燃えにくさでは水系が有利な可能性がある。一方でコスト（70ドル/kWh）とエネルギー密度は LFP が優位とみられ、同じ条件で比べたデータはない"},
+    {"name": "Alsym Energy", "url": "https://www.businesswire.com/news/home/20240403675138/en/Alsym-Energy-Announces-78M-Funding-Round-Led-by-Tata-Limited-and-General-Catalyst", "difference": "リチウムを使わない定置用電池で、7,800万ドルを調達済み。同じ『非リチウム・安全』の打ち出しで競い、資金力で劣る"},
+    {"name": "Redflow（2024年に事業停止）", "url": "https://www.energy-storage.news/flow-battery-maker-redflow-out-of-business-with-administrators-unable-to-find-buyer/", "difference": "亜鉛臭素電池。ハロゲン電解液を使わない点で異なるが、資金調達に失敗した先例として参入リスクを示す"}
+  ],
+  "business_models": [
+    {"name": "ハードウェア販売＋長期保守", "example": "Eos Energy Enterprises（DOE 融資を受けて量産）", "url": "https://www.energy.gov/lpo/eos"},
+    {"name": "電解液・材料ライセンス", "example": "大学の技術移転を想定（UCL のライセンス方針は未確認）", "url": "https://www.ucl.ac.uk/news/2026/nov/breakthrough-opens-new-possibilities-safer-water-based-batteries"}
+  ],
+  "delivery": [
+    "都市部のビル・データセンター・病院向けの、屋内に置ける燃えにくい定置用蓄電ユニット（ピークカット・非常用）",
+    "太陽光と組み合わせる住宅・集合住宅の屋内蓄電池",
+    "Zn-I2 やヨウ素系フロー電池のメーカー向けの電解液・添加剤の供給（B2B 材料事業）"
+  ],
+  "stack": [
+    "亜鉛負極、ヨウ素を担持した炭素正極",
+    "硫酸塩・酢酸塩・求核剤（尿素・ニコチンアミド等）を含む水系電解液",
+    "パウチセル・角形セルの組立と化成のライン",
+    "BMS・PCS・EMS、クラウド監視",
+    "長期サイクル試験・安全試験（UL 9540A 相当）の設備"
+  ],
+  "checks": [
+    {"item": "顧客の課題の強さ", "grade": "△", "why": "蓄電池の導入は急増しているが、購買の基準はコストが主", "source": "https://www.iea.org/commentaries/battery-storage-is-scaling-up-and-taking-on-a-larger-system-role"},
+    {"item": "市場規模と成長", "grade": "○", "why": "定置用貯蔵全体で CAGR 約10%。SAM は狭い", "source": "https://www.fortunebusinessinsights.com/stationary-energy-storage-market-110450"},
+    {"item": "競合と差別化", "grade": "×", "why": "LFP・Eos と同じ条件で比べた性能・コストのデータがなく、顧客にとっての差別化が言えない", "source": "https://about.bnef.com/insights/clean-energy/new-record-lows-for-battery-prices/"},
+    {"item": "技術の成熟度（TRL）", "grade": "×", "why": "コインセル・パウチセルでの実証で TRL 3〜4 程度。大型化は未実施", "source": "https://interestingengineering.com/energy/zinc-iodine-battery-retains-nearly-all-capacity-over-1000-cycles-in-new-study"},
+    {"item": "必要な資金と期間", "grade": "×", "why": "量産まで数年と多額の資本が要る。亜鉛系の Redflow は資金が尽きて事業を停止", "source": "https://www.energy-storage.news/flow-battery-maker-redflow-out-of-business-with-administrators-unable-to-find-buyer/"},
+    {"item": "規制・法務", "grade": "△", "why": "系統連系、安全規格（UL 9540系）、消防法上の蓄電池設備の扱い。水系は有利な可能性があるが未確認", "source": "https://www.fdma.go.jp/pressrelease/houdou/items/230328_yobou_1.pdf"},
+    {"item": "知財とライセンス", "grade": "△", "why": "UCL の特許・ライセンスは不明。4電子 Zn-I2 には2021年の先行文献がある", "source": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7794333/"},
+    {"item": "販売チャネル", "grade": "△", "why": "電力会社・IPP・EPC 経由で営業サイクルが長い。実績のない化学系の電池は資金調達の審査を通りにくい", "source": "https://www.energy-storage.news/flow-battery-maker-redflow-out-of-business-with-administrators-unable-to-find-buyer/"},
+    {"item": "収益性（単価・継続性）", "grade": "×", "why": "定置用 LFP パックが前年比 −45% の 70ドル/kWh。先行の Eos も2025年は売上総損失", "source": "https://investors.eose.com/news-releases/news-release-details/eos-energy-enterprises-delivers-highest-company-quarterly"},
+    {"item": "主なリスクと打ち手", "grade": "△", "why": "ヨウ素の流出と容量の低下が残る課題。材料ライセンスや既存メーカーとの共同開発に絞るのが打ち手", "source": "https://taiyangnews.info/technology/ucl-develops-halogen-free-electrolyte-for-aqueous-batteries"}
+  ],
+  "sources": [
+    "https://www.ucl.ac.uk/news/2026/nov/breakthrough-opens-new-possibilities-safer-water-based-batteries",
+    "https://www.nature.com/articles/s41586-026-11282-0",
+    "https://taiyangnews.info/technology/ucl-develops-halogen-free-electrolyte-for-aqueous-batteries",
+    "https://interestingengineering.com/energy/zinc-iodine-battery-retains-nearly-all-capacity-over-1000-cycles-in-new-study",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7794333/",
+    "https://www.iea.org/commentaries/battery-storage-is-scaling-up-and-taking-on-a-larger-system-role",
+    "https://www.fortunebusinessinsights.com/stationary-energy-storage-market-110450",
+    "https://www.marketsandmarkets.com/PressReleases/zinc-battery.asp",
+    "https://about.bnef.com/insights/clean-energy/new-record-lows-for-battery-prices/",
+    "https://investors.eose.com/news-releases/news-release-details/eos-energy-enterprises-delivers-highest-company-quarterly",
+    "https://www.energy.gov/lpo/eos",
+    "https://finviz.com/news/416632/eos-energy-enterprises-reports-third-quarter-2026-revenue-of-827-million-up-171-year-over-year-with-gross-margin-improving-58-percentage-points",
+    "https://www.energy-storage.news/flow-battery-maker-redflow-out-of-business-with-administrators-unable-to-find-buyer/",
+    "https://www.businesswire.com/news/home/20240403675138/en/Alsym-Energy-Announces-78M-Funding-Round-Led-by-Tata-Limited-and-General-Catalyst",
+    "https://www.pv-magazine.com/2025/09/29/u-s-startup-unveils-zinc-polyiodid-redox-flow-battery-with-energy-density-of-320-wh-l/",
+    "https://www.fdma.go.jp/pressrelease/houdou/items/230328_yobou_1.pdf"
+  ]
+}

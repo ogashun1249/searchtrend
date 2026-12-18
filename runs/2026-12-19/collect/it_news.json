@@ -1,0 +1,180 @@
+{
+ "group": "it_news",
+ "collected_at": "2026-12-18T16:10:00Z",
+ "items": [
+  {
+   "title": "Mistral 5 Nano and Flash",
+   "summary_ja": "Mistral が Mistral 5 の Nano と Flash を発表。HN の見出しと公式URLのみ確認し、詳細仕様は未確認。",
+   "urls": [
+    "https://mistral.ai/news/mistral-5/"
+   ],
+   "published": "2026-12-17",
+   "signals": "HN best 1544pt / 368コメント",
+   "impact": "欧州主要 AI 事業者の新モデル",
+   "entities": [
+    "Mistral 5",
+    "Nano",
+    "Flash"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Gemini Titanium",
+   "summary_ja": "Google が Gemini Titanium を公開。URL から、サイバー防御向けのフロンティアモデルの発表とみられる（本文は未確認）。",
+   "urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+   ],
+   "published": "2026-12-16",
+   "signals": "HN best 741pt / 340コメント",
+   "impact": "Google DeepMind 系の新モデル発表",
+   "entities": [
+    "Gemini Titanium"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linux privilege escalation on every kernel from v4.20",
+   "summary_ja": "v4.20 以降のすべての Linux カーネルに影響する権限昇格の脆弱性が oss-security に投稿された。",
+   "urls": [
+    "https://seclists.org/oss-sec/2026/q4/1214"
+   ],
+   "published": "2026-12-17",
+   "signals": "HN best 661pt / 289コメント",
+   "impact": "Linux カーネルの広範な脆弱性。ほぼ全クラウド・サーバに関係",
+   "entities": [
+    "Linux",
+    "kernel",
+    "v4.20+"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Claude Conjectures",
+   "summary_ja": "Anthropic が公式ページ「Claude Conjectures」を公開（内容は未確認）。",
+   "urls": [
+    "https://www.anthropic.com/conjectures"
+   ],
+   "published": "2026-12-17",
+   "signals": "HN best 646pt / 386コメント",
+   "impact": "Anthropic の公式発表",
+   "entities": [
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
+   "summary_ja": "Claude Opus 5.5 の安全機構が、Huawei GPU やローカルモデルの質問で作動するという報告スレッド。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=50933107"
+   ],
+   "published": "2026-12-17",
+   "signals": "HN best 743pt / 348コメント",
+   "impact": "Anthropic 主力モデルの挙動に関する議論",
+   "entities": [
+    "Claude Opus 5.5"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Goodbye Electron: Native desktop and web on Rune",
+   "summary_ja": "opencode の v2.6.0 変更履歴で、Electron をやめ Rune でネイティブ・Web 双方に対応すると告知。",
+   "urls": [
+    "https://opencode.ai/changelog/v2.6.0"
+   ],
+   "published": "2026-12-17",
+   "signals": "HN best 992pt / 576コメント",
+   "impact": "AI コーディングツールの基盤変更。開発者への波及あり",
+   "entities": [
+    "opencode v2.6.0",
+    "Rune",
+    "Electron"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+   "summary_ja": "Google が FTC との和解で10億ドルを支払い、学校が AI モードを無効にできるようにする（Reuters）。",
+   "urls": [
+    "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/"
+   ],
+   "published": "2026-12-16",
+   "signals": "HN best 623pt / 264コメント",
+   "impact": "大手の AI 機能に対する規制・和解",
+   "entities": [
+    "Google AI mode"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Opensky – Open-source alternative to OpenAI Skydive",
+   "summary_ja": "OpenAI Skydive のオープンソース代替を名乗る GitHub プロジェクト。",
+   "urls": [
+    "https://github.com/saadkamal/opensky"
+   ],
+   "published": "2026-12-16",
+   "signals": "HN best 601pt / 157コメント",
+   "impact": "OpenAI 製品の OSS 代替",
+   "entities": [
+    "Opensky",
+    "OpenAI Skydive"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "1Password autofill leaked name, email and partial card numbers",
+   "summary_ja": "1Password の自動入力が氏名・メール・カード番号の一部を漏らしたとする調査記事。",
+   "urls": [
+    "https://www.terra.security/blog/1leak-1password-autofill-leak"
+   ],
+   "published": "2026-12-17",
+   "signals": "HN best 538pt / 260コメント",
+   "impact": "広く使われるパスワード管理製品の情報漏えい",
+   "entities": [
+    "1Password"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Google Search now forcing login after 30 results",
+   "summary_ja": "Google 検索で30件目以降を見るにはログインが必要になったとの報告。",
+   "urls": [
+    "https://www.seroundtable.com/google-search-login-30-results-42783.html"
+   ],
+   "published": "2026-12-18",
+   "signals": "HN best 534pt / 303コメント",
+   "impact": "検索の主要プラットフォーム仕様変更",
+   "entities": [
+    "Google Search"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.publickey1.jp/",
+   "reason": "proxy 403 (host not allowed)"
+  },
+  {
+   "url": "https://gihyo.jp/news",
+   "reason": "proxy 403 (host not allowed)"
+  },
+  {
+   "url": "https://www.infoq.com/news/",
+   "reason": "proxy 403 (host not allowed)"
+  },
+  {
+   "url": "https://techcrunch.com/category/artificial-intelligence/",
+   "reason": "proxy 403 (host not allowed)"
+  },
+  {
+   "url": "https://hn.algolia.com/api/v1/search?tags=front_page",
+   "reason": "proxy 403 (host not allowed)"
+  },
+  {
+   "url": "https://atmarkit.itmedia.co.jp/",
+   "reason": "not attempted (WebFetch budget); WebSearch returned no usable content"
+  }
+ ],
+ "notes": "HN best のみ WebFetch で取得。日付は『1 day』等の経過表示からの推定。各項目の本文は未確認で、見出しとURLに基づく。日本語メディアは取得不可。"
+}

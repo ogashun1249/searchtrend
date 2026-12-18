@@ -1,0 +1,53 @@
+{
+  "group": "oss_releases",
+  "collected_at": "2026-12-18T20:30:00Z",
+  "items": [
+    {
+      "title": "Kubernetes v1.38: The Lotus of the Heart",
+      "summary_ja": "Kubernetes v1.38 が 2026-12-16 に公開された。強化提案は計69件で、Stable 12・Beta 28・Alpha 29。報道では Pod のリソース変更（in-place resize）と GPU 分割が Stable になったとされる（個別機能は公式ブログ本文を読めておらず、報道側の記述）。",
+      "urls": [
+        "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+        "https://linuxiac.com/kubernetes-1-38-makes-pod-resource-resizing-gpu-partitioning-stable/",
+        "https://www.techzine.eu/news/infrastructure/146546/kubernetes-v1-38-allocates-gpus-and-enables-dynamic-pods/"
+      ],
+      "published": "2026-12-16",
+      "signals": "公式ブログ + Linuxiac・Techzine・Cloud Native Now・ScaleOps など複数メディアが報道",
+      "impact": "Kubernetes のマイナーリリース。全主要クラウドのマネージド Kubernetes と企業の運用基盤に順次入る。",
+      "entities": ["Kubernetes v1.38", "in-place pod resize", "GPU partitioning", "DRA"],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Linux 7.4-rc7 released（7.4 正式版は 2026-12-20 予定）",
+      "summary_ja": "Torvalds が 12/13 に 7.4-rc7 を公開し、最後の RC になる見込みで、正式版は 12/20 の予定。今サイクルは約2万コミットの史上最大のマージウィンドウで、3,463人（うち初参加1,037人）が貢献した。AI ツール由来とみられる小さな修正が多いという。",
+      "urls": [
+        "https://commandlinux.com/news/linux-kernel-7-4-rc7-released-as-torvalds-targets-final-stable-release-on-december-20/",
+        "https://phoronix.com/news/Linux-7.4-rc7-Released"
+      ],
+      "published": "2026-12-13",
+      "signals": "Phoronix・commandlinux・linuxcompatible が RC ごとに報道。規模が史上最大と話題",
+      "impact": "Linux カーネルのメジャー系列の新版（正式版は収集日の翌日の見込み）。全クラウドと企業 Linux のカーネルに入る。",
+      "entities": ["Linux 7.4", "7.4-rc7", "AMD Zen 6", "AMDGPU HDMI 2.1"],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Claude Code v2.1.334〜v2.1.351（12月分）",
+      "summary_ja": "12月は v2.1.334 から v2.1.351 まで出ている。Enterprise Admin Console のフックと status line、/model の検索、/plugin install の git アドレス対応、/eval-builder（ベータ）、home や最上位システムフォルダへの rm を止める安全チェック、Bedrock・Vertex・Foundry での Haiku 5.5 などが月内に入った。個別の版の日付は取れていない。",
+      "urls": [
+        "https://www.havoptic.com/releases/claude-code/2026/12/index.md",
+        "https://code.claude.com/docs/en/changelog"
+      ],
+      "published": null,
+      "signals": "月内14〜15リリースの高頻度更新。反響の数値は未取得",
+      "impact": "Anthropic の主力開発者向け製品。企業管理機能と安全機能の追加。",
+      "entities": ["Claude Code 2.1.351", "Haiku 5.5", "/eval-builder", "/plugin"],
+      "hands_on_possible": true
+    }
+  ],
+  "unreachable": [
+    {"url": "https://api.github.com (全32リポジトリの releases)", "reason": "403 (GitHub アクセス不可。gh も未許可)"},
+    {"url": "https://github.com/anthropics/claude-code/releases.atom", "reason": "403"},
+    {"url": "https://github.blog/changelog/", "reason": "取得結果が 2026-11-30 時点の保存コピーで、期間内の項目なし"},
+    {"url": "https://aws.amazon.com/new/", "reason": "動的描画で項目が読めない"}
+  ],
+  "notes": "GitHub が全面的に読めず、WebFetch 上限（5回）の範囲で WebSearch と数件の取得のみ。Node・Python・Rust・vLLM・Ollama・VS Code などの直近版は確認できていない。WebSearch で vLLM と Ollama の話題は出たが、日付と版が不明のため入れていない。Kubernetes 1.38 の個別機能は公式本文を読めていない。"
+}

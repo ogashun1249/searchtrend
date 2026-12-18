@@ -3,15 +3,15 @@
   "created_at": "2026-12-18T23:08:51+00:00",
   "stages": {
     "collect": {
-      "status": "in_progress",
-      "note": "6 groups"
+      "status": "done",
+      "note": "qiita/reddit/github 0 items (403)"
     },
     "select": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "git-3-sha256-default-migration"
     },
     "verify": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "draft": {
@@ -43,24 +43,24 @@
       "note": "4 selected"
     },
     "analyze": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "4 analysed, all no-go"
     },
     "idea_draft": {
-      "status": "pending",
-      "note": ""
+      "status": "skipped",
+      "note": "no go ideas"
     },
     "idea_review": {
-      "status": "pending",
-      "note": ""
+      "status": "skipped",
+      "note": "no go ideas"
     },
     "idea_build": {
-      "status": "pending",
-      "note": ""
+      "status": "skipped",
+      "note": "no go ideas"
     },
     "idea_publish": {
-      "status": "pending",
-      "note": ""
+      "status": "skipped",
+      "note": "no go ideas"
     },
     "meeting_brief": {
       "status": "pending",
@@ -91,7 +91,32 @@
       "note": ""
     }
   },
-  "topics": {},
+  "topics": {
+    "lars-ondevice-llm-finetune": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "communitykv-long-context-decoding": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "ucl-iodine-aqueous-battery": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "radio-sleep-antidepressant-adherence": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    }
+  },
   "log": [
     {
       "at": "2026-12-18T23:09:00+00:00",
@@ -122,7 +147,83 @@
       "stage": "analyze",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-18T23:14:22+00:00",
+      "topic": "lars-ondevice-llm-finetune",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:14:22+00:00",
+      "topic": "communitykv-long-context-decoding",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:14:22+00:00",
+      "topic": "ucl-iodine-aqueous-battery",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:14:22+00:00",
+      "topic": "radio-sleep-antidepressant-adherence",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:14:22+00:00",
+      "stage": "analyze",
+      "status": "done",
+      "note": "4 analysed, all no-go"
+    },
+    {
+      "at": "2026-12-18T23:14:22+00:00",
+      "stage": "idea_draft",
+      "status": "skipped",
+      "note": "no go ideas"
+    },
+    {
+      "at": "2026-12-18T23:14:22+00:00",
+      "stage": "idea_review",
+      "status": "skipped",
+      "note": "no go ideas"
+    },
+    {
+      "at": "2026-12-18T23:14:22+00:00",
+      "stage": "idea_build",
+      "status": "skipped",
+      "note": "no go ideas"
+    },
+    {
+      "at": "2026-12-18T23:14:22+00:00",
+      "stage": "idea_publish",
+      "status": "skipped",
+      "note": "no go ideas"
+    },
+    {
+      "at": "2026-12-18T23:14:22+00:00",
+      "stage": "collect",
+      "status": "done",
+      "note": "qiita/reddit/github 0 items (403)"
+    },
+    {
+      "at": "2026-12-18T23:15:20+00:00",
+      "stage": "select",
+      "status": "done",
+      "note": "git-3-sha256-default-migration"
+    },
+    {
+      "at": "2026-12-18T23:15:20+00:00",
+      "stage": "verify",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-18T23:11:16+00:00"
+  "updated_at": "2026-12-18T23:15:20+00:00"
 }
