@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-19",
+  "selected": [
+    {"id": "lars-ondevice-llm-finetune", "slug_idea": "lars-ondevice-llm-finetune", "research_title": "Activation-Efficient Fine-Tuning via Sequence-Compressed Low-Rank Subspaces (LARS)", "org": "MIT CSAIL / Harvard", "published": "2026-12-17", "primary_url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217", "why": "著名研究機関の AI 研究。端末上で LLM を微調整する際のメモリ（活性化）を減らす新手法で、端末内学習の製品はまだ少ない。小資本で SDK・サービス化しやすい", "scale_guess": "small", "scout_file": "runs/2026-12-19/ideas/scout/us_public.json",
+     "value": {"innovation": "○", "applications": "○ スマホ・PC・産業端末での個人化、オフライン環境", "easy_to_try": "△ コード公開は要確認", "business": "○", "easy_to_adopt": "○ 既存の LoRA パイプラインに差し替えで入る"}},
+    {"id": "communitykv-long-context-decoding", "slug_idea": "communitykv-long-context-decoding", "research_title": "CommunityKV: Efficient long-context decoding via graph partitioning", "org": "Amazon Science", "published": "2026-12-18", "primary_url": "https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference", "why": "米大手企業の最新研究。長文脈 LLM 推論の KV キャッシュをグラフ分割で選ぶ新しい性質。推論コスト削減は Groq の手本と同じく基盤の性質が価値になる型", "scale_guess": "small", "scout_file": "runs/2026-12-19/ideas/scout/us_corporate.json",
+     "value": {"innovation": "○", "applications": "○ RAG、コード解析、議事録など長文脈の用途", "easy_to_try": "△", "business": "○", "easy_to_adopt": "○ vLLM などの推論エンジンへのプラグイン"}},
+    {"id": "ucl-iodine-aqueous-battery", "slug_idea": "ucl-iodine-aqueous-battery", "research_title": "Electrolyte design suppressing reactive iodine species for four-electron aqueous iodine batteries", "org": "University College London", "published": "2026-11-13", "primary_url": "https://www.ucl.ac.uk/news/2026/nov/breakthrough-opens-new-possibilities-safer-water-based-batteries", "why": "Nature 掲載。燃えにくい水系電池で4電子反応を安定させた新しさがあり、定置用蓄電の安全性という社会的価値が明確。設備が要る large 枠", "scale_guess": "large", "scout_file": "runs/2026-12-19/ideas/scout/papers.json",
+     "value": {"innovation": "○", "applications": "○ 定置用蓄電、データセンター、住宅", "easy_to_try": "×", "business": "△", "easy_to_adopt": "△"}},
+    {"id": "radio-sleep-antidepressant-adherence", "slug_idea": "radio-sleep-antidepressant-adherence", "research_title": "Non-invasive AI biomarker for detecting antidepressant exposure and supporting remote adherence monitoring", "org": "MIT CSAIL / Mass General Brigham / Harvard Medical School", "published": "2026-12-01", "primary_url": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209", "why": "電波による非接触の睡眠測定から服薬を推定する新しい性質。遠隔医療・治験の服薬確認は未実装。医療機器の規制があり large 枠", "scale_guess": "large", "scout_file": "runs/2026-12-19/ideas/scout/us_public.json",
+     "value": {"innovation": "○", "applications": "○ 治験の服薬確認、高齢者見守り", "easy_to_try": "×", "business": "○", "easy_to_adopt": "△"}}
+  ],
+  "agenda_used": [],
+  "rejected": [
+    "commitment-tuning-garl: コード公開不明、LARS と同じ微調整サービス領域で重複",
+    "magnetar-pq-zkvm: RISC Zero・SP1 など先行が多く差別化が弱い",
+    "fujitsu-kozuchi-photon: 富士通自身の製品化が進行中で、第三者の参入余地が小さい",
+    "ntt-toshiba-cloud-plc-900km / open-apn-multivendor-optical-controller / ntt-programmable-optical-circuit-dsp: 通信事業者の設備前提で、当事者以外の事業化が難しい",
+    "aist-paramylon-pfas-free-binder / aist-cnt-near-pure-silicon-anode: 一次情報 URL が読めず（産総研 403）、電池材料は今回 UCL を優先",
+    "ucdavis-room-temp-mems-ir-sensor: lookback 120日を超過"
+  ]
+}
