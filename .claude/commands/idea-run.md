@@ -31,6 +31,7 @@ scout（research-scout を5並列: jp_public / jp_corporate / us_public / us_cor
 `config/idea_sources.json` の group ごとに `research-scout` を **1つのメッセージで5つ同時に** 起動する。
 依頼文: 「group=<名前>、日付=<日付>、出力=runs/<日付>/ideas/scout/<group>.json」。
 揃ったら `python3 -m json.tool` で読めるか確かめる。3つ以上全滅したら failed にして止まる。
+scout の完了は `python3 scripts/run_state.py set scout done --note "candidates=<候補の合計> webfetch_limit=<errors の code が webfetch_limit の件数> webfetch_failed=<同 webfetch_failed の件数>"` の書式で記録する。
 
 ## 2. idea_select（あなたの仕事）
 scout の候補を読み、`runs/<日付>/ideas/selected.json` を書く。

@@ -26,6 +26,8 @@ model: sonnet
 ## 手順
 1. `config/idea_sources.json` の担当 group を読む。`sites` を WebFetch で読み、`search_hints` も使って WebSearch する。
    1サイトで読めなければ次へ進む（読めなかったサイトは errors に書く）。
+   `search_only` のサイトは WebFetch で開かず、`site:<ドメイン>` の WebSearch で新しい発表を探し、候補にする時だけ一次情報の個別ページを WebFetch で開く。
+   WebFetch は、sites を上から読む分と一次情報の確認分を合わせて6回以内に収める。
 2. よさそうな研究は、一次情報（発表元のプレスリリースか論文）を WebFetch で開いて中身を確かめる。
 3. 社会実装の状況を WebSearch で調べる（英語と日本語の両方。例: `<技術名> startup`、`<技術名> 製品化`、`<技術名> 商用`）。
    見つかった製品・企業は `existing_products` に URL つきで残す。
@@ -60,7 +62,7 @@ model: sonnet
       "oss_overlap": [{"name": "...", "url": "..."}]
     }
   ],
-  "errors": [{"url": "...", "reason": "..."}]
+  "errors": [{"url": "...", "code": "webfetch_failed | webfetch_limit | curl_403 | not_tried | other", "reason": "..."}]
 }
 ```
 返すのは「出力パス、候補数、errors の数」だけ。
