@@ -1,0 +1,188 @@
+{
+  "round": 1,
+  "checked_at": "2026-12-18（UTC）。実行環境での確認は curl・go・docker・uname で行った。WebFetch 2回（kubernetes.io の v1.38 リリースブログ、linuxiac）、WebSearch 7回。",
+  "critiques": [
+    {
+      "proposal_id": "p1",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "実行",
+          "problem": "how (2) に書かれた `go install go.etcd.io/etcd/server/v3@<版>` は、このままでは失敗する。critic が v3.6.6 と v3.7.5 で試したところ、どちらも『The go.mod file for the module providing named packages contains one or more replace directives』で止まった（proxy.golang.org への接続は 200）。計画どおりに進めると最初の1回で失敗し、(4) の代わりの手順（フィーチャーゲート一覧の差分）に落ちる。なお、etcdmain.Main を呼ぶだけの別モジュールを作って go build すると、同じ proxy 経由で etcd 3.6.6 のバイナリが作れた（go1.24.7、critic が確認済み）。取得手段が無いのではなく、書かれた手順が間違っている。",
+          "evidence": "この環境で実行した: go install go.etcd.io/etcd/server/v3@v3.6.6 → replace directives のエラー。curl https://proxy.golang.org/go.etcd.io/etcd/server/v3/@v/list → 200（最新 v3.7.5）。docker は CLI だけで、デーモンは無い（/var/run/docker.sock が無い）。"
+        },
+        {
+          "aspect": "事実",
+          "problem": "why_now の『in-place Pod resize と GPU 分割の Stable 化』のうち、コンテナの in-place resize は v1.35 ですでに Stable になっている。v1.38 で Stable になったのは、linuxiac の説明では Pod 単位のリソース指定（pod-level resources）とそのリサイズで、別の機能。また公式ブログの冒頭部分（WebFetch で読めた 0〜100000 文字）には、DRA の partitionable devices が Stable になったことも Workload-Aware Scheduling が Beta になったことも書かれていなかった。69件（Stable 12・Beta 28・Alpha 29）は正しい。linuxiac によると Workload-Aware Scheduling の Beta は『トポロジーを考えた配置と Job との連携』で、オプトイン。『gang 単位でそろうまで置かれない』ことが v1.38 の Beta の範囲に入るのかは、出典で確かめられていない。",
+          "evidence": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/ （同じページの関連記事『Kubernetes 1.35: In-Place Pod Resize Graduates to Stable』）、https://linuxiac.com/kubernetes-1-38-makes-pod-resource-resizing-gpu-partitioning-stable/"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "novelty には『GPU を持っていない読者が GPU 分割の割り当てを手元で確かめる手順は見つからない』とある。しかし KWOK（偽のノードを使う公式 SIG のツール）に DRA の例があり、dra-example-driver も偽の GPU で DRA を試すための公式サンプルになっている。公式チュートリアル（install-use-dra）もある。日本語の実践記事が少ないことは確かめられた（『Kubernetes 1.38 新機能 まとめ』で日本語は Sysdig だけ）。ただ『偽デバイスでスケジューラーの判断を見る』という切り口そのものは新しくない。",
+          "evidence": "https://kwok.sigs.k8s.io/docs/examples/dra/ 、https://kubernetes.io/docs/tutorials/cluster-management/install-use-dra 、https://beta.pkg.go.dev/sigs.k8s.io/dra-example-driver 、https://www.sysdig.com/jp/blog/kubernetes-1-38-new-security-features"
+        },
+        {
+          "aspect": "価値",
+          "problem": "代わりの手順 (4) の『v1.37 と v1.38 の `-h` のフィーチャーゲート差分』だけが partial として出た場合、記事は手元で何も動かしていない一覧になる。daily-run.md 77〜80 行目の『実際に手元で動かして検証できるもの』や、公式の changelog との差も小さい。初心者と中堅エンジニアのどちらにとっても、公式ブログ以上の価値が出にくい。",
+          "evidence": ".claude/commands/daily-run.md 80〜83 行目、brief.json runs[2026-12-19].runner_up[0]"
+        },
+        {
+          "aspect": "指標",
+          "problem": "metric の『その記事の verify の result が success か partial』は、brief.json からは機械的に判定できない。brief.json は verify について stages.verify.note の自由記述しか持っていない（12-15 は空、12-16 は pending、12-19 は『partial: git 2.43 only』）。判定には runs/<日付>/verify/<slug>/REPORT.md を見る必要がある。また、フィーチャーゲート差分だけの partial でも成功と数えられるので、成功の線が低い。",
+          "evidence": "brief.json runs[*].stages.verify、scripts/meeting_brief.py（verify の result を取り出していない）"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "いまの daily-run.md 82〜83 行目は、例として kind・k3s・QEMU を挙げて『再現できないものは選ばない』としている。p2 が通らなかった場合、agenda に p1 を入れても、select が同じ理由でまた落とす可能性がある。p1 は p2 の承認を前提にしているのに、そのことが書かれていない。",
+          "evidence": ".claude/commands/daily-run.md 81〜83 行目、brief.json runs[2026-12-19].runner_up[0]"
+        }
+      ],
+      "would_accept_if": "etcd の取得手順を、この環境で実際に通る方法に直すか、失敗したら止まることを明記する。why_now から『in-place resize の Stable 化』を外し、v1.38 で Stable・Beta になった機能を公式の出典（KEP か公式ブログの該当箇所）で確かめる。novelty に KWOK や dra-example-driver との違いを書く。成功の条件を『ResourceClaim の allocation を実際に出力した』ことにし、判定元を REPORT.md と明記する。"
+    },
+    {
+      "proposal_id": "p2",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "実行",
+          "problem": "why_now は Linux 7.4 をこの型の対象に挙げている。しかしこの環境には、Linux の『公式に配布されたバイナリ』で新機能を動かす道がない。カーネルは 6.18.44 で、7.4 では起動できない。QEMU が無く、/dev/kvm も無い。cdn.kernel.org は 403（brief の facts）。公式のカーネルバイナリというものはそもそも無い。このため metric の『linux の候補が環境で動かせない理由で落ちる回数 0』は、Linux 7.4（12-20 正式版）が 12-21 の候補に入れば、型を変えても達成できない見込みが高い。",
+          "evidence": "この環境で実行した: uname -r → 6.18.44-fc-v3140、which qemu-system-x86_64 → 無し、/dev/kvm → 無し。brief.json の facts_from_brief（cdn.kernel.org 403）"
+        },
+        {
+          "aspect": "方針",
+          "problem": "変更案の最後の文『一部でも実行できないものは選ばない』は、『一部すら実行できないものは選ばない』とも『実行できない部分が一部でもあれば選ばない』とも読める。後者で読めば案の趣旨と逆になる。また、フィーチャーゲート一覧の差分（`-h` の出力の差）を『新機能の一部を実行した』と同じに扱うと、CLAUDE.md の『検証で実行していないことを試したと書かない』は守れても、実際には機能を動かしていない記事が『試してみた』の区分に入る道ができる。境目を明記するとはいえ、検証の基準を実質的に下げることになる。",
+          "evidence": "proposals.json p2.how、CLAUDE.md『守ること』2つ目、.claude/commands/daily-run.md 80 行目"
+        },
+        {
+          "aspect": "事実",
+          "problem": "『例に挙がっている kind・k3s・QEMU はどれもこの環境では使えない』は確認できた（GitHub は 403、docker デーモン無し、QEMU 無し）。ただし docker の CLI は入っている（/usr/bin/docker、v29.9.3）。『docker が無い』と書くと次の実行者が誤解するので、正しくは『デーモンが無い』。",
+          "evidence": "この環境で実行した: docker info → Client はあり、Server は /var/run/docker.sock が無く接続失敗。curl https://github.com/etcd-io/etcd/releases → 403"
+        },
+        {
+          "aspect": "指標",
+          "problem": "『環境で動かせない理由で runner_up に落ちた回数』は、runner_up が自由記述の文字列（brief.json runs[*].runner_up）なので、機械的に数えられない。impact も brief.json の topics では null になっている（runs[*].topics[*].impact）。runner_up の文字列には impact の点数が入っていないことも多く、『impact 4 以上』を判定できない。",
+          "evidence": "brief.json runs[2026-12-15].topics[0].impact = null、runs[*].runner_up（文字列の配列）"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "Linux 7.4 の日本語解説が見つからないことは確かめた（『Linux 7.4 新機能 カーネル』で検索した結果は Phoronix・fosslinux・geeky-gadgets など英語だけ）。主張は合っている。ただし、上で書いたとおり Linux はこの型でも動かせないので、novelty の根拠を Linux で示しても型の価値の裏付けにならない。",
+          "evidence": "https://phoronix.com/review/linux-74-features 、https://www.fosslinux.com/163274/linux-7-4-features.htm 、https://www.geeky-gadgets.com/linux-7-4-released/"
+        }
+      ],
+      "would_accept_if": "対象を、この環境で実際に動く部分がある基盤 OSS（Kubernetes のコントロールプレーンなど）に絞り、Linux カーネルは対象外か条件付きと明記する。『一部でも〜』の文を、どちらにも読めない書き方に直す。フィーチャーゲート一覧の差分だけでは選定の条件を満たさない（新機能を少なくとも1つ実際に動かす）ことを明記する。指標を、topics.json の構造化された項目（impact.score と、見送り理由の分類）から数えられるものにする。"
+    },
+    {
+      "proposal_id": "p3",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "方針",
+          "problem": "idea-run.md の編集方針（ユーザーが決めたもの、2026-12-17 追加）は『AI（Anthropic・OpenAI・著名な研究機関の研究）…を優先する』としている。p3 の『AI の手法研究は moat が data か vertical で具体的に言えるものだけ選ぶ』は、ユーザーが優先すると決めた分野を、会議の判断で狭める。基準を前倒しすると言っているが、business-analyst は分野を絞っていない。選定の段階で AI を条件付きにするのは新しい制限で、ユーザーが決めた方針の範囲に踏み込んでいる可能性がある。",
+          "evidence": ".claude/commands/idea-run.md 38 行目（ユーザーが決めたもの）・46〜48 行目、brief.json rules.user_decisions"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "p3 は scout で候補を減らす（moat を言えなければ外す）。一方 p5 の metric は『scout の候補の合計が毎回 18件以上』。両方を承認すると、2つの指標が逆の方向に引っぱり合う。go の割合と候補数の変化がどちらの変更によるものかも分けられない。また『errors ではなく rejected に理由を書く』とあるが、research-scout.md の出力 JSON に rejected という欄は無い。追加するのは moat だけと書かれていて、スキーマの変更が足りない。",
+          "evidence": "proposals.json p5.metric、.claude/agents/research-scout.md 35〜60 行目（出力 JSON に rejected が無い）"
+        },
+        {
+          "aspect": "指標",
+          "problem": "『go の割合 25% 以上』は、3回で analyze が12件前後なら go が3件あれば達成、2件なら未達になる。1件の差で結果が変わり、偶然の幅より小さい差を見ていることになる。analyze に回す数を減らすだけでも割合は上がるので、ごまかせる。基準の 2/14 も、12-15 の6件（申し送りで『上限に当たる』とされた並列数）を含む。",
+          "evidence": "brief.json runs[*].analysis_verdicts（12-15: 6件中 go 1、12-16: 4件中 go 1、12-19: 4件中 go 0）、runs[2026-12-15].handover.ideas"
+        },
+        {
+          "aspect": "実行",
+          "problem": "moat を書くのは scout（sonnet、WebFetch 6回）で、判断の根拠となる出典は求めていない。LARS でも『端末メーカー向けの vertical』と1文で書けてしまう。自由記述の1文では選別として働かず、主観的な判断になる。CLAUDE.md の『事実は出典 URL とセット』に照らしても、moat に出典を求めていないのは弱い。",
+          "evidence": "proposals.json p3.how、runs/2026-12-19/ideas/SUMMARY.md（LARS の no-go 理由）、CLAUDE.md『守ること』1つ目"
+        },
+        {
+          "aspect": "事実",
+          "problem": "事実の部分は確かめた。go/no-go の数（14件中 go 2件）、LARS・CommunityKV の no-go 理由、申し送りの依頼は brief と SUMMARY.md のとおり。mitra-v2 は 12-16 の ideas_rejected にある（12-15 ではない）。",
+          "evidence": "brief.json runs[2026-12-16].ideas_rejected『mitra-v2-tabular-fm: TabPFN 等…』"
+        }
+      ],
+      "would_accept_if": "AI 分野の優先度をユーザーの方針どおりに保つ（AI を外す条件にせず、moat は順位づけの加点にとどめる）か、needs_user にする。moat の欄に根拠の URL を必須にする。rejected の欄をスキーマに加える。p5 と同時に承認するなら、どちらの効果かを分けられる指標にする。go の割合ではなく『公開できた本数』や件数で判定する。"
+    },
+    {
+      "proposal_id": "p4",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "実行",
+          "problem": "why_now が代表例に挙げる CommunityKV は、p4 自身の条件（コード公開・CPU で動く）を満たさない。コードは github.com/amazon-science/community-kv にあり、この環境では開けなかった（analysis に client_error と 403 とある。critic の確認でも github.com は 403）。ライセンスも未確認で、扱うのは12.8万トークンを超える長文脈の推論（GPU が前提）。no-go の研究のうち『試してみた』に回せる例を、p4 は1つも示せていない。12-19 の他の no-go 3件（LARS、電池、医療）も、コードが取れないか、ソフトウェアではない。",
+          "evidence": "runs/2026-12-19/ideas/analysis/communitykv-long-context-decoding.md 18・30 行目、この環境で実行した curl https://github.com/etcd-io/etcd/releases → 403"
+        },
+        {
+          "aspect": "指標",
+          "problem": "『topics.json の候補（topics か runner_up）に、ideas の analysis を evidence にした題材』とあるが、runner_up は文字列の配列で evidence を持たない（daily-run.md 109 行目のスキーマ）。brief.json の topics も slug・title_idea・impact・buzz・value しか持たず、evidence は入っていない。brief からは判定できない。『欄が毎回ある』は中身が『なし』でも達成になり、指標として空回りする。",
+          "evidence": ".claude/commands/daily-run.md 89〜110 行目、brief.json runs[*].topics"
+        },
+        {
+          "aspect": "価値",
+          "problem": "事業の分析で no-go になった理由（無償 OSS に取り込まれる）は、試してみたの読者にとっての価値（世界的な影響・話題性）とは別の軸。『事業には弱いが手元で試せる』研究は、daily-run の impact・buzz の基準（daily-run.md 59〜75 行目）で落ちやすい。p4 自身も公開を必須にしていない。効果が出るかどうか分からない仕組みに、手順を2か所足すことになる。",
+          "evidence": "proposals.json p4.metric（公開は必須にしない）、.claude/commands/daily-run.md 59〜75 行目"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "工程の順番の食い違いはない。CLAUDE.md の順番は idea-run → daily-run なので、同じ日の ideas/SUMMARY.md は select の前にできている。ただし手動で /daily-run だけを動かした日や、idea-run が途中で止まった日は、SUMMARY.md が無いか古い。その時にどうするかが書かれていない。",
+          "evidence": "CLAUDE.md『定期実行』1〜2、.claude/commands/idea-run.md 95〜97 行目"
+        }
+      ],
+      "would_accept_if": "過去3回の no-go の中から、この環境で実際にコードと重みが取れて CPU で動くものを1件でも示す（示せなければ、効果の見込みが立たない）。指標を、topics の evidence に analysis のパスがあるかで判定するものに限り、判定元を topics.json と明記する。SUMMARY.md が無い日の扱いを書く。"
+    },
+    {
+      "proposal_id": "p5",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "『403 が続く』『直近3回で 403 が続いた』の根拠は、curl での 403 と WebFetch での失敗を混ぜている。JST: 12-19 の errors は『curl はプロキシで 403。個別記事の WebFetch のみ可』。NEDO: 12-16 は『個別ページは取得できた』。sakana.ai: 12-16 は WebFetch で読めた（『2026年9月以降の研究発表の記載なし』）。research.google・research.ibm.com の 403 は 12-19 の1回だけで、どちらも curl（RSS）の結果。12-15・12-16 には記録がない。search_only の例に挙がったサイトの多くは、3回続けて WebFetch で読めなかったわけではない。",
+          "evidence": "runs/2026-12-19/ideas/scout/jp_public.json errors[0]、runs/2026-12-16/ideas/scout/jp_public.json errors（NEDO）、runs/2026-12-16/ideas/scout/jp_corporate.json errors（sakana.ai）、runs/2026-12-19/ideas/scout/us_corporate.json errors[0,2]"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "TZ=Asia/Tokyo を付けるのは daily-run.md と idea-run.md の run_state.py の行だけで、meeting.md が抜けている。meeting.md も 24〜27 行目で run_state.py init/set を使う。meeting_brief.py も dt.date.today() で今日の日付を決め、review_on <= today で評価の対象を選んでいる（120〜122 行目）。08:00 JST は UTC では前日なので、meeting だけ前日のフォルダを開き、review_on が当日の決定（今回の案の 12-23・12-25）が1回遅れてしか評価に入らない。なお run_state.py は dt.date.today()（ローカル時刻）を使っているので、TZ を付ければ JST になることは確かめた。",
+          "evidence": "scripts/run_state.py 30 行目、scripts/meeting_brief.py 70・120〜122 行目、.claude/commands/meeting.md 24〜30 行目"
+        },
+        {
+          "aspect": "方針",
+          "problem": "metric の『候補の合計が毎回 18件以上』は、research-scout.md の『条件を満たすものが少なければ少ないままでよい（数合わせをしない）』や idea-run.md 8 行目の方針と食い違う。5グループで18件なら1グループ平均3.6件で、指標を満たすために基準に届かない候補を足すように促してしまう。",
+          "evidence": ".claude/agents/research-scout.md 32 行目、.claude/commands/idea-run.md 8 行目"
+        },
+        {
+          "aspect": "指標",
+          "problem": "基準値の『14・13・14件』は、scout のファイルから数えると 14・13・13件（12-19 は jp_corporate 4、jp_public 2、papers 2、us_corporate 3、us_public 2）。『WebFetch 上限の errors が 12-19 は5件』も、1件の中に『NEC・日立・PFN ほか』のように複数サイトをまとめた記録があり、数え方で5〜7件になる。errors は自由記述で、scout の候補数も errors も brief.json には入っていない（scout の note は自由記述だけ）。brief から機械的に判定できない。",
+          "evidence": "runs/2026-12-19/ideas/scout/*.json（候補数と errors）、brief.json runs[*].stages.scout.note"
+        },
+        {
+          "aspect": "実行",
+          "problem": "search_only は idea_sources.json の新しいキー。scripts/ でこのファイルを読むのは meeting_brief.py の編集可能一覧への記載だけで、スクリプトが壊れることはない（grep で確認）。WebFetch の回数は sites と一次情報を合わせて6回以内に収めるとしていて、全体の上限（1時間100回）を増やす変更ではない。",
+          "evidence": "grep -rn idea_sources scripts/（meeting_brief.py 143 行目のみ）"
+        }
+      ],
+      "would_accept_if": "search_only に移すのは、WebFetch で（curl ではなく）連続して読めなかったサイトだけにし、その根拠を scout ファイルの場所で示す。TZ の変更を meeting.md（run_state.py と meeting_brief.py の両方）にも入れる。候補数の指標をやめるか、数合わせを促さない形（errors のうち上限によるものが減る、など）だけにする。"
+    },
+    {
+      "proposal_id": "p6",
+      "severity": "minor",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "ブロックの事実は、この環境で確かめた。github.com は 403。huggingface.co、qwer.date、sakana.ai、www.jst.go.jp は、プロキシに『このセッションのネットワーク設定で許可されていないホスト』として拒否された。dl.k8s.io と proxy.golang.org は 200。ただ『qiita/reddit は0件』は 12-19 の話で、12-15 の collect は qiita 18件だった。3回続けて同じ、とは言えない。",
+          "evidence": "この環境での curl と agent-proxy のログ（2026-12-18）、brief.json runs[2026-12-15].stages.collect.note『qiita 18』"
+        },
+        {
+          "aspect": "方針",
+          "problem": "needs_user が付いていて、リポジトリ内のファイルを変えない。ユーザーが決める範囲を守っている。ただし github.com・objects.githubusercontent.com・huggingface.co を許可すると、検証で任意のバイナリやモデルの重みを取得して実行できるようになる。サプライチェーン上の危険が広がる点（取得したものの検査をどうするか）が書かれていないので、ユーザーの判断材料として足りない。",
+          "evidence": "proposals.json p6.how、brief.json rules.user_decisions"
+        },
+        {
+          "aspect": "指標",
+          "problem": "基準の『12-19 は3件』は、runner_up の文字列を字句どおりに数えると『ブロック』が2件（kubernetes、mistral）、『403』が0件。firefox は『取得手段が無い』で、どちらの語も含まない。評価の期間も『ユーザーが判断した後の最初の2回』と相対的で、review_on 2026-12-25 と結びつかない。判断が遅れれば、期日に評価できない。",
+          "evidence": "brief.json runs[2026-12-19].runner_up、proposals.json p6.review_on"
+        }
+      ],
+      "would_accept_if": "事実の『3回続けて』を正しい範囲に直す。許可するホストごとに、取得したものの扱い（検証用の隔離ディレクトリ、実行前の確認）を一緒に示す。指標の基準を字句どおりに数えられるものにし、評価日をユーザーの判断日からの相対日で決める。"
+    }
+  ]
+}

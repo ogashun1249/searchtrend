@@ -1,0 +1,137 @@
+{
+  "round": 2,
+  "date": "2026-12-19",
+  "facts_from_brief": [
+    "事業アイデアは直近3回で analyze 14件中 go 2件（12-15: 1/6、12-16: 1/4、12-19: 0/4）。no-go 理由の多くは『競合と差別化 ×』で、特に AI の手法研究は vLLM・TensorRT-LLM・Unsloth など無料 OSS に取り込まれる（runs/2026-12-19/ideas/SUMMARY.md）。",
+    "試してみたは3回とも1本公開できたが、題材は web 2・ai 1・devtools 1。方針の中心にある Linux・Kubernetes・OpenStack・OpenShift・Confidential Computing の記事は0本。Kubernetes v1.38（impact 5）は『kind・k3s・etcd が GitHub 配布でブロック、docker デーモン無し』で runner_up 落ち（runs/2026-12-19/SUMMARY.md）。",
+    "scout は WebFetch 上限（1エージェント6回）で各グループ数サイトしか読めない。候補は 12-15・12-16・12-19 の順に 14・13・13件（critic の数え直しに合わせた）。errors は自由記述で、1件に複数サイトをまとめた記録がある（runs/2026-12-19/ideas/scout/*.json）。",
+    "Search Console のデータは無く（seo.has_gsc=false）、decisions と agenda は空。今回が最初の会議の決定になる。",
+    "この環境での確認（2026-12-18、curl）: dl.k8s.io は v1.38.0 の kube-apiserver バイナリが HTTP 200。pypi.org・registry.npmjs.org も 200。cdn.kernel.org・news.mit.edu・amazon.science・group.ntt は curl だと 403（ただし MIT News は scout が WebFetch で読めていた）。",
+    "rebut の回の追加確認（2026-12-18）: KEP-4815（DRA Partitionable Devices）は Stable v1.38（https://www.kubernetes.dev/resources/keps/4815/ ）。v1.38 の公式ブログに『Stable: Pod-level resources and in-place Pod-level resize』の見出しがある。ICEBERG のコード（ms-pred）は PyPI に無い（404）。"
+  ],
+  "proposals": [
+    {
+      "id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "Kubernetes v1.38 で Stable になった DRA の partitionable devices（GPU 分割）を、GPU もノードも無い『公式バイナリのコントロールプレーンだけ』で動かし、割り当て結果を記録する",
+      "why_now": "Kubernetes v1.38 は 2026-12-16 に公開された（69件。Stable 12・Beta 28・Alpha 29。https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/ ）。DRA の partitionable devices（KEP-4815、フィーチャーゲート DRAPartitionableDevices）は Alpha v1.33・Beta v1.36・Stable v1.38（KEP のページで確認: https://www.kubernetes.dev/resources/keps/4815/ ）。同じリリースで Stable になったのはコンテナ単位の in-place resize ではなく Pod 単位のリソース指定と Pod 単位の in-place resize（公式ブログの見出し『Stable: Pod-level resources and in-place Pod-level resize』、KEP #2837・#5419）。コンテナの in-place resize は v1.35 で Stable 済み（critic の指摘どおり。初回の why_now の書き方は誤りだったので外した）。メディアも GPU 分割の Stable 化を見出しにしている（https://linuxiac.com/kubernetes-1-38-makes-pod-resource-resizing-gpu-partitioning-stable/ 、https://www.techzine.eu/news/infrastructure/146546/kubernetes-v1-38-allocates-gpus-and-enables-dynamic-pods/ ）。12-19 の select でも impact 5 の首位候補だったが、検証環境の制約で見送られた（brief.json runs[2026-12-19].runner_up[0]）。Workload-Aware Scheduling は、v1.38 で Beta になる範囲（gang 単位の配置が入るか）を一次情報で確かめられなかったので、検証の対象から外す。",
+      "novelty": "critic の指摘どおり『偽のデバイスで DRA を試す』手段そのものは既にある: KWOK の DRA の例（https://kwok.sigs.k8s.io/docs/examples/dra/ ）、公式チュートリアル（https://kubernetes.io/docs/tutorials/cluster-management/install-use-dra ）、dra-example-driver（https://beta.pkg.go.dev/sigs.k8s.io/dra-example-driver ）。初回の『手順は見つからない』は言い過ぎだったので取り下げる。残る差は3つに絞る。(a) 日本語の v1.38 の実践記事: 『Kubernetes 1.38 新機能』で日本語は Sysdig のセキュリティ機能の紹介だけ（https://www.sysdig.com/jp/blog/kubernetes-1-38-new-security-features 、critic も同じ結果）。(b) 上の3つはどれも kind か KWOK のクラスター、またはドライバーのデプロイを前提にしている（KWOK の binary runtime も kind も GitHub 配布物を取りに行く）。本案は dl.k8s.io の公式バイナリと Go のモジュールプロキシだけで、kubelet もドライバーも無しにスケジューラーの割り当てを出す。GitHub に出られない社内ネットワークでも同じ手順で再現できる点を記事の売りにする。(c) Stable になった partitionable devices（1枚のデバイスを counter を共有する複数の partition として見せる仕組み）について、どの partition が割り当てられ、残りがどう減るかを、実際の status.allocation の出力で見せる。KWOK と公式チュートリアルの例が partitionable devices を扱っているかは確かめていないので、『扱っていない』とは書かない。",
+      "value": {
+        "innovation": "○ AI 基盤の GPU 共有の決め方が標準 API になる転換点を、初心者にも見える形で記録できる",
+        "applications": "○ GPU クラウドの課金単位、社内 GPU の共有、推論サービスのマルチテナント化",
+        "easy_to_try": "○ GPU なし・ノードなし・GitHub 無しで再現できる（dl.k8s.io の公式バイナリ＋Go で作った etcd＋手書きの ResourceSlice）",
+        "business": "△ GPU 共有の運用代行や、割り当ての可視化ツールの種になる",
+        "easy_to_adopt": "○ 既存クラスターでは DeviceClass・ResourceClaim の YAML を足すだけで入る"
+      },
+      "how": "verify_plan の案（agenda に入れる文）: (1) dl.k8s.io から v1.38.0 の kube-apiserver・kube-scheduler・kube-controller-manager・kubectl を取得し、同じ場所の .sha256 で照合する（12-18 に kube-apiserver が 200 で取れることを確認済み）。(2) etcd: `go install go.etcd.io/etcd/server/v3@<版>` は replace ディレクティブのため失敗する（critic が v3.6.6・v3.7.5 で確認）。代わりに、空のディレクトリに `go.etcd.io/etcd/server/v3/etcdmain` の `etcdmain.Main(os.Args)` を呼ぶだけの main.go を置いて `go mod init` → `go get go.etcd.io/etcd/server/v3@v3.6.6` → `go build` する（critic がこの環境の go1.24.7 で etcd 3.6.6 のバイナリを作れたと確認済み。ideator は同じ手順の再実行を試みたが実行環境の権限で止められ、自分では確かめていない）。(3) kubelet を動かさず、Node を kubectl で登録し、ResourceSlice（1枚の偽 GPU を、共有 counter を持つ partition に分けたもの）と DeviceClass を作る。ResourceClaimTemplate ではなく ResourceClaim を直接作って Pod から参照し（テンプレートのコントローラーに頼らない）、kube-controller-manager は node lifecycle コントローラーを外す（`--controllers=*,-node-lifecycle-controller` 相当。正確な名前は `kube-controller-manager -h` で確かめる）か Pod に toleration を付ける。Pod を2〜3個作り、`kubectl get resourceclaim -o yaml` の status.allocation（どの partition が選ばれたか）と、counter が尽きた後の Pod が Pending になる時のイベントを記録する。(4) 止まる条件: (2) の etcd が作れない、または (3) で allocation が1回も出なければ、verify は failed にして記事にしない（フィーチャーゲート一覧の差分だけの partial では出さない）。daily-run.md 118 行目どおり runner_up から繰り上げる。対象外と明記するもの: in-place resize（kubelet が要る）、Workload-Aware Scheduling（v1.38 の範囲を出典で確かめられていない）。p2 との関係: p1 は p2 の承認を前提にしない。いまの daily-run.md 81〜83 行目の『新機能の部分だけを小さく再現できるか…を verify_plan に書き』に、この計画はそのまま当てはまる（kind・k3s・QEMU は『例』として挙がっているだけ）。agenda には上の verify_plan を全文入れ、select が『クラスターを立てられない』だけで落とさないようにする。",
+      "metric": "(1) brief.json から: 2026-12-23 までの実行で、published に kind=trial、tags に『Kubernetes』を含み、en=true の記事が1本以上ある。かつ runs[12-21 か 12-23].agenda_used に p1 の id があり used=true。(2) 成功の線（brief には無いので、判定元を明記）: その記事の runs/<日付>/verify/<slug>/REPORT.md に、`kubectl get resourceclaim` の出力として status.allocation.devices.results（device 名と pool）が実際に貼られている。フィーチャーゲート一覧の差分だけなら失敗と数える。",
+      "review_on": "2026-12-23",
+      "status": "revised",
+      "response_to_critique": "4点を直した。(実行) etcd の取得を、critic が通ることを確かめた手順（etcdmain.Main を呼ぶだけの別モジュールを go build）に替えた。ideator も同じ手順を再実行しようとしたが実行環境の権限で止められたので、critic の確認だけを根拠にしていると明記した。失敗したら verify を failed にして止め、フィーチャーゲート差分だけの partial では出さないと書いた（critic の『価値』の指摘にも対応）。(事実) why_now から『in-place resize の Stable 化』を外し、v1.38 で Stable になったのは Pod 単位のリソース指定と Pod 単位の in-place resize だと、公式ブログの見出しで確かめた（ideator が offset 100000 から WebFetch した部分の見出し『Stable: Pod-level resources and in-place Pod-level resize』、KEP #2837・#5419）。partitionable devices が v1.38 で Stable になったことは KEP-4815 のページ（https://www.kubernetes.dev/resources/keps/4815/ 、Alpha v1.33・Beta v1.36・Stable v1.38、ゲート名 DRAPartitionableDevices）で確かめた。Workload-Aware Scheduling は、v1.38 の範囲を一次情報で確かめられなかったので検証の対象から外した。(新規性) KWOK・公式チュートリアル・dra-example-driver があることを認め、初回の『手順は無い』を取り下げた。差を『GitHub に出ずに dl.k8s.io と Go のモジュールプロキシだけで動く』ことと『Stable になった partitionable devices の allocation を実際の出力で見せる』ことに絞った。KWOK の例が partitionable devices を扱っているかは確かめていないので、扱っていないとは書いていない。(指標) 判定元を brief.json（公開と英語版、agenda_used）と REPORT.md（status.allocation の出力があるか）に分けて明記し、フィーチャーゲート差分だけなら失敗と数えるようにした。(副作用) p1 は p2 を前提にしないと書いた。いまの daily-run.md 81〜83 行目は kind・k3s・QEMU を『例』として挙げているだけで、『新機能の部分だけを小さく再現できるか…を verify_plan に書き』にこの計画は当てはまる。agenda に verify_plan を全文入れて、select が同じ理由で落とさないようにした。"
+    },
+    {
+      "id": "p2",
+      "type": "format",
+      "for": "articles",
+      "title": "型『動く部分だけ実測する基盤OSSリリース』: クラスター全体を立てられなくても、公式に配布されたユーザー空間のバイナリで新機能を少なくとも1つ動かし、どの製品に効くかの表を付ける（Linux カーネルの新機能は対象外）",
+      "why_now": "方針の中心にある基盤 OSS（Linux・Kubernetes・OpenStack・OpenShift）の記事は公開済み4本のうち0本（brief.json published）。12-19 は Kubernetes v1.38（impact 5）が『クラスターを立てられない』理由で runner_up に落ちた（brief.json runs[2026-12-19].runner_up[0]）。いまの daily-run.md 81〜83 行目は、例に kind・k3s・QEMU を挙げて『再現できないものは選ばない』としている。この環境では、GitHub は 403、docker は CLI（v29.9.3）はあるがデーモンが無い、QEMU と /dev/kvm が無い（critic が確認）。dl.k8s.io と proxy.golang.org は 200。critic の指摘どおり、Linux カーネルの新機能は、実行中のカーネルが 6.18.44 で 7.4 を起動できず QEMU も無いので、この型でも動かせない。対象を、公式のユーザー空間のバイナリやライブラリで新機能が動く基盤 OSS に絞る。",
+      "novelty": "型の価値の根拠を Linux からは外す（critic の指摘どおり、Linux は動かせないので裏付けにならない）。Kubernetes v1.38 の日本語の実践記事が Sysdig の機能紹介1本だけであること（https://www.sysdig.com/jp/blog/kubernetes-1-38-new-security-features ）と、英語の紹介記事（https://scaleops.com/blog/kubernetes-1-38/ 、https://linuxiac.com/kubernetes-1-38-makes-pod-resource-resizing-gpu-partitioning-stable/ ）が機能の説明で、手元の出力と『どの製品に効くか』の表を並べていないことを根拠にする。この型の1本目は p1 になる。",
+      "value": {
+        "innovation": "○ 基盤の変更が下流の製品にどう効くかを、実測付きでつなげる",
+        "applications": "○ 表そのものが応用先の一覧になる（クラウド、CI、AI 推論基盤、組み込み）",
+        "easy_to_try": "○ 読者も同じ公式バイナリとコマンドで再現できる",
+        "business": "△ 運用・移行支援の種が表から読み取れる",
+        "easy_to_adopt": "○ 『自分の製品で何を変えればよいか』が1行ずつ分かる"
+      },
+      "how": "変えるファイル: `.claude/commands/daily-run.md` の select（81〜83 行目）と JSON 例（109 行目）、`.claude/agents/verifier.md`。daily-run.md 83 行目『再現できないものは選ばない。』を次に置き換える案: 『全体（クラスター、カーネル）を動かせなくても、公式に配布されたユーザー空間のバイナリやライブラリ（例: dl.k8s.io の kube-apiserver・kube-scheduler、PyPI・npm・Go のモジュールプロキシから取れるもの）で、新機能そのものを少なくとも1つ実行して結果を出力できるなら選んでよい。例: Kubernetes のコントロールプレーンだけを起動し、手で登録した Node・ResourceSlice に対してスケジューラーが割り当てた結果を出す。新旧バイナリの `-h` のフィーチャーゲート一覧の差分や、API の型の定義を読むだけのものは「新機能を実行した」に数えない（それしかできない題材は選ばない）。Linux カーネルの新機能は、手元で動いているカーネルで実行できる場合だけ選ぶ（新しいカーネルを起動する手段が無い環境では選ばない）。選んだ時は verify_plan に「実行して確かめる部分」と「確かめない部分」を分けて書き、記事にもその境目を書く。新機能を1つも実行できない題材は選ばない。』（初回の『一部でも実行できないものは選ばない』は両方に読めるので、最後の1文を『新機能を1つも実行できない題材は選ばない』に直した。）daily-run.md 109 行目の runner_up を、指標を数えられるように構造化する案: `\"runner_up\": [{\"slug\": \"...\", \"impact\": 0, \"reason\": \"env_blocked | not_released | low_buzz | duplicate | policy | other\", \"note\": \"次点の理由（1行）\"}]`。（scripts/meeting_brief.py は topics.json の runner_up をそのまま brief に写すだけなので、scripts/ は変えずに brief で数えられるようになる。86・118 行目の runner_up の使い方はそのまま通じる。）verifier.md の進め方に1行追加する案: 『全体を動かせない基盤 OSS は、実行した部分の出力と、実行していない部分の一覧を REPORT の「試したこと」に分けて書く。実行していない部分を推測で埋めない。新機能を1つも実行できなかったら result は failed にする。』writer.md は変えない。この型の記事では『変更点 / 効く製品・運用 / 手元で確かめた出力の有無』の3列の表を topics.json の apply_angle で指示する。検査（check_article.py、fact-checker）は今のまま。",
+      "metric": "brief.json から: (1) 2026-12-21・12-23・12-25 の runs[*].runner_up（新しい構造）で、slug が kubernetes / openstack / openshift を含み、impact が4以上で、reason が env_blocked のものが0件（基準: 12-19 は kubernetes-v1-38 の1件）。(2) 同じ期間の published に、tags に Kubernetes・OpenStack・OpenShift のどれかを含む kind=trial、en=true の記事が1本以上あり、その日の runs[*].reviews で fact-checker の verdict が pass、ファイル数（round）が3以下。Linux カーネルは数えない。",
+      "review_on": "2026-12-25",
+      "status": "revised",
+      "response_to_critique": "4点とも受け入れて直した。(実行) Linux カーネルの新機能は、手元のカーネルで実行できる時だけ選ぶ（今の環境では対象外）と明記し、型の対象を公式のユーザー空間のバイナリで新機能が動く基盤 OSS に絞った。Linux はもう指標にも入れていない。(方針) どちらにも読める最後の文を『新機能を1つも実行できない題材は選ばない』に直した。フィーチャーゲート一覧の差分や型の定義を読むだけのものは『実行した』に数えず、それしかできない題材は選ばないと書いた。これで『試してみた』の基準は今より下がらない。verifier.md でも、新機能を1つも実行できなければ failed にする。(事実) 『docker が無い』を『docker は CLI（v29.9.3）があり、デーモンが無い』に直した。(指標) runner_up を {slug, impact, reason, note} の構造にする案を加えた。scripts/meeting_brief.py は topics.json の runner_up をそのまま brief に写す（87 行目）ので、scripts/ を変えずに reason=env_blocked と impact を数えられる。topics の impact が null の回（12-15）は今回の指標には使わない。(新規性) 型の価値の根拠を Linux から Kubernetes v1.38 の記事の状況に替えた。"
+    },
+    {
+      "id": "p3",
+      "type": "process",
+      "for": "ideas",
+      "title": "研究の候補に『OSS に取り込まれても残る価値（moat）』を出典つきで書かせ、idea_select の順位づけの加点に使う（分野は絞らない）",
+      "why_now": "直近3回の analyze は 14件中 go 2件（12-15: 1/6、12-16: 1/4、12-19: 0/4。brief.json runs[*].analysis_verdicts）。no-go の理由に『無料 OSS や作者の無償公開に取り込まれる』型が繰り返し出ている: LARS（Unsloth・QVAC Fabric）、CommunityKV（TensorRT-LLM・kvpress・vLLM）、12-16 の ICEBERG（MIT ライセンスのコードと作者の無償 Web UI）、12-16 の mitra-v2（ideas_rejected『TabPFN 等…』）（runs/2026-12-19/ideas/SUMMARY.md、runs/2026-12-16/ideas/analysis/iceberg2-msms-unknown-molecule-id.json）。go の2本（Chronos-3 の飲食・小売向け需要予測、通信ファイバの橋梁監視）は業界のデータと運用が価値の中心。",
+      "novelty": "選定基準の変更で、外部の記事と比べる話ではない。business-analyst の『競合と差別化』の判定は変えず、その手がかりを scout の段階で出典つきで集めておき、idea_select の順位に使う。critic の指摘を受け、候補から外す条件にはしない。ユーザーが決めた『AI…を優先する』（idea-run.md 46〜48 行目）はそのまま保つ。",
+      "value": {
+        "innovation": "○ 研究のうち、事業として残る部分（データ・運用・規制対応・業界特化・ハードウェア）を先に見る",
+        "applications": "○ 同じ研究でも『どの業界のどの運用に載せるか』まで考えてから選ぶ",
+        "easy_to_try": "△ 変わらない",
+        "business": "○ analyze の WebFetch 予算（1件 12〜15回）を、同じ AI 分野の中でも差別化の手がかりがある候補から先に使える",
+        "easy_to_adopt": "○ 指示文2か所の追加だけ"
+      },
+      "how": "変えるファイル: `.claude/agents/research-scout.md`（手順と出力 JSON）、`.claude/commands/idea-run.md`（選び方 1）。research-scout.md の手順3の後に足す案: 『候補ごとに、手法が無料の OSS（例: vLLM、Hugging Face のライブラリ、PyTorch の拡張）や作者の無償公開にそのまま取り込まれても残る価値があるかを調べ、あれば `moat` に、種類（data | operations | regulation | vertical | hardware）、1文、根拠の URL を書く。根拠の URL が無いものは書かない（空のままでよい。空でも候補から外さない）。取り込まれる先の OSS を見つけたら `oss_overlap` に名前と URL を書く。』出力 JSON の候補に `\"moat\": {\"type\": \"data | operations | regulation | vertical | hardware\", \"why\": \"1文\", \"url\": \"根拠\"}` と `\"oss_overlap\": [{\"name\": \"...\", \"url\": \"...\"}]` を加える。初回の『rejected に理由を書く』は、外す条件をやめたので不要になり、取り下げる（スキーマに rejected は足さない）。idea-run.md の選び方 1 の『○ が多いものを優先する。』の後に足す案: 『同じくらいなら、`moat` に根拠の URL があるものを先にする。選んだ候補の `value` に `moat` をそのまま写す（例: `\"value\": {…, \"moat\": \"data: … https://…\"}`）。AI の研究を後回しにする理由にはしない。』（scripts/meeting_brief.py は selected の value をそのまま brief に写すので、scripts/ を変えずに moat の有無が brief で読める。）business-analyst.md と idea-reviewer の基準は変えない。",
+      "metric": "brief.json から、2026-12-21・12-23・12-25 の3回で: (1) published の kind=idea で en=true の記事が合計2本以上（基準: 直近3回で2本）、公開0本の回が1回以下。(2) runs[*].ideas_selected で value.moat があるものの analysis_verdicts の go の件数と、moat が無いものの go の件数を並べて出す（割合ではなく件数。効果の向きを見るためで、件数が少ない間は判定に使わず続ける）。(3) runs[*].ideas_selected のうち AI 分野（タイトルか org で判断）の件数が、直近3回（12-15〜12-19）の件数から減っていない。p5 との切り分け: p5 は候補数の指標をやめたので、指標が逆方向に引き合うことはない。p3 の効果は (2) の moat の有無で分けて見る。",
+      "review_on": "2026-12-25",
+      "status": "revised",
+      "response_to_critique": "critic の方針の指摘を受け入れた。moat は候補から外す条件にせず、idea_select で『同じくらいなら先にする』加点だけにした。『AI の手法研究は moat が data か vertical のものだけ』の文は削った。ユーザーが決めた AI の優先は変えず、AI 分野の選定件数が減っていないことを指標に入れて確かめる。(実行・事実) moat には根拠の URL を必須にし、URL が無いものは空のままにする。取り込まれる先の OSS を oss_overlap に URL つきで書く。(副作用) 外す条件をやめたので rejected の欄は不要になり、取り下げた。p5 は候補数の指標をやめたので、2つの指標が逆に引き合うことはない。p3 の効果は moat の有無で go の件数を分けて見る。(指標) go の割合をやめ、公開できた本数（brief.json published の kind=idea、en=true）で判定する。moat の有無は selected の value に写すので、scripts/ を変えずに brief で読める（meeting_brief.py は selected の value をそのまま出す）。mitra-v2 が 12-16 の ideas_rejected だという訂正も反映した。"
+    },
+    {
+      "id": "p4",
+      "type": "process",
+      "for": "both",
+      "title": "事業として no-go でも、コードが公開されていて手元で動く研究は『試してみた』の候補に回す（研究から実測への橋）",
+      "why_now": "no-go になった研究の中には、『手法が公開済みで OSS が無償で取り込める』という理由で落ちたものがある（12-19 の CommunityKV、Amazon Science）。事業としては弱いが、これは『手元で試せる新しい研究』という意味で、試してみたの select 基準（AI の研究はコード・モデル・デモが公開されていて手元で動かせるものだけ）に合う可能性がある。いまは idea-run と daily-run が同じ日に別々に情報を集め、互いの調べた結果を使っていない（collect と scout はどちらも WebFetch の上限に当たっている）。",
+      "novelty": "公開済みの記事は、事業アイデアと試してみたが別々の題材になっている（brief.published）。同じ研究を『事業にはしにくいが、自分の製品にはこう取り入れられる』という実測記事にすれば、研究を事業化の見込みと実装の両方から見た記事になる。これは CLAUDE.md の『試しやすさ・事業化しやすさ・既存のものへの取り入れやすさ』の3つを1つの研究でつなぐもの。",
+      "value": {
+        "innovation": "○ 著名な研究機関の研究を、出てすぐに手元で動かして記録できる",
+        "applications": "○ 事業分析で調べた応用先と競合 OSS が、そのまま記事の『活かし方』の材料になる",
+        "easy_to_try": "○ コード公開済み・CPU で動くものに限る",
+        "business": "△ 事業分析の no-go 理由を『だから既存製品に機能として入れやすい』と読み替えられる",
+        "easy_to_adopt": "○ 既存 OSS への組み込み手順が記事の中心になる"
+      },
+      "how": "変えるファイル: `.claude/commands/idea-run.md` の『6. 終わりに』と、`.claude/commands/daily-run.md` の select。idea-run.md 96行目の後に足す案: 『no-go の研究のうち、コード・モデル・デモが公開されていて CPU で動きそうなものは、SUMMARY.md の「試してみた候補」に研究名・一次情報 URL・コードの URL・no-go 理由を1行ずつ書く（無ければ「なし」）。』。daily-run.md の select の agenda の段落の後に足す案: 『直近の `runs/*/ideas/SUMMARY.md` の「試してみた候補」も読み、impact と buzz を他の候補と同じ基準で点数にする。選んだ時は evidence に ideas の analysis ファイルのパスを入れる。基準に届かなければ選ばない。』。select の impact・buzz の基準と、AI 研究を選ぶ条件は変えない。",
+      "metric": "2026-12-25 までの3回で、ideas/SUMMARY.md に『試してみた候補』の欄が毎回ある。かつ、daily-run の topics.json の候補（topics か runner_up）に、ideas の analysis を evidence にした題材が1件以上入っている（公開は必須にしない。基準に届かない時は選ばないため）。",
+      "review_on": "2026-12-25",
+      "status": "withdrawn",
+      "response_to_critique": "取り下げる。critic の条件『過去3回の no-go から、この環境でコードと重みが取れて CPU で動くものを1件示す』を確かめたが、示せなかった。コードが公開されている no-go は3件あるが、どれも GitHub にしかない: ICEBERG（https://github.com/coleygroup/ms-pred、PyPI に ms-pred・ms_pred・iceberg-ms は無い。2026-12-18 に pypi.org の JSON API で 404 を確認）、Meridian（https://github.com/mit-acl/meridian、GPU と DINOv2 ViT-G/14 が前提）、CommunityKV（https://github.com/amazon-science/community-kv、長文脈で GPU 前提）。LARS はコードの公開自体が未確認（runs/2026-12-19/ideas/analysis/lars-ondevice-llm-finetune.md 81 行目）。GitHub と huggingface.co が使えない今の環境では効果の見込みが立たない。p6 でユーザーが github.com を許可したら、同じ案を出し直す（その時は evidence に analysis のパスがあるかを topics.json で判定する指標にする）。"
+    },
+    {
+      "id": "p5",
+      "type": "process",
+      "for": "both",
+      "title": "WebFetch で2回続けて読めなかったサイトだけを検索で探す扱いにして WebFetch を節約する。あわせて daily・idea・meeting の3つすべてで実行日を JST にそろえる",
+      "why_now": "critic の指摘どおり、初回は curl の 403 と WebFetch の失敗を混ぜていた。scout の errors を WebFetch の失敗だけに絞って見直すと、12-15 と 12-16 の2回続けて WebFetch で読めなかったサイトは5つ: aist.go.jp（runs/2026-12-15/ideas/scout/jp_public.json errors[0] client_error、runs/2026-12-16/…/jp_public.json errors[0] client_error）、jst.go.jp/pr（12-15 jp_public errors[1] robots.txt、12-16 jp_public errors[1] robots.txt）、export.arxiv.org の API（12-15 papers errors[2] robots_disallowed、12-16 papers errors[1] robots_disallowed、12-19 papers errors[0] プロキシ 403）、science.org（12-15 papers errors[1] client_error、12-16 papers errors[0] client_error）、pr.fujitsu.com（12-15 jp_corporate errors[0]、12-16 jp_corporate errors[0]、どちらも client_error）。sakana.ai（12-16 は WebFetch で読めた）、nedo.go.jp（12-16 は個別ページが読めた）、research.google・research.ibm.com（12-19 の curl の1回だけ）は外す。WebFetch の上限で読めなかった記録は 12-15〜12-19 の毎回ある（例: 12-16 jp_public errors[3]、12-19 us_corporate errors[3]）。日付: run_state.py（30 行目）と meeting_brief.py（70・120〜122 行目）は dt.date.today() を使うので、08:00 JST（UTC では前日 23:00）の実行では前日の日付になる（critic が確認）。",
+      "novelty": "運用の改善で、外部の比較対象は無い。scripts/ は変えずに、設定とコマンドの文だけで直す。",
+      "value": {
+        "innovation": "△",
+        "applications": "△",
+        "easy_to_try": "△",
+        "business": "○ 同じ WebFetch の予算を、読めるサイトと一次情報の確認に回せる",
+        "easy_to_adopt": "○ 設定の並べ替えと1行の追記だけ"
+      },
+      "how": "(1) `config/idea_sources.json`: 上の5サイトだけを、各グループの sites から `search_only` という新しい配列に移す（削除はしない）。他のサイトの並びは変えない。scripts/ で idea_sources.json を読むのは meeting_brief.py の編集可能一覧だけ（critic が grep で確認）なので、スクリプトは壊れない。(2) `.claude/agents/research-scout.md` の手順1に足す案: 『`search_only` のサイトは WebFetch で開かず、`site:<ドメイン>` の WebSearch で新しい発表を探し、候補にする時だけ一次情報の個別ページを WebFetch で開く。WebFetch は sites を上から読む分と一次情報の確認分を合わせて6回以内に収める。』出力 JSON の errors に `\"code\": \"webfetch_failed | webfetch_limit | curl_403 | not_tried | other\"` を加える。(3) `.claude/commands/idea-run.md` の scout の完了の記録を『`run_state.py set scout done --note \"candidates=<合計> webfetch_limit=<code が webfetch_limit の件数> webfetch_failed=<件数>\"`』の書式にする（brief.json の stages.scout.note で数えられるようにする）。(4) TZ: `.claude/commands/daily-run.md`・`.claude/commands/idea-run.md`・`.claude/commands/meeting.md` の run_state.py の行をすべて `TZ=Asia/Tokyo python3 scripts/run_state.py …` にし、meeting.md の 1. meeting_brief の行も `TZ=Asia/Tokyo python3 scripts/meeting_brief.py --out …` にする（critic の指摘で meeting.md を追加）。scripts/ 自体を JST にする変更はユーザーの判断なので含めない。",
+      "metric": "brief.json から、2026-12-21・12-23・12-25 の3回で: (1) runs[*].date に 2026-12-21・2026-12-23・2026-12-25 があり、それぞれの stages に daily の工程（collect など）、ideas の工程（scout など）、meeting_* がそろっている（3工程が同じ JST の日付のフォルダに入った）。(2) stages.scout.note の webfetch_limit の件数が、3回の合計で 12-19 の scout の上限による記録（5件の errors、サイト数で7件以上）より少ない。候補数の指標はやめた（research-scout.md 32 行目の『数合わせをしない』と食い違うため）。",
+      "review_on": "2026-12-25",
+      "status": "revised",
+      "response_to_critique": "3点とも受け入れて直した。(事実) search_only に移すのは、WebFetch（curl ではない）で 12-15・12-16 の2回続けて読めなかった5サイトだけにした。aist・jst・export.arxiv.org・science.org・pr.fujitsu.com で、scout ファイルの場所を why_now に書いた。sakana.ai・nedo.go.jp・research.google・research.ibm.com は、critic の指摘どおり WebFetch で読めた記録があるか curl の1回だけなので外した。『3回続けて』ではなく『2回続けて』と正しく書いた。12-19 の scout は curl で試したものが多く、WebFetch の結果が分からないため。(副作用) TZ=Asia/Tokyo を meeting.md の run_state.py と meeting_brief.py にも付ける案にした。(方針・指標) 候補数 18件以上の指標をやめた。scout の errors に code を足し、idea-run.md で stages.scout.note に webfetch_limit の件数を書く書式にして、brief から数えられるようにした。基準を『errors 5件』ではなく『5件の errors、サイト数で7件以上』と、数え方の幅も書いた。"
+    },
+    {
+      "id": "p6",
+      "type": "process",
+      "for": "both",
+      "needs_user": true,
+      "title": "（ユーザー判断）検証と収集に必要なホストを、実行環境のネットワーク許可に加える",
+      "why_now": "12-19 の実行で、qiita.com・zenn.dev・b.hatena.ne.jp・Reddit・GitHub が 403 で、collect の qiita/reddit/github は0件だった（brief.json runs[2026-12-19].stages.collect.note）。12-15 は qiita 18件が取れていた（runs[2026-12-15].stages.collect.note）ので、初回の『3回続けて』は誤りで、取り下げる。検証の取得では、kind・k3s・etcd（GitHub）と Mistral 5 Nano（huggingface.co）が取れず、Kubernetes v1.38 と Mistral 5 Nano を見送った（runs[2026-12-19].runner_up[0]・[2]）。公開後の表示確認は、qwer.date に接続できず 12-19 も行えていない（runs[2026-12-19].stages.publish.note）。2026-12-18 に critic が、github.com は 403、huggingface.co・qwer.date・sakana.ai・www.jst.go.jp はプロキシに許可されていないホストとして拒否されることを確かめた。",
+      "novelty": "運用の話で、外部の比較対象は無い。",
+      "value": {
+        "innovation": "○ 大型リリースの本体（GitHub リリース、カーネル、公開モデル）で検証できるようになる",
+        "applications": "△",
+        "easy_to_try": "○ 読者と同じ取得方法で検証できる",
+        "business": "△",
+        "easy_to_adopt": "△"
+      },
+      "how": "ユーザーに判断を依頼する。リポジトリ内のファイルは変えない。ホストごとに、許可した時の取得物の扱いを一緒に示す。共通: 取得したものは runs/<日付>/verify/<slug>/ の下の新しい空のディレクトリにだけ置き、そこで実行しない（パスを引数で渡す。Python は -I で動かす）。実行前に、配布元が出すチェックサムか署名と照合し、照合できないものは実行しない。照合の結果は REPORT.md に書く。(a) github.com・objects.githubusercontent.com（kind・etcd などのリリース）: リリースに付いている sha256 のファイルと照合する。ソースからビルドする時はタグを固定する。(b) huggingface.co（公開モデル）: safetensors 形式だけを取り、trust_remote_code は使わない。コミットのハッシュを REPORT に記録する。(c) cdn.kernel.org（カーネル）: ソースの閲覧と sha256sums.asc の照合まで。起動する手段（QEMU・KVM）が無いので、許可しても新機能の実行には使えないことを添える。(d) qwer.date（公開確認）: 取得だけで実行しない。(e) qiita.com・zenn.dev・b.hatena.ne.jp（日本の反応）: 読むだけで実行物は無い。許可が出なかった場合も、p2 の型（公式のユーザー空間のバイナリで動く部分を実測）で基盤 OSS を扱えるようにしておく。",
+      "metric": "ユーザーが許可した日より後の最初の2回の実行で、brief.json の (1) stages.collect.note の qiita・reddit・github が0件でない、(2) runs[*].runner_up（p2 で構造化した形）の reason が env_blocked の件数が、基準より少ない。基準は 12-19 の runner_up の文字列を字句どおりに数えた『ブロック』2件（kubernetes-v1-38、mistral-5-nano）とする（firefox の『取得手段が無い』は数えない）。p2 が承認されない場合は、runner_up の文字列で『ブロック』と『403』を含む件数で数える。",
+      "review_on": "2026-12-25",
+      "status": "revised",
+      "review_rule": "2026-12-25 の時点でユーザーの判断が出ていなければ判定せず open のまま延ばし、判断の日から2回後の実行日に評価する。",
+      "response_to_critique": "3点とも受け入れた。(事実) 『3回続けて』を取り下げ、12-19 だけの事実に直した（12-15 は qiita 18件）。(方針) ホストごとに、取得したものの扱い（空のディレクトリに隔離、チェックサムか署名の照合、safetensors だけで trust_remote_code を使わない、kernel.org は照合まで）を書いた。(指標) 基準を字句どおりに数えた『ブロック』2件にし、firefox は数えないと明記した。評価日は、ユーザーの判断が 12-25 までに無ければ判断の日から2回後の実行日にする review_rule を付けた。needs_user はそのまま。"
+    }
+  ],
+  "rebutted_at": "2026-12-18（UTC）。WebFetch 3回（kubernetes.io の v1.38 リリースブログを offset 100000・108000 で2回、kubernetes.dev の KEP-4815）、WebSearch 3回。pypi.org の JSON API を curl で確認。etcd のビルドの再実行は実行環境の権限で止められたため行っていない。"
+}

@@ -1,5 +1,20 @@
 {
   "_comment": "自己改善の会議（/meeting）で承認された、次の実行で優先して検討する題材と型。approver が更新し、/idea-run と /daily-run の select が読む。expires を過ぎた項目は使わない。",
-  "updated": "2026-12-17",
-  "items": []
+  "updated": "2026-12-19",
+  "items": [
+    {
+      "id": "d-20261219-1",
+      "for": "articles",
+      "kind": "topic",
+      "text": "Kubernetes v1.38 で Stable になった DRA partitionable devices（KEP-4815）を、dl.k8s.io の公式バイナリ（sha256 照合）と Go で build した etcd（etcdmain.Main を呼ぶ別モジュール）だけでコントロールプレーンを立て、手で登録した Node・ResourceSlice・ResourceClaim に対する status.allocation の実出力を記録する試してみた記事を優先して検討する。詳しい verify_plan は runs/2026-12-19/meeting/proposals_v2.json の p1.how をそのまま使う。etcd が作れないか allocation が1回も出なければ verify は failed にし、フィーチャーゲート差分だけの記事は出さない（Workload-Aware Scheduling と in-place resize は対象外と明記）。",
+      "expires": "2026-12-23"
+    },
+    {
+      "id": "d-20261219-2",
+      "for": "articles",
+      "kind": "format",
+      "text": "型『動く部分だけ実測する基盤OSSリリース』: クラスターやカーネル全体を立てられなくても、公式に配布されたユーザー空間のバイナリやライブラリで新機能を少なくとも1つ実行できる基盤 OSS（Kubernetes・OpenStack・OpenShift など）は候補に残し、verify_plan に『実行して確かめる部分／確かめない部分』を分けて書く。記事の活かし方は『変更点 / 効く製品・運用 / 手元で確かめた出力の有無』の3列の表にする。フィーチャーゲート差分や型定義の読解だけの題材、手元カーネルで動かせない Linux カーネル新機能は選ばない。",
+      "expires": "2026-12-25"
+    }
+  ]
 }

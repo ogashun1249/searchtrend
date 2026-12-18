@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-19",
+  "evaluations": [],
+  "decisions": [
+    {
+      "id": "d-20261219-1",
+      "proposal_id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "Kubernetes v1.38 で Stable になった DRA partitionable devices を、公式バイナリのコントロールプレーンだけで動かして割り当て結果を記録する",
+      "verdict": "approve",
+      "reason": "critic の major 5点（etcd 手順の誤り、in-place resize の事実誤り、KWOK 等の先行例、フィーチャーゲート差分だけの partial、判定できない metric）に ideator はすべて対応した。etcd は critic 自身が通ると確かめた手順に替え、事実は KEP-4815 と公式ブログ見出しで裏付け、新規性は『GitHub に出ずに再現できる』『allocation の実出力』に絞り、差分だけなら failed にする止め条件を入れたので採る。ideator が etcd ビルドを自分で再実行できていない点は条件で補う。impact 5・試しやすさ・方針の中心（基盤 OSS 記事0本）で価値が高い。",
+      "conditions": "verify_plan は proposals_v2.json p1.how に従う。dl.k8s.io の取得物は .sha256 で照合する。etcd が作れない、または status.allocation が1回も出なければ verify は failed にして記事にしない（フィーチャーゲート差分だけの partial では出さない）。Workload-Aware Scheduling と in-place resize は検証対象外と記事に明記する。KWOK・公式チュートリアル・dra-example-driver が『扱っていない』とは書かない。",
+      "metric": "(1) brief.json: 2026-12-23 までに published に kind=trial、tags に Kubernetes を含み en=true の記事が1本以上あり、runs[12-21 か 12-23].agenda_used に d-20261219-1 が used=true で記録されている。(2) その記事の runs/<日付>/verify/<slug>/REPORT.md に kubectl get resourceclaim の status.allocation.devices.results（device と pool）の実出力がある。どちらかを欠けば未達。",
+      "review_on": "2026-12-23",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261219-2",
+      "proposal_id": "p2",
+      "type": "format",
+      "for": "articles",
+      "title": "型『動く部分だけ実測する基盤OSSリリース』（公式ユーザー空間バイナリで新機能を少なくとも1つ実行。Linux カーネル新機能は手元カーネルで動く時だけ）",
+      "verdict": "approve",
+      "reason": "critic の『検証基準を実質的に下げる』『一部でも〜の文が両義的』『Linux は動かせない』『metric が数えられない』に対し、ideator は『新機能を1つも実行できない題材は選ばない』『フィーチャーゲート差分や型定義の読解は実行に数えない』『verifier は1つも実行できなければ failed』を入れ、Linux を対象外にし、runner_up を構造化して brief から数えられるようにした。基準は現行より下がらず CLAUDE.md の『試していないことを試したと書かない』とも整合するので採る。select の文と verifier の手順を変えるため、process に近い変更として actions で適用する。",
+      "conditions": "daily-run.md の select と JSON 例、verifier.md の進め方だけを actions のとおりに変える。writer.md・check_article.py・fact-checker の基準は変えない。この型で出す記事は『確かめた部分／確かめていない部分』の境目を本文に書く。runner_up の構造化で scripts/ は変えない（meeting_brief.py はそのまま写す）。",
+      "metric": "brief.json: (1) 2026-12-21・12-23・12-25 の runs[*].runner_up（新しい構造）で、slug に kubernetes / openstack / openshift を含み impact>=4 かつ reason=env_blocked のものが0件（基準 12-19 は1件）。(2) 同期間の published に tags に Kubernetes・OpenStack・OpenShift のいずれかを含む kind=trial・en=true の記事が1本以上あり、その日の reviews で fact-checker が pass、レビューのファイル数（round）が3以下。",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261219-3",
+      "proposal_id": "p3",
+      "type": "process",
+      "for": "ideas",
+      "title": "scout の候補に出典つきの moat（OSS に取り込まれても残る価値）と oss_overlap を書かせ、idea_select の同点時の加点にだけ使う",
+      "verdict": "approve",
+      "reason": "critic の最重要点（ユーザーが決めた AI 優先を会議が狭める）は、ideator が『外す条件にしない、同点時の加点だけ、AI を後回しにする理由にしない』へ改め、AI 選定件数が減っていないことを指標に入れたので解消した。moat に根拠 URL 必須、rejected 欄の取り下げ、go 割合をやめて公開本数で判定する点も critic の指摘どおり。no-go 理由の反復（OSS への吸収）に直接効き、変更が小さく戻しやすいので採る。",
+      "conditions": "moat は根拠 URL があるときだけ書き、空でも候補から外さない。AI 分野の研究を後回しにしない。business-analyst.md と idea-reviewer の基準は変えない。",
+      "metric": "brief.json の 2026-12-21・12-23・12-25 の3回で: (1) published の kind=idea・en=true が合計2本以上、かつ公開0本の回が1回以下。(2) ideas_selected のうち AI 分野（タイトルか org で判断）の件数の合計が、直近3回（12-15・12-16・12-19）の合計より減っていない。(3) value.moat の有無別の go 件数は記録のみ（件数が少ない間は判定に使わない）。(1)(2) の両方で keep。",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261219-4",
+      "proposal_id": "p4",
+      "type": "process",
+      "for": "both",
+      "title": "事業として no-go でもコードが公開され手元で動く研究を『試してみた』の候補に回す",
+      "verdict": "reject",
+      "reason": "critic の条件『過去3回の no-go から、この環境でコードと重みが取れ CPU で動くものを1件示す』を ideator は満たせず、自ら取り下げた（ICEBERG・Meridian・CommunityKV はいずれも GitHub のみ、GPU 前提のものもある）。効果の見込みが立たないため却下する。github.com の許可（d-20261219-6）が出た後なら、topics.json の evidence で判定する指標を付けて再提案してよい。",
+      "conditions": "",
+      "metric": "",
+      "review_on": "",
+      "needs_user": false,
+      "status": "closed"
+    },
+    {
+      "id": "d-20261219-5",
+      "proposal_id": "p5",
+      "type": "process",
+      "for": "ideas",
+      "title": "WebFetch で2回続けて読めなかった5サイトを search_only に移し、scout の errors に code を付けて note で数えられるようにする（TZ の変更は除く）",
+      "verdict": "approve",
+      "reason": "critic の事実の指摘（curl 403 と WebFetch 失敗の混同）に対し、ideator は WebFetch で 12-15・12-16 に連続して読めなかった5サイトだけに絞り、scout ファイルの位置を示したので採る。候補数18件の指標は critic の『数合わせを促す』指摘どおり取り下げられた。ただし TZ=Asia/Tokyo の部分は、critic の指摘で meeting.md も変えないと daily・idea と meeting のフォルダが分かれる副作用が出る一方、meeting.md は会議が変えてはならないファイルなので、この部分だけ承認から外してユーザーへの提案に回す。そのため ideator の metric (1)（同じ JST フォルダ）は外した。",
+      "conditions": "config/idea_sources.json ではサイトを削除せず search_only に移すだけ。他のサイトの並びは変えない。daily-run.md・idea-run.md・meeting.md の run_state.py / meeting_brief.py の行（TZ）は変えない。WebFetch は scout 1エージェント6回以内のまま。",
+      "metric": "brief.json の 2026-12-21・12-23・12-25 の3回で: (1) stages.scout.note が『candidates=… webfetch_limit=… webfetch_failed=…』の書式で毎回書かれている。(2) webfetch_limit の値が毎回5未満（基準 12-19 は上限による errors 5件、サイト数で7件以上）。(3) 副作用の確認として、scout が3グループ以上全滅した回が0回。",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261219-6",
+      "proposal_id": "p6",
+      "type": "process",
+      "for": "both",
+      "title": "（ユーザー判断）検証と収集に必要なホストを実行環境のネットワーク許可に加える",
+      "verdict": "hold",
+      "reason": "needs_user の案なので会議では決めない。critic の指摘（『3回続けて』の誤り、取得物のサプライチェーン上の扱い、metric の数え方と評価日）に ideator はすべて対応し、ホストごとの隔離・チェックサム照合・safetensors のみ等を示したので、ユーザーの判断材料としては十分と判断し、ユーザーへの提案に回す。",
+      "conditions": "ユーザーが許可した場合も、取得物は runs/<日付>/verify/<slug>/ の下の空ディレクトリに隔離し、配布元のチェックサムか署名と照合できないものは実行しない。huggingface.co は safetensors のみ・trust_remote_code を使わない。",
+      "metric": "ユーザーの許可日より後の最初の2回で、brief.json の stages.collect.note の qiita・reddit・github が0件でなく、runner_up の reason=env_blocked（p2 の構造）の件数が基準（12-19 の『ブロック』2件）より少ない。",
+      "review_on": "2026-12-25",
+      "review_rule": "2026-12-25 までにユーザーの判断が無ければ判定せず open のまま延ばし、判断の日から2回後の実行日に評価する。",
+      "needs_user": true,
+      "status": "hold"
+    }
+  ],
+  "actions": [
+    {
+      "decision_id": "d-20261219-2",
+      "kind": "edit",
+      "file": ".claude/commands/daily-run.md",
+      "before": "  再現できないものは選ばない。\n",
+      "after": "  再現できないものは選ばない。ただし全体（クラスター、カーネル）を動かせなくても、公式に配布されたユーザー空間のバイナリやライブラリ\n  （例: dl.k8s.io の kube-apiserver・kube-scheduler、PyPI・npm・Go のモジュールプロキシから取れるもの）で、新機能そのものを少なくとも1つ実行して\n  結果を出力できるなら選んでよい（例: Kubernetes のコントロールプレーンだけを起動し、手で登録した Node・ResourceSlice に対してスケジューラーが割り当てた結果を出す）。\n  新旧バイナリの `-h` のフィーチャーゲート一覧の差分や、API の型の定義を読むだけのものは「新機能を実行した」に数えない（それしかできない題材は選ばない）。\n  Linux カーネルの新機能は、手元で動いているカーネルで実行できる場合だけ選ぶ（新しいカーネルを起動する手段が無い環境では選ばない）。\n  この形で選んだ時は verify_plan に「実行して確かめる部分」と「確かめない部分」を分けて書き、記事にもその境目を書く。\n  apply_angle では「変更点 / 効く製品・運用 / 手元で確かめた出力の有無」の3列の表を指示する。新機能を1つも実行できない題材は選ばない。\n"
+    },
+    {
+      "decision_id": "d-20261219-2",
+      "kind": "edit",
+      "file": ".claude/commands/daily-run.md",
+      "before": "  \"runner_up\": [\"次点の題材と理由（1行ずつ）\"]\n",
+      "after": "  \"runner_up\": [{\"slug\": \"次点の題材の slug\", \"impact\": 0, \"reason\": \"env_blocked | not_released | low_buzz | duplicate | policy | other\", \"note\": \"次点の理由（1行）\"}]\n"
+    },
+    {
+      "decision_id": "d-20261219-2",
+      "kind": "edit",
+      "file": ".claude/agents/verifier.md",
+      "before": "6. うまくいかなかったことも結果として残す。エラーは隠さず、原因の見立てと回避策を書く。\n",
+      "after": "6. うまくいかなかったことも結果として残す。エラーは隠さず、原因の見立てと回避策を書く。\n7. 全体（クラスター、カーネル）を動かせない基盤 OSS は、実行した部分の出力と、実行していない部分の一覧を REPORT の「試したこと」に分けて書く。\n   実行していない部分を推測で埋めない。新機能を1つも実行できなかったら result は failed にする（フィーチャーゲート一覧の差分や型の定義を読んだだけでは partial にしない）。\n"
+    },
+    {
+      "decision_id": "d-20261219-3",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "   見つかった製品・企業は `existing_products` に URL つきで残す。\n",
+      "after": "   見つかった製品・企業は `existing_products` に URL つきで残す。\n   あわせて、手法が無料の OSS（例: vLLM、Hugging Face のライブラリ、PyTorch の拡張）や作者の無償公開にそのまま取り込まれても残る価値があるかを調べ、\n   あれば `moat` に種類（data | operations | regulation | vertical | hardware）、1文、根拠の URL を書く。根拠の URL が無いものは書かない\n   （空のままでよい。空でも候補から外さない）。取り込まれる先の OSS を見つけたら `oss_overlap` に名前と URL を書く。\n"
+    },
+    {
+      "decision_id": "d-20261219-3",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "      \"notes\": \"気になる点（ライセンス、特許、再現性など）\"\n",
+      "after": "      \"notes\": \"気になる点（ライセンス、特許、再現性など）\",\n      \"moat\": {\"type\": \"data | operations | regulation | vertical | hardware\", \"why\": \"1文\", \"url\": \"根拠の URL\"},\n      \"oss_overlap\": [{\"name\": \"...\", \"url\": \"...\"}]\n"
+    },
+    {
+      "decision_id": "d-20261219-3",
+      "kind": "edit",
+      "file": ".claude/commands/idea-run.md",
+      "before": "   各候補に `value`（innovation / applications / easy_to_try / business / easy_to_adopt を ○△×）を付け、○ が多いものを優先する。\n",
+      "after": "   各候補に `value`（innovation / applications / easy_to_try / business / easy_to_adopt を ○△×）を付け、○ が多いものを優先する。\n   同じくらいなら、scout の `moat` に根拠の URL があるものを先にする。選んだ候補の `value` に `moat` を1行で写す（例: `\"moat\": \"data: … https://…\"`、無ければ書かない）。\n   moat を AI の研究を後回しにする理由にはしない（AI 分野を優先する上の方針はそのまま）。\n"
+    },
+    {
+      "decision_id": "d-20261219-5",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "        \"https://www.jst.go.jp/pr/\",\n        \"https://www.nedo.go.jp/news/press/\",\n        \"https://www.aist.go.jp/aist_j/press_release/\",\n",
+      "after": "        \"https://www.nedo.go.jp/news/press/\",\n"
+    },
+    {
+      "decision_id": "d-20261219-5",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "      \"search_hints\": [\"site:jst.go.jp プレスリリース 世界初\", \"site:aist.go.jp プレスリリース 開発\", \"site:riken.jp プレスリリース\", \"大学 研究成果 世界初 実証 2026\"]\n",
+      "after": "      \"search_hints\": [\"site:jst.go.jp プレスリリース 世界初\", \"site:aist.go.jp プレスリリース 開発\", \"site:riken.jp プレスリリース\", \"大学 研究成果 世界初 実証 2026\"],\n      \"search_only\": [\"https://www.jst.go.jp/pr/\", \"https://www.aist.go.jp/aist_j/press_release/\"]\n"
+    },
+    {
+      "decision_id": "d-20261219-5",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "        \"https://jpn.nec.com/press/\",\n        \"https://pr.fujitsu.com/jp/news/\",\n",
+      "after": "        \"https://jpn.nec.com/press/\",\n"
+    },
+    {
+      "decision_id": "d-20261219-5",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "      \"search_hints\": [\"研究所 世界初 開発 実証 2026\", \"技術を開発 実証実験 成功 2026\"]\n",
+      "after": "      \"search_hints\": [\"研究所 世界初 開発 実証 2026\", \"技術を開発 実証実験 成功 2026\"],\n      \"search_only\": [\"https://pr.fujitsu.com/jp/news/\"]\n"
+    },
+    {
+      "decision_id": "d-20261219-5",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "        \"https://www.nature.com/nature/research-articles\",\n        \"https://www.science.org/journal/science\",\n        \"https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40\"\n      ],\n      \"search_hints\": [\"Nature 2026 new method published deployment\", \"Science journal 2026 breakthrough technology\"]\n",
+      "after": "        \"https://www.nature.com/nature/research-articles\"\n      ],\n      \"search_hints\": [\"Nature 2026 new method published deployment\", \"Science journal 2026 breakthrough technology\"],\n      \"search_only\": [\"https://www.science.org/journal/science\", \"https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40\"]\n"
+    },
+    {
+      "decision_id": "d-20261219-5",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "   1サイトで読めなければ次へ進む（読めなかったサイトは errors に書く）。\n",
+      "after": "   1サイトで読めなければ次へ進む（読めなかったサイトは errors に書く）。\n   `search_only` のサイトは WebFetch で開かず、`site:<ドメイン>` の WebSearch で新しい発表を探し、候補にする時だけ一次情報の個別ページを WebFetch で開く。\n   WebFetch は、sites を上から読む分と一次情報の確認分を合わせて6回以内に収める。\n"
+    },
+    {
+      "decision_id": "d-20261219-5",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "  \"errors\": [{\"url\": \"...\", \"reason\": \"...\"}]\n",
+      "after": "  \"errors\": [{\"url\": \"...\", \"code\": \"webfetch_failed | webfetch_limit | curl_403 | not_tried | other\", \"reason\": \"...\"}]\n"
+    },
+    {
+      "decision_id": "d-20261219-5",
+      "kind": "edit",
+      "file": ".claude/commands/idea-run.md",
+      "before": "揃ったら `python3 -m json.tool` で読めるか確かめる。3つ以上全滅したら failed にして止まる。\n",
+      "after": "揃ったら `python3 -m json.tool` で読めるか確かめる。3つ以上全滅したら failed にして止まる。\nscout の完了は `python3 scripts/run_state.py set scout done --note \"candidates=<候補の合計> webfetch_limit=<errors の code が webfetch_limit の件数> webfetch_failed=<同 webfetch_failed の件数>\"` の書式で記録する。\n"
+    }
+  ],
+  "user_proposals": [
+    "検証と収集のため、github.com・objects.githubusercontent.com・huggingface.co・cdn.kernel.org・qwer.date・qiita.com・zenn.dev・b.hatena.ne.jp を実行環境のネットワーク許可に加えるか（d-20261219-6。取得物の隔離とチェックサム照合を条件にする）。",
+    "実行日の日付を JST にそろえるか: scripts/run_state.py と scripts/meeting_brief.py を JST にする（scripts/ の変更）か、daily-run.md・idea-run.md・meeting.md の3つすべてで TZ=Asia/Tokyo を付ける（meeting.md は会議が変えられないため）。片方だけ変えると daily・idea と meeting のフォルダが分かれる（d-20261219-5 から外した部分）。"
+  ]
+}

@@ -67,27 +67,27 @@
       "note": ""
     },
     "meeting_propose": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "6 proposals"
     },
     "meeting_critique": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "fatal 0, major 5, minor 1"
     },
     "meeting_rebut": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "5 revised, 1 withdrawn; no fatal so no round 2"
     },
     "meeting_decide": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "approve 4, reject 1, hold 1"
     },
     "meeting_apply": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "3 process decisions applied (5c3fc3d, 677067a, 0cdfe62); topic added to agenda"
     },
     "meeting_publish": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     }
   },
@@ -331,7 +331,67 @@
       "stage": "meeting_brief",
       "status": "done",
       "note": ""
+    },
+    {
+      "at": "2026-12-18T23:36:02+00:00",
+      "stage": "meeting_propose",
+      "status": "done",
+      "note": "6 proposals"
+    },
+    {
+      "at": "2026-12-18T23:36:02+00:00",
+      "stage": "meeting_critique",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:41:03+00:00",
+      "stage": "meeting_critique",
+      "status": "done",
+      "note": "fatal 0, major 5, minor 1"
+    },
+    {
+      "at": "2026-12-18T23:41:03+00:00",
+      "stage": "meeting_rebut",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:44:56+00:00",
+      "stage": "meeting_rebut",
+      "status": "done",
+      "note": "5 revised, 1 withdrawn; no fatal so no round 2"
+    },
+    {
+      "at": "2026-12-18T23:44:56+00:00",
+      "stage": "meeting_decide",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:47:54+00:00",
+      "stage": "meeting_decide",
+      "status": "done",
+      "note": "approve 4, reject 1, hold 1"
+    },
+    {
+      "at": "2026-12-18T23:47:54+00:00",
+      "stage": "meeting_apply",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-18T23:48:10+00:00",
+      "stage": "meeting_apply",
+      "status": "done",
+      "note": "3 process decisions applied (5c3fc3d, 677067a, 0cdfe62); topic added to agenda"
+    },
+    {
+      "at": "2026-12-18T23:48:10+00:00",
+      "stage": "meeting_publish",
+      "status": "done",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-18T23:32:31+00:00"
+  "updated_at": "2026-12-18T23:48:10+00:00"
 }
