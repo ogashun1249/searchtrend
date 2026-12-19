@@ -19,6 +19,8 @@ import re
 import sys
 from pathlib import Path
 
+JST = dt.timezone(dt.timedelta(hours=9))  # 日付は日本時間で決める
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import frontmatter  # noqa: E402
 
@@ -67,7 +69,7 @@ def summary_tail(p: Path, n: int = 1500) -> str | None:
 
 
 def runs(days: int) -> list[dict]:
-    today = dt.date.today()
+    today = dt.datetime.now(JST).date()
     out = []
     for d in sorted((ROOT / "runs").glob("20??-??-??")):
         try:
@@ -117,7 +119,7 @@ def decisions() -> tuple[list[dict], list[dict]]:
                     items.append(json.loads(line))
                 except json.JSONDecodeError:
                     items.append({"broken_line": line[:200]})
-    today = dt.date.today().isoformat()
+    today = dt.datetime.now(JST).date().isoformat()
     due = [d for d in items if d.get("verdict") == "approve" and d.get("status") in ("open", "applied")
            and (d.get("review_on") or "9999") <= today]
     return items, due

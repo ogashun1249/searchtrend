@@ -25,9 +25,13 @@ STAGES = ["collect", "select", "verify", "draft", "review", "seo", "build", "pub
 STATUSES = ["pending", "in_progress", "done", "failed", "skipped"]
 
 
+# 定期実行は日本時間 8:00。実行環境の時計が UTC でも、日付は日本時間で決める。
+JST = dt.timezone(dt.timedelta(hours=9))
+
+
 def this_week() -> str:
     """実行の単位は1日。runs/<YYYY-MM-DD>/ を作る（関数名は互換のため残している）。"""
-    return dt.date.today().isoformat()
+    return dt.datetime.now(JST).date().isoformat()
 
 
 def now() -> str:
