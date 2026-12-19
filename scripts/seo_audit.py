@@ -28,7 +28,7 @@ import frontmatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "data/seo/history.jsonl"
-TODAY = dt.date.today()
+TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()  # 日本時間
 COOLDOWN_DAYS = 14
 # 掲載順位ごとのクリック率の目安（これの半分を下回ると title / description の書き直し候補）
 EXPECTED_CTR = {1: 0.28, 2: 0.15, 3: 0.10, 4: 0.07, 5: 0.05, 6: 0.04, 7: 0.03, 8: 0.025, 9: 0.02, 10: 0.02}

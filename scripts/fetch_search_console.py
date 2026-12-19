@@ -58,7 +58,7 @@ def main() -> int:
         return 0
     from google.auth.transport.requests import AuthorizedSession
     site = CFG.get("search_console_site") or f"sc-domain:{urlparse(CFG['base_url']).hostname}"
-    end = dt.date.today() - dt.timedelta(days=3)  # 直近 2〜3 日は確定していない
+    end = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date() - dt.timedelta(days=3)  # 直近 2〜3 日は確定していない
     start = end - dt.timedelta(days=27)
     api = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{quote(site, safe='')}/searchAnalytics/query"
     s = AuthorizedSession(creds)
