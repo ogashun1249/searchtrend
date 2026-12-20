@@ -1,0 +1,39 @@
+[
+  {
+    "name": "how-it-works",
+    "section": "技術のしくみ",
+    "kind": "仕組み",
+    "must_show": [
+      "左: ResourceSlice 2枚（同じ pool gpu-0、resourceSliceCount: 2）。上『カウンター用 slice: sharedCounters gpu-0 / memory 40Gi』、下『partition 用 slice: gpu-0-full(40Gi) / gpu-0-20g-0, 20g-1(各20Gi) / gpu-0-10g-0, 10g-1(各10Gi)』。各 partition から上のカウンターへ consumesCounters の矢印",
+      "左下: ResourceClaim job-a〜job-e（20g, 10g, 10g, 20g, 40g）。CEL で profile を指定",
+      "中央: kube-apiserver（etcd に保存）→ kube-scheduler。scheduler が使用量を足し合わせる",
+      "右: 割り当て結果 job-a→gpu-0-20g-0、job-b→gpu-0-10g-0、job-c→gpu-0-10g-1（計40Gi）、job-d・job-e は Pending（FailedScheduling: cannot allocate all claims）",
+      "下端に点線の枠で『今回動かしていない部分: kubelet / DRA ドライバー / 実 GPU』"
+    ],
+    "novelty": [
+      "sharedCounters と consumesCounters を赤の破線で囲み、吹き出し『ここが新しい: v1.38 で Stable。1枚の GPU の容量を partition で分け合う』",
+      "job-d に吹き出し『gpu-0-20g-1 は未使用でも、40Gi を使い切ったので割り当てない（実測）』"
+    ],
+    "facts": [
+      "partition 名・容量・割り当て結果・イベント文: REPORT.md『結果』と run-demo.out",
+      "GA が v1.38、alpha v1.33 / beta v1.36: REPORT.md『記事で使える事実』（KEP ページ）"
+    ]
+  },
+  {
+    "name": "before-after",
+    "section": "技術のしくみ",
+    "kind": "比較",
+    "must_show": [
+      "上段『旧挙動（--emulated-version=kube=1.35 で模擬）』: 同じ YAML が受理されるが sharedCounters / consumesCounters が保存時に消える。job-a〜job-e の5つすべて割り当て（20g-0, 10g-0, 10g-1, 20g-1, full）。合計 100Gi / GPU 40Gi",
+      "下段『v1.38』: カウンターが残り、job-a・b・c の3つで 40Gi。job-d・job-e は Pending",
+      "40Gi の GPU を横棒で描き、上段は 100Gi 分がはみ出す、下段は 40Gi ちょうどで止まる"
+    ],
+    "novelty": [
+      "数値強調: 上段『100Gi 分を割り当て（40Gi の GPU、emulated 1.35 で実測）』",
+      "下段のカウンターを赤の破線で囲み『v1.38 ではゲートが true に固定（false で apiserver が起動しない）』"
+    ],
+    "facts": [
+      "REPORT.md『結果』の新旧比較とフィーチャーゲートの項、log.md の 7 節"
+    ]
+  }
+]

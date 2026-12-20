@@ -1,0 +1,5 @@
+module etcdwrap
+
+go 1.24.7
+
+require go.etcd.io/etcd/server/v3 v3.6.6

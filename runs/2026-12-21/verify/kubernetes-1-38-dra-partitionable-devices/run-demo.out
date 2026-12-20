@@ -1,0 +1,34 @@
+node/node-1 created
+node/node-1 untainted
+deviceclass.resource.k8s.io/fake-gpu created
+resourceslice.resource.k8s.io/node-1-gpu-0-counters created
+resourceslice.resource.k8s.io/node-1-gpu-0-devices created
+== 5 つの claim を作成後
+CLAIM   DEVICE
+job-a   gpu-0-20g-0
+job-b   gpu-0-10g-0
+job-c   gpu-0-10g-1
+job-d   <none>
+job-e   <none>
+POD     NODE
+job-a   node-1
+job-b   node-1
+job-c   node-1
+job-d   <none>
+job-e   <none>
+POD     MSG
+job-d   0/1 nodes are available: 1 cannot allocate all claims. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+job-e   0/1 nodes are available: 1 cannot allocate all claims. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+== job-b と job-c の Pod を削除（20Gi 解放）
+pod "job-b" force deleted from default namespace
+pod "job-c" force deleted from default namespace
+CLAIM   DEVICE
+job-a   gpu-0-20g-0
+job-b   <none>
+job-c   <none>
+job-d   gpu-0-20g-1
+job-e   <none>
+POD     NODE
+job-a   node-1
+job-d   node-1
+job-e   <none>

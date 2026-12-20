@@ -1,0 +1,34 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 5, "verification": 4, "sources": 5, "originality": 5, "safety": 5, "usefulness": 3, "beginner_friendly": 4, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "実践 > 手順 6〜8（`kubectl apply -f example/00-node.yaml`、`kubectl apply -f example/10-resourceslices.yaml`、`./example/gen-claim-pod.sh job-a 20g`）と活かし方の「公式バイナリ4つと etcd だけで再現できるので」",
+      "problem": "読者が手に入れられないファイルを前提にした手順になっている。(1) 00-node.yaml は本文に中身も入手先もない。(2) 10-resourceslices.yaml は『抜粋』で、DeviceClass fake-gpu の定義がない。DeviceClass がないと手順8の claim（deviceClassName: fake-gpu）は割り当てられない。(3) gen-claim-pod.sh は出力例の YAML だけで、スクリプト本体がない。つまり手順6〜8はそのままでは実行できず、記事の結果も再現できない。そのうえで本文は『再現できる』と書いている。前回 must にした allocatable の抜けと同じ種類の問題（記事の手順と、検証で実際に通した手順が一致しない）なので、should ではなく must とした。",
+      "fix": "00-node.yaml（5行）を手順6に全文で載せる。DeviceClass（5行）を手順7のコードに加える。partition 5つは全部載せても約20行なので全文がよいが、抜粋のままなら『残り3つは name・profile・value だけ変える』と書き、ファイル名に『抜粋』と入れたまま apply させない形にする。手順8は gen-claim-pod.sh の本体（26行、ヒアドキュメント）を載せる。または表示中の YAML をファイルに保存し、名前と profile を変えて5回 apply する手順にする。ファイルの置き場所（例: /tmp/k8s138/example/）も1ステップとして書く。",
+      "evidence": "verify/.../example/00-node.yaml、example/10-resourceslices.yaml（先頭に DeviceClass fake-gpu）、example/gen-claim-pod.sh、run-demo.sh 4〜8行目"
+    },
+    {
+      "severity": "should",
+      "where": "実践 > 手順 1・3・4（作業ディレクトリ）",
+      "problem": "手順1で /tmp/k8s138/bin に cd したあと、手順3では `etcdbuild/main.go` を作るディレクトリへの移動がないまま `go mod init` している。このままだと bin に go.mod ができる。手順4の `./start-cp.sh` も、どこに置いて実行するのかが書かれていない。検証では /tmp/k8s138/etcdbuild でビルドしている（log.md §2）。",
+      "fix": "手順3の前に `mkdir -p /tmp/k8s138/etcdbuild && cd /tmp/k8s138/etcdbuild` を1ステップとして加える。start-cp.sh を置く場所と chmod +x を明記する。",
+      "evidence": "log.md §2「/tmp/k8s138/etcdbuild」"
+    },
+    {
+      "severity": "should",
+      "where": "実践 > 手順 6",
+      "problem": "1つのステップに apply・status patch・taint 解除の3操作がある。taint の理由（『ここで少し詰まりました…』）が taint 解除のコマンドより後に来ていて、読む順序と操作の順序がずれている。",
+      "fix": "Node 登録、allocatable の patch、taint 解除の3ステップに分ける。admission が not-ready の taint を付けるという説明は、taint 解除のステップの前に置く。",
+      "evidence": "原稿の手順6"
+    }
+  ],
+  "notes": "前回の must 3件（allocatable の patch、旧版との混在の書き方の限定、ホバー説明の追加）はすべて直っていた。前回の should（Techzine の URL と表現、start-cp.sh の全文掲載と KUBECONFIG、ドキュメントと実測の食い違い、ResourceClaim のホバー、締めの一文の削除）も反映済み。手順5の PATH 追加は log にはないが、run-demo.sh は /tmp/k8s138/bin/kubectl を直接呼んでおり、同じバイナリを PATH で指すだけなので同等と判断し、指摘しない。capacity-sharing のドキュメントには『明示指定しても無視され、エラーは出ない』と実際に書かれていることを確認した。記事にあるドキュメントと実測の食い違いは正確。図2枚の数値と名前は log.md と一致する。",
+  "checked_urls": [
+    "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+    "https://www.kubernetes.dev/resources/keps/4815/",
+    "https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/capacity-sharing/",
+    "https://www.techzine.com/news/infrastructure/146546/kubernetes-v1-38-allocates-gpus-and-enables-dynamic-pods/"
+  ]
+}

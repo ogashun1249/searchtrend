@@ -1,0 +1,70 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 3, "verification": 3, "sources": 4, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 3, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "実践 > 手順 4（Node を kubectl で登録し taint を外す）",
+      "problem": "検証で使った run-demo.sh は Node 登録後に `kubectl patch node node-1 --subresource=status ... allocatable {cpu:8, memory:32Gi, pods:110}` を実行しているが、記事の手順にはこの操作がない。kubelet がいない Node は allocatable が空なので、記事どおりに進めると NodeResourcesFit（Too many pods）で全 Pod が載らず、記事の結果を再現できない可能性が高い。記事の手順が検証で実際に通した手順と一致していない。",
+      "fix": "手順 4 に allocatable を入れる status patch を1ステップとして加え（run-demo.sh と同じコマンド）、kubelet がいないので手で入れる理由を一文で書く。",
+      "evidence": "runs/2026-12-21/verify/kubernetes-1-38-dra-partitionable-devices/run-demo.sh 5行目の kubectl patch node ... allocatable"
+    },
+    {
+      "severity": "must",
+      "where": "まとめ「旧版はカウンターを黙って捨てるので、アップグレード途中の混在は点検が要ります」、結果の「混在クラスターでも起きうる点に注意です」、活かし方の表「アップグレード時の旧版混在の点検」",
+      "problem": "実測したのは `--emulated-version=kube=1.35`（ゲートが alpha で既定オフの版）の挙動だけ。KEP では v1.36 で beta になっていて、Kubernetes のバージョン差の許容範囲では v1.38 へ上げる途中に混ざるのは v1.37 なので、v1.35 との混在は通常のアップグレードでは起きない。「アップグレード途中の混在」で必ず起きるように読める一般化は検証からも出典からも支えられていない。",
+      "fix": "対象を「ゲートがオフの版（v1.35 以前、または明示的に無効化した環境）が API サーバーやスケジューラーに残っている場合」に絞り、v1.37 との混在は試していないと書く。まとめと活かし方の表も同じ表現にそろえる。",
+      "evidence": "log.md §7（emulationMinor 35 のみ）; https://www.kubernetes.dev/resources/keps/4815/（alpha v1.33 / beta v1.36 / stable v1.38）"
+    },
+    {
+      "severity": "must",
+      "where": "本文全体のホバー説明",
+      "problem": "説明のない専門用語が3つ以上ある。コントロールプレーン（導入、手順3、まとめ）、admission（手順4の「admission が not-ready の taint を付けます」）、フィーチャーゲート（「`DRAPartitionableDevices=false` で起動」「ゲートが true に固定」）、KEP、MIG（範囲の表、活かし方）。",
+      "fix": "最初に出てくる箇所で {{コントロールプレーン|...}}、{{admission|API サーバーが保存の前にオブジェクトを確かめたり書き換えたりする仕組み}}、{{フィーチャーゲート|機能の有効・無効を切り替える起動オプション}}、{{KEP|Kubernetes の機能提案の文書}}、{{MIG|NVIDIA GPU をハードウェアで複数のインスタンスに分ける機能}} を付ける。",
+      "evidence": "原稿の本文"
+    },
+    {
+      "severity": "should",
+      "where": "解説「Virtualization Review や Techzine も『GPU 共有の安定化』を見出しに報じました」",
+      "problem": "Virtualization Review の見出し（Kubernetes 1.38 Stabilizes GPU Sharing ...）とは合うが、Techzine の見出しは「Kubernetes v1.38 allocates GPUs and enables dynamic pods」で「GPU 共有の安定化」ではない。また Techzine の URL は techzine.eu から techzine.com へ 302 で転送される。",
+      "fix": "「GPU 共有・GPU 割り当ての Stable 化を大きく扱った」程度に書き直す。sources と参考リンクの URL を https://www.techzine.com/news/infrastructure/146546/kubernetes-v1-38-allocates-gpus-and-enables-dynamic-pods/ に変える。",
+      "evidence": "https://www.techzine.com/news/infrastructure/146546/kubernetes-v1-38-allocates-gpus-and-enables-dynamic-pods/"
+    },
+    {
+      "severity": "should",
+      "where": "実践 > 手順 3「./start-cp.sh」",
+      "problem": "start-cp.sh の中身も入手先も記事にないので読者は実行できない。スクリプトはバイナリを /tmp/k8s138/bin に置く前提だが、手順1ではカレントディレクトリにダウンロードしている。kubectl 実行時に KUBECONFIG（/tmp/k8s138/run/kubeconfig）を指定することも書かれていない。",
+      "fix": "start-cp.sh の要点（etcd → apiserver → scheduler → controller-manager の起動引数）を折りたたみで載せるか、配布場所を示す。バイナリの置き場所をそろえ、`export KUBECONFIG=...` を1ステップとして加える。",
+      "evidence": "runs/2026-12-21/verify/kubernetes-1-38-dra-partitionable-devices/start-cp.sh（B=/tmp/k8s138/bin）、run-demo.sh 2行目"
+    },
+    {
+      "severity": "should",
+      "where": "結果「false を渡した時のエラーです」",
+      "problem": "公式ドキュメント（capacity-sharing）は「ゲートを明示指定しても値は無視されエラーにならない」と書いているが、実測では false で exit 1 だった（REPORT.md の注意点にも記載）。ドキュメントと実測の食い違いは試した人にしか書けない価値のある観察なのに、記事では触れていない。",
+      "fix": "「ドキュメントでは無視されるとあるが、v1.38.0 の apiserver は false 指定で起動しなかった」と一文添え、移行時に設定ファイルから false の指定を外す必要があると書く。",
+      "evidence": "https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/capacity-sharing/ ; log.md §3"
+    },
+    {
+      "severity": "should",
+      "where": "ホバー {{ResourceClaim|「こういう条件の機器を1つください」という要求を書くオブジェクト}}",
+      "problem": "ResourceClaim は1つの claim に複数の request や台数を書けるので、「1つ」は定義として狭すぎる。",
+      "fix": "「Pod が使いたい機器の条件（種類・数）を書いて要求するオブジェクト」などにする。",
+      "evidence": "example/gen-claim-pod.sh（requests は配列）"
+    },
+    {
+      "severity": "should",
+      "where": "活かし方の表の下「GPU を丸ごと1枚ではなく、ドライバーが決めた区切りで配る土台が本体に入りました。」",
+      "problem": "意義を後付けした締めの一文で、まとめと内容が重なる。次の文（公式バイナリ4つと etcd だけで再現できる）は具体的なので、そちらだけで足りる。",
+      "fix": "最初の一文を削る。",
+      "evidence": "原稿"
+    }
+  ],
+  "checked_urls": [
+    "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+    "https://www.kubernetes.dev/resources/keps/4815/",
+    "https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/capacity-sharing/",
+    "https://virtualizationreview.com/articles/2026/12/17/kubernetes-1-38-stabilizes-gpu-sharing-and-pod-resource-resizing.aspx",
+    "https://www.techzine.eu/news/infrastructure/146546/kubernetes-v1-38-allocates-gpus-and-enables-dynamic-pods/",
+    "https://www.techzine.com/news/infrastructure/146546/kubernetes-v1-38-allocates-gpus-and-enables-dynamic-pods/"
+  ]
+}

@@ -1,0 +1,43 @@
+# 1枚の偽GPU(40Gi)を、共有カウンター memory を消費する partition に分ける
+apiVersion: resource.k8s.io/v1
+kind: DeviceClass
+metadata: {name: fake-gpu}
+spec:
+  selectors:
+  - cel: {expression: 'device.driver == "gpu.example.com"'}
+---
+apiVersion: resource.k8s.io/v1
+kind: ResourceSlice          # カウンターだけの slice（devices と同居できない）
+metadata: {name: node-1-gpu-0-counters}
+spec:
+  driver: gpu.example.com
+  nodeName: node-1
+  pool: {name: gpu-0, generation: 1, resourceSliceCount: 2}
+  sharedCounters:
+  - name: gpu-0
+    counters:
+      memory: {value: 40Gi}
+---
+apiVersion: resource.k8s.io/v1
+kind: ResourceSlice          # partition（論理デバイス）の slice
+metadata: {name: node-1-gpu-0-devices}
+spec:
+  driver: gpu.example.com
+  nodeName: node-1
+  pool: {name: gpu-0, generation: 1, resourceSliceCount: 2}
+  devices:
+  - name: gpu-0-full
+    attributes: {profile: {string: "40g"}}
+    consumesCounters: [{counterSet: gpu-0, counters: {memory: {value: 40Gi}}}]
+  - name: gpu-0-20g-0
+    attributes: {profile: {string: "20g"}}
+    consumesCounters: [{counterSet: gpu-0, counters: {memory: {value: 20Gi}}}]
+  - name: gpu-0-20g-1
+    attributes: {profile: {string: "20g"}}
+    consumesCounters: [{counterSet: gpu-0, counters: {memory: {value: 20Gi}}}]
+  - name: gpu-0-10g-0
+    attributes: {profile: {string: "10g"}}
+    consumesCounters: [{counterSet: gpu-0, counters: {memory: {value: 10Gi}}}]
+  - name: gpu-0-10g-1
+    attributes: {profile: {string: "10g"}}
+    consumesCounters: [{counterSet: gpu-0, counters: {memory: {value: 10Gi}}}]

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 634" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" fill="#14181f">
+<title>共有カウンターと partition を、スケジューラーが ResourceClaim と照らして割り当てる流れ</title>
+<desc>左は同じ pool gpu-0 の ResourceSlice 2枚。カウンター用の slice が memory 40Gi を宣言し、partition 用の slice の5つの partition が consumesCounters でその容量を使う。ResourceClaim job-a から job-e は kube-apiserver に登録され、kube-scheduler が使用量を足し合わせる。結果は job-a、job-b、job-c の3つで計 40Gi が割り当てられ、job-d と job-e は Pending になった。kubelet、DRA ドライバー、実 GPU は動かしていない。</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#14181f"/></marker>
+</defs>
+
+<!-- ===== 左：ResourceSlice ===== -->
+<text x="20" y="28" font-size="15" font-weight="700" fill="#0b57d0">pool gpu-0（resourceSliceCount: 2）</text>
+
+<rect x="20" y="45" width="280" height="80" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="34" y="69" font-size="16" font-weight="700">カウンター用 ResourceSlice</text>
+<text x="34" y="93" font-size="15">sharedCounters: gpu-0</text>
+<text x="34" y="115" font-size="15">memory: <tspan font-weight="700">40Gi</tspan></text>
+
+<!-- consumesCounters のバス -->
+<path d="M44 347 L44 127" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="56" y="153" font-size="15" font-weight="700">consumesCounters</text>
+
+<!-- 新しい点の囲み -->
+<rect x="12" y="37" width="296" height="125" rx="6" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+
+<rect x="20" y="170" width="280" height="202" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="62" y="194" font-size="16" font-weight="700">partition 用 ResourceSlice</text>
+<g font-size="15">
+  <rect x="62" y="206" width="226" height="26" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="72" y="224">gpu-0-full</text><text x="278" y="224" text-anchor="end" font-weight="700">40Gi</text>
+  <rect x="62" y="238" width="226" height="26" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="72" y="256">gpu-0-20g-0</text><text x="278" y="256" text-anchor="end" font-weight="700">20Gi</text>
+  <rect x="62" y="270" width="226" height="26" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="72" y="288">gpu-0-20g-1</text><text x="278" y="288" text-anchor="end" font-weight="700">20Gi</text>
+  <rect x="62" y="302" width="226" height="26" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="72" y="320">gpu-0-10g-0</text><text x="278" y="320" text-anchor="end" font-weight="700">10Gi</text>
+  <rect x="62" y="334" width="226" height="26" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+  <text x="72" y="352">gpu-0-10g-1</text><text x="278" y="352" text-anchor="end" font-weight="700">10Gi</text>
+</g>
+<g stroke="#14181f" stroke-width="2">
+  <path d="M44 219 L62 219"/><path d="M44 251 L62 251"/><path d="M44 283 L62 283"/><path d="M44 315 L62 315"/><path d="M44 347 L62 347"/>
+</g>
+
+<!-- ===== 左下：ResourceClaim ===== -->
+<rect x="20" y="392" width="280" height="100" rx="8" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="34" y="416" font-size="16" font-weight="700">ResourceClaim<tspan font-size="15" font-weight="400">（CEL で指定）</tspan></text>
+<g font-size="15" text-anchor="middle">
+  <rect x="26" y="428" width="50" height="54" rx="4" fill="#ECF0F5" stroke="#0b57d0" stroke-width="1.5"/>
+  <text x="51" y="450">job-a</text><text x="51" y="472" font-weight="700">20g</text>
+  <rect x="81" y="428" width="50" height="54" rx="4" fill="#ECF0F5" stroke="#0b57d0" stroke-width="1.5"/>
+  <text x="106" y="450">job-b</text><text x="106" y="472" font-weight="700">10g</text>
+  <rect x="136" y="428" width="50" height="54" rx="4" fill="#ECF0F5" stroke="#0b57d0" stroke-width="1.5"/>
+  <text x="161" y="450">job-c</text><text x="161" y="472" font-weight="700">10g</text>
+  <rect x="191" y="428" width="50" height="54" rx="4" fill="#ECF0F5" stroke="#0b57d0" stroke-width="1.5"/>
+  <text x="216" y="450">job-d</text><text x="216" y="472" font-weight="700">20g</text>
+  <rect x="246" y="428" width="50" height="54" rx="4" fill="#ECF0F5" stroke="#0b57d0" stroke-width="1.5"/>
+  <text x="271" y="450">job-e</text><text x="271" y="472" font-weight="700">40g</text>
+</g>
+
+<!-- 左 → apiserver -->
+<path d="M300 190 L323 190" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M300 442 L313 442 L313 220 L323 220" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+<!-- ===== 中央：コントロールプレーン ===== -->
+<rect x="325" y="150" width="160" height="90" rx="8" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="405" y="177" font-size="17" font-weight="700" text-anchor="middle">kube-apiserver</text>
+<text x="405" y="201" font-size="15" text-anchor="middle">kubectl apply で登録</text>
+<text x="405" y="224" font-size="15" text-anchor="middle">etcd に保存</text>
+
+<path d="M405 240 L405 298" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="415" y="274" font-size="15">読む</text>
+
+<rect x="325" y="300" width="160" height="110" rx="8" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="405" y="327" font-size="17" font-weight="700" text-anchor="middle">kube-scheduler</text>
+<text x="405" y="352" font-size="15" text-anchor="middle">使用量を足し合わせ</text>
+<text x="405" y="375" font-size="15" text-anchor="middle">40Gi と比べて</text>
+<text x="405" y="398" font-size="15" text-anchor="middle">partition を選ぶ</text>
+
+<path d="M485 330 L513 228" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M485 380 L513 368" stroke="#14181f" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+<!-- ===== 右：割り当て結果 ===== -->
+<text x="515" y="142" font-size="16" font-weight="700" fill="#c2410c">割り当て結果（実測）</text>
+<rect x="515" y="150" width="265" height="140" rx="8" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+<g font-size="15">
+  <text x="529" y="178">job-a → gpu-0-20g-0</text><text x="768" y="178" text-anchor="end">20Gi</text>
+  <text x="529" y="204">job-b → gpu-0-10g-0</text><text x="768" y="204" text-anchor="end">10Gi</text>
+  <text x="529" y="230">job-c → gpu-0-10g-1</text><text x="768" y="230" text-anchor="end">10Gi</text>
+</g>
+<path d="M529 244 L768 244" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="529" y="276" font-size="15">計 <tspan font-size="22" font-weight="700">40Gi</tspan> / GPU 40Gi</text>
+
+<rect x="515" y="305" width="265" height="105" rx="8" fill="#ECF0F5" stroke="#14181f" stroke-width="2"/>
+<text x="529" y="328" font-size="15" font-weight="700">FailedScheduling</text>
+<text x="529" y="350" font-size="15">cannot allocate all claims</text>
+<g font-size="15">
+  <text x="529" y="374">job-e（40g）→ <tspan font-weight="700">Pending</tspan></text>
+  <text x="529" y="398">job-d（20g）→ <tspan font-weight="700">Pending</tspan></text>
+</g>
+
+<!-- 吹き出し2：job-d -->
+<path d="M582 430 L600 406 L618 430 Z" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="515" y="428" width="265" height="100" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M584 430 L616 430" stroke="#fff1a8" stroke-width="3"/>
+<text x="529" y="452" font-size="16" font-weight="700">ポイント（実測）</text>
+<text x="529" y="474" font-size="15">gpu-0-20g-1 は未使用でも、</text>
+<text x="529" y="495" font-size="15">40Gi を使い切ったので</text>
+<text x="529" y="516" font-size="15">割り当てない</text>
+
+<!-- 吹き出し1：新しい点 -->
+<path d="M332 72 L310 86 L332 100 Z" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="330" y="14" width="450" height="104" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M330 74 L330 98" stroke="#fff1a8" stroke-width="3"/>
+<text x="346" y="40" font-size="16" font-weight="700">ここが新しい：v1.38 で Stable</text>
+<text x="346" y="64" font-size="15">sharedCounters と consumesCounters で、</text>
+<text x="346" y="86" font-size="15">1枚の GPU の容量を partition で分け合う</text>
+<text x="346" y="108" font-size="15">alpha v1.33 → beta v1.36 → GA v1.38（KEP-4815）</text>
+
+<!-- ===== 下端：動かしていない部分 ===== -->
+<rect x="20" y="548" width="760" height="72" rx="8" fill="none" stroke="#AEB8C6" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="36" y="574" font-size="15" font-weight="700">今回動かしていない部分</text>
+<text x="36" y="606" font-size="15">Pod は Node が決まるまで（Pending のまま）</text>
+<g font-size="15" text-anchor="middle">
+  <rect x="380" y="564" width="110" height="40" rx="6" fill="#fff" stroke="#AEB8C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="435" y="589">kubelet</text>
+  <rect x="502" y="564" width="150" height="40" rx="6" fill="#fff" stroke="#AEB8C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="577" y="589">DRA ドライバー</text>
+  <rect x="664" y="564" width="104" height="40" rx="6" fill="#fff" stroke="#AEB8C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="716" y="589">実 GPU</text>
+</g>
+</svg>
