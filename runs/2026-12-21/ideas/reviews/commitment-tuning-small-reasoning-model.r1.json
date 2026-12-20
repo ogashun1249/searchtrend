@@ -1,0 +1,59 @@
+{
+  "verdict": "revise",
+  "scores": {"research": 4, "novelty": 4, "market_data": 4, "differentiation": 4, "viability": 4, "beginner_friendly": 4, "no_hype": 4, "product_concrete": 4, "figures": 4},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "技術のしくみ > ここが新しい「調べた範囲で気になったのは、誤りへの強さの実験が1データ・1モデルで単回の実行を含む点です」",
+      "problem": "一次情報と食い違う。ブログによれば、ラベル誤り実験は3シードの誤差棒つきで、単回ではない。単回なのはそれ以外の多くの結果（Qwen 0.6B の cold start は最大3シードの平均）。検討メモ1章の「限界」も同じ誤り。",
+      "fix": "「誤りへの強さの実験は1データ・1モデル・q 2値だけ（3シード）。ほかの結果の多くは単回の実行」に直す。q の閾値が固定の学習予算に依存するというブログの但し書きも足すとよい。",
+      "evidence": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/ （本文の caveats: noise experiment has error bars over three seeds; other results are single runs）"
+    },
+    {
+      "severity": "must",
+      "where": "プロダクト > 応用と取り入れ方 の表（工場の不具合分類「根拠: 検討メモの案（未検証）」、保険の査定・自治体の窓口「根拠: 検討メモの市場の範囲」）",
+      "problem": "根拠の欄が検討メモを指しているだけで、外部の根拠がない（自分の案を自分で根拠にしている）。基準10の「根拠のない応用先」にあたる。社内の質問応答の行（HotPotQA・MuSiQue）だけは根拠がある。",
+      "fix": "根拠を研究の性質に結びつける（例: 答えが短く、完全一致で照合できる正解なら学習できる。ブログの FinQA は金融の数値推論）。あわせて『分類・可否判定は論文で未検証』と条件を書く。外部の根拠が出せない行は削るか、「仮説」と明記して表の外に出す。",
+      "evidence": "runs/2026-12-21/ideas/analysis/commitment-tuning-garl.md 5章3（「性能が足りるかは未検証」）、2章 SAM（数字・出典なし）"
+    },
+    {
+      "severity": "should",
+      "where": "この記事のポイント「答えの20%を入れ替えた実験でも低下は相対3%以内」、本文の太字「中間の q を選べば、20%の誤りが混ざっても低下は相対3%以内でした」",
+      "problem": "条件が抜けて一般化されている。結果は FinQA・Qwen 3 0.6B・q=0.75 の1条件だけ。q=0.75 の実数値はブログに出ていない。",
+      "fix": "「FinQA と Qwen 3 0.6B、q=0.75 の条件で」を冒頭のポイントと太字の文に入れる。「中間の q を選べば」は「q=0.75 では」にする。",
+      "evidence": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    },
+    {
+      "severity": "should",
+      "where": "技術のしくみ 手順2「推論過程について平均する（論文の言う「推論過程を周辺化した正解の尤度」）」、手順3「q=1 なら SFT が下から押し上げている対数尤度」",
+      "problem": "書き手からの申し送りどおり確認した。arXiv の要約は q=1 を log-marginal-likelihood over latent trajectories と呼び、ブログは SFT がその下界を最大化すると書いているので、言い換えの方向は合っている。ただし、サンプルした推論について p(y|x,z) を平均するという推定の手順は、ブログ・要約のどちらにも明記がない（ブログは p を success probability とだけ書く）。また「下から押し上げている」は、下界の最大化の言い方として分かりにくい。",
+      "fix": "手順2は「推論過程を周辺化した正解の確率を、サンプルした推論から見積もる（手順の細部は論文本文で要確認）」とし、平均の部分は書き手の解釈だと分かる書き方にする。手順3は「q=1 は、推論過程を周辺化した正解の対数尤度。根拠つき SFT はこの下界を最大化している」にする。",
+      "evidence": "https://arxiv.org/abs/2604.25907 、https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    },
+    {
+      "severity": "should",
+      "where": "技術のしくみ「計算すると、p=0.01 の難問では q=0.75 で重みは約32倍、q=0 なら1倍です」",
+      "problem": "計算は正しい（0.01^-0.75 = 10^1.5 ≈ 31.6）。ただ、本文では書き手の計算だと分からない。図には「原稿の計算」とある。",
+      "fix": "「p の −q 乗から計算すると（筆者の計算）」のように、出典の数値ではないことを書く。",
+      "evidence": "how-it-works.svg「（原稿の計算）」、figures.json の facts"
+    },
+    {
+      "severity": "should",
+      "where": "市場の表の範囲の欄「使う側の売上まで含む」「学習・開発サービスなど」、本文「約8倍違い」",
+      "problem": "範囲の違いを表の中で事実のように書いているが、検討メモでは推測（「理由の断定はできない」）。MarketsandMarkets はサービスを区分に『含む』だけで、サービスに絞った市場ではない。約8倍という比も、基準年が違う数字（2023年の78億ドルと2024/2025年の9.3億ドル）どうしで比べている。",
+      "fix": "範囲の欄は各社の区分（技術・展開形態・用途などと、サービスを含む区分）を書くだけにし、違いの理由は本文で推測として書く。「約8倍」には「基準年が違う」と添える。",
+      "evidence": "runs/2026-12-21/ideas/analysis/commitment-tuning-garl.md 2章"
+    },
+    {
+      "severity": "should",
+      "where": "技術のしくみ「Tsallis の q 対数」「FinQA」、検証の表「技術の成熟度（TRL）」",
+      "problem": "Tsallis の q 対数・FinQA・PoC にホバー説明がない。成熟度の TRL が、技術スタックの Hugging Face TRL と同じ略語で紛らわしい。",
+      "fix": "{{q 対数|...}} と {{FinQA|金融の決算資料の数値から答えを計算させる質問応答データ}} を足す。検証の表は「技術成熟度レベル（Technology Readiness Level）」と書く。",
+      "evidence": "原稿本文"
+    }
+  ],
+  "checked_urls": [
+    "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+    "https://arxiv.org/abs/2604.25907"
+  ]
+}

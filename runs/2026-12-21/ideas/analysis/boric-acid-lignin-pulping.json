@@ -1,0 +1,166 @@
+{
+  "id": "boric-acid-lignin-pulping",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "水系アルカリ蒸解にホウ酸を加えてリグニンの縮合を防ぐ新しさはある。しかし実証は 1 L 反応器のラボ規模（TRL 3 程度）で、TEA と LCA、クラフト薬品回収サイクルとの統合、パルプの白色度低下の解決が示されていない。実証にはパルプ工場規模の設備と多額の資金が要り、担い手はパルプ大手かプラントメーカーに限られるため、新規事業として参入できる余地は出典で確かめられなかった。",
+  "market": [
+    {
+      "figure": "世界の木材パルプ生産 1億8,900万トン（2024年）",
+      "scope": "木材パルプ全体（量）",
+      "source": "https://www.fao.org/newsroom/detail/global-forest-products-trade-and-production-show-signs-of-recovery-in-2024/en"
+    },
+    {
+      "figure": "2033年に 20.4億ドル、年平均成長率 5.2%（2026〜2033）",
+      "scope": "リグニン製品全体",
+      "source": "https://www.grandviewresearch.com/press-release/global-lignin-market"
+    },
+    {
+      "figure": "10.0億ドル（2025）→ 15.8億ドル（2035）、年平均成長率 4.69%",
+      "scope": "リグニン製品全体",
+      "source": "https://www.gminsights.com/industry-analysis/lignin-market"
+    },
+    {
+      "figure": "1.15億ドル（2026）、年平均成長率 9.20%",
+      "scope": "クラフトリグニン",
+      "source": "https://www.gminsights.com/industry-analysis/lignin-market"
+    },
+    {
+      "figure": "年平均成長率 7% 超（2025〜2030）、上位5社でシェア約 90%",
+      "scope": "クラフトリグニン製品",
+      "source": "https://www.mordorintelligence.com/industry-reports/kraft-lignin-products-market"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Valmet LignoBoost",
+      "url": "https://www.valmet.com/insights/articles/up-and-running/new-technology/PEERS1stLignoBoostPlants/",
+      "difference": "LignoBoost は黒液から縮合済みのクラフトリグニンを取り出す。この研究は蒸解の段階で縮合を防ぎ、モノマー化しやすいリグニンを得る"
+    },
+    {
+      "name": "Stora Enso Lineo",
+      "url": "https://www.storaenso.com/en/newsroom/regulatory-and-investor-releases/2020/12/stora-enso-invests-in-production-line-for-granulated-lignin",
+      "difference": "クラフトリグニンを接着剤などに外販している。低縮合リグニンなら、より高く売れるモノマー用途を狙える可能性がある"
+    },
+    {
+      "name": "Bloom Biorenewables",
+      "url": "https://www.venturekick.ch/Bloom-Biorenewables-raises-CHF-13M-for-sustainable-materials-development",
+      "difference": "同じ研究室の AAF 法で、溶媒系の専用プラントを使う。この研究は既存の水系アルカリ工程への後付けを狙う"
+    },
+    {
+      "name": "Lignin Industries",
+      "url": "https://tech.eu/2025/05/13/sweden-s-lignin-industries-raises-3-9m-to-scale-bio-based-plastic-alternative-derived-from-trees/",
+      "difference": "リグニン系樹脂の需要家。低縮合リグニンの買い手候補"
+    },
+    {
+      "name": "改質リグニン（森林総研・林野庁 FS）",
+      "url": "https://www.rinya.maff.go.jp/j/press/ken_sidou/260128.html",
+      "difference": "スギ由来で、事業化の可能性調査の段階。この研究は既存のパルプ工程を使う点が違う"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "プロセス技術ライセンス＋プラント納入",
+      "example": "Valmet LignoBoost（Domtar、Stora Enso に納入）",
+      "url": "https://www.valmet.com/insights/articles/up-and-running/new-technology/PEERS1stLignoBoostPlants/"
+    },
+    {
+      "name": "パルプ工場によるリグニン製品の外販",
+      "example": "Stora Enso Lineo",
+      "url": "https://www.storaenso.com/en/newsroom/regulatory-and-investor-releases/2020/12/stora-enso-invests-in-production-line-for-granulated-lignin"
+    },
+    {
+      "name": "大学スピンオフ＋VC＋戦略投資家",
+      "example": "Bloom Biorenewables（シリーズA 1,300万スイスフラン）",
+      "url": "https://www.venturekick.ch/Bloom-Biorenewables-raises-CHF-13M-for-sustainable-materials-development"
+    }
+  ],
+  "delivery": [
+    "既存の化学パルプ工場向けの改造パッケージ（ホウ酸の添加・酸析・ホウ酸回収のユニット）",
+    "低縮合リグニンとフェノール系モノマーを接着剤・樹脂メーカーに販売",
+    "広葉樹原料の新設バイオリファイナリー（セルロース・キシラン・リグニンを全部売る型）"
+  ],
+  "stack": [
+    "アルカリ蒸解槽とホウ酸の添加・回収工程（酸性化・晶析）",
+    "リグニン析出・ろ過設備（LignoBoost 型）",
+    "リグニンの水素化分解触媒（モノマー化）",
+    "プロセスシミュレーション（Aspen 等）と TEA・LCA",
+    "パルプ品質試験と黒液分析（カッパー価、ホウ素濃度）"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "工場は回収ボイラーのボトルネック解消とリグニン外販に投資してきたが、この方式を求める声は確認できない",
+      "source": "https://www.valmet.com/insights/articles/up-and-running/new-technology/PEERS1stLignoBoostPlants/"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "外販リグニンは 10億〜20億ドル規模、年 5〜9% 成長。取れる額は工程変更が前提",
+      "source": "https://www.grandviewresearch.com/press-release/global-lignin-market"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "既存工程に後付けで縮合を防ぐ点は新しいが、担い手はパルプ大手かプラントメーカーに限られる",
+      "source": "https://www.valmet.com/insights/articles/up-and-running/new-technology/PEERS1stLignoBoostPlants/"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "×",
+      "why": "1 L 反応器のラボ規模（TRL 3 程度）。TEA と LCA がなく、クラフト回収サイクルとの統合もパルプの白色度・強度低下の解決も示されていない",
+      "source": "https://assets-eu.researchsquare.com/files/rs-8286892/v1/52bdb3d4d7106ce856249215.pdf"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "×",
+      "why": "パイロットから工場実証まで多額の資金と数年が要る見込み（リグニン造粒設備だけで 1,400万ユーロという類例）",
+      "source": "https://www.storaenso.com/en/newsroom/regulatory-and-investor-releases/2020/12/stora-enso-invests-in-production-line-for-granulated-lignin"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "ホウ酸は EU で生殖毒性区分 1B、SVHC として提案された経緯がある。工場での取り扱い管理が要り、パルプへのホウ素残留は確かめられていない",
+      "source": "https://echa.europa.eu/documents/10162/eda75e03-fdd8-4256-81e8-73d59b0647e5"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "特許の有無は確認できなかった。同じ研究室の AAF はスピンオフが事業化しており、実施権の行き先は不明",
+      "source": "https://www.venturekick.ch/Bloom-Biorenewables-raises-CHF-13M-for-sustainable-materials-development"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "パルプ大手とプラントメーカーを通すしかない。上位5社でシェア約 90%",
+      "source": "https://www.mordorintelligence.com/industry-reports/kraft-lignin-products-market"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "モノマー収率は乾燥木材あたり約 2.6% と小さく、リグニン単価の公開データも確認できない",
+      "source": "https://assets-eu.researchsquare.com/files/rs-8286892/v1/52bdb3d4d7106ce856249215.pdf"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "リスクは回収サイクルとの不適合、パルプ品質、ホウ素の規制。打ち手は大手との共同パイロットで TEA と LCA を先に出すこと",
+      "source": ""
+    }
+  ],
+  "sources": [
+    "https://assets-eu.researchsquare.com/files/rs-8286892/v1/52bdb3d4d7106ce856249215.pdf",
+    "https://infoscience.epfl.ch/entities/publication/2f810220-b561-4606-ad53-d3a1e6263d8c",
+    "https://www.fao.org/newsroom/detail/global-forest-products-trade-and-production-show-signs-of-recovery-in-2024/en",
+    "https://www.grandviewresearch.com/press-release/global-lignin-market",
+    "https://www.gminsights.com/industry-analysis/lignin-market",
+    "https://www.mordorintelligence.com/industry-reports/kraft-lignin-products-market",
+    "https://www.valmet.com/insights/articles/up-and-running/new-technology/PEERS1stLignoBoostPlants/",
+    "https://www.storaenso.com/en/newsroom/regulatory-and-investor-releases/2020/12/stora-enso-invests-in-production-line-for-granulated-lignin",
+    "https://www.venturekick.ch/Bloom-Biorenewables-raises-CHF-13M-for-sustainable-materials-development",
+    "https://tech.eu/2025/05/13/sweden-s-lignin-industries-raises-3-9m-to-scale-bio-based-plastic-alternative-derived-from-trees/",
+    "https://www.rinya.maff.go.jp/j/press/ken_sidou/260128.html",
+    "https://echa.europa.eu/documents/10162/eda75e03-fdd8-4256-81e8-73d59b0647e5",
+    "https://www.nature.com/articles/s41586-026-11372-z"
+  ]
+}

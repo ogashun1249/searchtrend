@@ -3,12 +3,12 @@
   "created_at": "2026-12-20T23:08:53+00:00",
   "stages": {
     "collect": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "reddit 0 items (SITE_BLOCKED); it_news/oss_releases re-collected after WebFetch limit"
     },
     "select": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "kubernetes-1-38-dra-partitionable-devices (agenda d-20261219-1)"
     },
     "verify": {
       "status": "pending",
@@ -43,23 +43,23 @@
       "note": "4 selected"
     },
     "analyze": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "4 analysed, 1 go (commitment-tuning-garl); no-go: magnetar(成熟度・差別化), nano-acf(成熟度), lignin(成熟度・資金)"
     },
     "idea_draft": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "idea_review": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "pass on r2 (should fixed)"
     },
     "idea_build": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "idea_publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "meeting_brief": {
@@ -91,7 +91,42 @@
       "note": ""
     }
   },
-  "topics": {},
+  "topics": {
+    "magnetar-hash-based-zkvm": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "commitment-tuning-garl": {
+      "analyze": {
+        "status": "done",
+        "note": ""
+      },
+      "idea_review": {
+        "status": "done",
+        "note": ""
+      }
+    },
+    "riken-room-temp-nano-acf": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "boric-acid-lignin-pulping": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "kubernetes-1-38-dra-partitionable-devices": {
+      "verify": {
+        "status": "in_progress",
+        "note": ""
+      }
+    }
+  },
   "log": [
     {
       "at": "2026-12-20T23:09:06+00:00",
@@ -110,7 +145,155 @@
       "stage": "idea_select",
       "status": "done",
       "note": "4 selected"
+    },
+    {
+      "at": "2026-12-20T23:11:08+00:00",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:11:08+00:00",
+      "topic": "magnetar-hash-based-zkvm",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:11:08+00:00",
+      "topic": "commitment-tuning-garl",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:11:08+00:00",
+      "topic": "riken-room-temp-nano-acf",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:11:08+00:00",
+      "topic": "boric-acid-lignin-pulping",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:14:58+00:00",
+      "topic": "magnetar-hash-based-zkvm",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:14:58+00:00",
+      "topic": "riken-room-temp-nano-acf",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:14:58+00:00",
+      "topic": "boric-acid-lignin-pulping",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:14:58+00:00",
+      "topic": "commitment-tuning-garl",
+      "stage": "analyze",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:14:58+00:00",
+      "stage": "analyze",
+      "status": "done",
+      "note": "4 analysed, 1 go (commitment-tuning-garl); no-go: magnetar(成熟度・差別化), nano-acf(成熟度), lignin(成熟度・資金)"
+    },
+    {
+      "at": "2026-12-20T23:14:58+00:00",
+      "stage": "idea_draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:15:01+00:00",
+      "stage": "collect",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:25:07+00:00",
+      "stage": "idea_draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:25:07+00:00",
+      "stage": "idea_review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:29:19+00:00",
+      "stage": "collect",
+      "status": "done",
+      "note": "reddit 0 items (SITE_BLOCKED); it_news/oss_releases re-collected after WebFetch limit"
+    },
+    {
+      "at": "2026-12-20T23:31:10+00:00",
+      "topic": "commitment-tuning-garl",
+      "stage": "idea_review",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:31:10+00:00",
+      "stage": "idea_review",
+      "status": "done",
+      "note": "pass on r2 (should fixed)"
+    },
+    {
+      "at": "2026-12-20T23:31:10+00:00",
+      "stage": "idea_build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:33:54+00:00",
+      "stage": "idea_build",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:33:54+00:00",
+      "stage": "idea_publish",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:33:54+00:00",
+      "stage": "select",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:33:55+00:00",
+      "stage": "select",
+      "status": "done",
+      "note": "kubernetes-1-38-dra-partitionable-devices (agenda d-20261219-1)"
+    },
+    {
+      "at": "2026-12-20T23:33:55+00:00",
+      "topic": "kubernetes-1-38-dra-partitionable-devices",
+      "stage": "verify",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-20T23:10:55+00:00"
+  "updated_at": "2026-12-20T23:33:55+00:00"
 }

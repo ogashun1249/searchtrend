@@ -1,0 +1,168 @@
+{
+  "id": "magnetar-hash-based-zkvm",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "Magnetar は既存の zkVM より 5〜57 倍速く、標準ハッシュだけで耐量子という新しさを持つ。しかし公式の実装コードもそのライセンスもなく、論文から作り直した実装は約 3,000 倍遅く安全性のレビューもない（TRL 3〜4）。速度の優位は資金のある OSS の zkVM（SP1、RISC Zero、Jolt）に取り込まれうるうえ、日本で既存のものでは足りずにお金を払う顧客を出典で示せなかったため、no-go とする。",
+  "market": [
+    {
+      "figure": "2024年 12.8億ドル → 2033年 76億ドル、CAGR 22.1%（2025〜2033）",
+      "scope": "ゼロ知識証明の世界市場（ソフトウェア・ハードウェア・サービス。BFSI が最大）",
+      "source": "https://www.grandviewresearch.com/industry-analysis/zero-knowledge-proof-market-report"
+    },
+    {
+      "figure": "2025年 13.2億ドル → 2030年 51.2億ドル、CAGR 31.1%（2026〜2030）",
+      "scope": "ゼロ知識証明の世界市場",
+      "source": "https://www.thebusinessresearchcompany.com/report/zero-knowledge-proofs-market-report"
+    },
+    {
+      "figure": "証明コストの中央値は 10億サイクルあたり 0.04 ドル未満（2026-01）",
+      "scope": "zkVM の証明生成マーケット（Boundless、ロールアップ向け）。単価がコモディティ化している目安",
+      "source": "https://boundlessfdn.org/blog/real-economics-of-proving"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Succinct（SP1 Hypercube）",
+      "url": "https://blog.succinct.xyz/series-a/",
+      "difference": "論文の計測で 22〜57 倍速く、証明は 4.6 倍小さい。ただし相手は OSS で 5,500 万ドルを調達しており、手法を取り込める"
+    },
+    {
+      "name": "RISC Zero / Boundless",
+      "url": "https://www.theblock.co/post/240414/risc-zero-secures-40-million-series-a-for-zero-knowledge-virtual-machine",
+      "difference": "近接ギャップ予想に頼らず標準ハッシュだけを使う。ただし相手もハッシュベースなので「耐量子」だけでは差にならない"
+    },
+    {
+      "name": "a16z Jolt",
+      "url": "https://github.com/a16z/jolt",
+      "difference": "Jolt-Akita の 5〜18 倍速く、楕円曲線や格子の仮定に頼らない"
+    },
+    {
+      "name": "Space and Time（Proof of SQL）",
+      "url": "https://techcrunch.com/2022/09/27/microsofts-m12-led-20m-investment-in-web3-platform-space-and-time",
+      "difference": "SQL に限らず汎用プログラムを証明できる"
+    },
+    {
+      "name": "Inference Labs",
+      "url": "https://www.theblock.co/post/360011/inference-labs-raises-6-3m-to-secure-ai-agents-through-verifiable-inference-protocol",
+      "difference": "汎用 VM の上で AI エージェントの方針順守を証明できる"
+    },
+    {
+      "name": "NTT（研究）",
+      "url": "https://businessnetwork.jp/article/22969/",
+      "difference": "国内の大手が汎用のゼロ知識アーギュメントを自前で研究している。Magnetar は RV64 のプログラムをそのまま証明できる"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "証明マーケット・従量課金",
+      "example": "Boundless（RISC Zero）",
+      "url": "https://boundlessfdn.org/blog/real-economics-of-proving"
+    },
+    {
+      "name": "OSS＋証明ネットワーク・トークン",
+      "example": "Succinct Prover Network",
+      "url": "https://www.theblock.co/amp/post/365606/succinct-mainnet-prove-token"
+    },
+    {
+      "name": "受託＋プロダクト化（企業向けの検証可能な計算）",
+      "example": "Space and Time",
+      "url": "https://decrypt.co/382697/microsoft-backed-space-and-time-launches-platform-to-let-ai-agents-verify-private-data"
+    }
+  ],
+  "delivery": [
+    "既存のバッチ処理（規制報告の集計、手数料の計算など）に付ける証明付き実行の API。計算した側が監査する側へ、証明と結果を渡す",
+    "AI エージェントの行動を方針どおりかを証明する、エージェント基盤へのプラグイン",
+    "日本の金融機関・SIer 向けの、オンプレミスで動く証明 SDK と運用サポート"
+  ],
+  "stack": [
+    "Magnetar（公式実装は未公開）。代わりに論文から作り直した Rust 実装、または SP1、RISC Zero、Jolt",
+    "Rust、Go、C から RV64I へのクロスコンパイル用ツールチェーン",
+    "SHA-256、SHA-3 などの標準ハッシュ",
+    "多コア CPU のクラウドインスタンス（論文は M4 Max のノート PC で計測）",
+    "証明の保管と検証の API、監査ログ、TEE（Confidential Computing）との組み合わせ"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "ロールアップでは証明の需要がはっきりしている。日本の企業の監査・規制報告で、計算の証明にお金を払う需要は確認できなかった",
+      "source": "https://boundlessfdn.org/blog/real-economics-of-proving"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "ZKP 市場は 13億ドル前後（2024〜2025）、CAGR 22〜31%。ただし汎用の証明生成は単価がコモディティ化している",
+      "source": "https://www.grandviewresearch.com/industry-analysis/zero-knowledge-proof-market-report"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "速度の優位は Microsoft の論文の成果で、資金のある OSS の zkVM に取り込まれうる。日本で既存の zkVM では足りない顧客を出典で示せなかった",
+      "source": "https://eprint.iacr.org/2026/2423"
+    },
+    {
+      "item": "技術の成熟度（TRL）",
+      "grade": "×",
+      "why": "TRL 3〜4 の目安。公式コードは未公開。作り直し実装は論文より約 3,000 倍遅く、安全性のレビューもなく、保護に使わないよう明記している",
+      "source": "https://github.com/tangle-discovery/magnetar-rust"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "開発は少人数でできるが、暗号の監査、性能を論文並みにすること、企業向けの PoC に時間と費用がかかる（額の出典なし）",
+      "source": ""
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "データを公開せずに証明できるので個人情報の面では利点がある。暗号資産向けなら資金決済法など、暗号の輸出管理の該否確認が要る可能性がある（未確認）。政府の PQC 移行（2035 年目標）は公開鍵暗号の置き換えが中心",
+      "source": "https://atmarkit.itmedia.co.jp/ait/articles/2512/08/news045.html"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "論文は CC BY。公式コードとそのライセンスはない。特許の有無は確認できなかった。先行の Nova は MIT",
+      "source": "https://github.com/microsoft/Nova"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "国内の金融・官公庁向けには SIer との組み方が要る。NTT など大手が自前で研究している",
+      "source": "https://businessnetwork.jp/article/22969/"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "証明を作るだけでは単価が極めて低い（10億サイクル 0.04 ドル未満）。継続収益はサポートや業務への組み込みで作る必要がある",
+      "source": "https://boundlessfdn.org/blog/real-economics-of-proving"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "Microsoft 自身の製品化、OSS 各社の取り込み、実装の安全性がリスク。公式コードの公開を待ち、設計パートナーを 1 社見つけてから再検討する",
+      "source": "https://www.microsoft.com/en-us/research/blog/proof-based-general-purpose-computing-with-magnetar/"
+    }
+  ],
+  "sources": [
+    "https://www.microsoft.com/en-us/research/blog/proof-based-general-purpose-computing-with-magnetar/",
+    "https://eprint.iacr.org/2026/2423",
+    "https://www.microsoft.com/en-us/research/project/proof-based-general-purpose-computing/",
+    "https://github.com/microsoft/Nova",
+    "https://github.com/tangle-discovery/magnetar-rust",
+    "https://www.grandviewresearch.com/industry-analysis/zero-knowledge-proof-market-report",
+    "https://www.thebusinessresearchcompany.com/report/zero-knowledge-proofs-market-report",
+    "https://www.marketsandmarkets.com/Market-Reports/zero-knowledge-proof-market-226165076.html",
+    "https://boundlessfdn.org/blog/real-economics-of-proving",
+    "https://blog.succinct.xyz/series-a/",
+    "https://www.theblock.co/amp/post/365606/succinct-mainnet-prove-token",
+    "https://www.theblock.co/post/240414/risc-zero-secures-40-million-series-a-for-zero-knowledge-virtual-machine",
+    "https://github.com/a16z/jolt",
+    "https://techcrunch.com/2022/09/27/microsofts-m12-led-20m-investment-in-web3-platform-space-and-time",
+    "https://decrypt.co/382697/microsoft-backed-space-and-time-launches-platform-to-let-ai-agents-verify-private-data",
+    "https://www.theblock.co/post/360011/inference-labs-raises-6-3m-to-secure-ai-agents-through-verifiable-inference-protocol",
+    "https://businessnetwork.jp/article/22969/",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2512/08/news045.html",
+    "https://www.digital.go.jp/councils/vc-diw-governance/cc8bf237-9ea5-4ceb-b51c-cd10c637a815",
+    "https://www.fsa.go.jp/news/r8/sonota/20260724-4/20260724.html"
+  ]
+}

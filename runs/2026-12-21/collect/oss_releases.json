@@ -1,0 +1,89 @@
+{
+ "group": "oss_releases",
+ "collected_at": "2026-12-20T12:00:00Z",
+ "items": [
+  {
+   "title": "Kubernetes v1.38: The Lotus of the Heart",
+   "summary_ja": "Kubernetes 1.38 が 2026-12-16 に公開された。リソース管理、Pod の退避（eviction）、クラスタネットワークの改善が中心とされる。詳細は未確認（検索結果の見出しのみ）。",
+   "urls": [
+    "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+    "https://www.networkworld.com/article/4262598/kubernetes-1-38-advances-resource-optimization-and-cluster-networking.html",
+    "https://linuxiac.com/kubernetes-1-38-set-to-improve-resource-management-and-pod-evictions/"
+   ],
+   "published": "2026-12-16",
+   "signals": "公式ブログ、Network World、Linuxiac など複数媒体が報道",
+   "impact": "全主要クラウドのマネージド Kubernetes（EKS・AKS・GKE）の次期対応版になる基盤OSSのマイナーリリース。",
+   "entities": [
+    "Kubernetes v1.38"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux 7.4-rc7 Released",
+   "summary_ja": "Linux 7.4-rc7 が 12-13 に出た。Torvalds は 12-20 の 7.4 正式版を目標にしており、AI 起因のバグ修正が多い大型の merge window だったと報じられている。正式版は取得時点で未確認。",
+   "urls": [
+    "https://www.kernel.org/",
+    "https://phoronix.com/news/Linux-7.4-rc7-Released",
+    "https://commandlinux.com/news/linux-kernel-7-4-rc7-released-as-torvalds-targets-final-stable-release-on-december-20",
+    "https://www.fosslinux.com/163274/linux-7-4-features.htm"
+   ],
+   "published": "2026-12-13",
+   "signals": "Phoronix ほか複数媒体。rc4 は 861 コミット・407 人と大型",
+   "impact": "Linux カーネルの次のメジャー系列。全クラウド・Android・組込みのカーネルに順次入る。",
+   "entities": [
+    "Linux 7.4",
+    "7.4-rc7"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux stable 7.3.10 / longterm 6.18.69, 6.12.123, 6.6.166, 6.1.196",
+   "summary_ja": "kernel.org で 12-19 に stable 7.3.10 と各 longterm の更新が確認できた。5.10 と 5.15 は 12-01 に EOL になっている。",
+   "urls": [
+    "https://www.kernel.org/"
+   ],
+   "published": "2026-12-19",
+   "signals": "kernel.org の一覧のみ",
+   "impact": "ディストリビューションとクラウドが追従する LTS の更新。5.10/5.15 の EOL は旧環境の移行に効く。",
+   "entities": [
+    "Linux 7.3.10",
+    "6.18 LTS",
+    "5.10 EOL",
+    "5.15 EOL"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Claude Code 2.1.352 / 2.1.353",
+   "summary_ja": "2.1.353（12-18）は MCP サーバー由来のスキルが GA になり、claude -p の JSON 出力に earlier_results が加わった。2.1.352（12-17）は /code-review --stack、/diff の複数リポジトリ対応、Google Cloud 上の fast mode を追加した。",
+   "urls": [
+    "https://code.claude.com/docs/en/changelog"
+   ],
+   "published": "2026-12-18",
+   "signals": "公式 changelog。12-16 から 5 版が連続リリース",
+   "impact": "Anthropic の主力開発者向け CLI の更新。MCP スキル GA とサブエージェント上限 64 への引き上げが利用者に効く。",
+   "entities": [
+    "Claude Code 2.1.353",
+    "2.1.352",
+    "2.1.349",
+    "MCP skills"
+   ],
+   "hands_on_possible": true
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "GitHub API (32 repos via scripts/fetch_github_releases.py and gh)",
+   "reason": "API not enabled in this session"
+  },
+  {
+   "url": "https://github.blog/changelog/",
+   "reason": "stored copy dated 2026-12-01, nothing within range"
+  },
+  {
+   "url": "https://aws.amazon.com/new/",
+   "reason": "items not rendered"
+  }
+ ],
+ "notes": "GitHub API 不可。WebFetch 8回のうち github releases ページ（kubernetes, node, ollama, vllm）は古いキャッシュ（10〜11月時点）で直近の情報なし。Kubernetes 1.38 は検索結果の見出しだけで本文未読。検索で 'Deno joins Cloudflare' と 'Python 3.15 released' の見出しが出たが日付・内容を確認できず未収録。Go 1.27 は LWN の見出しのみ。"
+}

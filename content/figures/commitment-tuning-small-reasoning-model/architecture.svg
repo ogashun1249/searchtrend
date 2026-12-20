@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>ミナライのシステム構成：学習も推論も顧客のネットワークの中</title>
+<desc>顧客のネットワークの中に管理画面、学習エンジン、データ置き場、推論サーバー、判定 API を置き、既存の稟議・査定・問い合わせシステムにつなぐ。外から入るのはベースモデルとソフトウェア更新だけで、業務データは外へ出ない。</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="600" fill="#ffffff"/>
+
+<!-- 外部 -->
+<rect x="280" y="12" width="236" height="66" rx="10" fill="#ffffff" stroke="#AEB8C6" stroke-width="2"/>
+<text x="398" y="38" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">ベースモデルの取得</text>
+<text x="398" y="62" font-size="14" text-anchor="middle" fill="#14181f">Qwen3 / Gemma 4（Apache 2.0）</text>
+<rect x="532" y="12" width="130" height="66" rx="10" fill="#ffffff" stroke="#AEB8C6" stroke-width="2"/>
+<text x="597" y="50" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">ソフト更新</text>
+<line x1="430" y1="78" x2="430" y2="142" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="570" y1="78" x2="570" y2="142" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="270" y="100" font-size="14" text-anchor="end" fill="#14181f">外からは入るだけ（一方向）</text>
+
+<!-- 顧客のネットワーク -->
+<rect x="12" y="116" width="610" height="472" rx="10" fill="none" stroke="#14181f" stroke-width="2"/>
+<rect x="24" y="106" width="250" height="22" fill="#ffffff"/>
+<text x="30" y="123" font-size="15" font-weight="700" fill="#14181f">顧客のネットワーク</text>
+<text x="30" y="146" font-size="14" fill="#14181f">（オンプレ / 国内プライベートクラウド）</text>
+
+<!-- 行A -->
+<rect x="28" y="168" width="150" height="70" rx="10" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="103" y="198" font-size="16" font-weight="700" text-anchor="middle" fill="#0b57d0">担当者の PC</text>
+<text x="103" y="222" font-size="14" text-anchor="middle" fill="#14181f">ブラウザ</text>
+<rect x="206" y="168" width="160" height="70" rx="10" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="286" y="198" font-size="16" font-weight="700" text-anchor="middle" fill="#0f7b4f">ミナライ</text>
+<text x="286" y="222" font-size="14" text-anchor="middle" fill="#14181f">管理画面（Web）</text>
+<rect x="396" y="144" width="214" height="118" rx="10" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="410" y="168" font-size="16" font-weight="700" fill="#0f7b4f">学習エンジン</text>
+<text x="410" y="190" font-size="14" fill="#14181f">GPU 1〜8基</text>
+<text x="410" y="209" font-size="14" fill="#14181f">（A100 / H100 / L40S）</text>
+<text x="410" y="230" font-size="14" fill="#14181f">GARL 損失＋TRL</text>
+<text x="410" y="250" font-size="14" fill="#14181f">＋vLLM＋LoRA</text>
+<line x1="178" y1="203" x2="204" y2="203" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="366" y1="203" x2="394" y2="203" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- 行B -->
+<rect x="196" y="286" width="180" height="70" rx="10" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<line x1="196" y1="298" x2="376" y2="298" stroke="#14181f" stroke-width="1.5"/>
+<text x="286" y="322" font-size="15" font-weight="700" text-anchor="middle" fill="#14181f">質問と正解のデータ</text>
+<text x="286" y="344" font-size="14" text-anchor="middle" fill="#14181f">（マスキング済み）</text>
+<line x1="286" y1="238" x2="286" y2="284" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="294" y="266" font-size="14" fill="#14181f">取り込み</text>
+<line x1="376" y1="304" x2="420" y2="264" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<rect x="430" y="286" width="180" height="70" rx="10" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<line x1="430" y1="298" x2="610" y2="298" stroke="#14181f" stroke-width="1.5"/>
+<text x="520" y="322" font-size="15" font-weight="700" text-anchor="middle" fill="#14181f">モデルの重み</text>
+<text x="520" y="344" font-size="14" text-anchor="middle" fill="#14181f">版管理</text>
+<line x1="520" y1="262" x2="520" y2="284" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- 端末（任意） -->
+<rect x="28" y="286" width="150" height="70" rx="10" fill="#ffffff" stroke="#14181f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="103" y="308" font-size="15" font-weight="700" text-anchor="middle" fill="#14181f">工場の端末</text>
+<text x="103" y="328" font-size="14" text-anchor="middle" fill="#14181f">小型モデル（任意）</text>
+<text x="103" y="348" font-size="14" font-weight="700" text-anchor="middle" fill="#14181f">未検証</text>
+<polyline points="450,356 450,378 103,378 103,358" fill="none" stroke="#14181f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+
+<!-- 行C -->
+<rect x="430" y="404" width="180" height="70" rx="10" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="520" y="432" font-size="16" font-weight="700" text-anchor="middle" fill="#0f7b4f">推論サーバー</text>
+<text x="520" y="456" font-size="14" text-anchor="middle" fill="#14181f">GPU 1基か CPU</text>
+<line x1="560" y1="356" x2="560" y2="402" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="568" y="388" font-size="14" fill="#14181f">配置</text>
+<rect x="246" y="404" width="150" height="70" rx="10" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="321" y="436" font-size="16" font-weight="700" text-anchor="middle" fill="#0f7b4f">判定 API</text>
+<text x="321" y="458" font-size="14" text-anchor="middle" fill="#14181f">答え＋推論過程</text>
+<rect x="28" y="404" width="190" height="70" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="123" y="432" font-size="15" font-weight="700" text-anchor="middle" fill="#c2410c">既存のシステム</text>
+<text x="123" y="456" font-size="14" text-anchor="middle" fill="#14181f">稟議・査定・問い合わせ</text>
+<line x1="430" y1="439" x2="398" y2="439" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="246" y1="439" x2="220" y2="439" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- 行D -->
+<rect x="430" y="504" width="180" height="70" rx="10" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<line x1="430" y1="516" x2="610" y2="516" stroke="#14181f" stroke-width="1.5"/>
+<text x="520" y="540" font-size="15" font-weight="700" text-anchor="middle" fill="#14181f">監査ログ</text>
+<text x="520" y="562" font-size="14" text-anchor="middle" fill="#14181f">（推論過程・モデルの版）</text>
+<line x1="520" y1="474" x2="520" y2="502" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="528" y="494" font-size="14" fill="#14181f">記録</text>
+
+<!-- 吹き出し -->
+<rect x="642" y="190" width="150" height="160" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M643,300 L624,312 L643,324 z" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="643" y1="302" x2="643" y2="322" stroke="#fff1a8" stroke-width="3"/>
+<text x="654" y="216" font-size="16" font-weight="700" fill="#14181f">ポイント</text>
+<text x="654" y="240" font-size="15" fill="#14181f">業務データ・</text>
+<text x="654" y="262" font-size="15" fill="#14181f">重み・ログは</text>
+<text x="654" y="284" font-size="15" fill="#14181f">すべて顧客の</text>
+<text x="654" y="306" font-size="15" fill="#14181f">中に残る</text>
+
+<!-- 外へ出ない -->
+<line x1="622" y1="440" x2="760" y2="440" stroke="#AEB8C6" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="676" y1="424" x2="708" y2="456" stroke="#b91c1c" stroke-width="3"/>
+<line x1="708" y1="424" x2="676" y2="456" stroke="#b91c1c" stroke-width="3"/>
+<text x="640" y="486" font-size="14" fill="#14181f">業務データが</text>
+<text x="640" y="506" font-size="14" fill="#14181f">外へ出る通信はない</text>
+</svg>

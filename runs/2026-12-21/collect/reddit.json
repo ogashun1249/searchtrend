@@ -1,0 +1,14 @@
+{
+  "group": "reddit",
+  "collected_at": "2026-12-20T12:00:00Z",
+  "items": [],
+  "unreachable": [
+    {"url": "https://www.reddit.com/r/programming/top/.rss?t=week", "reason": "WebFetch SITE_BLOCKED"},
+    {"url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week", "reason": "WebFetch SITE_BLOCKED"},
+    {"url": "https://www.reddit.com/r/webdev/top/.rss?t=week", "reason": "reddit.com is blocked in WebFetch; not tried"},
+    {"url": "https://www.reddit.com/r/selfhosted/top/.rss?t=week", "reason": "reddit.com is blocked in WebFetch; not tried"},
+    {"url": "https://www.reddit.com/r/ClaudeAI/top/.rss?t=week", "reason": "reddit.com is blocked in WebFetch; not tried"},
+    {"url": "https://www.reddit.com/r/devops/top/.rss?t=week", "reason": "reddit.com is blocked in WebFetch; not tried"}
+  ],
+  "notes": "reddit.com への WebFetch はブロックされている。代替の WebSearch は日付・スコアのない Telegram ミラーや古いまとめしか返さず、直近3日の話題と signals を確認できる項目が得られなかったため items は0件。ミラーサイト(redlib)への WebFetch は権限で拒否された。"
+}

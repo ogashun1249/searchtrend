@@ -1,0 +1,37 @@
+{
+  "verdict": "pass",
+  "scores": {"research": 5, "novelty": 4, "market_data": 4, "differentiation": 4, "viability": 4, "beginner_friendly": 4, "no_hype": 5, "product_concrete": 4, "figures": 5},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "市場「白書では、生成 AI を使う方針の日本企業は 2024年度 49.7% から 2025年度 68.9% に増え、導入の懸念は「効果的な活用方法がわからない」が最多です（令和7年版）。」",
+      "problem": "出典の版が混ざっている。49.7%（2024年度）と懸念の最多項目は令和7年版（nd112220）、68.9%（2025年度）は令和8年版（nd121110）にある。文末の「（令和7年版）」だけだと、68.9% も令和7年版にあるように読める。",
+      "fix": "「生成 AI を使う方針の日本企業は 2024年度 49.7%（令和7年版）から 2025年度 68.9%（令和8年版）に増えました。導入の懸念は『効果的な活用方法がわからない』が最多です（令和7年版）」のように、数字ごとに版を書く。",
+      "evidence": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121110.html 、https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd112220.html"
+    },
+    {
+      "severity": "should",
+      "where": "市場の表 Grand View Research の範囲「世界の SLM（各社の区分による）」",
+      "problem": "範囲の欄が具体的でない。MarketsandMarkets の行は区分を書いているのに、GVR の行には書いていない。ページの区分は技術（深層学習・機械学習・ルールベース）、展開形態（クラウド・オンプレ・ハイブリッド）、用途（一般消費者・企業・医療・金融など）。",
+      "fix": "「世界の SLM（技術・展開形態・用途の区分）」のように、GVR の区分を書く。",
+      "evidence": "https://www.grandviewresearch.com/industry-analysis/small-language-model-market-report"
+    },
+    {
+      "severity": "should",
+      "where": "技術のしくみ「誤りへの強さの実験が1データ・1モデル・q 2値だけ（3シード）」",
+      "problem": "細かい点。ブログでは、誤り混入の図のうち誤差棒（3シード）があるのは一部だけで、ほかの棒は単回の実行。「（3シード）」と書くと、実験全体が3シードに見える。",
+      "fix": "「（一部の結果だけ3シード）」とするか、「誤差棒は3シード」と書く。",
+      "evidence": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    }
+  ],
+  "notes": "前回の must 2件（単回実行の記述、応用先の根拠）は直っている。前回の should（q=0.75 の条件、周辺化の言い方、筆者の計算の明記、市場の範囲と基準年、ホバー説明、TRL の略語）もすべて反映済み。市場の数字は出典と一致: GVR 2023年78億ドル→2030年207億ドル、CAGR 15.1%（2024-2030）。M&M 9.3億→54.5億ドル、28.7%（ページ内で基準年が 2024→2030 と 2025→2032 に分かれており、原稿はそれを明記）。IDC 2024年1兆3,412億円→2029年4兆1,873億円、25.6%（2025年5月1日発表。令和7年版白書の PDF にも掲載）。図4枚を PNG にして確認した。数値（q の閾値、21.9→15.6、29%、3%以内、約32倍は筆者の計算と明記）はブログと一致し、新しい点は吹き出しで示されている。",
+  "checked_urls": [
+    "https://www.grandviewresearch.com/industry-analysis/small-language-model-market-report",
+    "https://www.marketsandmarkets.com/PressReleases/small-language-model.asp",
+    "https://www.idc.com/resource-center/press-releases/%E5%9B%BD%E5%86%85ai%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B8%82%E5%A0%B4%E4%BA%88%E6%B8%AC%E3%82%92%E7%99%BA%E8%A1%A8/",
+    "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121110.html",
+    "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd112220.html",
+    "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/pdf/n2190000.pdf",
+    "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+  ]
+}

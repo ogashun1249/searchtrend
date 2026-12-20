@@ -1,0 +1,359 @@
+{
+ "group": "it_news",
+ "collected_at": "2026-12-20T12:00:00Z",
+ "items": [
+  {
+   "title": "Anthropic's Rattle Language",
+   "summary_ja": "Anthropic が検証付きパーサーを備えたプログラミング言語 Rattle をリサーチプレビューとして公開した。公開後にパーサーのバグ3件を指摘するブログも出ている。",
+   "urls": [
+    "https://github.com/anthropics/rattle",
+    "https://gihyo.jp/article/2026/12/rattle-research-preview?summary",
+    "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+    "https://news.ycombinator.com/best"
+   ],
+   "published": "2026-12-19",
+   "signals": "HN best 807pt/454コメント、検証パーサーのバグ指摘記事 578pt、gihyo.jp でも報道",
+   "impact": "Anthropic による新言語の公開で、AI研究機関発の開発基盤として注目される",
+   "entities": [
+    "Rattle",
+    "Anthropic"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Expanding our safeguards on AI research / Anthropic is becoming one of the greatest threats to scientific freedom",
+   "summary_ja": "Anthropic が AI 研究向けの安全策を拡大し、Opus 5.5 が生物学関連コードを拒否するとの報告が相次ぎ、科学の自由をめぐる議論になっている。TechCrunch も安全のためか競合抑制かを論じている。",
+   "urls": [
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "https://twitter.com/mark_k/status/2134189805395120497",
+    "https://news.ycombinator.com/item?id=50968353",
+    "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+    "https://news.ycombinator.com/best"
+   ],
+   "published": "2026-12-19",
+   "signals": "HN 2753pt/896コメント、Tell HN 1711pt/510コメント、公式発表 795pt/813コメント、TechCrunch が報道",
+   "impact": "主要 AI 事業者のポリシー変更が開発者・研究者の利用に直接影響する",
+   "entities": [
+    "Anthropic",
+    "Claude Opus 5.5"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "summary_ja": "Claude による利用を禁じる MIT 派生ライセンス MITNC-1.0 が GitHub で公開され話題になった。",
+   "urls": [
+    "https://github.com/the-shop/mitnc",
+    "https://news.ycombinator.com/best"
+   ],
+   "published": "2026-12-19",
+   "signals": "HN 2040pt/484コメント",
+   "impact": "AI 利用を制限するライセンスの動きとして OSS コミュニティで議論",
+   "entities": [
+    "MITNC-1.0"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Don't pay Claude API rates",
+   "summary_ja": "Claude API の料金を抑える方法を紹介するブログ。",
+   "urls": [
+    "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+    "https://news.ycombinator.com/best"
+   ],
+   "published": "2026-12-19",
+   "signals": "HN 923pt/410コメント",
+   "impact": "開発者のコスト最適化に関わる",
+   "entities": [
+    "Claude API"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Gemini Helium",
+   "summary_ja": "Google が Gemini の新モデル Gemini Helium を公式ブログで発表した。",
+   "urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "https://news.ycombinator.com/best"
+   ],
+   "published": "2026-12-19",
+   "signals": "HN 822pt/671コメント",
+   "impact": "Google の主力モデル更新",
+   "entities": [
+    "Gemini Helium"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "GPT-Live-1.2 with full-duplex video / OpenAI adds live video chat to ChatGPT",
+   "summary_ja": "OpenAI が全二重の映像対応 GPT-Live-1.2 を発表し、ChatGPT にライブビデオチャットを追加した。",
+   "urls": [
+    "https://openai.com/index/introducing-gpt-live-1-2/",
+    "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+    "https://news.ycombinator.com/best"
+   ],
+   "published": "2026-12-18",
+   "signals": "HN 477pt/213コメント、TechCrunch が報道",
+   "impact": "ChatGPT の利用者規模に直結する機能追加",
+   "entities": [
+    "GPT-Live-1.2",
+    "ChatGPT"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Muse Glimmer 1.5",
+   "summary_ja": "Meta が Muse Glimmer 1.5 のモデルページを公開した。",
+   "urls": [
+    "https://dev.meta.ai/models/muse-glimmer",
+    "https://news.ycombinator.com/best"
+   ],
+   "published": "2026-12-19",
+   "signals": "HN 758pt/242コメント",
+   "impact": "Meta のモデル更新",
+   "entities": [
+    "Muse Glimmer 1.5"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "New versions of CockroachDB are going to be closed source",
+   "summary_ja": "CockroachDB の新バージョンがソース非公開になると発表された。",
+   "urls": [
+    "https://www.cockroachlabs.com/blog/source-code-protection/",
+    "https://news.ycombinator.com/best"
+   ],
+   "published": "2026-12-18",
+   "signals": "HN 459pt/276コメント",
+   "impact": "分散 DB の OSS ライセンス後退として運用企業に影響",
+   "entities": [
+    "CockroachDB"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "1Password to stop using Linux devices after fake job interview led to breach",
+   "summary_ja": "偽の採用面接が原因の侵害を受け、1Password が社内の Linux 端末の利用をやめる。",
+   "urls": [
+    "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+    "https://hn.algolia.com/api/v1/search?tags=front_page"
+   ],
+   "published": "2026-12-18",
+   "signals": "HN 438pt/397コメント",
+   "impact": "Linux 端末の企業運用とサプライチェーン攻撃の事例",
+   "entities": [
+    "1Password",
+    "Linux"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "TypeScript 7.1 released / TypeScript's new Content Mapper API",
+   "summary_ja": "Microsoft が TypeScript 7.1 を正式リリースし、Content Mapper API が注目されている。",
+   "urls": [
+    "https://gihyo.jp/article/2026/12/typescript-7-1?summary",
+    "https://colinhacks.com/essays/typescript-content-mappers",
+    "https://news.ycombinator.com/best"
+   ],
+   "published": "2026-12-18",
+   "signals": "HN 394pt/101コメント、gihyo.jp が報道",
+   "impact": "TypeScript は Web 開発の標準言語",
+   "entities": [
+    "TypeScript 7.1"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "TanStack Start 1.0 Ships as Stable",
+   "summary_ja": "TanStack Start が 1.0 安定版となり、SSR スループット 5.5 倍をうたう。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/tanstack-start-v1-stable/"
+   ],
+   "published": "2026-12-17",
+   "signals": "InfoQ 掲載",
+   "impact": "React 系フルスタックフレームワークの安定化",
+   "entities": [
+    "TanStack Start 1.0"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "State of JavaScript 2026",
+   "summary_ja": "State of JavaScript 2026 の結果を受け、AI がコードを書く時代にフレームワーク選択は重要かを論じる Publickey の記事。",
+   "urls": [
+    "https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html"
+   ],
+   "published": "2026-12-21",
+   "signals": "Publickey 掲載",
+   "impact": "世界の JS 開発者調査の年次結果",
+   "entities": [
+    "State of JavaScript 2026"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Railway が静的サイトの無料ホスティングを提供",
+   "summary_ja": "Web アプリホスティングの Railway が静的サイトを無料でホスティングする。",
+   "urls": [
+    "https://www.publickey1.jp/blog/26/webrailwayweb.html"
+   ],
+   "published": "2026-12-18",
+   "signals": "Publickey 掲載",
+   "impact": "Cloudflare 等との競合に影響",
+   "entities": [
+    "Railway"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Cloudflare Introduces Spending Limits for Workers and Durable Objects",
+   "summary_ja": "Cloudflare が Workers と Durable Objects に利用額の上限設定を導入した。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/cloudflare-spending-limits/"
+   ],
+   "published": "2026-12-19",
+   "signals": "InfoQ 掲載",
+   "impact": "Workers 利用者全般のコスト管理に効く",
+   "entities": [
+    "Cloudflare Workers",
+    "Durable Objects"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Copilot Fusion Optimizes Each Turn of an Agentic Coding Task",
+   "summary_ja": "GitHub Copilot Fusion がエージェント型コーディングの各ターンを最適化し、コストを下げる。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/copilot-fusion-orchestration/"
+   ],
+   "published": "2026-12-20",
+   "signals": "InfoQ 掲載",
+   "impact": "Copilot 利用企業のコストに影響",
+   "entities": [
+    "GitHub Copilot Fusion"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Github Introduces Agent Host Protocol",
+   "summary_ja": "GitHub がデバイスをまたぐ AI エージェントセッション用の Agent Host Protocol を導入した。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/github-agent-host-protocol/"
+   ],
+   "published": "2026-12-16",
+   "signals": "InfoQ 掲載",
+   "impact": "エージェント連携プロトコルの標準化候補",
+   "entities": [
+    "Agent Host Protocol"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Cisco and OpenAI Launch Shirudo",
+   "summary_ja": "Cisco と OpenAI が実行時の脆弱性防御 Shirudo を発表した。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/cisco-openai-shirudo/"
+   ],
+   "published": "2026-12-17",
+   "signals": "InfoQ 掲載",
+   "impact": "大手2社の共同発表",
+   "entities": [
+    "Shirudo"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Grafana Cloud Agent Observability Reaches GA",
+   "summary_ja": "Grafana Cloud の AI エージェント可観測性機能が一般提供になった。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/grafana-ai-agent-observability/"
+   ],
+   "published": "2026-12-18",
+   "signals": "InfoQ 掲載",
+   "impact": "可観測性の主要ベンダーの GA",
+   "entities": [
+    "Grafana Cloud"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Mistral takes aim at China's open AI dominance with 2 new models",
+   "summary_ja": "Mistral が中国勢のオープンモデルに対抗する新モデル2つを発表した。",
+   "urls": [
+    "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+    "https://github.com/V3sr/chonk.cpp"
+   ],
+   "published": "2026-12-17",
+   "signals": "TechCrunch 掲載、関連 Show HN 417pt",
+   "impact": "オープンウェイトモデルの競争",
+   "entities": [
+    "Mistral"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Thinking Machines launches its real-time AI model in limited preview",
+   "summary_ja": "Thinking Machines がリアルタイム AI モデルを限定プレビューで公開した。",
+   "urls": [
+    "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
+   ],
+   "published": "2026-12-17",
+   "signals": "TechCrunch 掲載",
+   "impact": "著名 AI 研究者の新興企業",
+   "entities": [
+    "Thinking Machines"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "GitHub Next's PDD Kit released under MIT license",
+   "summary_ja": "GitHub Next が形式検証向けの PDD Kit を MIT で公開した。",
+   "urls": [
+    "https://gihyo.jp/article/2026/12/pdd-kit-mit-license?summary"
+   ],
+   "published": "2026-12-19",
+   "signals": "gihyo.jp 掲載",
+   "impact": "GitHub の研究部門発の OSS",
+   "entities": [
+    "PDD Kit"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Google CEL Skills v0.5.0",
+   "summary_ja": "Google の AI エージェント向け CEL Skills 集に最適化スキルが追加された（v0.5.0）。",
+   "urls": [
+    "https://gihyo.jp/article/2026/12/cel-skills"
+   ],
+   "published": "2026-12-19",
+   "signals": "gihyo.jp 掲載",
+   "impact": "Google 発のエージェントスキル資産",
+   "entities": [
+    "CEL Skills"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+   "summary_ja": "Cloudflare がフィンガープリント回避を試みる利用者をブロックしているとの報告。",
+   "urls": [
+    "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+    "https://news.ycombinator.com/best"
+   ],
+   "published": "2026-12-20",
+   "signals": "HN 388pt/218コメント",
+   "impact": "Cloudflare は Web の大規模インフラ",
+   "entities": [
+    "Cloudflare"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://atmarkit.itmedia.co.jp/",
+   "reason": "WebFetch 上限（6回）のため未取得"
+  }
+ ],
+ "notes": "WebFetch 6回のみ。Publickey は直近3件のみ。HN のポイントは取得時点のキャッシュ。記事本文は未読で、見出し・一覧情報のみ。"
+}

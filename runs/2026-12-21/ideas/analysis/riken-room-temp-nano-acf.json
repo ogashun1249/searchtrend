@@ -1,0 +1,169 @@
+{
+  "id": "riken-room-temp-nano-acf",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "300nm・常温無加圧・500%伸長・通気という差別化は確かめられ、既製品（3M 9703は50µm・要加圧）との違いもはっきりしている。しかし研究室でのデモの段階（TRL 3〜4）にとどまり、接続抵抗の絶対値・信頼性・生体親和性・量産性のデータがない。取れる市場（伸縮デバイスの接続部）の規模も出典で示せず、POSTECHの伸縮ACF米国特許との抵触確認も必要なため、現時点ではno-goとする。",
+  "market": [
+    {
+      "figure": "18億ドル（2022）→33億ドル（2032）、CAGR 6.5%",
+      "scope": "ACF全体（主用途はディスプレイ）",
+      "source": "https://www.gminsights.com/industry-analysis/anisotropic-conductive-film-market"
+    },
+    {
+      "figure": "デクセリアルズのACF世界シェア74%（富士キメラ総研2025）",
+      "scope": "ディスプレイ関連ACF",
+      "source": "https://dempa-digital.com/article/690139"
+    },
+    {
+      "figure": "50億ドル（2025）→279億ドル（2035）、CAGR 18.4%。医療用ウェアラブル19億ドル（2025）",
+      "scope": "ストレッチャブルエレクトロニクス全体",
+      "source": "https://www.gminsights.com/industry-analysis/stretchable-electronics-market"
+    },
+    {
+      "figure": "4.12億ドル（2023見込み、2015年時点の予測）",
+      "scope": "ストレッチャブルエレクトロニクス（古い予測）",
+      "source": "https://www.marketsandmarkets.com/PressReleases/stretchable-electronic.asp"
+    },
+    {
+      "figure": "99.5億ドル（2024）→157.1億ドル（2030）、CAGR 8.1%",
+      "scope": "ウェアラブルパッチ（完成品）",
+      "source": "https://www.grandviewresearch.com/industry-analysis/wearable-patch-market"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "3M 導電性接着転写テープ 9703",
+      "url": "https://multimedia.3m.com/mws/media/66235O/3m-electrically-conductive-adhesive-transfer-tape-9703.pdf",
+      "difference": "9703は厚さ約50µmで15psi以上の加圧が要り、伸縮の記載がない。今回は300nm・無加圧・500%伸長・通気"
+    },
+    {
+      "name": "デクセリアルズ（ディスプレイ用ACF）",
+      "url": "https://dempa-digital.com/article/690139",
+      "difference": "熱圧着が不要で伸縮する。ただしディスプレイ用途では競合しない"
+    },
+    {
+      "name": "Liquid Wire",
+      "url": "https://prnewswire.com/news-releases/liquid-wire-closes-10-million-series-a-to-bring-stretchable-electronics-technologies-to-the-medical-wearables-industry-301089235.html",
+      "difference": "液体金属の伸縮回路そのもの。今回は接続部の材料なので補完関係にもなりうる"
+    },
+    {
+      "name": "Nanoleq",
+      "url": "https://www.startupticker.ch/en/news/nanoleq-raises-chf-11-5m-for-their-series-a-investment",
+      "difference": "伸縮ケーブル・電極の部品供給から自社製品へ移った。今回は接続部に特化した材料"
+    },
+    {
+      "name": "POSTECH（伸縮ACFの研究・米国特許US12424347B2）",
+      "url": "https://patents.google.com/patent/US12424347B2/en",
+      "difference": "同じ課題で先に特許を取っている。今回の強みは300nmの薄さと通気性で、特許上の住み分けは未確認"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "材料サンプル販売＋受託接合（試作サービス）",
+      "example": "Xenoma（法人向け受託開発）",
+      "url": "https://thebridge.jp/2017/09/xenoma-jpy200m-funding"
+    },
+    {
+      "name": "伸縮部材の量産供給",
+      "example": "Liquid Wire（医療パッチ向けパイロットライン）",
+      "url": "https://prnewswire.com/news-releases/liquid-wire-closes-10-million-series-a-to-bring-stretchable-electronics-technologies-to-the-medical-wearables-industry-301089235.html"
+    },
+    {
+      "name": "技術ライセンス（理研からの実施許諾と大手への再許諾）",
+      "example": "理研のスタートアップ向けライセンス制度",
+      "url": "https://www.riken.jp/collab/startup/index.html"
+    }
+  ],
+  "delivery": [
+    "研究者向けの試作キット（フィルム＋接合手順書）。伸縮配線に小型チップやFPCを常温で貼り付ける",
+    "医療パッチ・e-textile開発会社向けの受託接合サービス",
+    "皮膚貼付センサーメーカー向けのロール材での部材供給（将来）"
+  ],
+  "stack": [
+    "銀ナノワイヤ分散液、SEBSエラストマー、エタノール",
+    "パターン化スプレー塗布・含浸成膜（将来はロールツーロール）",
+    "接続抵抗・伸縮疲労・水蒸気透過率・高温高湿の評価、ISO 10993系の生体適合性試験（外注）",
+    "伸縮基板（SEBS・ポリウレタン・パリレン）、薄膜LED・センサー、FPC"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "熱と圧力による素子・生体の損傷と、伸縮時の接続部の破損は課題として示されている。ただし量産でお金を払う顧客の課題の強さは確かめられない",
+      "source": "https://www.riken.jp/press/2026/20260919_1/index.html"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "ACF・ストレッチャブル市場は成長している。ただし取れるのは伸縮デバイスの接続部というごく一部で、規模の出典がない",
+      "source": "https://www.gminsights.com/industry-analysis/stretchable-electronics-market"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "300nm・無加圧・500%伸長・通気の組み合わせの既製品はない。一方、POSTECHが近い構成の伸縮ACF特許を持つ",
+      "source": "https://patents.google.com/patent/US12424347B2/en"
+    },
+    {
+      "item": "技術の成熟度（TRL）",
+      "grade": "×",
+      "why": "TRL 3〜4（研究室でのデモ）。接続抵抗の絶対値・信頼性・量産プロセスが開示されておらず、生体親和性と耐環境性は今後の課題と明記されている",
+      "source": "https://www.riken.jp/press/2026/20260919_1/index.html"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "試作キットなら数千万円規模。部材として採用されるには評価と顧客認定に年単位がかかる",
+      "source": "https://www.riken.jp/collab/startup/index.html"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "材料は医療機器ではないが、皮膚貼付パッチに使うには生体適合性の評価が要る。銀ナノワイヤの生体親和性は課題とされている",
+      "source": "https://www.riken.jp/press/2026/20260919_1/index.html"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "理研の特許出願の有無は未確認。理研からは原則通常実施権。POSTECHのUS12424347B2とのFTO確認が必要",
+      "source": "https://www.riken.jp/collab/startup/index.html"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "研究機関へは直販で届く。量産顧客への採用活動には時間がかかる",
+      "source": "https://thebridge.jp/2017/09/xenoma-jpy200m-funding"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "研究用サンプル・受託は単発で小さい。継続収入は量産採用の後。Nanoleqも部品供給から自社製品へ移った",
+      "source": "https://www.startupticker.ch/en/news/nanoleq-raises-chf-11-5m-for-their-series-a-investment"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "信頼性データ不足・特許抵触・量産化・研究用途止まりがリスク。共同研究での信頼性データ取得、FTO調査、1社との共同評価で対処する",
+      "source": ""
+    }
+  ],
+  "sources": [
+    "https://www.riken.jp/press/2026/20260919_1/index.html",
+    "https://eetimes.itmedia.co.jp/ee/articles/2609/28/news040.html",
+    "https://www.waseda.jp/top/news/77530",
+    "https://www.riken.jp/collab/startup/index.html",
+    "https://patents.google.com/patent/US12424347B2/en",
+    "https://www.nature.com/nature-index/article/10.1002/adfm.202516217",
+    "https://iconnect007.com/article/129000/interfacing-stretchable-circuits-for-deformable-devices-and-displays/129003/flex",
+    "https://www.gminsights.com/industry-analysis/anisotropic-conductive-film-market",
+    "https://dempa-digital.com/article/690139",
+    "https://monoist.itmedia.co.jp/mn/articles/2411/27/news097.html",
+    "https://www.gminsights.com/industry-analysis/stretchable-electronics-market",
+    "https://www.marketsandmarkets.com/PressReleases/stretchable-electronic.asp",
+    "https://www.grandviewresearch.com/industry-analysis/wearable-patch-market",
+    "https://multimedia.3m.com/mws/media/66235O/3m-electrically-conductive-adhesive-transfer-tape-9703.pdf",
+    "https://prnewswire.com/news-releases/liquid-wire-closes-10-million-series-a-to-bring-stretchable-electronics-technologies-to-the-medical-wearables-industry-301089235.html",
+    "https://www.startupticker.ch/en/news/nanoleq-raises-chf-11-5m-for-their-series-a-investment",
+    "https://thebridge.jp/2017/09/xenoma-jpy200m-funding"
+  ]
+}

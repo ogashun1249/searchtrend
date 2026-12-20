@@ -1,0 +1,165 @@
+{
+  "id": "commitment-tuning-garl",
+  "verdict": "go",
+  "scale": "small",
+  "reason": "GARL は質問と正解のペアだけで小型推論モデルを学習でき、20%のラベル誤りでも相対3%以内の低下にとどまる（Google Research ブログ）。機密データを外に出せず、根拠の注釈や報酬関数を作る人材もない日本の金融・保険・製造・自治体の部門には、OpenAI RFT・Predibase・tsuzumi 2 などが満たしていない余地がある。ただし技術は研究段階（コード未公開、公開QA3種のみ）で手法自体は真似されやすく、再現と日本語データでの検証を最初の関門とする条件付きの go。",
+  "market": [
+    {
+      "figure": "2023年 78億ドル → 2030年 207億ドル（CAGR 15.1%、2024〜2030）",
+      "scope": "世界の小型言語モデル市場（利用側の売上を広く含む）",
+      "source": "https://www.grandviewresearch.com/industry-analysis/small-language-model-market-report"
+    },
+    {
+      "figure": "9.3億ドル → 54.5億ドル（CAGR 28.7%、基準年はページ内で2024→2030と2025→2032が混在）",
+      "scope": "世界の小型言語モデル市場（学習・ファインチューニング・カスタム開発サービスなど）",
+      "source": "https://www.marketsandmarkets.com/PressReleases/small-language-model.asp"
+    },
+    {
+      "figure": "2024年 1兆3,412億円 → 2029年 4兆1,873億円（CAGR 25.6%）",
+      "scope": "国内AIシステム市場（支出額、生成AI以外も含む）",
+      "source": "https://www.idc.com/resource-center/press-releases/%E5%9B%BD%E5%86%85ai%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B8%82%E5%A0%B4%E4%BA%88%E6%B8%AC%E3%82%92%E7%99%BA%E8%A1%A8/"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "OpenAI Reinforcement Fine-Tuning",
+      "url": "https://venturebeat.com/ai/you-can-now-fine-tune-your-enterprises-own-version-of-openais-o4-mini-reasoning-model-with-reinforcement-learning",
+      "difference": "学習1時間100ドル、採点器の定義が必要でデータは OpenAI 側。GARL は採点器なしで正解ペアだけで学習し、Apache 2.0 の小型モデルを社内に置ける"
+    },
+    {
+      "name": "Predibase（Rubrik が買収）",
+      "url": "https://techcrunch.com/2025/06/25/rubrik-acquires-predibase-to-accelerate-adoption-of-ai-agents/?rand=23331",
+      "difference": "GRPO の RFT は報酬設計が要り cold start で進まないことがある。GARL は報酬設計なしで抜け出せる。日本語・日本の業務・国内サポートで差をつける"
+    },
+    {
+      "name": "OpenPipe（CoreWeave が買収）",
+      "url": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-to-Acquire-OpenPipe-Leader-in-Reinforcement-Learning/default.aspx",
+      "difference": "エージェント向けRLで米国GPUクラウド寄り。日本企業の閉じた環境での QA 判定モデルは主眼外"
+    },
+    {
+      "name": "NTT tsuzumi 2",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2510/23/news048.html",
+      "difference": "30B・大型案件向け。GARL なら 0.6B〜8B を顧客の正解データだけで作り、小規模部門でも試せる"
+    },
+    {
+      "name": "ELYZA Works",
+      "url": "https://enterprisezine.jp/news/detail/22706",
+      "difference": "業務AIアプリ作成の層（月980円〜）で、顧客固有の推論モデル学習の層ではない。連携先の候補"
+    },
+    {
+      "name": "Hugging Face TRL（OSS）",
+      "url": "https://github.com/huggingface/trl",
+      "difference": "無料だが使いこなす人材が要る。q の選択・評価・運用まで含めて請け負う"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "受託＋プロダクト化（PoC→学習ツール、VPC展開の見積販売）",
+      "example": "Predibase",
+      "url": "https://predibase.com/pricing"
+    },
+    {
+      "name": "学習時間の従量課金",
+      "example": "OpenAI Reinforcement Fine-Tuning（1時間100ドル）",
+      "url": "https://venturebeat.com/ai/you-can-now-fine-tune-your-enterprises-own-version-of-openais-o4-mini-reasoning-model-with-reinforcement-learning"
+    },
+    {
+      "name": "オープンウェイト＋商用サポート／プライベート推論ホスティング",
+      "example": "Predibase プライベート推論、NTT tsuzumi 2 のオンプレ提供",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2510/23/news048.html"
+    }
+  ],
+  "delivery": [
+    "閉じた環境向けの学習ツール（Web管理画面＋顧客のGPUサーバ／プライベートクラウドの学習エンジン）。銀行・保険の業務部門が過去の審査結果や照会回答から専用の小型推論モデルを作る",
+    "既存の問い合わせ・稟議・査定システムに判定／下書き用APIとして組み込むプラグイン。担当者が答えと推論過程を見て最終判断",
+    "工場の不具合分類など、ネットに出せない現場の端末に載せる 0.6B〜4B 級の小型モデル（性能は未検証）"
+  ],
+  "stack": [
+    "ベースモデル: Qwen3 0.6B〜8B（Apache 2.0）、Gemma 4 E4B 等（Apache 2.0）、必要なら国産小型モデル",
+    "学習: PyTorch、Hugging Face Transformers／TRL（Apache-2.0）上に GARL 損失を自前実装、LoRA、vLLM でサンプリング高速化",
+    "計算資源: 学習は GPU 1〜8基（A100/H100/L40S）を国内クラウドかオンプレ、推論は GPU 1基か CPU／端末",
+    "データ: 顧客の質問・正解ペア、検証分割、正解照合ルール、個人情報マスキング",
+    "評価・運用: pass@k／majority vote 評価、q 探索、モデル版管理、推論過程の監査ログ"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "生成AI活用方針の企業は68.9%、懸念の上位は活用方法・セキュリティ・コスト。根拠注釈の欠如そのものを示す統計はなくPoCで確認が要る",
+      "source": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd112220.html"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "○",
+      "why": "国内AIシステム市場 CAGR 25.6%（2024〜2029）、SLM市場 CAGR 15.1〜28.7%",
+      "source": "https://www.idc.com/resource-center/press-releases/%E5%9B%BD%E5%86%85ai%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B8%82%E5%A0%B4%E4%BA%88%E6%B8%AC%E3%82%92%E7%99%BA%E8%A1%A8/"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "正解ペアだけ・誤りに強い・閉じた環境・日本語の運用支援の組み合わせで日本の中堅部門に余地はあるが、手法自体は真似されやすい",
+      "source": "https://venturebeat.com/ai/you-can-now-fine-tune-your-enterprises-own-version-of-openais-o4-mini-reasoning-model-with-reinforcement-learning"
+    },
+    {
+      "item": "技術の成熟度（TRL）",
+      "grade": "△",
+      "why": "TRL 3〜4 相当。公開QA3種・3モデル、単回実験あり、コード未公開、日本語・実業務データで未確認",
+      "source": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "○",
+      "why": "小型モデルとOSSで、再現とPoCまで数か月・GPU時間借りで始められる（金額は目安で出典なし）",
+      "source": "https://github.com/huggingface/trl"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "顧客データでの学習に個人情報保護法の利用目的・委託の整理、金融・自治体のセキュリティ基準対応が要る。医療機器・電波法・輸出管理は通常該当しない",
+      "source": ""
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "Qwen3・Gemma 4・TRL は Apache 2.0。GARL のコードは未公開で自前実装、Google の特許出願の有無は未確認",
+      "source": "https://arxiv.org/abs/2604.25907"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "直販PoCから。国内はSIer・通信系との提携販売が主流で、そこに入れるかが条件",
+      "source": "https://enterprisezine.jp/news/detail/22706"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "学習時間課金・推論ホスティングの実例あり。再学習・保守の月額で継続性は作れるが初期は受託比率が高い",
+      "source": "https://predibase.com/pricing"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "大手基盤への取り込み→業務データ整備・評価・閉じた環境での運用を価値の中心に。実業務で効かない→再現と日本語検証を最初の関門にし撤退基準を置く。0.6Bの上積みは小さい→8B級を主に",
+      "source": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+    }
+  ],
+  "sources": [
+    "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+    "https://arxiv.org/abs/2604.25907",
+    "https://www.grandviewresearch.com/industry-analysis/small-language-model-market-report",
+    "https://www.marketsandmarkets.com/PressReleases/small-language-model.asp",
+    "https://www.idc.com/resource-center/press-releases/%E5%9B%BD%E5%86%85ai%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%B8%82%E5%A0%B4%E4%BA%88%E6%B8%AC%E3%82%92%E7%99%BA%E8%A1%A8/",
+    "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/pdf/n2190000.pdf",
+    "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121110.html",
+    "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd112220.html",
+    "https://venturebeat.com/ai/you-can-now-fine-tune-your-enterprises-own-version-of-openais-o4-mini-reasoning-model-with-reinforcement-learning",
+    "https://techcrunch.com/2025/06/25/rubrik-acquires-predibase-to-accelerate-adoption-of-ai-agents/?rand=23331",
+    "https://predibase.com/pricing",
+    "https://investors.coreweave.com/news/news-details/2025/CoreWeave-to-Acquire-OpenPipe-Leader-in-Reinforcement-Learning/default.aspx",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2510/23/news048.html",
+    "https://enterprisezine.jp/news/detail/22706",
+    "https://github.com/huggingface/trl",
+    "https://huggingface.co/Qwen/Qwen3-0.6B-Base",
+    "https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html"
+  ]
+}

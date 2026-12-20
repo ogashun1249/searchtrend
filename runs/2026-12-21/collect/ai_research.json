@@ -1,0 +1,39 @@
+{
+  "group": "ai_research",
+  "collected_at": "2026-12-20T12:00:00Z",
+  "items": [
+    {"title":"Expanding our safeguards on AI research","summary_ja":"Anthropic が、次の Opus モデルに関する事前学習の研究を自社モデルで妨げる方針を説明した投稿。詳細本文は未確認で、一覧の見出しと要約のみ。","urls":["https://www.anthropic.com/news"],"published":"2026-12-18","signals":"一覧ページ上の掲載のみ（反応数は未取得）","impact":"Anthropic の次期 Opus と AI 研究の安全策に関わる発表。","entities":["Anthropic","Claude Opus"],"hands_on_possible":false},
+    {"title":"Introducing GPT-Live-1.2 with full-duplex video","summary_ja":"OpenAI のリリース区分の投稿。GPT-Live-1.2 が全二重の映像対応を持つことを示す見出し。本文は未取得。","urls":["https://openai.com/news/"],"published":"2026-12-18","signals":"一覧ページ上の掲載のみ","impact":"OpenAI の新モデル更新で、リアルタイム音声・映像対話の API/製品に関係する可能性。","entities":["OpenAI","GPT-Live-1.2"],"hands_on_possible":null},
+    {"title":"Staying in the loop: Measuring human oversight of agent-mediated AI research","summary_ja":"OpenAI の研究区分の投稿。エージェントが行う AI 研究に対する人間の監督を測る内容と見出しから読める。本文は未取得。","urls":["https://openai.com/news/"],"published":"2026-12-18","signals":"一覧ページ上の掲載のみ","impact":"OpenAI による自動化 AI 研究の監督の評価。","entities":["OpenAI"],"hands_on_possible":false},
+    {"title":"How we built Intelligent UI in ChatGPT","summary_ja":"OpenAI のエンジニアリング投稿。ChatGPT の Intelligent UI の作り方を扱う見出し。本文は未取得。","urls":["https://openai.com/news/"],"published":"2026-12-18","signals":"一覧ページ上の掲載のみ","impact":"ChatGPT の UI 実装に関する公式の技術解説。","entities":["ChatGPT","Intelligent UI"],"hands_on_possible":false},
+    {"title":"Mathematical proof discovery with Gemini","summary_ja":"Google Research が、Gemini を使って数学の証明を見つける取り組みを公開した。本文は未取得。","urls":["https://research.google/blog/"],"published":"2026-12-18","signals":"一覧ページ上の掲載のみ","impact":"Google の Gemini による数学研究支援。","entities":["Google Research","Gemini"],"hands_on_possible":false},
+    {"title":"Beyond the bottleneck: Rapid AI prototyping with Model Specializer","summary_ja":"Google Research が、利用者のデータセットに合う基盤モデルを提案するプロトタイプを紹介した。","urls":["https://research.google/blog/"],"published":"2026-12-18","signals":"一覧ページ上の掲載のみ","impact":"モデル選定の効率化。企業の AI 開発に関係。","entities":["Google Research","Model Specializer"],"hands_on_possible":null},
+    {"title":"The finest Qwen4 harness adapters","summary_ja":"Hugging Face ブログ。推論レベルをまたいでエージェント的コーディングに使える単一の LoRA アダプターを紹介。","urls":["https://huggingface.co/blog"],"published":"2026-12-18","signals":"一覧ページ上の掲載のみ","impact":"オープンモデル Qwen4 を使ったコーディングエージェントの軽量化。","entities":["Qwen4","LoRA","Hugging Face"],"hands_on_possible":true},
+    {"title":"Arabic ASR with NVIDIA Nemotron 3.5 Transcribe","summary_ja":"Hugging Face ブログ。NVIDIA Nemotron 3.5 Transcribe でアラビア語の音声認識を行う際、プロンプトの言語が結果に与える影響を調べた内容。","urls":["https://huggingface.co/blog"],"published":"2026-12-18","signals":"一覧ページ上の掲載のみ","impact":"NVIDIA の公開音声認識モデルの多言語評価。","entities":["NVIDIA Nemotron 3.5 Transcribe"],"hands_on_possible":true},
+    {"title":"AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks","summary_ja":"基盤モデル・データ・ベンチマークをまたいだ音声ディープフェイク検出の大規模研究。コード公開は未確認。","urls":["https://huggingface.co/papers/2612.23279"],"published":"2026-12-18","signals":"HF Papers upvote 101（2026-12-18 の日次1位）","impact":"音声偽造対策の評価基盤。","entities":["AASIST4"],"hands_on_possible":null},
+    {"title":"ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments","summary_ja":"抽象的な目標から3Dシミュレーション内でタスクを実行する能力を測るベンチマーク。","urls":["https://huggingface.co/papers/2612.28817"],"published":"2026-12-18","signals":"HF Papers upvote 88","impact":"ARC 系ベンチマークの3D版。エージェント評価に関係。","entities":["ARC-AGI-3D"],"hands_on_possible":null},
+    {"title":"ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices","summary_ja":"兆パラメータ級モデルを使う個人アシスタントを、消費者向け端末で効率的かつ安全に動かす提案。","urls":["https://huggingface.co/papers/2612.29160"],"published":"2026-12-18","signals":"HF Papers upvote 69","impact":"オンデバイスで大規模モデルを動かす方向の研究。","entities":["ESPA"],"hands_on_possible":null},
+    {"title":"Recurva: Explicit Recursive Self-Improvement via Nested Loops","summary_ja":"入れ子のループで明示的に再帰的自己改善を行う手法。","urls":["https://huggingface.co/papers/2612.29132"],"published":"2026-12-18","signals":"HF Papers upvote 52","impact":"自己改善エージェントの研究。","entities":["Recurva"],"hands_on_possible":null},
+    {"title":"FEAL: The First Exam for Agentic Laboratories","summary_ja":"自律的な実験室エージェントを評価する最初の試験として提案されたベンチマーク。","urls":["https://huggingface.co/papers/2612.25628"],"published":"2026-12-18","signals":"HF Papers upvote 53","impact":"AI による科学研究自動化の評価。","entities":["FEAL"],"hands_on_possible":null}
+  ],
+  "unreachable": [
+    {"url":"https://www.anthropic.com/research","reason":"WebFetch 予算枯渇 (proxy 403)"},
+    {"url":"https://openai.com/research/","reason":"WebFetch 予算枯渇 (proxy 403)"},
+    {"url":"https://ai.meta.com/blog/","reason":"WebFetch 予算枯渇 (proxy 403)"},
+    {"url":"https://mistral.ai/news","reason":"WebFetch 予算枯渇 (proxy 403)"},
+    {"url":"https://sakana.ai/blog/","reason":"WebFetch 予算枯渇 (proxy 403)"},
+    {"url":"https://blogs.nvidia.com/blog/category/deep-learning/","reason":"WebFetch 予算枯渇 (proxy 403)"},
+    {"url":"https://blog.google/technology/developers/","reason":"WebFetch 予算枯渇 (proxy 403)"},
+    {"url":"https://rss.arxiv.org/rss/cs.AI","reason":"未取得（予算枯渇）"},
+    {"url":"https://rss.arxiv.org/rss/cs.CL","reason":"未取得（予算枯渇）"},
+    {"url":"https://news.mit.edu/topic/artificial-intelligence2","reason":"未取得（予算枯渇）"},
+    {"url":"https://hai.stanford.edu/news","reason":"未取得（予算枯渇）"},
+    {"url":"https://bair.berkeley.edu/blog/","reason":"未取得（予算枯渇）"},
+    {"url":"https://blog.ml.cmu.edu/","reason":"未取得（予算枯渇）"},
+    {"url":"https://allenai.org/blog","reason":"未取得（予算枯渇）"},
+    {"url":"https://www.ox.ac.uk/news/science-blog","reason":"未取得（予算枯渇）"},
+    {"url":"https://www.riken.jp/en/news_pubs/research_news/","reason":"未取得（予算枯渇）"},
+    {"url":"https://www.nii.ac.jp/en/news/","reason":"未取得（予算枯渇）"}
+  ],
+  "notes": "WebFetch の1時間あたり予算（全エージェント共有）が途中で尽きたため、institutions と一部 official は未取得。OpenAI の項目は一覧ページの見出しと区分のみで本文は未確認。Anthropic の 12-20 付 Science 項目は題名不明。DeepMind は 12 月の投稿なし（最新は 10 月）。Anthropic の Claude Conjectures（12-17）、Arm との Model Hardware Standard（12-16）、Google の MedGemma 2（12-03）は期間外のため除外したが、次工程が必要なら参考になる。Microsoft Research の最新は 12-14 で期間外。HF Papers は 12-18 のページのみ。"
+}

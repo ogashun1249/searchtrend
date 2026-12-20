@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>ミナライの管理画面の表示例：q の探索と誤り混入テスト</title>
+<desc>判定表の CSV を取り込み、q=0.5、0.75、0.85 で学習した結果（cold start から抜けたか、検証用の正解率）と、正解の20%を入れ替えたときの崩れ方を並べ、選んだモデルを社内サーバーに配置する画面の例。</desc>
+<rect x="0" y="0" width="800" height="580" fill="#ffffff"/>
+
+<!-- ブラウザ枠 -->
+<rect x="10" y="10" width="588" height="560" rx="10" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<path d="M10,44 L598,44" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="30" cy="27" r="6" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="50" cy="27" r="6" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="70" cy="27" r="6" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<rect x="90" y="17" width="250" height="20" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1"/>
+<text x="100" y="32" font-size="14" fill="#14181f">社内サーバー / minarai</text>
+
+<!-- ヘッダー -->
+<text x="26" y="72" font-size="20" font-weight="700" fill="#c2410c">ミナライ</text>
+<text x="118" y="71" font-size="15" fill="#14181f">｜ 審査部 決算指標チェック</text>
+<rect x="516" y="54" width="70" height="24" rx="4" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="551" y="71" font-size="14" font-weight="700" text-anchor="middle" fill="#14181f">表示例</text>
+<path d="M10,86 L598,86" stroke="#AEB8C6" stroke-width="1.5"/>
+
+<!-- メニュー -->
+<rect x="11" y="87" width="120" height="482" fill="#ECF0F5"/>
+<path d="M131,86 L131,569" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="26" y="118" font-size="15" fill="#14181f">データ</text>
+<text x="26" y="152" font-size="15" fill="#14181f">学習</text>
+<rect x="16" y="166" width="110" height="28" rx="4" fill="#ffffff" stroke="#0f7b4f" stroke-width="1.5"/>
+<text x="26" y="186" font-size="15" font-weight="700" fill="#0f7b4f">比較レポート</text>
+<text x="26" y="220" font-size="15" fill="#14181f">配置</text>
+<text x="26" y="254" font-size="15" fill="#14181f">監査ログ</text>
+
+<!-- カード1 -->
+<rect x="144" y="96" width="442" height="80" rx="8" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="156" y="118" font-size="14" fill="#14181f">取り込んだデータ（根拠の列は空のまま）</text>
+<text x="156" y="142" font-size="16" font-weight="700" fill="#0b57d0">判定表_2019-2025.csv</text>
+<circle cx="164" cy="162" r="7" fill="#0f7b4f"/>
+<path d="M160,162 L163,165 L168,159" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="176" y="167" font-size="14" fill="#14181f">マスキング済み</text>
+<circle cx="296" cy="162" r="7" fill="#0f7b4f"/>
+<path d="M292,162 L295,165 L300,159" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="308" y="167" font-size="14" fill="#14181f">検証用に分けた</text>
+
+<!-- 表 -->
+<rect x="144" y="188" width="442" height="180" rx="8" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="156" y="212" font-size="16" font-weight="700" fill="#14181f">q の探索</text>
+<text x="156" y="242" font-size="14" fill="#14181f">q</text>
+<text x="222" y="232" font-size="14" fill="#14181f">cold start</text>
+<text x="222" y="250" font-size="14" fill="#14181f">から抜けたか</text>
+<text x="330" y="242" font-size="14" fill="#14181f">検証用の正解率</text>
+<path d="M152,258 L578,258" stroke="#AEB8C6" stroke-width="1"/>
+
+<text x="156" y="284" font-size="15" font-weight="700" fill="#14181f">0.5</text>
+<text x="222" y="284" font-size="15" fill="#14181f">なし</text>
+<rect x="330" y="272" width="150" height="16" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1"/>
+<rect x="330" y="272" width="8" height="16" fill="#0f7b4f"/>
+<rect x="508" y="268" width="66" height="26" rx="4" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="541" y="286" font-size="14" text-anchor="middle" fill="#14181f">選ぶ</text>
+
+<text x="156" y="318" font-size="15" font-weight="700" fill="#14181f">0.75</text>
+<text x="222" y="318" font-size="15" fill="#14181f">あり</text>
+<rect x="330" y="306" width="150" height="16" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1"/>
+<rect x="330" y="306" width="112" height="16" fill="#0f7b4f"/>
+<rect x="508" y="302" width="66" height="26" rx="4" fill="#0f7b4f" stroke="#14181f" stroke-width="1.5"/>
+<text x="541" y="320" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">選択中</text>
+
+<text x="156" y="352" font-size="15" font-weight="700" fill="#14181f">0.85</text>
+<text x="222" y="352" font-size="15" fill="#14181f">あり</text>
+<rect x="330" y="340" width="150" height="16" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1"/>
+<rect x="330" y="340" width="120" height="16" fill="#0f7b4f"/>
+<rect x="508" y="336" width="66" height="26" rx="4" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="541" y="354" font-size="14" text-anchor="middle" fill="#14181f">選ぶ</text>
+
+<!-- 誤り混入テスト -->
+<rect x="138" y="376" width="454" height="138" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="144" y="382" width="442" height="126" rx="8" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="156" y="406" font-size="16" font-weight="700" fill="#14181f">誤り混入テスト（正解の20%を入れ替え）</text>
+<text x="156" y="428" font-size="14" fill="#14181f">正解率の低下（短いほど崩れにくい）</text>
+<text x="156" y="454" font-size="15" font-weight="700" fill="#14181f">0.5</text>
+<rect x="222" y="442" width="20" height="14" fill="#c2410c"/>
+<text x="156" y="476" font-size="15" font-weight="700" fill="#14181f">0.75</text>
+<rect x="222" y="464" width="26" height="14" fill="#c2410c"/>
+<text x="156" y="498" font-size="15" font-weight="700" fill="#14181f">0.85</text>
+<rect x="222" y="486" width="110" height="14" fill="#c2410c"/>
+
+<!-- 配置ボタン -->
+<rect x="330" y="526" width="256" height="36" rx="6" fill="#c2410c" stroke="#14181f" stroke-width="1.5"/>
+<text x="458" y="549" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">このモデルを社内サーバーに配置</text>
+
+<!-- 吹き出し1 -->
+<rect x="614" y="90" width="176" height="114" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M615,124 L588,136 L615,146 z" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="615" y1="126" x2="615" y2="144" stroke="#fff1a8" stroke-width="3"/>
+<text x="626" y="116" font-size="16" font-weight="700" fill="#14181f">ポイント</text>
+<text x="626" y="140" font-size="15" fill="#14181f">根拠の欄が空の</text>
+<text x="626" y="162" font-size="15" fill="#14181f">判定表を入れるだけ</text>
+<text x="626" y="184" font-size="15" fill="#14181f">で学習が始まる</text>
+
+<!-- 吹き出し2 -->
+<rect x="614" y="380" width="176" height="114" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M615,420 L594,432 L615,444 z" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="615" y1="422" x2="615" y2="442" stroke="#fff1a8" stroke-width="3"/>
+<text x="626" y="406" font-size="16" font-weight="700" fill="#14181f">ポイント</text>
+<text x="626" y="430" font-size="15" fill="#14181f">q を選ぶ前に、</text>
+<text x="626" y="452" font-size="15" fill="#14181f">ラベル誤りへの強さ</text>
+<text x="626" y="474" font-size="15" fill="#14181f">を画面で確かめる</text>
+</svg>

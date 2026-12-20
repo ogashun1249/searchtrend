@@ -1,0 +1,91 @@
+{
+  "week": "2026-12-21",
+  "topics": [
+    {
+      "slug": "kubernetes-1-38-dra-partitionable-devices",
+      "title_idea": "Kubernetes v1.38 で Stable になった DRA の GPU 分割（partitionable devices）を、公式バイナリだけでスケジューラーに割り当てさせてみた",
+      "why_trending": "Kubernetes v1.38（12-16 リリース）で KEP-4815 DRA Partitionable Devices が GA。Virtualization Review・Techzine・Network World など複数媒体が「GPU 共有の安定化」を見出しに報道",
+      "impact": {
+        "score": 5,
+        "why": "世界中のクラウドと AI 基盤が使う Kubernetes の、GPU を分割して複数 Pod に割り当てる機能の正式版"
+      },
+      "buzz": {
+        "score": 4,
+        "ja": [],
+        "global": [
+          "https://virtualizationreview.com/articles/2026/12/17/kubernetes-1-38-stabilizes-gpu-sharing-and-pod-resource-resizing.aspx",
+          "https://www.techzine.eu/news/infrastructure/146546/kubernetes-v1-38-allocates-gpus-and-enables-dynamic-pods/"
+        ],
+        "well_known_product": true
+      },
+      "value": {
+        "innovation": "○",
+        "applications": "○ GPU クラウド・AI 推論基盤での GPU の切り分け、MIG のような分割の自動割り当て",
+        "easy_to_try": "△ kubelet と実 GPU なしでコントロールプレーンだけで試す",
+        "business": "○ GPU の使用率を上げる運用・課金",
+        "easy_to_adopt": "○ 既存クラスターの ResourceSlice/DeviceClass で使える"
+      },
+      "evidence": [
+        {
+          "source": "global_platforms",
+          "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/"
+        },
+        {
+          "source": "websearch",
+          "url": "https://www.kubernetes.dev/resources/keps/4815/"
+        },
+        {
+          "source": "websearch",
+          "url": "https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/capacity-sharing/"
+        }
+      ],
+      "verify_plan": "verify_plan の案（agenda に入れる文）: (1) dl.k8s.io から v1.38.0 の kube-apiserver・kube-scheduler・kube-controller-manager・kubectl を取得し、同じ場所の .sha256 で照合する（12-18 に kube-apiserver が 200 で取れることを確認済み）。(2) etcd: `go install go.etcd.io/etcd/server/v3@<版>` は replace ディレクティブのため失敗する（critic が v3.6.6・v3.7.5 で確認）。代わりに、空のディレクトリに `go.etcd.io/etcd/server/v3/etcdmain` の `etcdmain.Main(os.Args)` を呼ぶだけの main.go を置いて `go mod init` → `go get go.etcd.io/etcd/server/v3@v3.6.6` → `go build` する（critic がこの環境の go1.24.7 で etcd 3.6.6 のバイナリを作れたと確認済み。ideator は同じ手順の再実行を試みたが実行環境の権限で止められ、自分では確かめていない）。(3) kubelet を動かさず、Node を kubectl で登録し、ResourceSlice（1枚の偽 GPU を、共有 counter を持つ partition に分けたもの）と DeviceClass を作る。ResourceClaimTemplate ではなく ResourceClaim を直接作って Pod から参照し（テンプレートのコントローラーに頼らない）、kube-controller-manager は node lifecycle コントローラーを外す（`--controllers=*,-node-lifecycle-controller` 相当。正確な名前は `kube-controller-manager -h` で確かめる）か Pod に toleration を付ける。Pod を2〜3個作り、`kubectl get resourceclaim -o yaml` の status.allocation（どの partition が選ばれたか）と、counter が尽きた後の Pod が Pending になる時のイベントを記録する。(4) 止まる条件: (2) の etcd が作れない、または (3) で allocation が1回も出なければ、verify は failed にして記事にしない（フィーチャーゲート一覧の差分だけの partial では出さない）。daily-run.md 118 行目どおり runner_up から繰り上げる。対象外と明記するもの: in-place resize（kubelet が要る）、Workload-Aware Scheduling（v1.38 の範囲を出典で確かめられていない）。p2 との関係: p1 は p2 の承認を前提にしない。いまの daily-run.md 81〜83 行目の『新機能の部分だけを小さく再現できるか…を verify_plan に書き』に、この計画はそのまま当てはまる（kind・k3s・QEMU は『例』として挙がっているだけ）。agenda には上の verify_plan を全文入れ、select が『クラスターを立てられない』だけで落とさないようにする。",
+      "search_keywords": [
+        "Kubernetes 1.38 DRA",
+        "partitionable devices",
+        "Kubernetes GPU 分割",
+        "KEP-4815"
+      ],
+      "competition": {
+        "ja_hands_on_articles": 0,
+        "urls": [],
+        "gaps": "Qiita・Zenn に v1.38 の partitionable devices を実際に動かした記事は検索で見つからない。英語も報道と公式ドキュメントのみで、割り当て結果の実出力は無い",
+        "our_angle": "実 GPU なしで、公式バイナリのコントロールプレーンだけで partition の割り当てと counter 枯渇時の Pending を実出力で見せる"
+      },
+      "affiliate_angle": "Kubernetes 入門書・GPU クラウド",
+      "apply_angle": "活かし方は『変更点 / 効く製品・運用 / 手元で確かめた出力の有無』の3列の表にする。GPU クラウドの切り売り、推論基盤の詰め込み、社内 GPU の共有に効く"
+    }
+  ],
+  "agenda_used": [
+    {
+      "id": "d-20261219-1",
+      "used": true,
+      "note": "K8s v1.38 DRA partitionable devices を verify_plan そのままで採用"
+    },
+    {
+      "id": "d-20261219-2",
+      "used": true,
+      "note": "型『動く部分だけ実測する基盤OSSリリース』で書く"
+    }
+  ],
+  "runner_up": [
+    {
+      "slug": "anthropic-rattle-verified-parser",
+      "impact": 4,
+      "reason": "other",
+      "note": "HN 807pt・はてブ237と話題性は最大級。DRA が failed なら繰り上げ（github.com/anthropics/rattle から試せるか要確認）"
+    },
+    {
+      "slug": "typescript-7-1-content-mapper-api",
+      "impact": 4,
+      "reason": "other",
+      "note": "npm 7.1.2 で検証可能。HN 394pt・gihyo.jp"
+    },
+    {
+      "slug": "gpt-live-1-2-full-duplex-video",
+      "impact": 4,
+      "reason": "env_blocked",
+      "note": "API キーが要り手元で検証できない"
+    }
+  ]
+}

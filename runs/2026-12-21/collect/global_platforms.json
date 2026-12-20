@@ -1,0 +1,76 @@
+{
+  "group": "global_platforms",
+  "collected_at": "2026-12-20T16:30:00Z",
+  "items": [
+    {
+      "title": "Kubernetes v1.38: The Lotus of the Heart",
+      "summary_ja": "Kubernetes v1.38 が 12/16 に公開された。報道では Pod のリソース再設定（in-place resize）と GPU 分割・共有が stable になったとされる（検索結果の見出しのみ確認、本文は未読）。",
+      "urls": [
+        "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+        "https://linuxiac.com/kubernetes-1-38-makes-pod-resource-resizing-gpu-partitioning-stable/",
+        "https://www.techzine.eu/news/infrastructure/146546/kubernetes-v1-38-allocates-gpus-and-enables-dynamic-pods/",
+        "https://virtualizationreview.com/articles/2026/12/17/kubernetes-1-38-stabilizes-gpu-sharing-and-pod-resource-resizing.aspx",
+        "https://www.networkworld.com/article/4262598/kubernetes-1-38-advances-resource-optimization-and-cluster-networking.html"
+      ],
+      "published": "2026-12-16",
+      "signals": "公式ブログ + Linuxiac・Techzine・Virtualization Review・Network World など複数メディアが報道",
+      "impact": "Kubernetes の定期マイナーリリース。全主要クラウドのマネージド K8s と企業の運用に波及する。",
+      "entities": ["Kubernetes v1.38", "in-place pod resize", "GPU partitioning"],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta",
+      "summary_ja": "v1.38 でワークロード認識スケジューリングのコアが beta になった（タイトルのみ確認）。",
+      "urls": ["https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/"],
+      "published": "2026-12-17",
+      "signals": "公式ブログ記事",
+      "impact": "AI/バッチ系ワークロードのスケジューリングに効く可能性。本文未読。",
+      "entities": ["Kubernetes v1.38", "workload-aware scheduling"],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Kubernetes v1.38: A Better Way to Configure File Owner of Volume Files",
+      "summary_ja": "v1.38 でボリュームファイルの所有者設定の新方式（atomic write volume の user フィールド）が beta になった（タイトルのみ確認）。",
+      "urls": ["https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/"],
+      "published": "2026-12-18",
+      "signals": "公式ブログ記事",
+      "impact": "Secret/ConfigMap ボリュームの権限設定に関わる。影響範囲は限定的。",
+      "entities": ["Kubernetes v1.38"],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Joint Statement on sorona.xyz and Vulnerability Disclosures",
+      "summary_ja": "Kubernetes ブログに sorona.xyz と脆弱性開示に関する共同声明が 12/15 に出た（タイトルのみ確認、内容は未読）。",
+      "urls": ["https://kubernetes.io/blog/2026/12/15/sorona-statement/"],
+      "published": "2026-12-15",
+      "signals": "公式ブログ記事",
+      "impact": "脆弱性開示の扱いに関する声明。詳細は未確認。",
+      "entities": ["Kubernetes", "sorona.xyz"],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Linux 7.4-rc7 Released (Linux 7.4 final targeted for December 20)",
+      "summary_ja": "Linux 7.4 は rc7 まで進み、最終版は 12/20 の見込みと報じられている。史上最大規模のマージウィンドウで、Steam Frame、AMD Zen 6 対応、Apple M4/A18 Pro の初期対応などが入る。最終リリースは今回確認できていない。",
+      "urls": [
+        "https://phoronix.com/news/Linux-7.4-rc7-Released",
+        "https://phoronix.com/review/linux-74-features",
+        "https://commandlinux.com/news/linux-kernel-7-4-rc7-released-as-torvalds-targets-final-stable-release-on-december-20/"
+      ],
+      "published": "2026-12-14",
+      "signals": "Phoronix・commandlinux・pbxscience など複数メディアが報道",
+      "impact": "Linux カーネルのメジャー系リリース。全クラウドとディストリビューションのカーネルに入る。",
+      "entities": ["Linux 7.4", "Linux 7.3 LTS 候補"],
+      "hands_on_possible": true
+    }
+  ],
+  "unreachable": [
+    {"url": "https://www.kernel.org/", "reason": "WebFetch 予算切れ (proxy 403)"},
+    {"url": "https://lwn.net/", "reason": "WebFetch 予算切れ (proxy 403)"},
+    {"url": "https://www.phoronix.com/", "reason": "WebFetch 予算切れ (proxy 403)"},
+    {"url": "https://www.cncf.io/blog/", "reason": "WebFetch 予算切れ (proxy 403)"},
+    {"url": "https://releases.openstack.org/", "reason": "WebFetch 予算切れ (proxy 403)"},
+    {"url": "https://developer.chrome.com/blog", "reason": "WebFetch 予算切れ (proxy 403)"},
+    {"url": "https://webkit.org/blog/", "reason": "WebFetch 予算切れ (proxy 403)"}
+  ],
+  "notes": "WebFetch の時間あたり予算（全エージェント共有）が尽き、kubernetes.io/blog 以外は読めなかった。OpenStack、OpenShift、Confidential Computing、Web 標準、kernelnewbies などは未確認で、このグループは不完全。Linux 7.4 と K8s 1.38 の詳細は WebSearch の見出しに基づく。再実行が必要。"
+}
