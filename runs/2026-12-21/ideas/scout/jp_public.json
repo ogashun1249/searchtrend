@@ -1,0 +1,64 @@
+{
+ "group": "jp_public",
+ "collected_at": "2026-12-21",
+ "candidates": [
+  {
+   "id": "riken-room-temp-nano-acf",
+   "research_title": "Gas-permeable and stretchable nanoscale anisotropic conductive film for room-temperature, pressure-free interconnections",
+   "org": "理化学研究所 創発物性科学研究センター（染谷・イ）、早稲田大学、東京大学",
+   "country": "JP",
+   "published": "2026-09-19",
+   "primary_url": "https://www.riken.jp/press/2026/20260919_1/index.html",
+   "paper_url": "https://doi.org/10.1126/sciadv.aeh6203",
+   "what_is_new": "厚さ約300nmで厚み方向にだけ導通する異方性導電フィルム（ACF）。エタノールの揮発を使い、加熱・加圧なしで室温・大気中で接合できる。銀ナノワイヤをSEBSエラストマーに含浸させた構造。",
+   "evidence_of_usefulness": "500%以上伸長しても導通を維持、水蒸気透過 1,200 g/m2/日（市販の医療用皮膚貼付フィルムより高い）、1,000回の伸縮後も抵抗変化が小さい、電極間隔200μmで絶縁。手首上で伸縮配線同士を直接接合し動作を実証（RIKENプレスリリース）。",
+   "existing_products": [{"name": "慶應 KGRI 伸縮エレクトロニクス研究（研究段階）", "url": "https://www.kgri.keio.ac.jp/en/project/2021/C21-06.html", "note": "皮膚貼付デバイスの研究。室温・無加圧のナノACFの製品は確認できず"}],
+   "implementation_level": "few",
+   "business_hint": "皮膚貼付型センサーを試作する医療機器・ウェアラブル開発者の、加熱で壊れる素子や柔らかい配線を接続できない困りごとを、室温接合用の導電フィルムで解く。",
+   "scale_guess": "small",
+   "notes": "一般的なACF市場は大手材料メーカーが強い。生体適合性・高密度配線は今後の課題と著者が明記。特許の有無は未確認（米国特許公開に類似名称あり）。検索で市販品が見つからなかったのは確認の限界あり。",
+   "moat": {},
+   "oss_overlap": []
+  },
+  {
+   "id": "riken-co2-supramolecular-plastic",
+   "research_title": "Supramolecular Plastics from Carbon Dioxide",
+   "org": "理化学研究所 創発物性科学研究センター（相田グループ）、東京大学大学院工学系研究科",
+   "country": "JP",
+   "published": "2026-12-18",
+   "primary_url": "https://www.riken.jp/press/2026/20261218_1/index.html",
+   "paper_url": "https://doi.org/10.1126/science.aeg3072",
+   "what_is_new": "ポリアミンとポリグアニジンを混ぜCO2に触れさせると、触媒なし・常温常圧・数秒で塩橋により架橋し超分子プラスチックができる。純CO2でも空気中のCO2でも可。水酸化カルシウムで炭酸カルシウムとして CO2 を回収し原料を再生できる。",
+   "evidence_of_usefulness": "衝撃時の貯蔵弾性率が低速時の約122倍。炭素繊維複合材は素の布の4倍超の耐突刺し性。回収した原料から再合成でき、混合プラごみから選択回収も実証（RIKENプレスリリース）。耐湿性・長期耐久は未達と明記。",
+   "existing_products": [{"name": "CO2由来プラスチック各種（NEDO等の取り組み）", "url": "https://www.nedo.go.jp/content/800069086.pdf", "note": "CO2を原料にする別方式。本手法の製品は未確認"}],
+   "implementation_level": "none",
+   "business_hint": "耐衝撃保護材や再生可能な複合材を探す製造業の、リサイクルしにくい部材の困りごとを、CO2で固まり回収で戻せる樹脂で解く。",
+   "scale_guess": "large",
+   "notes": "耐湿性が弱く実用化は遠い。材料量産・用途開発に設備と資金が要る。発表直後で社会実装の調査は限定的。",
+   "moat": {},
+   "oss_overlap": []
+  },
+  {
+   "id": "riken-switch-photocatalyst-proximity-labeling",
+   "research_title": "Stepwise Proximity Labeling with a Switchable Organophotocatalyst",
+   "org": "理化学研究所 環境資源科学研究センター、東北大学",
+   "country": "JP",
+   "published": "2026-11-19",
+   "primary_url": "https://www.riken.jp/press/2026/20261119_1/index.html",
+   "paper_url": "https://onlinelibrary.wiley.com/journal/15213773",
+   "what_is_new": "標的タンパク質のリシンと反応した時だけ光触媒（N-NBD）に変わるスイッチ型触媒。未反応の触媒は不活性で、洗浄のジレンマによる背景ラベルを避けられる。遺伝子操作が不要。",
+   "evidence_of_usefulness": "HEK293T細胞でTSPO配位子を使い、VDAC1近傍のタンパク質の割合が81.2%（従来型55.7%）。質量分析で5,502タンパク質を同定、スイッチ型特異の23個のうちミトコンドリア74%（従来型は14%）（RIKENプレスリリース）。",
+   "existing_products": [{"name": "µMap 光近接ラベリング試薬キット（Sigma-Aldrich）", "url": "https://sigmaaldrich.com/AE/en/product/aldrich/atlaskit", "note": "光触媒近接ラベリングの既存キット。スイッチ型ではなく遺伝子操作や抗体を使う方式"}],
+   "implementation_level": "few",
+   "business_hint": "創薬企業の、薬が細胞内のどこに作用し副作用を起こすかを調べる困りごとを、遺伝子操作不要の近接ラベリング試薬で解く。",
+   "scale_guess": "small",
+   "notes": "論文DOIはページ記載が不自然で未確認（要確認）。試薬は研究用で、販売には有機合成と品質管理が要る。特許は未確認。",
+   "moat": {},
+   "oss_overlap": []
+  }
+ ],
+ "errors": [
+  {"url": "https://www.aist.go.jp/aist_j/press_release/", "code": "other", "reason": "search_only。検索結果から新規の一次情報を絞れず、今回は候補にしていない（電池材料2件は過去の scout で既出）"},
+  {"url": "https://www.nedo.go.jp/news/press/", "code": "not_tried", "reason": "RIKEN・NICT の分で候補が足り、WebFetch を使わなかった"}
+ ]
+}

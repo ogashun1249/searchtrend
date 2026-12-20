@@ -1,0 +1,28 @@
+{
+ "group":"jp_corporate","collected_at":"2026-12-20",
+ "candidates":[
+ {"id":"ntt-ai-credit-lease-default","research_title":"AI与信審査技術（数値表現技術・条件表現技術）による貸し倒れリスク予測","org":"NTT / NTT・TCリース","country":"JP","published":"2026-11-12","primary_url":"https://group.ntt/jp/newsrelease/2026/11/12/261112c.html","paper_url":"",
+ "what_is_new":"金融データの分布のばらつきを数値の大小関係を保って統一的に扱う数値表現技術と、契約期間・返済条件が異なる契約を貸し倒れ発生時点を考慮して共通尺度で比べる条件表現技術を組み合わせた。",
+ "evidence_of_usefulness":"法人向けリース与信データ約150万件（最大17年分で学習、翌1年でテスト）で、勾配ブースティング決定木系と表形式Transformerに対し貸し倒れ予測精度(AR値)が最大約3割向上（NTTリリース）。論文の記載はない。",
+ "existing_products":[{"name":"AIsmiley掲載のSMFL等の与信AI事例","url":"https://aismiley.co.jp/ai_news/smfl-pcsm-ai/","note":"リース与信へのAI適用事例。今回の手法ほどの契約条件統一はうたわれていない"},{"name":"H.I.F. 二十一式人工知能付自動与信審査回路","url":"https://voix.jp/biz/news/58348/","note":"与信審査AI製品。手法は別"}],
+ "implementation_level":"few","business_hint":"中小リース・割賦・BNPL事業者の、契約条件がまちまちで過去データが少ない与信審査の精度を上げる。",
+ "scale_guess":"small","notes":"NTT・TCリースの導入は2027年度以降の予定で未稼働。論文無く再現性は未確認。金融の審査モデルは説明責任・規制の確認が必要。",
+ "moat":{"type":"data","why":"自社の契約・延滞履歴が精度の源泉で、手法が公開されても他社は同じデータを持てない。","url":"https://group.ntt/jp/newsrelease/2026/11/12/261112c.html"},"oss_overlap":[]},
+ {"id":"ntt-4k-vlm-gating-surveillance","research_title":"超高精細映像AI推論LSIと視覚言語モデルを組み合わせた遠方小物体の検知・状況判断","org":"NTT","country":"JP","published":"2026-10-27","primary_url":"https://group.ntt/jp/newsrelease/2026/10/27/261027b.html","paper_url":"",
+ "what_is_new":"4K映像を縮小せずLSIで解析し、検知対象の高精細切り出しと位置・速度などの動き情報をVLMに渡す。必要な事象を検知した時だけVLMを動かす。消費電力は20W以下。",
+ "evidence_of_usefulness":"遠方の小物体の検知距離が従来（4K全体を縮小）比3倍以上、VLM入力回数が1分1,800フレーム中34回で約98.1%削減。1分間の事故映像1件のPoC（A9データセットを4Kにアップスケール）のみで、規模は小さい（NTTリリース）。",
+ "existing_products":[{"name":"Milestone Systems VLM","url":"https://www.milestonesys.com/press-releases/milestone-launches-vision-language-model/","note":"VMSにVLMを統合。常時入力の抑制や専用LSIは前提でない"}],
+ "implementation_level":"few","business_hint":"道路・河川・工場敷地など広域を少数のカメラで見る事業者の、遠方の異常を低コストで検知し説明文までつける。",
+ "scale_guess":"large","notes":"NTTイノベーティブデバイスが2026年度内にLSI搭載Engineering Sampleを提供予定。LSI前提のためハード依存が大きい。評価は1事例で、一般化は未検証。",
+ "moat":{"type":"hardware","why":"専用LSIによる低消費電力の4K解析が前提で、汎用GPUでは同じ電力・コストにならない可能性がある。","url":"https://group.ntt/jp/newsrelease/2026/10/27/261027b.html"},"oss_overlap":[]},
+ {"id":"ntt-manual-to-llm-self-generated-data","research_title":"業務マニュアルからLLM自身が多様な学習データを生成して専門LLMを作る技術","org":"NTT","country":"JP","published":"2026-11-12","primary_url":"https://group.ntt/jp/newsrelease/2026/11/12/261112a.html","paper_url":"",
+ "what_is_new":"業務マニュアルから、数学問題・FAQ・表問題・手順書など多様な形式の学習データをLLM自身に生成させて学習し、少ない元資料でも知識を定着させる。tsuzumi以外のLLMにも適用できるとされる。",
+ "evidence_of_usefulness":"tsuzumi 2でマニュアル知識の正答率が学習前65.3%、先行研究最大73.3%、本技術83.1%（NTT実業務マニュアルで評価、NTTリリース）。Llama 3 3Bでも先行手法を上回るが数値の記載はない。",
+ "existing_products":[{"name":"日立 業務特化型LLM構築・運用サービス","url":"https://www.itmedia.co.jp/business/spv/2409/02/news082.html","note":"業務特化LLMの構築支援。データ拡張手法は別"},{"name":"Easy Dataset (arXiv)","url":"https://arxiv.org/pdf/2507.04009","note":"文書からの微調整データ合成の研究フレームワーク"}],
+ "implementation_level":"few","business_hint":"マニュアルが数十〜数百ページしかない中小企業・専門職が、社内用の質問応答LLMを少量データで作る。",
+ "scale_guess":"small","notes":"NTTグループ導入予定のみで提供時期・価格は未記載。論文の記載がなく、評価は自社マニュアルで第三者再現されていない。RAGで足りる場面も多い。",
+ "moat":{"type":"vertical","why":"業種ごとのマニュアルと評価問題を持つ運用サービスにすれば、手法自体が公開されても残る。","url":"https://www.itmedia.co.jp/business/spv/2409/02/news082.html"},
+ "oss_overlap":[{"name":"Easy Dataset","url":"https://arxiv.org/pdf/2507.04009"}]}
+ ],
+ "errors":[{"url":"https://www.preferred.jp/ja/news/","code":"webfetch_failed","reason":"robots.txt 取得不可で未取得"},{"url":"https://jpn.nec.com/press/","code":"not_tried","reason":"NTT・Sakana で候補が足り、WebFetch 回数を節約"},{"url":"https://www.hitachi.co.jp/New/cnews/","code":"not_tried","reason":"同上"},{"url":"https://www.toshiba.co.jp/rdc/rd/topics/","code":"not_tried","reason":"同上"},{"url":"https://www.sony.com/ja/SonyInfo/News/","code":"not_tried","reason":"同上"}]
+}

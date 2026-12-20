@@ -1,0 +1,84 @@
+{
+ "group": "us_corporate",
+ "collected_at": "2026-12-21",
+ "candidates": [
+  {
+   "id": "magnetar-hash-based-zkvm",
+   "research_title": "Magnetar: High-speed post-quantum RV64 zkVM from standard hashes",
+   "org": "Microsoft Research",
+   "country": "US",
+   "published": "2026-10-15",
+   "primary_url": "https://www.microsoft.com/en-us/research/blog/proof-based-general-purpose-computing-with-magnetar/",
+   "paper_url": "https://www.microsoft.com/en-us/research/publication/magnetar-high-speed-post-quantumrv64-zkvm-from-standard-hashes/",
+   "what_is_new": "RISC-V プログラム（Rust・Go・C）の実行を、手書きの暗号回路なしで証明できる zkVM。安全性は SHA-256/SHA-3 などの標準ハッシュだけに依拠し、楕円曲線・格子・trusted setup が不要。",
+   "evidence_of_usefulness": "同一マシン・15ベンチマークで最速級の既存 zkVM より平均10〜39倍速い。トークン送金ベンチでは他2種より300倍超。ノートPCで毎秒720万〜870万命令、検証は約12ミリ秒（ブログ本文）。",
+   "existing_products": [
+    {"name": "RISC Zero zkVM", "url": "https://www.theblock.co/news/business/2024-06-18-risc-zero-rolls-out-production-ready-zkvm-300554", "note": "本番利用可能な zkVM。ただし Magnetar ほどの速度・ポスト量子性は示されていない"},
+    {"name": "SP1 (Succinct)", "url": "https://l2beat.com/zk-catalog/sp1", "note": "RISC-V zkVM。主にブロックチェーン用途"}
+   ],
+   "implementation_level": "few",
+   "business_hint": "計算を外部委託する企業が、結果が正しく実行された証明を安く受け取れる検証可能な計算サービス（監査・規制報告・クラウド計算の検証）。",
+   "scale_guess": "small",
+   "notes": "ブログにコード公開の記載なし（未確認）。証明サイズの数値も本文にない。既存 zkVM（SP1、RISC Zero）が先行しており、ブロックチェーン外の需要は要検証。",
+   "moat": {"type": "vertical", "why": "監査・規制対応など特定業種向けに証明の運用と業務連携を組み込めば、証明技術の単体公開より取り込まれにくい（推測）。", "url": ""},
+   "oss_overlap": [
+    {"name": "SP1", "url": "https://l2beat.com/zk-catalog/sp1"},
+    {"name": "RISC Zero", "url": "https://www.theblock.co/news/business/2024-06-18-risc-zero-rolls-out-production-ready-zkvm-300554"}
+   ]
+  },
+  {
+   "id": "tokeneconomizer-agent-cost-control",
+   "research_title": "TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents",
+   "org": "Microsoft Research / UC Berkeley / Microsoft Security",
+   "country": "US",
+   "published": "2026-11-16",
+   "primary_url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+   "paper_url": "https://www.microsoft.com/en-us/research/publication/tokeneconomizer-experience-driven-black-box-cost-control-for-coding-agents/",
+   "what_is_new": "コーディングエージェントの過去セッションから、1行の「マイクロスキル」メモ、使われないツールの除外、失敗ループへの介入を学び、エージェントやモデルを改変せずにトークン費用を下げるプラグイン。",
+   "evidence_of_usefulness": "SWE-Bench 277タスク・6リポジトリ・5つのエージェント/モデル組合せで1タスク平均費用が18.4〜30.9%減。Web-Bench で16.0〜21.2%減、セキュリティ監査で6.4〜19.6%減。成功率は概ね維持（ブログ本文）。",
+   "existing_products": [
+    {"name": "TokenEconomizer (OSS)", "url": "https://github.com/microsoft/TokenEconomizer", "note": "研究チーム自身が OSS 公開。ライセンスは未確認"},
+    {"name": "各種 Claude Code 節約ツール（rtk、token-optimizer 等）", "url": "https://dev.to/max_quimby/cut-claude-code-token-costs-60-90-with-rtk-hands-on-guide-42op", "note": "個人開発の節約ツールが多数あり、同種の価値は既にある"}
+   ],
+   "implementation_level": "many",
+   "business_hint": "AI コーディングエージェントの費用が膨らむ開発組織向けに、チーム単位の学習共有・費用ガバナンスを提供する。",
+   "scale_guess": "small",
+   "notes": "手法自体が無償 OSS で、差別化は弱い。社会実装が多い側に寄るため、優先度は低い候補。",
+   "moat": {"type": "data", "why": "組織内の複数開発者のセッションから学んだ知識を横断管理する運用は、単体 OSS に取り込まれにくい可能性がある（推測）。", "url": ""},
+   "oss_overlap": [
+    {"name": "microsoft/TokenEconomizer", "url": "https://github.com/microsoft/TokenEconomizer"}
+   ]
+  },
+  {
+   "id": "commitment-tuning-garl",
+   "research_title": "Commitment tuning: Training reasoning models without annotated rationales (GARL)",
+   "org": "Google Research",
+   "country": "US",
+   "published": "2026-12-04",
+   "primary_url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+   "paper_url": "https://arxiv.org/abs/2604.25907",
+   "what_is_new": "RL と SFT を1つのパラメータ q でつなぐ損失族を使い、質問と答えのペアだけから1段階で推論モデルを学習する GARL を提案。理由付き注釈データが不要になる。",
+   "evidence_of_usefulness": "プロンプト無しの通常 GRPO が3モデルで精度0のところ、GARL は cold start を脱する（Qwen3 0.6B で q≥0.75）。ラベルノイズ20%（FinQA）で q=0.75 の低下は最大3%、q=1 は相対29%低下。報酬整形付き GRPO に対し majority-vote@16 で Qwen3 8B +3.7〜+6.9点（ブログ本文）。",
+   "existing_products": [
+    {"name": "Azure Foundry reinforcement fine tuning", "url": "https://learn.microsoft.com/en-ie/Azure/foundry/openai/how-to/reinforcement-fine-tuning", "note": "RL による微調整サービスは既にあるが、理由注釈なし1段階学習は未確認"}
+   ],
+   "implementation_level": "few",
+   "business_hint": "専門家の推論過程の注釈を作れない中小企業の業務QAデータ（質問と答えのみ）から、小型の推論モデルを作る受託・サービス。",
+   "scale_guess": "small",
+   "notes": "コード公開の記載なし。評価は小型モデルと学術QAが中心で、実務データでの効果は未検証。RL 微調整の既存サービスが近い。",
+   "moat": {"type": "vertical", "why": "業界固有の QA データと評価基準を持つ業種特化なら、手法が公開されても残る（推測）。", "url": ""},
+   "oss_overlap": [
+    {"name": "Hugging Face TRL (GRPO)", "url": "https://github.com/huggingface/trl"}
+   ]
+  }
+ ],
+ "errors": [
+  {"url": "https://www.anthropic.com/research", "code": "not_tried", "reason": "WebFetch 6回の上限のため未取得（他サイトと一次情報の確認に使用）"},
+  {"url": "https://ai.meta.com/blog/", "code": "not_tried", "reason": "WebFetch 回数上限のため未取得"},
+  {"url": "https://openai.com/research/", "code": "not_tried", "reason": "WebFetch 回数上限のため未取得"},
+  {"url": "https://research.ibm.com/blog", "code": "not_tried", "reason": "WebFetch 回数上限のため未取得"},
+  {"url": "https://blogs.nvidia.com/blog/category/research/", "code": "not_tried", "reason": "WebFetch 回数上限のため未取得"},
+  {"url": "https://deepmind.google/discover/blog/", "code": "not_tried", "reason": "WebFetch 回数上限のため未取得"},
+  {"url": "https://confidentialcomputing.io/blog/", "code": "not_tried", "reason": "WebFetch 回数上限のため未取得"}
+ ]
+}

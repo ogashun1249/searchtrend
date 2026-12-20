@@ -1,0 +1,79 @@
+{
+ "group": "us_public",
+ "collected_at": "2026-12-20",
+ "candidates": [
+  {
+   "id": "iceberg2-msms-structure-elucidation",
+   "research_title": "Neural Spectral Prediction for Structure Elucidation with Tandem Mass Spectrometry (ICEBERG 2.0)",
+   "org": "MIT (Coley lab) with Northeastern, ETH Zurich, UC Riverside, Broad Institute",
+   "country": "US",
+   "published": "2026-12-09",
+   "primary_url": "https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209",
+   "paper_url": "https://www.nature.com/articles/s41592-026-03376-4",
+   "what_is_new": "Deep-learning model that predicts how an unknown molecule fragments in MS/MS. It builds in physical/chemical knowledge, takes collision energy as input, emphasizes small fragments and uses revised training. It ranks candidate structures from spectra. A related model, GLACIER, is described as 8x faster (arXiv 2606.29161).",
+   "evidence_of_usefulness": "MIT News: top-10 identification up to 92% accuracy, first-attempt accuracy +15% over the previous version, and it surpassed a state-of-the-art commercial method (Nature Methods paper; figures per MIT News, not checked in the paper).",
+   "existing_products": [
+    {"name": "SIRIUS / CSI:FingerID", "url": "https://github.com/sirius-ms/sirius", "note": "Free OSS tool for MS/MS structure information; direct incumbent"},
+    {"name": "Earlier ICEBERG (open access)", "url": "https://arxiv.org/abs/2304.13136", "note": "Previous version of the same method"}
+   ],
+   "implementation_level": "few",
+   "business_hint": "Environmental, food-safety and pharma analysis labs that cannot identify unknown compounds (non-targeted screening) could get a managed service that ranks structures from their mass spectrometer data.",
+   "scale_guess": "small",
+   "notes": "ICEBERG 2.0 code release not confirmed on the MIT page (verify license). Free SIRIUS exists, so value must come from workflow, validation and support. Only second-hand figures read.",
+   "moat": {"type": "vertical", "why": "Lab-specific validation, reporting and instrument integration for regulated analysis is not provided by the free research tools (inference, not sourced).", "url": ""},
+   "oss_overlap": [{"name": "SIRIUS", "url": "https://github.com/sirius-ms/sirius"}]
+  },
+  {
+   "id": "meridian-gps-free-geolocalization",
+   "research_title": "Meridian: Metric-Semantic Primitive Matching for Cross-View Geo-Localization Beyond Urban Environments",
+   "org": "MIT Aeronautics and Astronautics with UPenn and US Army Research Laboratory",
+   "country": "US",
+   "published": "2026-12-10",
+   "primary_url": "https://news.mit.edu/2026/no-gps-no-problem-1210",
+   "paper_url": "https://ieeexplore.ieee.org/document/11802971",
+   "what_is_new": "Training-free algorithm that turns ground camera and aerial/satellite images into maps of lines (trail edges) and dots (trees, benches) and matches them with odometry. It works in unstructured natural terrain, not only cities, and across seasonal changes.",
+   "evidence_of_usefulness": "MIT News: a wheeled rover localized within about 2 m in all test environments (park, wilderness camp, forests near Boston), including with different-season satellite images (published in IEEE RA-L).",
+   "existing_products": [
+    {"name": "Endee Labs AutoNav", "url": "https://www.wboc.com/online_features/press_releases/endee-labs-unveils-autonav-worlds-first-gps-denied-visual-navigation-system-with-sub-meter-accuracy/article_feb41cd9-afa9-5989-a58a-2d015039d84f.html", "note": "GPS-denied visual navigation for drones, urban/aerial focus"},
+    {"name": "Maxar visual navigation", "url": "https://heise.de/-10331933", "note": "Satellite-image-based drone navigation for military"},
+    {"name": "Theseus (YC)", "url": "https://www.ycombinator.com/launches/Ln6-theseus-gps-denied-navigation-for-drones", "note": "GPS-denied drone navigation"}
+   ],
+   "implementation_level": "few",
+   "business_hint": "Operators of ground robots in forests, farms and mines (forestry, agriculture, inspection) that lose GPS under canopy could license a localization module.",
+   "scale_guess": "small",
+   "notes": "A GitHub project mit-acl/meridian appears in search results (unverified, license unknown). Defense/drone navigation is crowded; the off-road ground-robot niche is the open part. Accuracy is from a few test sites.",
+   "moat": {"type": "vertical", "why": "Field data and integration for specific terrain and robot platforms (inference, not sourced).", "url": ""},
+   "oss_overlap": [{"name": "mit-acl/meridian (unverified)", "url": "https://awesome.ecosyste.ms/projects/github.com%2Fmit-acl%2Fmeridian"}]
+  },
+  {
+   "id": "algopilot-llm-strategy-selection",
+   "research_title": "AlgoPilot: Cross-Paradigm Reasoning in Language Models via Strategy Selection and Guidance",
+   "org": "MIT, Harvard, MIT-IBM Computing Research Lab",
+   "country": "US",
+   "published": "2026-12-10",
+   "primary_url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+   "paper_url": "https://arxiv.org/pdf/2611.04079",
+   "what_is_new": "A three-part system (SteerLLM picks the solving paradigm, GuideLLM writes formulation guidance, ExecuteLLM runs a solver) so an LLM chooses between optimization, code and natural-language reasoning per problem. Accepted at NeurIPS.",
+   "evidence_of_usefulness": "MIT News: across 13 benchmarks in 66 domains, average accuracy rose from about 38% to 72%, and nearly 12% above a state-of-the-art prompting method (the article also states 'more than 34 percent'; inconsistent, check in the paper).",
+   "existing_products": [
+    {"name": "OptiMUS / OptimAI line of LLM-to-optimization research", "url": "https://arxiv.org/html/2504.16918v3", "note": "Related research for natural language to optimization models; few products confirmed"}
+   ],
+   "implementation_level": "few",
+   "business_hint": "Small manufacturers and logistics teams without operations-research staff could describe scheduling or supply problems in words and get a solved plan.",
+   "scale_guess": "small",
+   "notes": "Code release unconfirmed (project page only). Weakest candidate: many similar research efforts, and general LLM agents with tool use may absorb it. Social-implementation search was shallow.",
+   "moat": {"type": "", "why": "", "url": ""},
+   "oss_overlap": []
+  }
+ ],
+ "errors": [
+  {"url": "https://www.darpa.mil/news", "code": "not_tried", "reason": "WebFetch budget used on MIT, NIST and primary pages"},
+  {"url": "https://www.energy.gov/science/listings/science-highlights", "code": "not_tried", "reason": "same"},
+  {"url": "https://www.nsf.gov/news", "code": "not_tried", "reason": "same"},
+  {"url": "https://www.nih.gov/news-events/news-releases", "code": "not_tried", "reason": "same"},
+  {"url": "https://news.stanford.edu/", "code": "not_tried", "reason": "same"},
+  {"url": "https://www.berkeley.edu/news/", "code": "not_tried", "reason": "same"},
+  {"url": "https://www.cmu.edu/news/", "code": "not_tried", "reason": "same"},
+  {"url": "https://hai.stanford.edu/news", "code": "not_tried", "reason": "same"}
+ ]
+}

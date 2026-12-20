@@ -1,0 +1,53 @@
+{
+  "group": "papers",
+  "collected_at": "2026-12-21",
+  "candidates": [
+    {
+      "id": "boric-acid-lignin-pulping",
+      "research_title": "Reversible lignin stabilization during aqueous alkaline pulping",
+      "org": "EPFL / University of British Columbia / Empa (Luterbacher group), Nature",
+      "country": "other",
+      "published": "2026-12-16",
+      "primary_url": "https://www.nature.com/articles/s41586-026-11372-z",
+      "paper_url": "https://assets-eu.researchsquare.com/files/rs-8286892/v1/52bdb3d4d7106ce856249215.pdf",
+      "what_is_new": "Adding boric acid to ordinary aqueous NaOH pulping temporarily protects lignin beta-O-4 linkages, so lignin can be taken out as more usable fragments under conditions close to existing mills. The protection is reversible, and boric acid is recovered.",
+      "evidence_of_usefulness": "From the preprint's Supporting Information (not the Nature page, which failed to load): delignification of birch about 97% vs about 95% for soda control; main monomer about 2.6% of dry wood vs about 1.2% (about 2x); boric acid recovery about 99.7% in liquor; 1 L reactor pulps with bleached brightness 79.0% (Kraft 83.5%) and spruce tensile index 34.42 vs 24.22 Nm/g for Kraft. Only 10-20% of beta-O-4 stayed protected after isolation. Mill integration (autocausticizing recovery) was not tested by the authors.",
+      "existing_products": [
+        {"name": "Lignin-first / reductive catalytic fractionation research and pilots (not confirmed as products)", "url": "https://www.energy.gov/sites/default/files/2023-05/beto-04-project-peer-review-biochem-apr-2023-beckham.pdf", "note": "DOE-supported work on lignin-first biorefining; the boric-acid pulping route itself has no product found"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "Pulp mills and bio-based adhesive or resin makers could obtain higher-value lignin monomers from existing alkaline pulping streams.",
+      "scale_guess": "large",
+      "notes": "Primary Nature page and a detail check were not readable (WebFetch failed); figures come from the preprint SI and the Nature listing. Only about 2 percent monomer yield, so economics are unproven. Lab to 1 L scale. Possible patents unchecked. Implementation search was shallow (one query).",
+      "moat": {"type": "", "why": "", "url": ""},
+      "oss_overlap": []
+    },
+    {
+      "id": "alter-ago2-rna-c-to-u-editor",
+      "research_title": "ALTER (AGO-Led Targeted Editing of RNA): human Argonaute 2 reprogrammed for targeted RNA C-to-U base editing",
+      "org": "Stanford University (Banik lab), Nature Biotechnology",
+      "country": "US",
+      "published": "2026-11-01",
+      "primary_url": "https://stanforddaily.com/2026/12/02/stanford-rna-editor-crispr/",
+      "paper_url": "",
+      "what_is_new": "An RNA C-to-U base editor built from a human AGO2 protein plus APOBEC3A, avoiding bacterial CRISPR proteins, which reduces immune-response concerns. Publication date is approximate (the news article says 'last month' on 2026-12-02), and the original paper URL was not confirmed.",
+      "evidence_of_usefulness": "Per Stanford Daily (secondary source): in human kidney cells, about 1.9 more C-to-U edits than RESCUE and CURE with fewer off-target edits, better on 4 of 5 targets, efficiency up from about 5% (v1) to nearly 45% (ALTER-4). Cell-line data only.",
+      "existing_products": [
+        {"name": "Wave Life Sciences RNA editing (A-to-I, ADAR)", "url": "https://www.biopharmadive.com/news/wave-rna-editing-aatd-first-trial-data/729981/", "note": "Clinical-stage RNA editing exists but for A-to-I; C-to-U editing is not yet a product"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "Research-reagent makers or biotech tool vendors could offer RNA C-to-U editing kits for labs studying transient, non-DNA-altering gene modulation.",
+      "scale_guess": "large",
+      "notes": "Primary source is a student newspaper, not the paper; needs confirmation. Therapeutic path needs heavy regulation and capital; a research-tool angle is small-scale. Licensing (Stanford) unknown.",
+      "moat": {"type": "", "why": "", "url": ""},
+      "oss_overlap": []
+    }
+  ],
+  "errors": [
+    {"url": "https://www.nature.com/articles/s41586-026-11372-z", "code": "webfetch_failed", "reason": "client_error"},
+    {"url": "https://www.nature.com/articles/s41586-026-11536-x", "code": "webfetch_failed", "reason": "client_error (perovskite-CIGS tandem, dropped: field already crowded with records)"},
+    {"url": "https://www.science.org/journal/science", "code": "other", "reason": "search_only; site search returned nothing useful"},
+    {"url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40", "code": "not_tried", "reason": "search_only; skipped"},
+    {"url": "https://n.ebiotrade.com/newsf/2026-10/20261021000959690.htm", "code": "webfetch_limit", "reason": "6-fetch limit reached; redirect not followed"}
+  ]
+}

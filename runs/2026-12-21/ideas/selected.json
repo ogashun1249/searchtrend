@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-21",
+  "selected": [
+    {
+      "id": "magnetar-hash-based-zkvm",
+      "slug_idea": "verifiable-compute-zkvm-audit",
+      "research_title": "Magnetar: High-speed post-quantum RV64 zkVM from standard hashes",
+      "org": "Microsoft Research",
+      "published": "2026-10-15",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/proof-based-general-purpose-computing-with-magnetar/",
+      "why": "Microsoft Research の新しい性質（標準ハッシュだけで高速・耐量子の汎用zkVM）が、計算結果の正しさを第三者に示す新しい価値になる。Confidential Computing に近い世界的分野。",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-21/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 監査・規制報告・クラウド計算の検証・AI推論の証明",
+        "easy_to_try": "△ コード公開未確認",
+        "business": "○",
+        "easy_to_adopt": "○ 既存のバッチ処理に証明を付け足す形",
+        "moat": "vertical: 業種別の証明運用と監査連携（推測、URLなし）"
+      }
+    },
+    {
+      "id": "commitment-tuning-garl",
+      "slug_idea": "commitment-tuning-small-reasoning-model",
+      "research_title": "Commitment tuning: Training reasoning models without annotated rationales (GARL)",
+      "org": "Google Research",
+      "published": "2026-12-04",
+      "primary_url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "why": "Google Research の手法で、推論過程の注釈なし（質問と答えだけ）から小型推論モデルを作れる。AI分野で中小企業に取り入れやすい。",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-21/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 社内QA・業務判定・専門職の補助",
+        "easy_to_try": "△ コード公開未確認",
+        "business": "○",
+        "easy_to_adopt": "○ 既存の業務QAデータを再利用"
+      }
+    },
+    {
+      "id": "riken-room-temp-nano-acf",
+      "slug_idea": "room-temp-nano-acf-wearable",
+      "research_title": "Gas-permeable and stretchable nanoscale anisotropic conductive film for room-temperature, pressure-free interconnections",
+      "org": "理化学研究所 創発物性科学研究センター（染谷・イ）、早稲田大学、東京大学",
+      "published": "2026-09-19",
+      "primary_url": "https://www.riken.jp/press/2026/20260919_1/index.html",
+      "why": "理研など。加熱なしで柔らかい素子を接続できる新しい性質で、ウェアラブル・医療機器の試作に効く。製品が見当たらず社会実装が少ない。",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-21/ideas/scout/jp_public.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 皮膚貼付センサー・フレキシブル基板・ソフトロボット",
+        "easy_to_try": "△",
+        "business": "○",
+        "easy_to_adopt": "○ 既存の実装工程の一部を置き換え"
+      }
+    },
+    {
+      "id": "boric-acid-lignin-pulping",
+      "slug_idea": "boric-acid-lignin-pulp-mill",
+      "research_title": "Reversible lignin stabilization during aqueous alkaline pulping",
+      "org": "EPFL / University of British Columbia / Empa (Luterbacher group), Nature",
+      "published": "2026-12-16",
+      "primary_url": "https://www.nature.com/articles/s41586-026-11372-z",
+      "why": "Nature 掲載（EPFL/UBC/Empa）。既存のアルカリ蒸解にホウ酸を足すだけでリグニンを高付加価値モノマーとして回収できる。製紙工場という大規模資産が要る large 枠。",
+      "scale_guess": "large",
+      "scout_file": "runs/2026-12-21/ideas/scout/papers.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ バイオ系接着剤・樹脂・化学品原料",
+        "easy_to_try": "×",
+        "business": "△",
+        "easy_to_adopt": "○ 既存のクラフト工程に追加"
+      }
+    }
+  ],
+  "agenda_used": [
+    {
+      "id": "d-20261219-1",
+      "used": false,
+      "note": "articles 向けのため idea_select では対象外"
+    },
+    {
+      "id": "d-20261219-2",
+      "used": false,
+      "note": "articles 向けのため対象外"
+    }
+  ],
+  "rejected": [
+    "iceberg2-msms-structure-elucidation / meridian-gps-free-geolocalization / algopilot-llm-strategy-selection: 過去の selected.json で同じ研究を扱い済み（重複）",
+    "ntt-4k-vlm-gating-surveillance: 過去の ntt-4k-small-object-lsi と同系統で、NTT 自身が製品化する段階",
+    "ntt-ai-credit-lease-default: NTT・TCリースが2027年度以降に自ら導入予定で第三者の余地が見えにくい",
+    "ntt-manual-to-llm-self-generated-data: 論文・提供時期の記載がなく、commitment-tuning と領域が重なるため片方に絞った",
+    "tokeneconomizer-agent-cost-control: 無償OSSと同種ツールが多い（scout 判断）",
+    "riken-co2-supramolecular-plastic: 耐湿性が未達で事業化の検証が難しい",
+    "riken-switch-photocatalyst-proximity-labeling: 論文DOIが未確認",
+    "alter-ago2-rna-c-to-u-editor: 一次情報（論文URL・日付）が未確認"
+  ]
+}
