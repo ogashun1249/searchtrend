@@ -31,8 +31,8 @@
       "note": "visual check 390px ok (no h-scroll)"
     },
     "publish": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "b38cd58; qwer.date 200 (ja/en)"
     },
     "scout": {
       "status": "done",
@@ -377,7 +377,13 @@
       "stage": "publish",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-20T23:57:52+00:00",
+      "stage": "publish",
+      "status": "done",
+      "note": "b38cd58; qwer.date 200 (ja/en)"
     }
   ],
-  "updated_at": "2026-12-20T23:55:26+00:00"
+  "updated_at": "2026-12-20T23:57:52+00:00"
 }
