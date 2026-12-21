@@ -88,8 +88,10 @@ model: sonnet
    直したら 1 から繰り返す（最大3回）。
 4. `site/index.html`、`site/en/index.html`、`sitemap.xml`、`feed.xml`、`en/feed.xml` に新しい記事が入っていることを確かめる。
    一覧とトップの「次回更新」が、config/site.json の schedule どおりの次の日付になっていることも確かめる。
-5. 見た目を確かめる: `google-chrome --headless=new --screenshot` などで記事ページを幅 1280 と 390 で撮り、
-   崩れ（はみ出し、重なり、横スクロール）がないかを画像で確認する。
+5. 見た目を確かめる: `python3 -m http.server 8765 --directory site` を起動する（8765 が使用中なら 8766 など空いているポートを使う。自分が起動していないプロセスは止めない）。
+   その回に作ったページ（/articles/<slug>.html、/ideas/<slug>.html、英語版は /en/ 側も）を、`google-chrome --headless=new --screenshot` で幅 1280 と 390 で撮り、
+   崩れ（はみ出し、重なり、横スクロール）がないかを画像で確認する。終わったら、自分が起動したサーバーをそのプロセス ID で止める。
+   file:// では CSS が読めないので使わない。結果は `html-builder: 1280/390 ok (ja,en; articles=<n> ideas=<n>)` の書式で返す（問題があれば ok の代わりに内容を書く）。
 
 ## 守ること
 - `site/` 内のファイルを直接編集しない（次のビルドで消える）。
