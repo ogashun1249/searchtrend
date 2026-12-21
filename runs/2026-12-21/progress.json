@@ -63,31 +63,31 @@
       "note": "4df5b3e; qwer.date 200"
     },
     "meeting_brief": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "meeting_propose": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "6 proposals"
     },
     "meeting_critique": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "fatal 0, major 4, minor 2"
     },
     "meeting_rebut": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "6 revised, no fatal so no 2nd critique"
     },
     "meeting_decide": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "approve 4(+format), hold 1"
     },
     "meeting_apply": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "3 process/format edits applied (d76d447, 66003ca, d3d53db)"
     },
     "meeting_publish": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     }
   },
@@ -383,7 +383,79 @@
       "stage": "publish",
       "status": "done",
       "note": "b38cd58; qwer.date 200 (ja/en)"
+    },
+    {
+      "at": "2026-12-20T23:57:58+00:00",
+      "stage": "meeting_brief",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:57:58+00:00",
+      "stage": "meeting_brief",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-20T23:57:58+00:00",
+      "stage": "meeting_propose",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-21T00:01:22+00:00",
+      "stage": "meeting_propose",
+      "status": "done",
+      "note": "6 proposals"
+    },
+    {
+      "at": "2026-12-21T00:01:22+00:00",
+      "stage": "meeting_critique",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-21T00:03:58+00:00",
+      "stage": "meeting_critique",
+      "status": "done",
+      "note": "fatal 0, major 4, minor 2"
+    },
+    {
+      "at": "2026-12-21T00:03:58+00:00",
+      "stage": "meeting_rebut",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-21T00:05:45+00:00",
+      "stage": "meeting_rebut",
+      "status": "done",
+      "note": "6 revised, no fatal so no 2nd critique"
+    },
+    {
+      "at": "2026-12-21T00:05:45+00:00",
+      "stage": "meeting_decide",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-21T00:07:58+00:00",
+      "stage": "meeting_decide",
+      "status": "done",
+      "note": "approve 4(+format), hold 1"
+    },
+    {
+      "at": "2026-12-21T00:08:13+00:00",
+      "stage": "meeting_apply",
+      "status": "done",
+      "note": "3 process/format edits applied (d76d447, 66003ca, d3d53db)"
+    },
+    {
+      "at": "2026-12-21T00:08:13+00:00",
+      "stage": "meeting_publish",
+      "status": "done",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-20T23:57:52+00:00"
+  "updated_at": "2026-12-21T00:08:13+00:00"
 }

@@ -1,6 +1,6 @@
 {
   "_comment": "自己改善の会議（/meeting）で承認された、次の実行で優先して検討する題材と型。approver が更新し、/idea-run と /daily-run の select が読む。expires を過ぎた項目は使わない。",
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "items": [
     {
       "id": "d-20261219-1",
@@ -15,6 +15,27 @@
       "kind": "format",
       "text": "型『動く部分だけ実測する基盤OSSリリース』: クラスターやカーネル全体を立てられなくても、公式に配布されたユーザー空間のバイナリやライブラリで新機能を少なくとも1つ実行できる基盤 OSS（Kubernetes・OpenStack・OpenShift など）は候補に残し、verify_plan に『実行して確かめる部分／確かめない部分』を分けて書く。記事の活かし方は『変更点 / 効く製品・運用 / 手元で確かめた出力の有無』の3列の表にする。フィーチャーゲート差分や型定義の読解だけの題材、手元カーネルで動かせない Linux カーネル新機能は選ばない。",
       "expires": "2026-12-25"
+    },
+    {
+      "id": "d-20261221-1",
+      "for": "articles",
+      "kind": "topic",
+      "expires": "2026-12-25",
+      "text": "TypeScript 7.1.2 を 7.0.2 と並べ、npm pack zod@4.6.7 の package/src（.ts 456 ファイル、自作の最小 tsconfig を全文掲載）で、/usr/bin/time -v の時間と最大 RSS を --checkers 1・2・4 で各5回測る試してみた記事を優先して検討する。verify_plan は runs/2026-12-21/meeting/proposals_v2.json の p1.how をそのまま使い、公式表の幅（1.2〜2.2倍、メモリ -27〜-49%）と公式と別の対象であることを本文に書く。両方の版で型検査が通らなければ failed、content mapper（alpha）は副次で動かなければ節を外す。"
+    },
+    {
+      "id": "d-20261221-2",
+      "for": "articles",
+      "kind": "topic",
+      "expires": "2026-12-25",
+      "text": "Confidential Computing の初記事として、AMD-SB-3059（Mior・Skyfall、2026-11）の修正後 TCB[SNP] 値を、google/go-sev-guest v0.15.0 の同梱 attestation.bin と証明書でオフライン検証し、最小 TCB を上下させて通る/落ちるの実出力を示す試してみた記事を優先して検討する。verify_plan は runs/2026-12-21/meeting/proposals_v2.json の p2.how を使い、正常系が1回も通らなければ failed。attestation だけでは Mior を防げない限界も書く。d-20261221-1 と同じ回には出さず、使わない回は runner_up に理由を残す。"
+    },
+    {
+      "id": "d-20261221-3",
+      "for": "articles",
+      "kind": "format",
+      "expires": "2026-12-27",
+      "text": "型『公式の数字を手元で再現する』: 公式発表に性能・精度・容量の数値があり手元（4コア15GiB、GPU なし）で同じ指標を測れる題材では、topics.json に official_claims を書き、記事の結果の表に「公式値（出典）」「手元値・条件の違い」の列を足す（d-20261219-2 の3列表を使う記事ではその表に足し、表は1つ）。測れない題材は official_claims を空にし、選ばない理由にはしない。select の note に official_claims=<件数>、draft の note に claims_table=<yes|no|na> を書く。"
     }
   ]
 }

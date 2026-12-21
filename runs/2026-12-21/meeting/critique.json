@@ -1,0 +1,67 @@
+{
+  "round": 1,
+  "critiques": [
+    {
+      "proposal_id": "p1",
+      "severity": "major",
+      "points": [
+        {"aspect": "事実", "problem": "why_now の数字は正しいと確かめた。公開日は 2026-12-17。公式表は 4 checker threads・--noEmit で、mui-docs は 19.1s→8.77s（2.2x）、メモリは 7,043→3,580MiB（-49.2%）。Vue 用の @vue/content-mapper もある。ただし 2.2x は5つのリポジトリのうち mui-docs 1つだけの値。残り4つは 1.2〜1.4x、メモリは -26.6〜-29.0%。タイトルの『最大2.2倍・メモリ-49%』だけを掲げると、読者は大きすぎる期待をする", "evidence": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/ （WebFetch で確認した表）"},
+        {"aspect": "実行", "problem": "公式表の対象（bluesky・mui-docs・sentry・t3code-server・vscode）はどれもアプリのリポジトリで、ソースは npm で配布されていない。github.com は 403 なので取れない。how は『bluesky など npm だけで取れるもの』と書くが、その手段がない。結局、公式と別の対象で測ることになり、新規性の柱 (1)『公式の性能表を同じ OSS で再現』は成り立たない", "evidence": "proposals.json p1.how (2)、brief.json runs[12-15].stages.collect.note『GitHub API 403』、runs[12-19].stages.collect.note『github 0 items (403)』"},
+        {"aspect": "実行", "problem": "npm にある 7.0 系の正式版は 7.0.2 だけ（ほかは 7.0.1-rc）。@vue/content-mapper は latest が 4.0.0-alpha.0、最新は 4.0.0-alpha.15（2026-12-19）でどちらも alpha。--runExternalCode で alpha の外部コードを動かす結果を vue-tsc 3.4.4 と比べることになる。不一致が出ても、alpha の不具合なのか方式の差なのか切り分けられない", "evidence": "https://registry.npmjs.org/typescript と https://registry.npmjs.org/@vue%2Fcontent-mapper （この環境で curl して確認）"},
+        {"aspect": "新規性", "problem": "TS 7 系を手元で実測した記事は日本語にも英語にも既にあり、『公式の10倍は出るか』という同じ型。7.1 と 7.0 の差分に絞っても、記事の型は変わらない", "evidence": "https://lilting.ch/articles/typescript-7-native-benchmark 、https://lilting.ch/en/articles/typescript-7-native-benchmark 、https://dev.to/jtorchia/typescript-7-beta-benchmark-what-the-repo-numbers-confirmed-for-me-and-what-i-still-dont-buy-icc"},
+        {"aspect": "指標", "problem": "『published に kind=trial・tags に typescript を含む記事が1本』は既存の記事でも満たせる。12-14 の nextjs-16-5-go-support の tags に typescript が入っている。日付が 2026-12-22 以降という条件が要る", "evidence": "brief.json published[kind=trial, file=content/articles/2026-12-14-nextjs-16-5-go-support.md].tags"}
+      ],
+      "would_accept_if": "新規性の (1) を『公式と同じ対象では測れない』と明記した別対象の測定に改める（対象の入手方法を npm だけで具体的に書く）。content mapper は alpha であることを記事と止め条件に入れる。metric に date >= 2026-12-22 を加える"
+    },
+    {
+      "proposal_id": "p2",
+      "severity": "major",
+      "points": [
+        {"aspect": "事実", "problem": "novelty で出典にした pkg.go.dev は github.com/confidentsecurity/go-sev-guest で、フォーク。proxy.golang.org にある版は v0.0.x だけで、v0.15.0 は無い（unknown revision）。how が使う github.com/google/go-sev-guest@v0.15.0（2026-06-09）とは別のモジュール", "evidence": "https://proxy.golang.org/github.com/confidentsecurity/go-sev-guest/@v/list と https://proxy.golang.org/github.com/google/go-sev-guest/@v/v0.15.0.info （この環境で curl して確認）"},
+        {"aspect": "新規性", "problem": "新規性 (2)『フィールドを書き換えるとどの検査で落ちるか』は、上流の tools/check/check_test.go がすでに体系的に試している。同じ verify/testdata/attestation.bin と -kdsdatabase（オフライン）を使い、setField で policy のフィールドを書き換えている。記事にすると、上流テストを読み直しただけと受け取られるおそれがある", "evidence": "proxy.golang.org の google/go-sev-guest v0.15.0 の zip。tools/check/check_test.go 113 行目付近の withBaseArgs、setField/bytesSetter"},
+        {"aspect": "実行", "problem": "オフラインで検証する道はある（同梱の vcek.testcer・milan.testcer と、check の -kdsdatabase）。ただ、批判側でもテストを実行しての確認はできていない（この環境の自動判定で go test の実行が止められた）。ideator も『実行はしていない』と書いている。正常系が通るかは未確認のまま", "evidence": "go-sev-guest v0.15.0 の verify/testdata/ の一覧（attestation.bin, milan.testcer, milanvlek.testcer, vcek.testcer, testdata.go）"},
+        {"aspect": "価値", "problem": "why_now 自身が『直近1週間の大きな発表は確認できていない』と認めている。出典の Red Hat の記事は初出が 2026-04-13。CLAUDE.md の試してみたの定義は『話題性の高い動き』を一次情報から拾うことで、方針の空白を埋めるという理由だけでは定義の外に出る。読者が試せても、検索で需要があるかの根拠（buzz）が示されていない", "evidence": "CLAUDE.md 冒頭の『試してみた（/articles）』の定義、proposals.json p2.why_now"}
+      ],
+      "would_accept_if": "出典を google/go-sev-guest に直す。新規性を上流の check_test.go との差（例: 読者が自分の report に当てる手順）として書き直す。直近の話題（buzz）の根拠を1つ以上示す。止め条件は今のまま残す"
+    },
+    {
+      "proposal_id": "p3",
+      "severity": "major",
+      "points": [
+        {"aspect": "副作用", "problem": "有効な型の決定 d-20261219-2（期限 2026-12-25）が、すでに『変更点 / 効く製品・運用 / 手元で確かめた出力の有無』という3列の表を求めている。そこへ別の3列表を必須にすると、基盤 OSS の記事では表を2つ置くことになる。writer への指示が重なり、どちらを優先するかが決まっていない", "evidence": "brief.json agenda.items[id=d-20261219-2].text"},
+        {"aspect": "指標", "problem": "『verify_plan に公式値の記載がある記事』かどうかは、topics.json の自由記述を人が読まないと決まらない。brief.json にはその項目が無く、機械的に判定できない。対象が0本なら判定保留になるので、3回とも保留で終わるおそれもある", "evidence": "brief.json runs[].topics（slug, title_idea, impact, buzz, value だけで verify_plan が無い）"},
+        {"aspect": "実行", "problem": "公式値が GPU や大きなマシンを前提にしている題材（例: Rattle は 12コア32GiB）は、手元値を測れない。それでも『同じ指標を測る手順を入れる』を必須にすると、題材が選びにくくなるか、表の多くが空欄になる。どちらの場合に表を置かないのかが書かれていない", "evidence": "proposals.json observations 4つ目、https://ai-tldr.dev/releases/anthropic-rattle-language/"}
+      ],
+      "would_accept_if": "d-20261219-2 の表との関係（統合するか、どちらを優先するか）を決める。判定対象を brief.json から取れる形にする（例: topics.json に official_claims という項目を持たせる）"
+    },
+    {
+      "proposal_id": "p4",
+      "severity": "minor",
+      "points": [
+        {"aspect": "事実", "problem": "基準を『12-19・12-21 の2件』としているが、12-15 の round1 の must にも用語の指摘がある（Playwright、headless、Xvfb など）。実際は4回中3回で、問題は提案が書くより重い。基準の数字が過小", "evidence": "brief.json runs[12-15].reviews[file=runs/2026-12-15/reviews/web-install-api-navigator-install.round1.json] の must 2件目"},
+        {"aspect": "価値", "problem": "idea 側の r1 の must は2件とも事実と根拠の問題（シード数の食い違い、自分の案を根拠にした）で、用語の問題ではない。idea-writer に用語の一覧化を足しても、idea の審査の往復は減らない見込み", "evidence": "brief.json runs[12-21].reviews[file=runs/2026-12-21/ideas/reviews/commitment-tuning-small-reasoning-model.r1.json] の must"},
+        {"aspect": "方針", "problem": "検査は弱めておらず、変更は editable_by_meeting の範囲に収まっている。気になるのは1点。用語を洗い出すと付けたい語が増え、writer.md の『5〜15 語が目安』と食い違いやすい。上限を超えた場合にどうするかを書いておくとよい", "evidence": ".claude/agents/writer.md 99 行目付近、brief.json rules.editable_by_meeting"}
+      ],
+      "would_accept_if": "基準に 12-15 を含める。idea-writer への追加は、指標のうち用語の部分だけを測る対象にする（往復回数は trial だけで測る）"
+    },
+    {
+      "proposal_id": "p5",
+      "severity": "major",
+      "points": [
+        {"aspect": "指標", "problem": "brief.json の analysis_verdicts は {id: go/no-go} だけで、scale も no-go の理由も無い。ideas_selected の scale も全回 null。指標 (1)『large の no-go のうち成熟度が理由の割合』は、stages.analyze.note の自由記述を読まないと出せず、12-16・12-19 の note には理由も書かれていない。基準も比べる値も機械的に判定できない", "evidence": "brief.json runs[*].analysis_verdicts、runs[*].ideas_selected[].scale（null）、runs[12-19].stages.analyze.note『4 analysed, all no-go』"},
+        {"aspect": "方針", "problem": "how の中で矛盾している。『maturity_evidence が空の large は1回に1件まで』は、2件目以降を外すことと同じ。それなのに同じ文で『空でも外す理由にはしない』と書いている。select がどちらに従うか決められない", "evidence": "proposals.json p5.how (2)"},
+        {"aspect": "副作用", "problem": "large の候補ごとに実証の発表 URL を探させるので、research-scout の WebFetch が増える。12-21 の scout はすでに webfetch_limit に1回当たっていて、上限（全体で1時間100回）に近づく。指標 (3) は件数しか見ておらず、上限に当たる回数を見ていない", "evidence": "brief.json runs[12-21].stages.scout.note『webfetch_limit=1 webfetch_failed=3』"}
+      ],
+      "would_accept_if": "矛盾を解く（『同点時に後ろへ回す』などのどちらかに統一する）。analyze の出力に scale と no-go の理由区分を残すことを指標の前提に入れるか、判定できる指標に替える。scout の webfetch_limit の回数を副作用の指標に足す"
+    },
+    {
+      "proposal_id": "p6",
+      "severity": "minor",
+      "points": [
+        {"aspect": "実行", "problem": "パスは成り立つ。build_site.py は site/articles/<slug>.html などを書き出し、CSS は / から始まる絶対パスなので、http.server でルートを配信すれば読める。ただし、手順は articles だけで、ideas（/ideas/<slug>.html）を撮ることが抜けている。指標には idea_build.note を入れているのに、手順と合っていない", "evidence": "scripts/build_site.py 27 行目（URL は拡張子なし、/foo.html を配信）、proposals.json p6.how と metric"},
+        {"aspect": "指標", "problem": "12-21 の build.note は『visual check 390px ok』で、オーケストレーターが撮った場合と見分けがつかない。『html-builder 自身の確認』かどうかは note の文面からは判定できない。また、サーバーを止め忘れた時にポート 8765 が使えなくなる（再開した日など）ことへの対処も無い", "evidence": "brief.json runs[12-21].stages.build.note、runs/2026-12-21/SUMMARY.md の申し送り"}
+      ],
+      "would_accept_if": "ideas のページも撮る手順に入れる。note に『html-builder: 1280/390 ok』のような決まった書式を求めて判定できるようにする。ポートが使用中ならサーバーを止めてから起動する一文を足す"
+    }
+  ]
+}

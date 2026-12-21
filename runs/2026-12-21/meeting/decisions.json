@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-21",
+  "evaluations": [],
+  "decisions": [
+    {
+      "id": "d-20261221-1",
+      "proposal_id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "TypeScript 7.1.2 を 7.0.2 と並べ、npm pack zod@4.6.7 の src（.ts 456 ファイル）で 4コア15GiB の時間・最大メモリを --checkers 1/2/4 で実測する（content mapper は副次）",
+      "verdict": "approve",
+      "reason": "critic の major 5点（2.2倍は mui-docs だけ、公式と同じ対象は github 403 で取れない、content mapper は alpha、既存の実測記事と同じ型、既存記事で metric が満たせる）に ideator はすべて対応した。見出しを公式表の幅 1.2〜2.2倍に改め、対象を npm だけで取れる zod に替えて公式と別対象と明記し、alpha 部分は副次・外せる節にし、metric に date>=2026-12-22 を足した。型が同じという指摘は ideator も認めたが、比べる版と少ないコア数での振る舞いに差を絞ったので新規性は足りると判断する。impact 4・試しやすさが高い。",
+      "conditions": "verify_plan は runs/2026-12-21/meeting/proposals_v2.json p1.how に従う。見出し・本文に『最大2.2倍』だけを掲げず、公式表の幅（1.2〜2.2倍、メモリ -27〜-49%）と、公式と別の対象（zod 4.6.7 の src、自作 tsconfig を全文掲載）であることを書く。zod の src が 7.0.2 と 7.1.2 の両方で型検査を通らなければ verify は failed。content mapper は alpha と明記し、動かなければ節を外す。不一致の原因は断定しない。--runExternalCode は作業場所の中だけで使う。",
+      "metric": "brief.json: 2026-12-25 までに published に date>=2026-12-22・kind=trial・tags に typescript・en=true の記事が1本あり、runs[12-23 か 12-25].agenda_used に d-20261221-1 が used=true。その日の runs/<日付>/verify/<slug>/REPORT.md に 7.0.2 と 7.1.2 両方の /usr/bin/time -v の出力がある。どれかを欠けば未達。",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261221-2",
+      "proposal_id": "p2",
+      "type": "topic",
+      "for": "articles",
+      "title": "Confidential Computing の初記事: AMD-SB-3059（Mior・Skyfall）の修正後 TCB[SNP] 値を、google/go-sev-guest v0.15.0 で attestation report の最小 TCB として検査する手順を実機なしで試す",
+      "verdict": "approve",
+      "reason": "critic の major 4点のうち、出典の取り違え（confidentsecurity のフォーク）は google/go-sev-guest v0.15.0 に直り、上流 check_test.go との重なりは改ざんの表を主題から外して『勧告の TCB 値を自分の report に当てる手順と attestation だけでは足りない限界』に改めたので解消した。話題性は AMD-SB-3059（2026-11-10）と THN の 2026-11-13 報道で示され、critic の would_accept_if を満たす。正常系が未実行という指摘は止め条件で補う。方針の空白（Confidential Computing 0本）を、話題性の根拠つきで埋める価値が高い。",
+      "conditions": "verify_plan は proposals_v2.json p2.how に従う。go.sum で照合し、AMD KDS には取りに行かずオフラインで検証する。同梱データで正常系が1回も通らなければ verify は failed にして記事にしない。勧告の TCB 値は出典つきの『読者が入れる値』の表とし、同梱 report の系列は出力で確かめたことだけを書く。Mior は report を偽造でき attestation 検査だけでは足りない限界を本文に書く。日本語記事が『ない』とは書かない。TDX・GPU・Trustee は扱わない。d-20261221-1 と同じ回には出さない。",
+      "metric": "brief.json: 2026-12-25 までに published に date>=2026-12-22・kind=trial・category か tags に confidential computing / sev-snp を含む・en=true の記事が1本あり、agenda_used に d-20261221-2 が used=true。REPORT.md に正常系の検証成功と最小 TCB で落ちた実出力の両方がある。使われなかった回は runner_up に理由つきで残っていること。",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261221-3",
+      "proposal_id": "p3",
+      "type": "format",
+      "for": "articles",
+      "title": "型『公式の数字を手元で再現する』を d-20261219-2 の表に統合: 公式の数値がある題材では表に『公式値（出典）/ 手元値・条件差』の列を足す",
+      "verdict": "approve",
+      "reason": "critic の major 3点（d-20261219-2 の3列表と二重になる、metric が自由記述で判定できない、GPU 前提の題材で表が空になる）に対し、ideator は既存の表に列を足して表を1つにし、topics.json に official_claims、select・draft の stage note に件数と yes/no/na を書かせ、測れない題材は official_claims を空にすると改めた。critic の would_accept_if を満たし、検査も弱めないので採る。daily-run.md と writer.md を変えるので actions で適用する。ideator の metric の『write.note』は daily-run の工程名に合わせて draft.note とする。",
+      "conditions": "daily-run.md の select の説明と JSON 例、writer.md の『結果』の節だけを actions のとおりに変える。check_article.py・fact-checker の基準は変えない。手元で測っていない指標は表に入れない。測れない題材を選ばない理由にしない（official_claims を空にするだけ）。",
+      "metric": "brief.json の runs[12-23, 12-25, 12-27].stages: select.note に official_claims=<件数>、draft.note に claims_table=<yes|no|na> が3回とも書かれている（欠けたら未達）。official_claims>=1 の回はすべて claims_table=yes、0 の回は na。その日の reviews で fact-checker の must に公式値の誤記が0件。",
+      "review_on": "2026-12-27",
+      "needs_user": false,
+      "status": "applied",
+      "applied_commit": "d76d4479c046cbc6ce08810ca6797214f6be9bc9df080c5edac6bc45b18ca678"
+    },
+    {
+      "id": "d-20261221-4",
+      "proposal_id": "p4",
+      "type": "process",
+      "for": "both",
+      "title": "writer と idea-writer の提出前点検に『専門用語の一覧化』を、writer に『手順で使うファイルの全文掲載』を足し、審査1回目の must を減らす",
+      "verdict": "approve",
+      "reason": "critic は minor のみで、基準の過小（12-15 を含め4回中3回）と、idea の往復は用語では減らないこと、5〜15語の目安との衝突を指摘した。ideator は基準を直し、idea 側は用語の件数だけで測り往復回数は trial だけにし、15語を超えたら言い換えで減らす一文を足したので採る。審査1回目の must の繰り返しに直接効き、検査は変えないので CLAUDE.md・規約とも整合する。process 枠2件のうち、指標の判定しやすさと影響の大きさで p5 より優先した。",
+      "conditions": "writer.md と idea-writer.md だけを actions のとおりに変える。idea-reviewer・fact-checker・check_article.py は変えない。writer.md の『5〜15 語が目安』、idea-writer.md の『8〜20 語が目安』は変えない。<slug>.terms.txt は作業用で公開しない。",
+      "metric": "brief.json の reviews、2026-12-23・12-25・12-27 で: (1) trial と idea の1回目のレビュー（.r1.json / .round1.json、または1回で通った .json）の must のうち『専門用語』『用語』を含む指摘が合計1件以下（基準: trial で4回中3回、各1件）。(2) trial のレビュー回数（同じ slug のファイル数）の平均が 2.0 以下（基準: 12-19 は2、12-21 は3）。両方で keep。",
+      "review_on": "2026-12-27",
+      "needs_user": false,
+      "status": "applied",
+      "applied_commit": "66003ca7ee3b8abbd149ea3c1df51eded55d372decaff4b751b098637a8c18e8"
+    },
+    {
+      "id": "d-20261221-5",
+      "proposal_id": "p5",
+      "type": "process",
+      "for": "ideas",
+      "title": "large の候補に maturity_evidence（実証段階の根拠 URL）を書かせ、同点のときは根拠のある方を先にする",
+      "verdict": "hold",
+      "reason": "critic の major 3点（判定できない指標、how の矛盾、WebFetch の増加）には ideator が対応し、矛盾は『同点時に先にする』に統一、analyze の note に large=・large_nogo_maturity= を書かせ、webfetch_limit を副作用の指標に足したので、内容としては採れる。ただし process の承認は2件までで、research-scout.md・idea-run.md の選定は評価中の d-20261219-3（同点時の moat 加点）と d-20261219-5（scout の note 書式）と同じ箇所を変え、2026-12-25 の評価が交ざって判定できなくなる。そのため保留とし、12-25 の評価の後に再提案してよい。",
+      "conditions": "",
+      "metric": "",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "hold"
+    },
+    {
+      "id": "d-20261221-6",
+      "proposal_id": "p6",
+      "type": "process",
+      "for": "both",
+      "title": "html-builder の見た目確認を、file:// ではなくローカル http サーバーで行う手順にする",
+      "verdict": "approve",
+      "reason": "critic は minor のみ（ideas のページが手順に無い、note から html-builder の確認と見分けられない、ポート使用中の対処）。ideator は ideas と /en/ を撮る手順に入れ、決まった書式の結果を求め、使用中なら別ポートを使い自分が起動していないプロセスは止めないとしたので採る（critic の『止めてから起動』より安全な対処として ideator 案を採った）。デザイン規約の確認を確実に実行する側の変更で、規約は変えない。",
+      "conditions": "html-builder.md の手順5だけを actions のとおりに変える。デザイン規約と scripts/ は変えない。オーケストレーターは html-builder が返した書式の結果を build.note / idea_build.note にそのまま写す。",
+      "metric": "brief.json の 2026-12-23・12-25: stages.build.note と（idea を公開した回の）idea_build.note が『html-builder: 1280/390』で始まる書式の記載を含み、SUMMARY の申し送りに『見た目確認ができない』が0回。",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "applied",
+      "applied_commit": "d3d53db079d22f0ab3fdf0bafc21cb611efe49c9c28079adbbdc22dc262dd65d"
+    }
+  ],
+  "actions": [
+    {
+      "decision_id": "d-20261221-3",
+      "kind": "edit",
+      "file": ".claude/commands/daily-run.md",
+      "before": "  apply_angle では「変更点 / 効く製品・運用 / 手元で確かめた出力の有無」の3列の表を指示する。新機能を1つも実行できない題材は選ばない。",
+      "after": "  apply_angle では「変更点 / 効く製品・運用 / 手元で確かめた出力の有無」の3列の表を指示する。新機能を1つも実行できない題材は選ばない。\n- 題材の公式発表に性能・精度・容量の数値があり、手元の環境（4コア15GiB、GPU なし）で同じ指標を測れるときは、topics.json の候補に official_claims（[{metric, value, source_url, conditions}]）を書く。\n  測れない（GPU・大きなメモリが前提など）ときは official_claims を空にして、その理由を verify_plan に1行書く（測れないことを選ばない理由にはしない）。\n  select の終了時の note に `official_claims=<件数>`、draft の終了時の note に `claims_table=<yes|no|na>`（公式値の列を置いたか、official_claims が空なら na）を書く。"
+    },
+    {
+      "decision_id": "d-20261221-3",
+      "kind": "edit",
+      "file": ".claude/commands/daily-run.md",
+      "before": "      \"verify_plan\": \"Docker なしで deno をインストールし、新しい○○コマンドで小さな API サーバーを作り、旧版との差を確かめる\",",
+      "after": "      \"verify_plan\": \"Docker なしで deno をインストールし、新しい○○コマンドで小さな API サーバーを作り、旧版との差を確かめる\",\n      \"official_claims\": [{\"metric\": \"起動時間\", \"value\": \"公式の数値\", \"source_url\": \"https://...\", \"conditions\": \"公式の測定条件\"}],"
+    },
+    {
+      "decision_id": "d-20261221-3",
+      "kind": "edit",
+      "file": ".claude/agents/writer.md",
+      "before": "表か箇条書きで。数値は実測だけ。うまくいかなかった点もここに書く。",
+      "after": "表か箇条書きで。数値は実測だけ。うまくいかなかった点もここに書く。\ntopics.json に official_claims があるときは、結果の表に「公式値（出典）」と「手元値・条件の違い」の列を足す。「変更点 / 効く製品・運用 / 手元で確かめた出力の有無」の3列表を使う記事ではその表に列を足し、表は1つにする。手元で測っていない指標は入れない。"
+    },
+    {
+      "decision_id": "d-20261221-4",
+      "kind": "edit",
+      "file": ".claude/agents/writer.md",
+      "before": "  定義として正確に。各語の初出に1回だけ、見出しの中には付けない。5〜15 語が目安。",
+      "after": "  定義として正確に。各語の初出に1回だけ、見出しの中には付けない。5〜15 語が目安。\n- 書き終えたら、本文（見出し・コードブロックを除く）に出る英字語・カタカナ語・略語を一覧にし、IT初心者が知らないものの初出に {{}} が付いているかを1つずつ確かめる。\n  一覧は原稿と同じフォルダーの <slug>.terms.txt に残す。付けたい語が 15 語を超えたら、ホバーを足すのではなく平易な言い換えで語そのものを減らし、\n  それでも残る語は記事の題材の中心になる語を優先して付ける。"
+    },
+    {
+      "decision_id": "d-20261221-4",
+      "kind": "edit",
+      "file": ".claude/agents/writer.md",
+      "before": "1. 1ステップ1操作。各ステップは「何をするか」1文 + コードブロック。",
+      "after": "1. 1ステップ1操作。各ステップは「何をするか」1文 + コードブロック。\n   手順で実行するスクリプト・YAML・設定ファイルは、本文にファイル名つきのコードブロックで全文を載せる（長いものは折りたたみでもよい）。\n   載せられないものを前提にした手順は書かない。手順ごとに作業ディレクトリ（cd 先）を書く。"
+    },
+    {
+      "decision_id": "d-20261221-4",
+      "kind": "edit",
+      "file": ".claude/agents/idea-writer.md",
+      "before": "  8〜20 語が目安。用語表は作らなくてよい（ホバーに置き換える）。",
+      "after": "  8〜20 語が目安。用語表は作らなくてよい（ホバーに置き換える）。\n- 書き終えたら、本文（見出し・コードブロックを除く）に出る英字語・カタカナ語・略語を一覧にし、IT初心者が知らないものの初出に {{}} が付いているかを1つずつ確かめる。\n  一覧は原稿と同じフォルダーの <slug>.terms.txt に残す。"
+    },
+    {
+      "decision_id": "d-20261221-6",
+      "kind": "edit",
+      "file": ".claude/agents/html-builder.md",
+      "before": "5. 見た目を確かめる: `google-chrome --headless=new --screenshot` などで記事ページを幅 1280 と 390 で撮り、\n   崩れ（はみ出し、重なり、横スクロール）がないかを画像で確認する。",
+      "after": "5. 見た目を確かめる: `python3 -m http.server 8765 --directory site` を起動する（8765 が使用中なら 8766 など空いているポートを使う。自分が起動していないプロセスは止めない）。\n   その回に作ったページ（/articles/<slug>.html、/ideas/<slug>.html、英語版は /en/ 側も）を、`google-chrome --headless=new --screenshot` で幅 1280 と 390 で撮り、\n   崩れ（はみ出し、重なり、横スクロール）がないかを画像で確認する。終わったら、自分が起動したサーバーをそのプロセス ID で止める。\n   file:// では CSS が読めないので使わない。結果は `html-builder: 1280/390 ok (ja,en; articles=<n> ideas=<n>)` の書式で返す（問題があれば ok の代わりに内容を書く）。"
+    }
+  ],
+  "user_proposals": [
+    "（継続、d-20261219-6）検証と収集に必要なホスト（github.com・huggingface.co・qiita・reddit など）を実行環境のネットワーク許可に加えるか。今回の次点 anthropic-rattle-verified-parser（HN 807pt）も github.com 403 と 4コア15GiB の制約で見送っている。",
+    "（継続、d-20261219-5 から外した部分）run_state.py / meeting_brief.py の日付を TZ=Asia/Tokyo にそろえるか（meeting.md も同時に変える必要があり、会議では変えられない）。"
+  ]
+}

@@ -1,0 +1,1529 @@
+{
+  "generated_at": "2026-12-20T23:57:58+00:00",
+  "published": [
+    {
+      "kind": "idea",
+      "file": "content/ideas/2026-12-15-chronos-3-demand-forecast-saas.md",
+      "title": "ヨミメモ｜店長の一言で予測を直す Chronos-3 需要予測の事業化",
+      "date": "2026-12-15",
+      "updated": null,
+      "scale": "small",
+      "category": null,
+      "tags": [
+        "Chronos-3",
+        "需要予測",
+        "時系列基盤モデル",
+        "飲食",
+        "小売"
+      ],
+      "keyword": "Chronos-3 需要予測 事業",
+      "url": "/ideas/chronos-3-demand-forecast-saas",
+      "en": true,
+      "has_apply_section": false
+    },
+    {
+      "kind": "idea",
+      "file": "content/ideas/2026-12-16-telecom-fiber-structure-monitoring.md",
+      "title": "ハシミル｜既設の通信網を使う光ファイバセンシング 橋梁監視の事業化",
+      "date": "2026-12-16",
+      "updated": null,
+      "scale": "large",
+      "category": null,
+      "tags": [
+        "光ファイバセンシング",
+        "DAS",
+        "橋梁点検",
+        "インフラ",
+        "スマートシティ"
+      ],
+      "keyword": "光ファイバセンシング 橋梁監視 事業",
+      "url": "/ideas/telecom-fiber-structure-monitoring",
+      "en": true,
+      "has_apply_section": false
+    },
+    {
+      "kind": "idea",
+      "file": "content/ideas/2026-12-21-commitment-tuning-small-reasoning-model.md",
+      "title": "ミナライ｜正解データだけで社内専用の推論モデルを作る GARL の事業化",
+      "date": "2026-12-21",
+      "updated": null,
+      "scale": "small",
+      "category": null,
+      "tags": [
+        "GARL",
+        "推論モデル",
+        "小型言語モデル",
+        "金融",
+        "ファインチューニング"
+      ],
+      "keyword": "GARL 推論モデル 事業",
+      "url": "/ideas/commitment-tuning-small-reasoning-model",
+      "en": true,
+      "has_apply_section": true
+    },
+    {
+      "kind": "trial",
+      "file": "content/articles/2026-12-14-nextjs-16-5-go-support.md",
+      "title": "Next.js 16.5のGoサポートを試した：route.goと性能の実測",
+      "date": "2026-12-14",
+      "updated": "2026-12-15",
+      "scale": null,
+      "category": "web",
+      "tags": [
+        "next.js",
+        "go",
+        "typescript",
+        "バックエンド"
+      ],
+      "keyword": "Next.js 16.5 Go",
+      "url": "/articles/nextjs-16-5-go-support",
+      "en": true,
+      "has_apply_section": false
+    },
+    {
+      "kind": "trial",
+      "file": "content/articles/2026-12-15-web-install-api-navigator-install.md",
+      "title": "Web Install APIを試す 使える条件とエラーを実測",
+      "date": "2026-12-15",
+      "updated": "2026-12-15",
+      "scale": null,
+      "category": "web",
+      "tags": [
+        "web install api",
+        "pwa",
+        "chrome",
+        "edge",
+        "javascript"
+      ],
+      "keyword": "Web Install API",
+      "url": "/articles/web-install-api-navigator-install",
+      "en": true,
+      "has_apply_section": false
+    },
+    {
+      "kind": "trial",
+      "file": "content/articles/2026-12-16-deterministic-torrent-infohash-open-weight-models.md",
+      "title": "torrent infohashを決定的にする仕様 値がずれる理由を実測",
+      "date": "2026-12-16",
+      "updated": "2026-12-15",
+      "scale": null,
+      "category": "ai",
+      "tags": [
+        "pirateface",
+        "bittorrent",
+        "オープンウェイトモデル",
+        "python",
+        "libtorrent"
+      ],
+      "keyword": "torrent infohash 決定的",
+      "url": "/articles/deterministic-torrent-infohash-open-weight-models",
+      "en": true,
+      "has_apply_section": false
+    },
+    {
+      "kind": "trial",
+      "file": "content/articles/2026-12-19-git-3-sha256-default-migration.md",
+      "title": "Git 3.0のSHA-256既定化を先取り 2.43で互換性と容量を実測",
+      "date": "2026-12-19",
+      "updated": null,
+      "scale": null,
+      "category": "devtools",
+      "tags": [
+        "git",
+        "sha-256",
+        "バージョン管理",
+        "セキュリティ"
+      ],
+      "keyword": "Git SHA-256",
+      "url": "/articles/git-3-sha256-default-migration",
+      "en": true,
+      "has_apply_section": true
+    },
+    {
+      "kind": "trial",
+      "file": "content/articles/2026-12-21-kubernetes-1-38-dra-partitionable-devices.md",
+      "title": "Kubernetes 1.38 DRAのGPU分割 実GPUなしで割り当てを実測",
+      "date": "2026-12-21",
+      "updated": null,
+      "scale": null,
+      "category": "cloud",
+      "tags": [
+        "kubernetes",
+        "dra",
+        "gpu",
+        "コンテナ"
+      ],
+      "keyword": "Kubernetes 1.38 DRA",
+      "url": "/articles/kubernetes-1-38-dra-partitionable-devices",
+      "en": true,
+      "has_apply_section": true
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-12-15",
+      "stages": {
+        "collect": {
+          "status": "done",
+          "note": "it_news 22, qiita 18, oss 2(GitHub API 403), reddit 0(RSS SITE_BLOCKED)"
+        },
+        "select": {
+          "status": "done",
+          "note": "Web Install API を選定（日本語実践記事0）"
+        },
+        "verify": {
+          "status": "done",
+          "note": ""
+        },
+        "draft": {
+          "status": "done",
+          "note": ""
+        },
+        "review": {
+          "status": "done",
+          "note": ""
+        },
+        "build": {
+          "status": "done",
+          "note": "問題0件"
+        },
+        "publish": {
+          "status": "done",
+          "note": "3120f8c push、公開確認はプロキシで不可"
+        },
+        "scout": {
+          "status": "done",
+          "note": "5 groups, 14 candidates; scouts read only part of the sites"
+        },
+        "idea_select": {
+          "status": "done",
+          "note": "4 selected"
+        },
+        "analyze": {
+          "status": "done",
+          "note": "6 analyzed: 1 go (chronos3), 5 no-go"
+        },
+        "idea_review": {
+          "status": "done",
+          "note": ""
+        },
+        "idea_build": {
+          "status": "done",
+          "note": ""
+        },
+        "idea_publish": {
+          "status": "done",
+          "note": "PR branch; live after merge"
+        }
+      },
+      "topics": [
+        {
+          "slug": "web-install-api-navigator-install",
+          "title_idea": "Chrome/Edge 158 の Web Install API（navigator.install）を実際に試した",
+          "impact": null,
+          "buzz": null,
+          "value": null
+        }
+      ],
+      "runner_up": [
+        "Zed の GPUI 単独リポジトリ化（gihyo/Phoronix）: 日本語の実践記事は少ないが、GPU/ディスプレイが必要で headless 検証が難しい",
+        "GitHub Copilot decision models（copilot -p --decision）: Qiita に実践記事が既にあり、Copilot の認証が必要",
+        "Grafana O11y-1 Flash（オープンウェイト 27B）: 新規性は高いが CPU のみの環境では動かすのが重い",
+        "pirateface_cli の決定的 BitTorrent infohash 仕様: HN 294pt、小さいファイルで検証可能だが初心者向けには遠い",
+        "safe-c（C/C++ のコンパイル時メモリ安全）: HN 352pt、プロジェクトの実体と日付が未確認"
+      ],
+      "agenda_used": [],
+      "ideas_selected": [
+        {
+          "id": "chronos3-text-steered-forecast",
+          "research_title": "Introducing Chronos-3: Steering forecasts with natural language",
+          "org": "Amazon Science",
+          "scale_guess": "small",
+          "value": null
+        },
+        {
+          "id": "meridian-gps-denied-nav",
+          "research_title": "Meridian: Metric-Semantic Primitive Matching for Cross-View Geo-Localization Beyond Urban Environments",
+          "org": "MIT (Aerospace Controls Lab / LIDS), UPenn, U.S. Army Research Laboratory",
+          "scale_guess": "small",
+          "value": null
+        },
+        {
+          "id": "ntt-4k-small-object-lsi",
+          "research_title": "遠方小物体の検知可能距離を従来比3倍以上に拡大する映像監視技術",
+          "org": "NTT（NTTイノベーティブデバイスが製品化予定）",
+          "scale_guess": "large",
+          "value": null
+        },
+        {
+          "id": "ntt-das-water-leak",
+          "research_title": "世界初、光ファイバセンシングとAIにより熟練者並みの水道管漏水位置特定に成功",
+          "org": "NTT（福岡市管工事協同組合と共同）",
+          "scale_guess": "small",
+          "value": null
+        },
+        {
+          "id": "riken-digital-bioanalysis-direct-satori",
+          "research_title": "COWFISH2A+: A Versatile and Accessible Platform for Digital Bioanalysis (全自動デジタルバイオ分析装置の試作機)",
+          "org": "理化学研究所（東京都健康長寿医療センター、Biotec、東京科学大、京都大、いすみ医療センターと共同）",
+          "scale_guess": "large",
+          "value": null
+        },
+        {
+          "id": "hrl-icephobic-coating",
+          "research_title": "Dual-Component Passive Icephobic Coatings (HRL Laboratories, IBM Research blog: How next-gen icephobic surface coatings keep machines running)",
+          "org": "HRL Laboratories (IBM)",
+          "scale_guess": "large",
+          "value": null
+        }
+      ],
+      "ideas_rejected": [
+        "optical-convolutional-spectrometer: 発表が 2026-04 で lookback_days（120日）を超える",
+        "mof-h2s-wireless-sensor: 発表日が不明で、H2S センサーは既存製品が多い（implementation_level=many）",
+        "quantum-position-verification: 量子もつれ光源が要り、事業化の時期が遠い。実装例の調査も未了",
+        "sleep-radio-antidepressant-adherence: 医療機器の規制が重く、研究段階が早い",
+        "nict-inkjet-mems-rb-gas-cell / nict-lensless-duv-microled-owc: 部品・材料の研究で、製品の形まで遠い"
+      ],
+      "analysis_verdicts": {
+        "chronos3-text-steered-forecast": "go",
+        "hrl-icephobic-coating": "no-go",
+        "meridian-gps-denied-nav": "no-go",
+        "ntt-4k-small-object-lsi": "no-go",
+        "ntt-das-water-leak": "no-go",
+        "riken-digital-bioanalysis-direct-satori": "no-go"
+      },
+      "reviews": [
+        {
+          "file": "runs/2026-12-15/reviews/web-install-api-navigator-install.json",
+          "verdict": "pass",
+          "scores": {
+            "accuracy": 5,
+            "verification": 5,
+            "sources": 5,
+            "originality": 5,
+            "safety": 4,
+            "usefulness": 4,
+            "beginner_friendly": 4,
+            "human_voice": 4
+          },
+          "issues": [
+            {
+              "severity": "should",
+              "problem": "読者の serve.js は 8123 番でしか待ち受けない。このため、手順どおりに進めても 127.0.0.1:8124 には何もなく、別オリジンの呼び出しを再現できない。8124 番側をどう用意するか（フォルダーを複製して listen のポートを 8124 に変える、など）が書かれていない。"
+            },
+            {
+              "severity": "should",
+              "problem": "要点ボックスの1つ目と2つ目を言い直しているだけで、新しい情報がない（基準8: まとめでの言い直し）。"
+            },
+            {
+              "severity": "should",
+              "problem": "追加検証2では、`/.` はファイルではないのに 404 ではなく 403 になった。害はないが、説明と実測が少しずれている。"
+            }
+          ]
+        },
+        {
+          "file": "runs/2026-12-15/reviews/web-install-api-navigator-install.round1.json",
+          "verdict": "revise",
+          "scores": {
+            "accuracy": 4,
+            "verification": 5,
+            "sources": 4,
+            "originality": 5,
+            "safety": 3,
+            "usefulness": 4,
+            "beginner_friendly": 3,
+            "human_voice": 4
+          },
+          "issues": [
+            {
+              "severity": "must",
+              "problem": "読者にそのまま実行させる serve.js に、追加検証で見つかった問題が2つ残っている。(1) パスを正規化していないので、`..` を含む生のリクエストで配信ルートの外のファイルが読める。(2) `/..` を送るとサーバーが EISDIR で落ちる。しかも `listen(8123)` は全インターフェースで待ち受けるので、カフェなど共有 LAN では同じネットワークの他人が手元のファイルを"
+            },
+            {
+              "severity": "must",
+              "problem": "Playwright、headless shell / headless、Xvfb / xvfb-run、resolve / reject、シークレット（Incognito）が、用語表にも初出の箇所にも説明がない。説明なしの用語が3つ以上あるため、基準7に届かない。"
+            },
+            {
+              "severity": "should",
+              "problem": "http://localhost も http なのに secure context として動いている（同じ表の前提と同じ記事の手順5）。そのため『http://任意ホスト』は自己矛盾する。実際に試したのは http://demo.test だけ。"
+            },
+            {
+              "severity": "should",
+              "problem": "クリックなどのユーザー操作の直後でなければ NotAllowedError になる（記事の表と MDN の記述どおり）。『好きなタイミング』は言い過ぎ。"
+            },
+            {
+              "severity": "should",
+              "problem": "数値の出典が収集データ（collect/it_news.json の signals）だけで、記事にも sources にも HN の URL がない。また時間で変わる数値であり、取得日も書かれていない。"
+            },
+            {
+              "severity": "should",
+              "problem": "beforeinstallprompt のしくみの説明を支える出典がない。sources の3件（Edge ブログ、Publickey、MDN の install ページ）はどれもこのイベントに触れていない。"
+            }
+          ]
+        },
+        {
+          "file": "runs/2026-12-15/ideas/reviews/chronos-3-demand-forecast-saas.json",
+          "verdict": "pass",
+          "scores": {
+            "research": 4,
+            "novelty": 4,
+            "market_data": 4,
+            "differentiation": 4,
+            "viability": 4,
+            "beginner_friendly": 5,
+            "no_hype": 5,
+            "product_concrete": 5,
+            "figures": 4
+          },
+          "issues": [
+            {
+              "severity": "should",
+              "problem": "発表元の図の説明には、Chronos-3 は Opus 5.5 に修正させる場合にも直接予測させる場合にも約12倍速い、とある。直接方式の速さは出典に記載がある。"
+            },
+            {
+              "severity": "should",
+              "problem": "発表元は「Opus 5.5 を翻訳役にした 1,000予測で約$27（Bedrock オンデマンド価格、2026年12月時点）」と書くだけで、Chronos-3 自体の計算費用を含むかは書いていない。「翻訳役込み」は全体費用のように読める。"
+            }
+          ]
+        }
+      ],
+      "handover": {
+        "articles": "次回への申し送り\n- Reddit: RSS が WebFetch で全件 SITE_BLOCKED。代替手段（old.reddit の .json や別経路）を検討したい。\n- OSS リリース: GitHub API が 403 で 24 リポジトリ全滅。fetch スクリプトに gh api（認証付き）を使う案。\n- 公開確認: このセッションのプロキシが qwer.date を 403 で拒否し、記事ページを開けなかった。ネットワーク許可に qwer.date を追加したい。\n- GitHub Actions の Build check が push 直後に checkout の「couldn't find remote ref」で失敗した。再実行しても同じで、SHA-256 リポジトリで actions/checkout が使えない既知の問題（PR #1 で git clone 方式に直す案あり）。記事のビルド自体はローカルで成功。\n- fact-checker の should（未反映・軽微）: 手順6の別オリジン用 8124 番サーバーの用意手順がない、まとめの1つ目が要点の言い直し、`/.` が 403 になる点の説明ずれ。\n- main の build_site.py はまだ .html 付き URL を出力している（SEO 用の拡張子なし URL は PR #1 側）。\n",
+        "ideas": "申し送り\n- scout は各グループで数サイトしか読めていない。WebFetch は全エージェントで1時間100回の上限があり、analyze を5件以上並べると上限に当たる。analyze は1回 3〜4 件までにする。\n- 大規模投資（large）の記事がまだない。次回は large を優先して選ぶ。次点: ntt-physical-world-model-palletizing、tokeneconomizer-agent-cost。\n"
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "stages": {
+        "collect": {
+          "status": "done",
+          "note": "oss 4, it_news 24, qiita 16, reddit 0 (RSS blocked). GitHub API all failed"
+        },
+        "select": {
+          "status": "done",
+          "note": "switched to deterministic-torrent-infohash-open-weight-models after overlap with 12-15"
+        },
+        "verify": {
+          "status": "pending",
+          "note": ""
+        },
+        "draft": {
+          "status": "pending",
+          "note": ""
+        },
+        "review": {
+          "status": "pending",
+          "note": ""
+        },
+        "build": {
+          "status": "done",
+          "note": ""
+        },
+        "publish": {
+          "status": "done",
+          "note": "a351f54 pushed; qwer.date unreachable from env, deploy unconfirmed"
+        },
+        "scout": {
+          "status": "done",
+          "note": "13 candidates from 5 groups"
+        },
+        "idea_select": {
+          "status": "done",
+          "note": "4 selected (2 small, 2 large)"
+        },
+        "analyze": {
+          "status": "done",
+          "note": "1 go / 3 no-go"
+        },
+        "idea_draft": {
+          "status": "done",
+          "note": ""
+        },
+        "idea_review": {
+          "status": "done",
+          "note": "1 pass"
+        },
+        "idea_build": {
+          "status": "done",
+          "note": "check_site 0 issues"
+        },
+        "idea_publish": {
+          "status": "done",
+          "note": "11f8754 pushed; qwer.date blocked from env, deploy unconfirmed"
+        }
+      },
+      "topics": [
+        {
+          "slug": "deterministic-torrent-infohash-open-weight-models",
+          "title_idea": "同じAIモデルなのに torrent が別物になる理由: 決定的 infohash の仕様（Packing Standard）を pirateface で確かめた",
+          "impact": null,
+          "buzz": null,
+          "value": null
+        }
+      ],
+      "runner_up": [
+        "web-install-api-chrome-158: 検証・原稿・ファクトチェック(pass)まで済んだが、12月15日分が同じ Web Install API を先に公開したため取り下げ（runs/2026-12-16/verify・drafts に記録だけ残す）",
+        "safe-c-project（Clang ベースでC/C++のメモリ安全性をコンパイル時に検査, HN 352pt, 日本語記事0）: この環境から github.com のリリース取得が 403 で検証不能だったため見送り。GitHub へのアクセスが可能な環境なら最有力",
+        "Grafana O11y-1 Flash（オブザーバビリティ特化のオープンウェイトモデル, Qwen3.8-27B ベース）: huggingface.co への接続が拒否され、27B は CPU のみの環境では重いため見送り",
+        "DeepSeek-v4.1-Flash-1214（HN 1位 1766pt）: APIキーが必要で手元検証できないため見送り",
+        "Dropbear SSH CVE-2026-146431: 手を動かす検証題材になりにくいため見送り",
+        "ty 1.x（Astral の型チェッカー, 1.0 が 12/1）: 日本語の解説が既に複数あり見送り"
+      ],
+      "agenda_used": [],
+      "ideas_selected": [
+        {
+          "id": "iceberg2-msms-unknown-molecule-id",
+          "research_title": "Neural Spectral Prediction for Structure Elucidation with Tandem Mass Spectrometry (ICEBERG 2.0)",
+          "org": "MIT (Coley lab), Broad Institute, Northeastern Univ., ETH Zurich, UC Riverside",
+          "scale_guess": "small",
+          "value": null
+        },
+        {
+          "id": "algopilot-llm-solver-strategy-selection",
+          "research_title": "AlgoPilot: Cross-Paradigm Reasoning in Language Models via Strategy Selection and Guidance",
+          "org": "MIT (Chuchu Fan group), Harvard, MIT-IBM Computing Research Lab",
+          "scale_guess": "small",
+          "value": null
+        },
+        {
+          "id": "stanford-telecom-fiber-structures-as-sensors",
+          "research_title": "Structures as sensors: telecom fiber-optic cables as city-scale vibration sensors (Nature Communications 2026 bridge monitoring)",
+          "org": "Stanford University (Hae Young Noh, Biondo Biondi, Ettore Biondi)",
+          "scale_guess": "large",
+          "value": null
+        },
+        {
+          "id": "pet-textile-to-polyamide-diamine-ecoli",
+          "research_title": "Robust cellular transformations of PET deconstruction products by import of glycol esters",
+          "org": "University of Delaware (Kunjapur Lab), funded by DOE Center for Plastics Innovation",
+          "scale_guess": "large",
+          "value": null
+        }
+      ],
+      "ideas_rejected": [
+        "ntt-credit-ai-number-condition: 手法非公開、与信AIは既存多数で差別化を確かめにくい",
+        "ntt-sovereign-vuln-analysis-ai: ベンチマーク150件のみ、製品形態未定、手法非公開",
+        "ntt-self-generated-data-llm-tuning: 合成データでの微調整は既存サービスが多く新規性が弱い",
+        "nii-jmed-llm-causal-diagram-agent: 知識グラフの権利が共同研究先にあり第三者の事業化の道が見えない、SaMD 規制",
+        "nedo-ai-ceramic-microstructure-strength: 精度の数値が未公表で証拠が弱い",
+        "bioresorbable-mg-moo3-battery: 動物実験段階、ヒト臨床まで約2年、承認前提で今回は見送り",
+        "rf-mems-room-temp-ir-sensor: 発表が 8 月で古め、製品化計画なし",
+        "mitra-v2-tabular-fm: TabPFN 等の表形式基盤モデルと AutoML が既に多く、差別化が弱い（次点）",
+        "mapf-ot-schrodinger: コード未公開、実時間性が不明"
+      ],
+      "analysis_verdicts": {
+        "algopilot-llm-solver-strategy-selection": "no-go",
+        "iceberg2-msms-unknown-molecule-id": "no-go",
+        "pet-textile-to-polyamide-diamine-ecoli": "no-go",
+        "stanford-telecom-fiber-structures-as-sensors": "go"
+      },
+      "reviews": [
+        {
+          "file": "runs/2026-12-16/reviews/deterministic-torrent-infohash-open-weight-models.json",
+          "verdict": "pass",
+          "scores": {
+            "accuracy": 5,
+            "verification": 5,
+            "sources": 4,
+            "originality": 5,
+            "safety": 5,
+            "usefulness": 4,
+            "beginner_friendly": 4,
+            "human_voice": 4
+          },
+          "issues": [
+            {
+              "severity": "should",
+              "problem": "仕様書は main ブランチの生ファイルで、後から直される可能性がある。どの版の例コードとのずれなのかが本文だけでは分からない。"
+            },
+            {
+              "severity": "should",
+              "problem": "SHA-1 と SHA-256 が説明なしで出てくる。説明のない用語はこの2つだけなので revise の基準には届かないが、初級の記事としては引っかかる。"
+            }
+          ]
+        },
+        {
+          "file": "runs/2026-12-16/reviews/web-install-api-chrome-158.json",
+          "verdict": "pass",
+          "scores": {
+            "accuracy": 5,
+            "verification": 5,
+            "sources": 5,
+            "originality": 5,
+            "safety": 5,
+            "usefulness": 4,
+            "beginner_friendly": 4,
+            "human_voice": 4
+          },
+          "issues": [
+            {
+              "severity": "should",
+              "problem": "Content-Type、Permissions-Policy、リダイレクトに説明がない。基準7の3語に届くかどうかの境目で、初心者は引っかかる。"
+            },
+            {
+              "severity": "should",
+              "problem": "1ステップに manifest 作成とアイコン配置の2操作が入っている（基準7の1ステップ1操作）。"
+            },
+            {
+              "severity": "should",
+              "problem": "検証は Playwright 同梱の Chromium だけで、Google Chrome 本体では試していない。Edge ブログの「Chrome 158 以降で既定で有効」を根拠にした推奨なので、それが分かる書き方にしたほうが誠実。シークレットウィンドウでは動かなかったという実測を添えると「通常ウィンドウ」の理由も伝わる。"
+            }
+          ]
+        },
+        {
+          "file": "runs/2026-12-16/ideas/reviews/telecom-fiber-structure-monitoring.json",
+          "verdict": "pass",
+          "scores": {
+            "research": 4,
+            "novelty": 3,
+            "market_data": 4,
+            "differentiation": 4,
+            "viability": 3,
+            "beginner_friendly": 4,
+            "no_hype": 5,
+            "product_concrete": 4,
+            "figures": 4
+          },
+          "issues": [
+            {
+              "severity": "should",
+              "problem": "データ量の数値に出典がない。Stanford Report にもデータ量やサンプリングレートの記載はなく、検討メモ（6. 技術スタック）にも出典がない。"
+            },
+            {
+              "severity": "should",
+              "problem": "誰が払うか（自治体の道路部門、高速道路会社、鉄道会社）は書かれているが、いくら払うかの目安がまったくない。そのため読者は収益性を判断できない。"
+            },
+            {
+              "severity": "should",
+              "problem": "GVR の年率19.4%は2026〜2033年の値。表には期間が書かれておらず、DAS の行（2024〜30年）と書き方がそろっていない。"
+            },
+            {
+              "severity": "should",
+              "problem": "Nature Communications 論文の本文が取れず、有用性を示す数値（変位の誤差など）がない。新規性の根拠は、Stanford の二次的な紹介ページにある定性的な説明だけになっている。原稿は未確認と正直に書いているが、技術成熟度の判断は弱い。"
+            },
+            {
+              "severity": "should",
+              "problem": "光ファイバはガラスの線そのもので、ケーブルはそれを束ねて被覆したもの。本文で「ケーブルの中のファイバ」と区別しているのに、説明がケーブルと同じものとして扱っている。"
+            }
+          ]
+        }
+      ],
+      "handover": {
+        "articles": "申し送り\n- reddit は RSS がすべて SITE_BLOCKED で 0 件。GitHub API も全件失敗し、WebFetch は古い保存コピーを返すことが多い。収集は PyPI / npm レジストリの直接参照が確実だった。\n- この環境からは qwer.date に接続できず、公開の表示確認はできていない。GitHub Actions の Build check は actions/checkout の段階で連続して失敗している（記事の中身とは無関係。リポジトリが SHA-256 である件が原因の可能性）。\n- 同日に2本のスレッドが走ると題材が重なる。select の時点で topics.json を先に push して題材を予約する手順があると防げる。\n- 検証で分かった仕様の不一致（v1.1 6章の例コードと参照実装で pad 名が変わるケース）は、上流への報告候補。\n",
+        "ideas": "申し送り\n- ハシミルの論文本文（精度の数値）が未確認。取れる環境なら追記する。\n- 研究がそのまま取れる橋の数（ケーブル近接）、日本の点検制度での扱い、競合価格が未確認。\n- large は今回で1本目。次回は small を多めに。次点: mitra-v2-tabular-fm。\n- scout の候補が 13 件と少ない。analyze は 4 件並列で WebFetch 各 12〜15 回に収まった。\n"
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "stages": {
+        "collect": {
+          "status": "done",
+          "note": "qiita/reddit/github 0 items (403)"
+        },
+        "select": {
+          "status": "done",
+          "note": "git-3-sha256-default-migration"
+        },
+        "verify": {
+          "status": "done",
+          "note": "partial: git 2.43 only"
+        },
+        "draft": {
+          "status": "done",
+          "note": ""
+        },
+        "review": {
+          "status": "done",
+          "note": "pass on r2"
+        },
+        "seo": {
+          "status": "done",
+          "note": "3 existing articles tuned"
+        },
+        "build": {
+          "status": "done",
+          "note": ""
+        },
+        "publish": {
+          "status": "done",
+          "note": "9efe685; Build check success; qwer.date unreachable from env"
+        },
+        "scout": {
+          "status": "done",
+          "note": "14 candidates from 5 groups; many hosts 403"
+        },
+        "idea_select": {
+          "status": "done",
+          "note": "4 selected"
+        },
+        "analyze": {
+          "status": "done",
+          "note": "4 analysed, all no-go"
+        },
+        "idea_draft": {
+          "status": "skipped",
+          "note": "no go ideas"
+        },
+        "idea_review": {
+          "status": "skipped",
+          "note": "no go ideas"
+        },
+        "idea_build": {
+          "status": "skipped",
+          "note": "no go ideas"
+        },
+        "idea_publish": {
+          "status": "skipped",
+          "note": "0 go"
+        },
+        "meeting_brief": {
+          "status": "done",
+          "note": ""
+        },
+        "meeting_propose": {
+          "status": "done",
+          "note": "6 proposals"
+        },
+        "meeting_critique": {
+          "status": "done",
+          "note": "fatal 0, major 5, minor 1"
+        },
+        "meeting_rebut": {
+          "status": "done",
+          "note": "5 revised, 1 withdrawn; no fatal so no round 2"
+        },
+        "meeting_decide": {
+          "status": "done",
+          "note": "approve 4, reject 1, hold 1"
+        },
+        "meeting_apply": {
+          "status": "done",
+          "note": "3 process decisions applied (5c3fc3d, 677067a, 0cdfe62); topic added to agenda"
+        },
+        "meeting_publish": {
+          "status": "done",
+          "note": ""
+        }
+      },
+      "topics": [
+        {
+          "slug": "git-3-sha256-default-migration",
+          "title_idea": "Git 3.0 で SHA-256 が既定に。SHA-1 と SHA-256 のリポジトリを実際に作って違いと互換性を試した",
+          "impact": {
+            "score": 5,
+            "why": "世界中のほぼすべての開発者が使うバージョン管理の、20年ぶりの既定ハッシュ変更。ホスティング・CI・ツールすべてに波及する"
+          },
+          "buzz": {
+            "score": 4,
+            "ja": [],
+            "global": [
+              "Phoronix: https://phoronix.com/news/Git-2.98-rc0",
+              "LWN: https://lwn.net/SubscriberLink/1094575/2385e98583715c2b/",
+              "git-packagers ANNOUNCE: https://groups.google.com/g/git-packagers/c/Efd9_RIIyOo",
+              "Machine Herald: https://machineherald.io/article/2026-12/16-git-jumps-from-256-to-298-rc0-signaling-git-30-is-near-plans-a-299-lts-release-first/"
+            ],
+            "well_known_product": true
+          },
+          "value": {
+            "innovation": "○ SHA-1 衝突攻撃への根本対策",
+            "applications": "○ 署名・サプライチェーン検証、監査ログ、コンテンツアドレス型のストレージ",
+            "easy_to_try": "○ 手元の Git で --object-format=sha256 を指定するだけ",
+            "business": "△",
+            "easy_to_adopt": "△ ホスティングや CI ツールの対応状況に左右される"
+          }
+        }
+      ],
+      "runner_up": [
+        "kubernetes-v1-38（in-place Pod resize・GPU 分割が Stable、Workload-Aware Scheduling がベータ。impact 5）: dl.k8s.io は読めるが、kind・k3s・etcd の配布元（GitHub）がブロックされ、docker デーモンも無く手元でクラスターを立てられないため見送り",
+        "firefox-161-css-random / chrome-157-html-in-canvas: 手元の Chromium の版が古い可能性があり、Firefox も取得手段が無いため見送り",
+        "mistral-5-nano（HN 1544pt）: huggingface.co がブロックされ重みを取得できないため見送り",
+        "linux-privesc-v4.20+: 権限昇格の再現は記事の題材にしない",
+        "linux-7.4: 正式版は 12/20 予定で未公開"
+      ],
+      "agenda_used": [],
+      "ideas_selected": [
+        {
+          "id": "lars-ondevice-llm-finetune",
+          "research_title": "Activation-Efficient Fine-Tuning via Sequence-Compressed Low-Rank Subspaces (LARS)",
+          "org": "MIT CSAIL / Harvard",
+          "scale_guess": "small",
+          "value": {
+            "innovation": "○",
+            "applications": "○ スマホ・PC・産業端末での個人化、オフライン環境",
+            "easy_to_try": "△ コード公開は要確認",
+            "business": "○",
+            "easy_to_adopt": "○ 既存の LoRA パイプラインに差し替えで入る"
+          }
+        },
+        {
+          "id": "communitykv-long-context-decoding",
+          "research_title": "CommunityKV: Efficient long-context decoding via graph partitioning",
+          "org": "Amazon Science",
+          "scale_guess": "small",
+          "value": {
+            "innovation": "○",
+            "applications": "○ RAG、コード解析、議事録など長文脈の用途",
+            "easy_to_try": "△",
+            "business": "○",
+            "easy_to_adopt": "○ vLLM などの推論エンジンへのプラグイン"
+          }
+        },
+        {
+          "id": "ucl-iodine-aqueous-battery",
+          "research_title": "Electrolyte design suppressing reactive iodine species for four-electron aqueous iodine batteries",
+          "org": "University College London",
+          "scale_guess": "large",
+          "value": {
+            "innovation": "○",
+            "applications": "○ 定置用蓄電、データセンター、住宅",
+            "easy_to_try": "×",
+            "business": "△",
+            "easy_to_adopt": "△"
+          }
+        },
+        {
+          "id": "radio-sleep-antidepressant-adherence",
+          "research_title": "Non-invasive AI biomarker for detecting antidepressant exposure and supporting remote adherence monitoring",
+          "org": "MIT CSAIL / Mass General Brigham / Harvard Medical School",
+          "scale_guess": "large",
+          "value": {
+            "innovation": "○",
+            "applications": "○ 治験の服薬確認、高齢者見守り",
+            "easy_to_try": "×",
+            "business": "○",
+            "easy_to_adopt": "△"
+          }
+        }
+      ],
+      "ideas_rejected": [
+        "commitment-tuning-garl: コード公開不明、LARS と同じ微調整サービス領域で重複",
+        "magnetar-pq-zkvm: RISC Zero・SP1 など先行が多く差別化が弱い",
+        "fujitsu-kozuchi-photon: 富士通自身の製品化が進行中で、第三者の参入余地が小さい",
+        "ntt-toshiba-cloud-plc-900km / open-apn-multivendor-optical-controller / ntt-programmable-optical-circuit-dsp: 通信事業者の設備前提で、当事者以外の事業化が難しい",
+        "aist-paramylon-pfas-free-binder / aist-cnt-near-pure-silicon-anode: 一次情報 URL が読めず（産総研 403）、電池材料は今回 UCL を優先",
+        "ucdavis-room-temp-mems-ir-sensor: lookback 120日を超過"
+      ],
+      "analysis_verdicts": {
+        "communitykv-long-context-decoding": "no-go",
+        "lars-ondevice-llm-finetune": "no-go",
+        "radio-sleep-antidepressant-adherence": "no-go",
+        "ucl-iodine-aqueous-battery": "no-go"
+      },
+      "reviews": [
+        {
+          "file": "runs/2026-12-19/reviews/git-3-sha256-default-migration.json",
+          "verdict": "pass",
+          "scores": {
+            "accuracy": 5,
+            "verification": 5,
+            "sources": 4,
+            "originality": 5,
+            "safety": 5,
+            "usefulness": 4,
+            "beginner_friendly": 4,
+            "human_voice": 4
+          },
+          "issues": [
+            {
+              "severity": "should",
+              "problem": "BreakingChanges では、Rust の必須化は下流のディストリビューションへの影響を見てから決めるとされ、「その後のマイナーリリースに延ばすかもしれない」とも書かれている。main と reftable と同じ確かさの「予定」に読める。"
+            },
+            {
+              "severity": "should",
+              "problem": "level: 初級 なのに、記事の中心の結論（fetch も push も失敗）に出てくる fetch・push・clone にホバー説明がない。Git を使う読者には基本語なので must にはしないが、初めての人には結論が分かりにくい。"
+            },
+            {
+              "severity": "should",
+              "problem": "記事のコードは「git 2.43.0 で確認」に直されたが、example/ 側は「git 2.29 以降」のまま。動作は同じだが、出典のない版番号が検証記録に残っている。"
+            }
+          ]
+        },
+        {
+          "file": "runs/2026-12-19/reviews/git-3-sha256-default-migration.r1.json",
+          "verdict": "revise",
+          "scores": {
+            "accuracy": 4,
+            "verification": 5,
+            "sources": 4,
+            "originality": 5,
+            "safety": 5,
+            "usefulness": 4,
+            "beginner_friendly": 3,
+            "human_voice": 4
+          },
+          "issues": [
+            {
+              "severity": "must",
+              "problem": "level: 初級 の記事で、ホバー説明のない専門用語が3つ以上ある。衝突攻撃（解説2段落目）、reftable（解説3段落目）、gc（容量の表「git gc」）、pack / .pack 本体（.idx の説明はあるが pack ファイル自体の説明はない）、blob（出力と「同じ内容のハッシュ（blob と commit）」）、CI（ポイント・まとめ・活かし方）。基準7の「説明なしの用語が3つ以"
+            },
+            {
+              "severity": "should",
+              "problem": "500 B × 20,000 は約 10MB なので、79MB と書くと計算が合わない。79M は log.md の値だが、ファイルシステムのブロック単位で数えたディスク使用量（du）とみられる。読者には誤りに見える。"
+            },
+            {
+              "severity": "should",
+              "problem": "Git のオブジェクトは blob・tree・commit・tag（注釈付きタグ）の4種類。「3種類が基本」は不正確に読める。"
+            },
+            {
+              "severity": "should",
+              "problem": "1 になるのは何かの extensions を使うリポジトリすべてで、SHA-256 だけではない（SHA-1 でも別の拡張があれば 1 になる）。定義としては少し狭い。"
+            },
+            {
+              "severity": "should",
+              "problem": "試したのは `git init --object-format=sha256` のやり直しだけ。表の書き方だと、形式の変換そのものができないように読める（fast-export / fast-import などで作り直す手は試していない）。"
+            },
+            {
+              "severity": "should",
+              "problem": "2.29 という版番号に出典がない（sources は BreakingChanges と Phoronix だけで、検証も 2.43 だけ）。"
+            }
+          ]
+        }
+      ],
+      "handover": {
+        "articles": "申し送り\n- qiita.com・zenn.dev・b.hatena.ne.jp・Reddit・GitHub API・kernel.org・googlesource・HN Algolia が 403。qiita/reddit は 0 件。日本の反応と GitHub のリリースが見えない状態が続いている（ネットワーク許可の見直しはユーザー判断）。\n- Kubernetes のような基盤 OSS を検証するには、コンテナ実行環境か GitHub への接続が必要。\n- run_state.py は UTC の日付を使うため、定期実行（08:00 JST）では TZ=Asia/Tokyo を付けないと前日のフォルダになる。\n",
+        "ideas": "次回への申し送り\n- 候補が少なく、AI 系の研究は既存 OSS に取り込まれやすく差別化が出にくい。「OSS に取り込まれても残る価値（データ・運用・規制対応・業界特化）」がある研究を狙う切り口を会議で検討したい。\n- 研究機関の一次サイトが多く 403。読める出典（MIT News、amazon.science、group.ntt、ucl.ac.uk）を優先するよう scout の探し先を見直すとよい。\n"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "stages": {
+        "collect": {
+          "status": "done",
+          "note": "reddit 0 items (SITE_BLOCKED); it_news/oss_releases re-collected after WebFetch limit"
+        },
+        "select": {
+          "status": "done",
+          "note": "kubernetes-1-38-dra-partitionable-devices (agenda d-20261219-1)"
+        },
+        "verify": {
+          "status": "done",
+          "note": "success"
+        },
+        "draft": {
+          "status": "done",
+          "note": ""
+        },
+        "review": {
+          "status": "done",
+          "note": "pass on r3"
+        },
+        "seo": {
+          "status": "done",
+          "note": "no changes (new article orphan; no related articles)"
+        },
+        "build": {
+          "status": "done",
+          "note": "visual check 390px ok (no h-scroll)"
+        },
+        "publish": {
+          "status": "done",
+          "note": "b38cd58; qwer.date 200 (ja/en)"
+        },
+        "scout": {
+          "status": "done",
+          "note": "candidates=14 webfetch_limit=1 webfetch_failed=3"
+        },
+        "idea_select": {
+          "status": "done",
+          "note": "4 selected"
+        },
+        "analyze": {
+          "status": "done",
+          "note": "4 analysed, 1 go (commitment-tuning-garl); no-go: magnetar(成熟度・差別化), nano-acf(成熟度), lignin(成熟度・資金)"
+        },
+        "idea_draft": {
+          "status": "done",
+          "note": ""
+        },
+        "idea_review": {
+          "status": "done",
+          "note": "pass on r2 (should fixed)"
+        },
+        "idea_build": {
+          "status": "done",
+          "note": ""
+        },
+        "idea_publish": {
+          "status": "done",
+          "note": "4df5b3e; qwer.date 200"
+        },
+        "meeting_brief": {
+          "status": "in_progress",
+          "note": ""
+        },
+        "meeting_propose": {
+          "status": "pending",
+          "note": ""
+        },
+        "meeting_critique": {
+          "status": "pending",
+          "note": ""
+        },
+        "meeting_rebut": {
+          "status": "pending",
+          "note": ""
+        },
+        "meeting_decide": {
+          "status": "pending",
+          "note": ""
+        },
+        "meeting_apply": {
+          "status": "pending",
+          "note": ""
+        },
+        "meeting_publish": {
+          "status": "pending",
+          "note": ""
+        }
+      },
+      "topics": [
+        {
+          "slug": "kubernetes-1-38-dra-partitionable-devices",
+          "title_idea": "Kubernetes v1.38 で Stable になった DRA の GPU 分割（partitionable devices）を、公式バイナリだけでスケジューラーに割り当てさせてみた",
+          "impact": {
+            "score": 5,
+            "why": "世界中のクラウドと AI 基盤が使う Kubernetes の、GPU を分割して複数 Pod に割り当てる機能の正式版"
+          },
+          "buzz": {
+            "score": 4,
+            "ja": [],
+            "global": [
+              "https://virtualizationreview.com/articles/2026/12/17/kubernetes-1-38-stabilizes-gpu-sharing-and-pod-resource-resizing.aspx",
+              "https://www.techzine.eu/news/infrastructure/146546/kubernetes-v1-38-allocates-gpus-and-enables-dynamic-pods/"
+            ],
+            "well_known_product": true
+          },
+          "value": {
+            "innovation": "○",
+            "applications": "○ GPU クラウド・AI 推論基盤での GPU の切り分け、MIG のような分割の自動割り当て",
+            "easy_to_try": "△ kubelet と実 GPU なしでコントロールプレーンだけで試す",
+            "business": "○ GPU の使用率を上げる運用・課金",
+            "easy_to_adopt": "○ 既存クラスターの ResourceSlice/DeviceClass で使える"
+          }
+        }
+      ],
+      "runner_up": [
+        {
+          "slug": "anthropic-rattle-verified-parser",
+          "impact": 4,
+          "reason": "other",
+          "note": "HN 807pt・はてブ237と話題性は最大級。DRA が failed なら繰り上げ（github.com/anthropics/rattle から試せるか要確認）"
+        },
+        {
+          "slug": "typescript-7-1-content-mapper-api",
+          "impact": 4,
+          "reason": "other",
+          "note": "npm 7.1.2 で検証可能。HN 394pt・gihyo.jp"
+        },
+        {
+          "slug": "gpt-live-1-2-full-duplex-video",
+          "impact": 4,
+          "reason": "env_blocked",
+          "note": "API キーが要り手元で検証できない"
+        }
+      ],
+      "agenda_used": [
+        {
+          "id": "d-20261219-1",
+          "used": true,
+          "note": "K8s v1.38 DRA partitionable devices を verify_plan そのままで採用"
+        },
+        {
+          "id": "d-20261219-2",
+          "used": true,
+          "note": "型『動く部分だけ実測する基盤OSSリリース』で書く"
+        },
+        {
+          "id": "d-20261219-1",
+          "used": false,
+          "note": "articles 向けのため idea_select では対象外"
+        },
+        {
+          "id": "d-20261219-2",
+          "used": false,
+          "note": "articles 向けのため対象外"
+        }
+      ],
+      "ideas_selected": [
+        {
+          "id": "magnetar-hash-based-zkvm",
+          "research_title": "Magnetar: High-speed post-quantum RV64 zkVM from standard hashes",
+          "org": "Microsoft Research",
+          "scale_guess": "small",
+          "value": {
+            "innovation": "○",
+            "applications": "○ 監査・規制報告・クラウド計算の検証・AI推論の証明",
+            "easy_to_try": "△ コード公開未確認",
+            "business": "○",
+            "easy_to_adopt": "○ 既存のバッチ処理に証明を付け足す形",
+            "moat": "vertical: 業種別の証明運用と監査連携（推測、URLなし）"
+          }
+        },
+        {
+          "id": "commitment-tuning-garl",
+          "research_title": "Commitment tuning: Training reasoning models without annotated rationales (GARL)",
+          "org": "Google Research",
+          "scale_guess": "small",
+          "value": {
+            "innovation": "○",
+            "applications": "○ 社内QA・業務判定・専門職の補助",
+            "easy_to_try": "△ コード公開未確認",
+            "business": "○",
+            "easy_to_adopt": "○ 既存の業務QAデータを再利用"
+          }
+        },
+        {
+          "id": "riken-room-temp-nano-acf",
+          "research_title": "Gas-permeable and stretchable nanoscale anisotropic conductive film for room-temperature, pressure-free interconnections",
+          "org": "理化学研究所 創発物性科学研究センター（染谷・イ）、早稲田大学、東京大学",
+          "scale_guess": "small",
+          "value": {
+            "innovation": "○",
+            "applications": "○ 皮膚貼付センサー・フレキシブル基板・ソフトロボット",
+            "easy_to_try": "△",
+            "business": "○",
+            "easy_to_adopt": "○ 既存の実装工程の一部を置き換え"
+          }
+        },
+        {
+          "id": "boric-acid-lignin-pulping",
+          "research_title": "Reversible lignin stabilization during aqueous alkaline pulping",
+          "org": "EPFL / University of British Columbia / Empa (Luterbacher group), Nature",
+          "scale_guess": "large",
+          "value": {
+            "innovation": "○",
+            "applications": "○ バイオ系接着剤・樹脂・化学品原料",
+            "easy_to_try": "×",
+            "business": "△",
+            "easy_to_adopt": "○ 既存のクラフト工程に追加"
+          }
+        }
+      ],
+      "ideas_rejected": [
+        "iceberg2-msms-structure-elucidation / meridian-gps-free-geolocalization / algopilot-llm-strategy-selection: 過去の selected.json で同じ研究を扱い済み（重複）",
+        "ntt-4k-vlm-gating-surveillance: 過去の ntt-4k-small-object-lsi と同系統で、NTT 自身が製品化する段階",
+        "ntt-ai-credit-lease-default: NTT・TCリースが2027年度以降に自ら導入予定で第三者の余地が見えにくい",
+        "ntt-manual-to-llm-self-generated-data: 論文・提供時期の記載がなく、commitment-tuning と領域が重なるため片方に絞った",
+        "tokeneconomizer-agent-cost-control: 無償OSSと同種ツールが多い（scout 判断）",
+        "riken-co2-supramolecular-plastic: 耐湿性が未達で事業化の検証が難しい",
+        "riken-switch-photocatalyst-proximity-labeling: 論文DOIが未確認",
+        "alter-ago2-rna-c-to-u-editor: 一次情報（論文URL・日付）が未確認"
+      ],
+      "analysis_verdicts": {
+        "boric-acid-lignin-pulping": "no-go",
+        "commitment-tuning-garl": "go",
+        "magnetar-hash-based-zkvm": "no-go",
+        "riken-room-temp-nano-acf": "no-go"
+      },
+      "reviews": [
+        {
+          "file": "runs/2026-12-21/reviews/kubernetes-1-38-dra-partitionable-devices.json",
+          "verdict": "pass",
+          "scores": {
+            "accuracy": 5,
+            "verification": 5,
+            "sources": 5,
+            "originality": 5,
+            "safety": 5,
+            "usefulness": 4,
+            "beginner_friendly": 4,
+            "human_voice": 4
+          },
+          "issues": []
+        },
+        {
+          "file": "runs/2026-12-21/reviews/kubernetes-1-38-dra-partitionable-devices.r1.json",
+          "verdict": "revise",
+          "scores": {
+            "accuracy": 3,
+            "verification": 3,
+            "sources": 4,
+            "originality": 5,
+            "safety": 5,
+            "usefulness": 4,
+            "beginner_friendly": 3,
+            "human_voice": 4
+          },
+          "issues": [
+            {
+              "severity": "must",
+              "problem": "検証で使った run-demo.sh は Node 登録後に `kubectl patch node node-1 --subresource=status ... allocatable {cpu:8, memory:32Gi, pods:110}` を実行しているが、記事の手順にはこの操作がない。kubelet がいない Node は allocatable が空なので、記事どおりに進めると "
+            },
+            {
+              "severity": "must",
+              "problem": "実測したのは `--emulated-version=kube=1.35`（ゲートが alpha で既定オフの版）の挙動だけ。KEP では v1.36 で beta になっていて、Kubernetes のバージョン差の許容範囲では v1.38 へ上げる途中に混ざるのは v1.37 なので、v1.35 との混在は通常のアップグレードでは起きない。「アップグレード途中の混在」で必ず起きるように読める一"
+            },
+            {
+              "severity": "must",
+              "problem": "説明のない専門用語が3つ以上ある。コントロールプレーン（導入、手順3、まとめ）、admission（手順4の「admission が not-ready の taint を付けます」）、フィーチャーゲート（「`DRAPartitionableDevices=false` で起動」「ゲートが true に固定」）、KEP、MIG（範囲の表、活かし方）。"
+            },
+            {
+              "severity": "should",
+              "problem": "Virtualization Review の見出し（Kubernetes 1.38 Stabilizes GPU Sharing ...）とは合うが、Techzine の見出しは「Kubernetes v1.38 allocates GPUs and enables dynamic pods」で「GPU 共有の安定化」ではない。また Techzine の URL は techzine.eu から"
+            },
+            {
+              "severity": "should",
+              "problem": "start-cp.sh の中身も入手先も記事にないので読者は実行できない。スクリプトはバイナリを /tmp/k8s138/bin に置く前提だが、手順1ではカレントディレクトリにダウンロードしている。kubectl 実行時に KUBECONFIG（/tmp/k8s138/run/kubeconfig）を指定することも書かれていない。"
+            },
+            {
+              "severity": "should",
+              "problem": "公式ドキュメント（capacity-sharing）は「ゲートを明示指定しても値は無視されエラーにならない」と書いているが、実測では false で exit 1 だった（REPORT.md の注意点にも記載）。ドキュメントと実測の食い違いは試した人にしか書けない価値のある観察なのに、記事では触れていない。"
+            }
+          ]
+        },
+        {
+          "file": "runs/2026-12-21/reviews/kubernetes-1-38-dra-partitionable-devices.r2.json",
+          "verdict": "revise",
+          "scores": {
+            "accuracy": 5,
+            "verification": 4,
+            "sources": 5,
+            "originality": 5,
+            "safety": 5,
+            "usefulness": 3,
+            "beginner_friendly": 4,
+            "human_voice": 4
+          },
+          "issues": [
+            {
+              "severity": "must",
+              "problem": "読者が手に入れられないファイルを前提にした手順になっている。(1) 00-node.yaml は本文に中身も入手先もない。(2) 10-resourceslices.yaml は『抜粋』で、DeviceClass fake-gpu の定義がない。DeviceClass がないと手順8の claim（deviceClassName: fake-gpu）は割り当てられない。(3) gen-claim-"
+            },
+            {
+              "severity": "should",
+              "problem": "手順1で /tmp/k8s138/bin に cd したあと、手順3では `etcdbuild/main.go` を作るディレクトリへの移動がないまま `go mod init` している。このままだと bin に go.mod ができる。手順4の `./start-cp.sh` も、どこに置いて実行するのかが書かれていない。検証では /tmp/k8s138/etcdbuild でビルドしている（"
+            },
+            {
+              "severity": "should",
+              "problem": "1つのステップに apply・status patch・taint 解除の3操作がある。taint の理由（『ここで少し詰まりました…』）が taint 解除のコマンドより後に来ていて、読む順序と操作の順序がずれている。"
+            }
+          ]
+        },
+        {
+          "file": "runs/2026-12-21/ideas/reviews/commitment-tuning-small-reasoning-model.json",
+          "verdict": "pass",
+          "scores": {
+            "research": 5,
+            "novelty": 4,
+            "market_data": 4,
+            "differentiation": 4,
+            "viability": 4,
+            "beginner_friendly": 4,
+            "no_hype": 5,
+            "product_concrete": 4,
+            "figures": 5
+          },
+          "issues": [
+            {
+              "severity": "should",
+              "problem": "出典の版が混ざっている。49.7%（2024年度）と懸念の最多項目は令和7年版（nd112220）、68.9%（2025年度）は令和8年版（nd121110）にある。文末の「（令和7年版）」だけだと、68.9% も令和7年版にあるように読める。"
+            },
+            {
+              "severity": "should",
+              "problem": "範囲の欄が具体的でない。MarketsandMarkets の行は区分を書いているのに、GVR の行には書いていない。ページの区分は技術（深層学習・機械学習・ルールベース）、展開形態（クラウド・オンプレ・ハイブリッド）、用途（一般消費者・企業・医療・金融など）。"
+            },
+            {
+              "severity": "should",
+              "problem": "細かい点。ブログでは、誤り混入の図のうち誤差棒（3シード）があるのは一部だけで、ほかの棒は単回の実行。「（3シード）」と書くと、実験全体が3シードに見える。"
+            }
+          ]
+        },
+        {
+          "file": "runs/2026-12-21/ideas/reviews/commitment-tuning-small-reasoning-model.r1.json",
+          "verdict": "revise",
+          "scores": {
+            "research": 4,
+            "novelty": 4,
+            "market_data": 4,
+            "differentiation": 4,
+            "viability": 4,
+            "beginner_friendly": 4,
+            "no_hype": 4,
+            "product_concrete": 4,
+            "figures": 4
+          },
+          "issues": [
+            {
+              "severity": "must",
+              "problem": "一次情報と食い違う。ブログによれば、ラベル誤り実験は3シードの誤差棒つきで、単回ではない。単回なのはそれ以外の多くの結果（Qwen 0.6B の cold start は最大3シードの平均）。検討メモ1章の「限界」も同じ誤り。"
+            },
+            {
+              "severity": "must",
+              "problem": "根拠の欄が検討メモを指しているだけで、外部の根拠がない（自分の案を自分で根拠にしている）。基準10の「根拠のない応用先」にあたる。社内の質問応答の行（HotPotQA・MuSiQue）だけは根拠がある。"
+            },
+            {
+              "severity": "should",
+              "problem": "条件が抜けて一般化されている。結果は FinQA・Qwen 3 0.6B・q=0.75 の1条件だけ。q=0.75 の実数値はブログに出ていない。"
+            },
+            {
+              "severity": "should",
+              "problem": "書き手からの申し送りどおり確認した。arXiv の要約は q=1 を log-marginal-likelihood over latent trajectories と呼び、ブログは SFT がその下界を最大化すると書いているので、言い換えの方向は合っている。ただし、サンプルした推論について p(y|x,z) を平均するという推定の手順は、ブログ・要約のどちらにも明記がない（ブログは p を s"
+            },
+            {
+              "severity": "should",
+              "problem": "計算は正しい（0.01^-0.75 = 10^1.5 ≈ 31.6）。ただ、本文では書き手の計算だと分からない。図には「原稿の計算」とある。"
+            },
+            {
+              "severity": "should",
+              "problem": "範囲の違いを表の中で事実のように書いているが、検討メモでは推測（「理由の断定はできない」）。MarketsandMarkets はサービスを区分に『含む』だけで、サービスに絞った市場ではない。約8倍という比も、基準年が違う数字（2023年の78億ドルと2024/2025年の9.3億ドル）どうしで比べている。"
+            }
+          ]
+        }
+      ],
+      "handover": {
+        "articles": "次回の有力候補\n- typescript-7-1-content-mapper-api: 次点\n- gpt-live-1-2-full-duplex-video: API キーが要り検証不可\n\n## 申し送り\n- reddit は SITE_BLOCKED で 0 件。GitHub API も使えない\n- WebFetch 上限で oss_releases・it_news が一度 0 件になり、取り直した\n- html-builder は file:// で CSS が読めず見た目確認ができない。ローカル http サーバー（python3 -m http.server）で確認する手順を入れるとよい（今回はオーケストレーターが 390px で横スクロールなしを確認）\n",
+        "ideas": "申し送り\n- scout 5 本 + collector 6 本 + analyst 4 本が同じ1時間に重なると WebFetch 上限を使い切る。scout の一覧取得を group あたり 6 回にしても足りず、collector 3 グループが 0 件になった（取り直しで回復）。scout と collect の時間をずらすか、上限の割り当てを決める\n- small は 1 本出た。large は今回も 0 本（lignin は成熟度で no-go）\n"
+      }
+    }
+  ],
+  "seo": {
+    "audit_file": "runs/2026-12-21/seo/audit.json",
+    "audit": {
+      "date": "2026-12-21",
+      "has_gsc": false,
+      "gsc_range": null,
+      "articles": [
+        {
+          "slug": "nextjs-16-5-go-support",
+          "path": "content/articles/2026-12-14-nextjs-16-5-go-support.md",
+          "title": "Next.js 16.5のGoサポートを試した：route.goと性能の実測",
+          "keyword": "Next.js 16.5 Go",
+          "description": "Next.js 16.5のGo Route Handlerを手元のLinuxで動かした記録です。route.goの書き方、ビルド時間、TypeScript版との速度差、Goが無い環境のビルド失敗と回避方法をまとめました。",
+          "score": 0,
+          "cooling_down": true,
+          "last_seo_edit": "2026-12-19",
+          "links_out": [
+            "web-install-api-navigator-install"
+          ],
+          "links_in": [
+            "web-install-api-navigator-install"
+          ],
+          "link_candidates": [],
+          "issues": [],
+          "gsc": null,
+          "past_effects": []
+        },
+        {
+          "slug": "web-install-api-navigator-install",
+          "path": "content/articles/2026-12-15-web-install-api-navigator-install.md",
+          "title": "Web Install APIを試す 使える条件とエラーを実測",
+          "keyword": "Web Install API",
+          "description": "Chrome/Edge 158 で既定有効になった Web Install API を Chromium 158 で動かし、使える条件、エラーの種類、beforeinstallprompt との違いを実測で確かめました。",
+          "score": 0,
+          "cooling_down": true,
+          "last_seo_edit": "2026-12-19",
+          "links_out": [
+            "nextjs-16-5-go-support"
+          ],
+          "links_in": [
+            "nextjs-16-5-go-support"
+          ],
+          "link_candidates": [],
+          "issues": [],
+          "gsc": null,
+          "past_effects": []
+        },
+        {
+          "slug": "deterministic-torrent-infohash-open-weight-models",
+          "path": "content/articles/2026-12-16-deterministic-torrent-infohash-open-weight-models.md",
+          "title": "torrent infohashを決定的にする仕様 値がずれる理由を実測",
+          "keyword": "torrent infohash 決定的",
+          "description": "torrent の infohash を決定的にする仕様を検証し、pirateface 0.3.2、torf、libtorrent でずれる4つの原因を実測しました。libtorrent は3点を合わせると pirateface と一致します。",
+          "score": 0,
+          "cooling_down": true,
+          "last_seo_edit": "2026-12-19",
+          "links_out": [
+            "git-3-sha256-default-migration"
+          ],
+          "links_in": [
+            "git-3-sha256-default-migration"
+          ],
+          "link_candidates": [],
+          "issues": [
+            "description が 122 文字（目安 80〜120）"
+          ],
+          "gsc": null,
+          "past_effects": []
+        },
+        {
+          "slug": "git-3-sha256-default-migration",
+          "path": "content/articles/2026-12-19-git-3-sha256-default-migration.md",
+          "title": "Git 3.0のSHA-256既定化を先取り 2.43で互換性と容量を実測",
+          "keyword": "Git SHA-256",
+          "description": "Git 3.0で新規リポジトリの既定がSHA-256になる予定です。Git SHA-256のリポジトリをgit 2.43で作り、IDの長さ、SHA-1側とのfetch/pushの失敗、容量の増え方を実測しました。",
+          "score": 0,
+          "cooling_down": true,
+          "last_seo_edit": "",
+          "links_out": [
+            "deterministic-torrent-infohash-open-weight-models"
+          ],
+          "links_in": [
+            "deterministic-torrent-infohash-open-weight-models"
+          ],
+          "link_candidates": [],
+          "issues": [],
+          "gsc": null,
+          "past_effects": []
+        },
+        {
+          "slug": "kubernetes-1-38-dra-partitionable-devices",
+          "path": "content/articles/2026-12-21-kubernetes-1-38-dra-partitionable-devices.md",
+          "title": "Kubernetes 1.38 DRAのGPU分割 実GPUなしで割り当てを実測",
+          "keyword": "Kubernetes 1.38 DRA",
+          "description": "Kubernetes 1.38 DRAで正式版になったGPU分割を、公式バイナリと偽GPUで実測。40GiのGPUに3つ割り当てた時点で残りはPending、旧挙動では100Gi分を過剰に割り当てました。",
+          "score": 0,
+          "cooling_down": true,
+          "last_seo_edit": "",
+          "links_out": [],
+          "links_in": [],
+          "link_candidates": [],
+          "issues": [
+            "ほかの記事から内部リンクが張られていない（孤立）"
+          ],
+          "gsc": null,
+          "past_effects": []
+        }
+      ]
+    },
+    "gsc_file": null,
+    "gsc": null
+  },
+  "decisions": [
+    {
+      "id": "d-20261219-1",
+      "proposal_id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "Kubernetes v1.38 で Stable になった DRA partitionable devices を、公式バイナリのコントロールプレーンだけで動かして割り当て結果を記録する",
+      "verdict": "approve",
+      "reason": "critic の major 5点（etcd 手順の誤り、in-place resize の事実誤り、KWOK 等の先行例、フィーチャーゲート差分だけの partial、判定できない metric）に ideator はすべて対応した。etcd は critic 自身が通ると確かめた手順に替え、事実は KEP-4815 と公式ブログ見出しで裏付け、新規性は『GitHub に出ずに再現できる』『allocation の実出力』に絞り、差分だけなら failed にする止め条件を入れたので採る。ideator が etcd ビルドを自分で再実行できていない点は条件で補う。impact 5・試しやすさ・方針の中心（基盤 OSS 記事0本）で価値が高い。",
+      "conditions": "verify_plan は proposals_v2.json p1.how に従う。dl.k8s.io の取得物は .sha256 で照合する。etcd が作れない、または status.allocation が1回も出なければ verify は failed にして記事にしない（フィーチャーゲート差分だけの partial では出さない）。Workload-Aware Scheduling と in-place resize は検証対象外と記事に明記する。KWOK・公式チュートリアル・dra-example-driver が『扱っていない』とは書かない。",
+      "metric": "(1) brief.json: 2026-12-23 までに published に kind=trial、tags に Kubernetes を含み en=true の記事が1本以上あり、runs[12-21 か 12-23].agenda_used に d-20261219-1 が used=true で記録されている。(2) その記事の runs/<日付>/verify/<slug>/REPORT.md に kubectl get resourceclaim の status.allocation.devices.results（device と pool）の実出力がある。どちらかを欠けば未達。",
+      "review_on": "2026-12-23",
+      "needs_user": false,
+      "status": "applied",
+      "date": "2026-12-19",
+      "evaluation": null,
+      "applied_commit": null
+    },
+    {
+      "id": "d-20261219-2",
+      "proposal_id": "p2",
+      "type": "format",
+      "for": "articles",
+      "title": "型『動く部分だけ実測する基盤OSSリリース』（公式ユーザー空間バイナリで新機能を少なくとも1つ実行。Linux カーネル新機能は手元カーネルで動く時だけ）",
+      "verdict": "approve",
+      "reason": "critic の『検証基準を実質的に下げる』『一部でも〜の文が両義的』『Linux は動かせない』『metric が数えられない』に対し、ideator は『新機能を1つも実行できない題材は選ばない』『フィーチャーゲート差分や型定義の読解は実行に数えない』『verifier は1つも実行できなければ failed』を入れ、Linux を対象外にし、runner_up を構造化して brief から数えられるようにした。基準は現行より下がらず CLAUDE.md の『試していないことを試したと書かない』とも整合するので採る。select の文と verifier の手順を変えるため、process に近い変更として actions で適用する。",
+      "conditions": "daily-run.md の select と JSON 例、verifier.md の進め方だけを actions のとおりに変える。writer.md・check_article.py・fact-checker の基準は変えない。この型で出す記事は『確かめた部分／確かめていない部分』の境目を本文に書く。runner_up の構造化で scripts/ は変えない（meeting_brief.py はそのまま写す）。",
+      "metric": "brief.json: (1) 2026-12-21・12-23・12-25 の runs[*].runner_up（新しい構造）で、slug に kubernetes / openstack / openshift を含み impact>=4 かつ reason=env_blocked のものが0件（基準 12-19 は1件）。(2) 同期間の published に tags に Kubernetes・OpenStack・OpenShift のいずれかを含む kind=trial・en=true の記事が1本以上あり、その日の reviews で fact-checker が pass、レビューのファイル数（round）が3以下。",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "applied",
+      "date": "2026-12-19",
+      "evaluation": null,
+      "applied_commit": "5c3fc3d7104c9112205bf38338dff64497e5bd45824386864284a2ea5da16152"
+    },
+    {
+      "id": "d-20261219-3",
+      "proposal_id": "p3",
+      "type": "process",
+      "for": "ideas",
+      "title": "scout の候補に出典つきの moat（OSS に取り込まれても残る価値）と oss_overlap を書かせ、idea_select の同点時の加点にだけ使う",
+      "verdict": "approve",
+      "reason": "critic の最重要点（ユーザーが決めた AI 優先を会議が狭める）は、ideator が『外す条件にしない、同点時の加点だけ、AI を後回しにする理由にしない』へ改め、AI 選定件数が減っていないことを指標に入れたので解消した。moat に根拠 URL 必須、rejected 欄の取り下げ、go 割合をやめて公開本数で判定する点も critic の指摘どおり。no-go 理由の反復（OSS への吸収）に直接効き、変更が小さく戻しやすいので採る。",
+      "conditions": "moat は根拠 URL があるときだけ書き、空でも候補から外さない。AI 分野の研究を後回しにしない。business-analyst.md と idea-reviewer の基準は変えない。",
+      "metric": "brief.json の 2026-12-21・12-23・12-25 の3回で: (1) published の kind=idea・en=true が合計2本以上、かつ公開0本の回が1回以下。(2) ideas_selected のうち AI 分野（タイトルか org で判断）の件数の合計が、直近3回（12-15・12-16・12-19）の合計より減っていない。(3) value.moat の有無別の go 件数は記録のみ（件数が少ない間は判定に使わない）。(1)(2) の両方で keep。",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "applied",
+      "date": "2026-12-19",
+      "evaluation": null,
+      "applied_commit": "677067adb52642836e4f3634af59451dd2eea08a05cd96c459efdf760c9650a3"
+    },
+    {
+      "id": "d-20261219-4",
+      "proposal_id": "p4",
+      "type": "process",
+      "for": "both",
+      "title": "事業として no-go でもコードが公開され手元で動く研究を『試してみた』の候補に回す",
+      "verdict": "reject",
+      "reason": "critic の条件『過去3回の no-go から、この環境でコードと重みが取れ CPU で動くものを1件示す』を ideator は満たせず、自ら取り下げた（ICEBERG・Meridian・CommunityKV はいずれも GitHub のみ、GPU 前提のものもある）。効果の見込みが立たないため却下する。github.com の許可（d-20261219-6）が出た後なら、topics.json の evidence で判定する指標を付けて再提案してよい。",
+      "conditions": "",
+      "metric": "",
+      "review_on": "",
+      "needs_user": false,
+      "status": "closed",
+      "date": "2026-12-19",
+      "evaluation": null,
+      "applied_commit": null
+    },
+    {
+      "id": "d-20261219-5",
+      "proposal_id": "p5",
+      "type": "process",
+      "for": "ideas",
+      "title": "WebFetch で2回続けて読めなかった5サイトを search_only に移し、scout の errors に code を付けて note で数えられるようにする（TZ の変更は除く）",
+      "verdict": "approve",
+      "reason": "critic の事実の指摘（curl 403 と WebFetch 失敗の混同）に対し、ideator は WebFetch で 12-15・12-16 に連続して読めなかった5サイトだけに絞り、scout ファイルの位置を示したので採る。候補数18件の指標は critic の『数合わせを促す』指摘どおり取り下げられた。ただし TZ=Asia/Tokyo の部分は、critic の指摘で meeting.md も変えないと daily・idea と meeting のフォルダが分かれる副作用が出る一方、meeting.md は会議が変えてはならないファイルなので、この部分だけ承認から外してユーザーへの提案に回す。そのため ideator の metric (1)（同じ JST フォルダ）は外した。",
+      "conditions": "config/idea_sources.json ではサイトを削除せず search_only に移すだけ。他のサイトの並びは変えない。daily-run.md・idea-run.md・meeting.md の run_state.py / meeting_brief.py の行（TZ）は変えない。WebFetch は scout 1エージェント6回以内のまま。",
+      "metric": "brief.json の 2026-12-21・12-23・12-25 の3回で: (1) stages.scout.note が『candidates=… webfetch_limit=… webfetch_failed=…』の書式で毎回書かれている。(2) webfetch_limit の値が毎回5未満（基準 12-19 は上限による errors 5件、サイト数で7件以上）。(3) 副作用の確認として、scout が3グループ以上全滅した回が0回。",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "applied",
+      "date": "2026-12-19",
+      "evaluation": null,
+      "applied_commit": "0cdfe620feca60158ee455c4375fbdc7ca73c8bba2d5efca7dbcc932ec0e37c9"
+    },
+    {
+      "id": "d-20261219-6",
+      "proposal_id": "p6",
+      "type": "process",
+      "for": "both",
+      "title": "（ユーザー判断）検証と収集に必要なホストを実行環境のネットワーク許可に加える",
+      "verdict": "hold",
+      "reason": "needs_user の案なので会議では決めない。critic の指摘（『3回続けて』の誤り、取得物のサプライチェーン上の扱い、metric の数え方と評価日）に ideator はすべて対応し、ホストごとの隔離・チェックサム照合・safetensors のみ等を示したので、ユーザーの判断材料としては十分と判断し、ユーザーへの提案に回す。",
+      "conditions": "ユーザーが許可した場合も、取得物は runs/<日付>/verify/<slug>/ の下の空ディレクトリに隔離し、配布元のチェックサムか署名と照合できないものは実行しない。huggingface.co は safetensors のみ・trust_remote_code を使わない。",
+      "metric": "ユーザーの許可日より後の最初の2回で、brief.json の stages.collect.note の qiita・reddit・github が0件でなく、runner_up の reason=env_blocked（p2 の構造）の件数が基準（12-19 の『ブロック』2件）より少ない。",
+      "review_on": "2026-12-25",
+      "review_rule": "2026-12-25 までにユーザーの判断が無ければ判定せず open のまま延ばし、判断の日から2回後の実行日に評価する。",
+      "needs_user": true,
+      "status": "hold",
+      "date": "2026-12-19",
+      "evaluation": null,
+      "applied_commit": null
+    }
+  ],
+  "due_for_evaluation": [],
+  "agenda": {
+    "_comment": "自己改善の会議（/meeting）で承認された、次の実行で優先して検討する題材と型。approver が更新し、/idea-run と /daily-run の select が読む。expires を過ぎた項目は使わない。",
+    "updated": "2026-12-19",
+    "items": [
+      {
+        "id": "d-20261219-1",
+        "for": "articles",
+        "kind": "topic",
+        "text": "Kubernetes v1.38 で Stable になった DRA partitionable devices（KEP-4815）を、dl.k8s.io の公式バイナリ（sha256 照合）と Go で build した etcd（etcdmain.Main を呼ぶ別モジュール）だけでコントロールプレーンを立て、手で登録した Node・ResourceSlice・ResourceClaim に対する status.allocation の実出力を記録する試してみた記事を優先して検討する。詳しい verify_plan は runs/2026-12-19/meeting/proposals_v2.json の p1.how をそのまま使う。etcd が作れないか allocation が1回も出なければ verify は failed にし、フィーチャーゲート差分だけの記事は出さない（Workload-Aware Scheduling と in-place resize は対象外と明記）。",
+        "expires": "2026-12-23"
+      },
+      {
+        "id": "d-20261219-2",
+        "for": "articles",
+        "kind": "format",
+        "text": "型『動く部分だけ実測する基盤OSSリリース』: クラスターやカーネル全体を立てられなくても、公式に配布されたユーザー空間のバイナリやライブラリで新機能を少なくとも1つ実行できる基盤 OSS（Kubernetes・OpenStack・OpenShift など）は候補に残し、verify_plan に『実行して確かめる部分／確かめない部分』を分けて書く。記事の活かし方は『変更点 / 効く製品・運用 / 手元で確かめた出力の有無』の3列の表にする。フィーチャーゲート差分や型定義の読解だけの題材、手元カーネルで動かせない Linux カーネル新機能は選ばない。",
+        "expires": "2026-12-25"
+      }
+    ]
+  },
+  "rules": {
+    "must_keep": "CLAUDE.md の「守ること」、.claude/agents/html-builder.md の「デザイン規約」、scripts/check_article.py と fact-checker・idea-reviewer の検査",
+    "user_decisions": "定期実行の頻度・時刻、サイトの区分の追加・削除、デザインの変更、収益化（広告・アフィリエイト）の方針、scripts/ の変更、公開済み記事の削除",
+    "editable_by_meeting": [
+      "data/meeting/agenda.json",
+      "config/sources.json",
+      "config/idea_sources.json",
+      ".claude/agents/*.md（meeting の3役を除く）",
+      ".claude/commands/daily-run.md",
+      ".claude/commands/idea-run.md"
+    ]
+  }
+}

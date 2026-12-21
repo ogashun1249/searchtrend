@@ -1,0 +1,127 @@
+{
+  "round": 1,
+  "observations": [
+    "試してみた5本は web2・ai1・devtools1・cloud1。Confidential Computing と Anthropic/OpenAI の研究を手で試した記事は0本（brief.json published）",
+    "trial の審査1回目は毎回 must を含み issues 6件（12-19 git r1、12-21 k8s r1）。must の繰り返しは『説明のない専門用語3つ以上』（git r1・k8s r1）と『読者が手に入れられないファイル前提の手順』（k8s r1 の start-cp.sh・r2 の 00-node.yaml）",
+    "事業アイデアの large は 12-16 の1本だけ。12-21 の no-go 3件はすべて成熟度（ラボ規模・研究室デモ・コード未公開）が理由（runs/2026-12-21/ideas/SUMMARY.md）",
+    "次点の anthropic-rattle-verified-parser は github.com が 403（この環境で curl 確認）で、配布は GitHub のみ、最初の例に Bazelisk・16GiB、コンパイラのビルドは 12コア32GiB で4〜6時間（https://ai-tldr.dev/releases/anthropic-rattle-language/）。この環境（4コア15GiB）では試せないため今回は topic にしない",
+    "html-builder の見た目確認は file:// で CSS が読めず、オーケストレーターが代わりに確認した（runs/2026-12-21/SUMMARY.md 申し送り）",
+    "新記事は関連記事がなく孤立、全記事の link_candidates が空（brief.json seo）"
+  ],
+  "proposals": [
+    {
+      "id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "TypeScript 7.1（npm 7.1.2）を公開 OSS リポジトリで 7.0 と並べて実測し、公式の『最大2.2倍・メモリ-49%』が 4コア15GiB の手元でどこまで出るか、content mappers で vue-tsc と診断が一致するかを記録する",
+      "why_now": "2026-12-17 に TypeScript 7.1 正式版が公開（https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/）。npm の latest は 7.1.2（2026-12-17T21:07Z、registry.npmjs.org で確認、この環境から取得可）。12-21 の次点（impact 4、HN 394pt・gihyo.jp、runs/2026-12-21/SUMMARY.md）。公式の性能表は 4 checker threads・--noEmit で mui-docs 19.1s→8.77s など",
+      "novelty": "content mappers の日本語解説は既にある（https://zenn.dev/nagatsukey/articles/0b4c2e3c1bd9e7、https://speakerdeck.com/uhyo/content-mapper-api-no-ouyou-rei-css-modules-gengo-fairu）。英語でも vue-tsc を置き換える記事がある（https://alexop.dev/posts/goodbye-vue-tsc-typescript-7-content-mappers/）。そのため新規性は機能紹介ではなく、(1) 公式の性能表を同じ OSS（公式表にある bluesky など npm だけで取れるもの）で再現し、公式値と手元値と条件差を並べる (2) 同じ Vue プロジェクトで vue-tsc と tsc 7.1 + content mapper の診断件数・位置の一致/不一致を実出力で示す、の2点に絞る。『誰も書いていない』とは書かない",
+      "value": {
+        "innovation": "Go 製ネイティブコンパイラの2回目の大型改善を、公式ベンチ以外の条件で確かめる",
+        "applications": "CI の型チェック時間短縮、Vue/Svelte/Astro プロジェクトの型検査の一本化",
+        "easy_to_try": "npm i -D typescript@7.0 / @7.1.2 を切り替えるだけ。GitHub 不要（ただし対象リポジトリの取得手段は下記の止め条件で確かめる）",
+        "business": "CI 分数課金の削減額を、手元の時間差から読者が見積もれる",
+        "easy_to_adopt": "tsconfig の contentMappers 1項目と --runExternalCode。既存プロジェクトに足すだけ"
+      },
+      "how": "verify_plan の案: (1) 空ディレクトリで npm init → typescript@7.0 系の最終版と 7.1.2 を別 node_modules に入れ、`tsc --version` を記録。(2) 対象コード: github.com が 403 のため、npm から取れるソース同梱パッケージ（例: 型定義込みで src を配布するもの）か、npm create vue@latest で作る雛形を使う。公式表と同じリポジトリが取れなければ『公式と同じ対象ではない』と明記して時間・最大メモリ（/usr/bin/time -v）を各5回測り中央値を出す。(3) content mapper: 公式ブログの tsconfig 例どおりの package を npm で入れ、vue-tsc --noEmit と tsc 7.1 --runExternalCode --noEmit の出力を diff。わざと型エラーを3種類入れて両者の報告位置を比べる。(4) --runExternalCode は外部の実行ファイルを動かすので、作業場所に閉じ、入れたパッケージ名と版を REPORT.md に残す。(5) 止め条件: content mapper の package が npm に無い、または 7.0 と 7.1 の両方で同じ対象を通せなければ verify は failed。型定義やリリースノートを読んだだけでは記事にしない",
+      "metric": "brief.json: 2026-12-25 までに published に kind=trial・tags に typescript を含む・en=true の記事が1本あり、runs[12-23 か 12-25].agenda_used にこの決定が used=true。その記事の runs/<日付>/verify/<slug>/REPORT.md に 7.0 と 7.1.2 の実測時間の出力が両方ある",
+      "review_on": "2026-12-25",
+      "status": "proposed"
+    },
+    {
+      "id": "p2",
+      "type": "topic",
+      "for": "articles",
+      "title": "Confidential Computing の初記事: SEV-SNP の attestation report を、TEE 実機なしで go-sev-guest により検証し、どのバイトを書き換えるとどの検査で落ちるかを表にする",
+      "why_now": "サイトの方針に Confidential Computing が明記されているのに試してみたは0本（brief.json published）。OpenShift sandboxed containers 1.12 で bare metal の confidential containers が GA、Trustee 1.1 で air-gapped の SEV-SNP 対応（https://www.redhat.com/en/blog/red-hat-openshift-sandboxed-containers-112-and-red-hat-build-trustee-11-bring-confidential-computing-bare-metal-and-ai-workloads、初出 2026-04-13・最終更新 2026-10-20）。ただし直近1週間の大きな発表は確認できていないので、『今週の話題』ではなく『方針の空白を埋める定番の検証』として位置付ける",
+      "novelty": "日本語の SNP attestation の手順は AWS 公式にあるが SNP 対応インスタンスが前提（https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/snp-attestation.html）。go-sev-guest の説明は pkg.go.dev にある（https://pkg.go.dev/github.com/confidentsecurity/go-sev-guest）。新規性は (1) 実機もクラウドも要らずオフラインで検証を通す (2) report の measurement・policy・署名を1バイトずつ書き換えた時のエラーを実出力で並べる、の2点。改ざん実験の日本語記事の有無は網羅的に調べていないので本文で『ない』とは書かない",
+      "value": {
+        "innovation": "AI 推論を TEE で守る（Confidential GPU、NRAS）流れの土台にある検証の仕組みを手で確かめる",
+        "applications": "秘密計算クラウドの利用企業が、受け取った report を自前で検証する仕組み、監査ログ",
+        "easy_to_try": "Go と proxy.golang.org だけ。go-sev-guest v0.15.0（2026-06-09）のモジュールに verify/testdata/attestation.bin と AMD の ARK/ASK 証明書（milan・genoa・turin）が同梱されていることを、この環境で zip を取得して一覧で確認済み（実行はしていない）",
+        "business": "『attestation 検証を代行・監査する』小さな SaaS や、規制業種向けの検証レポートの土台",
+        "easy_to_adopt": "既存の Go サービスに verify パッケージを1つ足す形"
+      },
+      "how": "verify_plan の案: (1) 空ディレクトリで go mod init → go get github.com/google/go-sev-guest@v0.15.0（proxy.golang.org 経由、go.sum で照合）。(2) testdata の attestation.bin を abi パッケージで読み、主要フィールドを出力。(3) verify パッケージで同梱の証明書を使いオフライン検証（AMD KDS へは取りに行かない設定。取りに行く必要があれば止める）。(4) report の measurement・policy・signature の領域を1バイトずつ変えて検証し、エラーメッセージを表にする。validate パッケージで期待する measurement を与えた時の一致/不一致も見る。(5) 止め条件: 同梱データで正常系の検証が1回も通らなければ failed。TDX・GPU attestation・Trustee は対象外と明記。記事の活かし方は『検査 / 書き換えた場所 / 出たエラー』の表",
+      "metric": "brief.json: 2026-12-25 までに published に kind=trial・category か tags に confidential computing / sev-snp を含む en=true の記事が1本あり、agenda_used にこの決定が used=true。REPORT.md に正常系の検証成功と、改ざん後のエラーの実出力が両方ある。p1 と同じ回に両方は出せないので、2回のうち1回で使われれば達成（使われなかった場合は runner_up に reason 付きで残っていること）",
+      "review_on": "2026-12-25",
+      "status": "proposed"
+    },
+    {
+      "id": "p3",
+      "type": "format",
+      "for": "articles",
+      "title": "型『公式の数字を手元で再現する』: リリースや研究が性能・精度の数値を掲げている題材では、公式値・手元値・条件差の3列表を必ず置く",
+      "why_now": "話題の発表の多くが数値を見出しにしている（TypeScript 7.1 の 2.2x／-49.2%: https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/、Rattle の zlib 1.5x: https://ai-tldr.dev/releases/anthropic-rattle-language/）。既存記事でも『ドキュメントと実測の食い違い』が審査で価値ありと評価された（runs/2026-12-21/reviews/kubernetes-1-38-dra-partitionable-devices.r1.json の should: capacity-sharing のドキュメントと実測の差は試した人にしか書けない）",
+      "novelty": "公式値の転載記事は多いが、手元の条件（コア数・メモリ・版）を書いて再現値を並べる記事は、題材ごとに確かめる必要がある。型としての新規性は、このサイトの全記事で同じ3列表の形を続け、読者が『自分の環境ならどうか』を読み取れるようにする点",
+      "value": {
+        "innovation": "公開された主張の再現性を確かめることは、技術の検証の基本で、世界の知見に足す情報になる",
+        "applications": "導入判断（社内稟議）に使える条件付きの数字",
+        "easy_to_try": "verify_plan に『公式値の出典と測定条件』の1行を足すだけ",
+        "business": "読者が CI 費用・GPU 費用の削減額を見積もれる",
+        "easy_to_adopt": "既存の『結果』の節に表を1つ足す。図の規約は変えない"
+      },
+      "how": "daily-run.md の select の verify_plan の説明に1文追加: 『題材の公式発表に性能・精度・容量の数値があるときは、その値・出典 URL・測定条件を verify_plan に書き、手元で同じ指標を測る手順を入れる（同じ条件にできない差は列挙する）』。writer.md の本文構成に1文追加: 『verify_plan に公式値があるときは、結果の節に「指標 / 公式値（出典）/ 手元値 / 条件の違い」の表を置く。手元で測っていない指標は表に入れない』。check_article.py・fact-checker の基準は変えない",
+      "metric": "brief.json と原稿: 2026-12-23・12-25・12-27 に公開された trial のうち、topics.json の verify_plan に公式値の記載がある記事で、本文に『公式値』と『手元』の列を持つ表がある割合が100%（対象0本なら判定保留）。同期間の reviews で fact-checker の must に『公式値の誤記』が0件",
+      "review_on": "2026-12-27",
+      "status": "proposed"
+    },
+    {
+      "id": "p4",
+      "type": "process",
+      "for": "both",
+      "title": "writer と idea-writer の提出前点検に『専門用語の一覧化』と『手順で使うファイルの全文掲載』を足し、審査1回目の must を減らす",
+      "why_now": "trial の審査1回目の must が2回続けて同じ種類: 説明のない専門用語3つ以上（runs/2026-12-19/reviews/git-3-sha256-default-migration.r1.json、runs/2026-12-21/reviews/kubernetes-1-38-dra-partitionable-devices.r1.json）。読者が入手できないファイルを前提にした手順（同 k8s の r1 の start-cp.sh、r2 の 00-node.yaml・DeviceClass）で審査が3回に延びた。idea の r1 でも用語のホバー漏れ（Tsallis の q 対数・FinQA・PoC）が出た（runs/2026-12-21/ideas/reviews/commitment-tuning-small-reasoning-model.r1.json）",
+      "novelty": "既存の writer.md は『{{用語|説明}}を 5〜15 語』と書くだけで、提出前に洗い出す手順がない（.claude/agents/writer.md 99 行目付近）。ファイルの全文掲載の規則は無い",
+      "value": {
+        "innovation": "-",
+        "applications": "審査の往復を減らし、その時間を検証に回す",
+        "easy_to_try": "読者が記事だけで手順を最後まで再現できる",
+        "business": "-",
+        "easy_to_adopt": "エージェント定義2つに数行足すだけ。基準は上げも下げもしない"
+      },
+      "how": "(1) .claude/agents/writer.md の『{{用語|やさしい説明}}』の項の直後に追加: 『書き終えたら、本文（見出し・コードブロックを除く）に出る英字語・カタカナ語・略語を一覧にし、IT初心者が知らないものの初出に {{}} が付いているかを1つずつ確かめる。一覧は原稿と同じフォルダーの <slug>.terms.txt に残す』。(2) 同じく手順の節に追加: 『手順で実行するスクリプト・YAML・設定ファイルは、本文にファイル名つきのコードブロックで全文を載せる（長いものは折りたたみでもよい）。載せられないものを前提にした手順は書かない。手順ごとに作業ディレクトリ（cd 先）を書く』。(3) .claude/agents/idea-writer.md にも (1) を同じ文で追加。idea-reviewer・fact-checker・check_article.py は変えない",
+      "metric": "brief.json の reviews: 2026-12-23・12-25・12-27 の trial と idea それぞれで、(1) 1回目のレビュー（.r1.json か、1回で通った .json）の must に『専門用語』を含む指摘が合計1件以下（基準: 12-19・12-21 の trial で2件）。(2) trial のレビュー回数（同じ slug のファイル数）の平均が2.0以下（基準: 12-19 は2、12-21 は3）",
+      "review_on": "2026-12-27",
+      "status": "proposed"
+    },
+    {
+      "id": "p5",
+      "type": "process",
+      "for": "ideas",
+      "title": "large の候補に『実証段階の根拠』（パイロット設備・実地試験・企業との実証の発表 URL）を書かせ、根拠のない large は1回に1件までにする",
+      "why_now": "large の公開は 12-16 の1本だけで、12-21 の no-go 3件はすべて成熟度が理由（lignin は 1L ラボ規模で TEA/LCA なし、nano-acf は研究室デモ、magnetar はコード未公開。runs/2026-12-21/ideas/SUMMARY.md）。12-16 の go（光ファイバ橋梁監視）は既設の通信網での実地測定が根拠だった（brief.json runs[12-16]）",
+      "novelty": "research-scout.md の候補欄は scale_guess のみで、成熟度の根拠を書く欄がない（.claude/agents/research-scout.md 59行目）",
+      "value": {
+        "innovation": "実証まで進んだ研究を優先すると、読者が組める相手（研究機関・実証先）が明確になる",
+        "applications": "large の記事の実現可能性の節が具体的になる",
+        "easy_to_try": "-",
+        "business": "no-go に費やす analyst の WebFetch を減らす",
+        "easy_to_adopt": "候補の JSON に1項目足すだけ"
+      },
+      "how": "(1) .claude/agents/research-scout.md の候補 JSON 例に追加: `\"maturity_evidence\": \"large のとき: パイロット設備・実地試験・企業との実証の発表 URL（なければ空）\"`。(2) .claude/commands/idea-run.md の選定 3. の後に追加: 『large の候補のうち maturity_evidence が空のものは1回に1件までにする。空でも外す理由にはしない（AI 分野と small の選定には使わない）』。d-20261219-3（moat）と同じく同点時の扱いに留め、business-analyst.md・idea-reviewer の基準は変えない",
+      "metric": "brief.json の 2026-12-23・12-25・12-27: (1) analysis_verdicts の large のうち no-go 理由が成熟度のものの割合が、12-16・12-19・12-21 の割合より下がる。(2) published の kind=idea・scale=large・en=true が3回で1本以上。(3) 副作用として ideas_selected の合計件数が各回3件以上を保つ",
+      "review_on": "2026-12-27",
+      "status": "proposed"
+    },
+    {
+      "id": "p6",
+      "type": "process",
+      "for": "both",
+      "title": "html-builder の見た目確認を、file:// ではなくローカル http サーバーで行う手順にする",
+      "why_now": "12-21 の申し送り: file:// では CSS が読めず html-builder が見た目を確認できず、オーケストレーターが代わりに 390px を確認した（runs/2026-12-21/SUMMARY.md、progress の build note）",
+      "novelty": "html-builder.md の手順5は『google-chrome --headless=new --screenshot などで撮る』とだけあり、開き方の指定がない（.claude/agents/html-builder.md 91行目）",
+      "value": {
+        "innovation": "-",
+        "applications": "デザイン規約の確認を確実に実行する（規約を強める側の変更）",
+        "easy_to_try": "標準ライブラリだけ",
+        "business": "-",
+        "easy_to_adopt": "1文の変更"
+      },
+      "how": ".claude/agents/html-builder.md の手順5を次に置き換える: 『見た目を確かめる: `python3 -m http.server 8765 --directory site` を起動し、`http://localhost:8765/articles/<slug>.html`（英語版は /en/ 側も）を google-chrome --headless=new --screenshot で幅 1280 と 390 で撮り、崩れ（はみ出し、重なり、横スクロール）がないかを画像で確認する。終わったらサーバーを止める。file:// では CSS が読めないので使わない』。パスの形は build_site.py の出力に合わせて書き手が確かめる。scripts/ は変えない",
+      "metric": "brief.json の 2026-12-23・12-25: stages.build.note と idea_build.note に html-builder 自身の 1280/390 の確認結果が書かれ、SUMMARY の申し送りに『見た目確認ができない』が0回",
+      "review_on": "2026-12-25",
+      "status": "proposed"
+    }
+  ]
+}
