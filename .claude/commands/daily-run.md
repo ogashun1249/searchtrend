@@ -87,6 +87,9 @@ Confidential Computing、Web 標準とブラウザの新機能。マイナーす
   Linux カーネルの新機能は、手元で動いているカーネルで実行できる場合だけ選ぶ（新しいカーネルを起動する手段が無い環境では選ばない）。
   この形で選んだ時は verify_plan に「実行して確かめる部分」と「確かめない部分」を分けて書き、記事にもその境目を書く。
   apply_angle では「変更点 / 効く製品・運用 / 手元で確かめた出力の有無」の3列の表を指示する。新機能を1つも実行できない題材は選ばない。
+- 題材の公式発表に性能・精度・容量の数値があり、手元の環境（4コア15GiB、GPU なし）で同じ指標を測れるときは、topics.json の候補に official_claims（[{metric, value, source_url, conditions}]）を書く。
+  測れない（GPU・大きなメモリが前提など）ときは official_claims を空にして、その理由を verify_plan に1行書く（測れないことを選ばない理由にはしない）。
+  select の終了時の note に `official_claims=<件数>`、draft の終了時の note に `claims_table=<yes|no|na>`（公式値の列を置いたか、official_claims が空なら na）を書く。
   動かせない話題（買収、人事、訴訟）は選ばない。
 - 過去記事と重複させない: `ls content/articles/` と、直近 7 日分の `runs/*/topics.json` を見て、同じ題材・同じバージョンは避ける。
   前回までの runner_up は有力な候補になる（ただし話題性の確認はやり直す）。
@@ -105,6 +108,7 @@ Confidential Computing、Web 標準とブラウザの新機能。マイナーす
       "value": {"innovation": "○", "applications": "○ 〇〇や△△に使える", "easy_to_try": "○", "business": "△", "easy_to_adopt": "○ 既存の××に設定1行で入る"},
       "evidence": [{"source": "oss_releases", "url": "https://..."}, {"source": "qiita", "url": "https://..."}],
       "verify_plan": "Docker なしで deno をインストールし、新しい○○コマンドで小さな API サーバーを作り、旧版との差を確かめる",
+      "official_claims": [{"metric": "起動時間", "value": "公式の数値", "source_url": "https://...", "conditions": "公式の測定条件"}],
       "search_keywords": ["Deno 2.6", "deno 新機能"],
       "competition": {"ja_hands_on_articles": 4, "urls": ["https://..."], "gaps": "既存記事は導入だけで実測が無い", "our_angle": "既存記事にない切り口"},
       "affiliate_angle": "関連書籍 / 学習サービス",
