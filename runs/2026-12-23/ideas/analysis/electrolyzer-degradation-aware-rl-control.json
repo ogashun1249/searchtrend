@@ -1,0 +1,145 @@
+{
+  "id": "electrolyzer-degradation-aware-rl-control",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "200時間のAEM実験で電圧上昇を約60%抑えた成果は有望だが、数万時間の寿命や大型機への効果は確かめられていない。FEVとEnapterが近い機能をすでに出しており、既存のものでは足りない顧客を出典つきで示せなかった。導入済み設備は世界で4GW超と小さく、装置メーカーを通さない販売経路も見つからなかった。",
+  "market": [
+    {
+      "figure": "導入容量 4GW超（2025年）。2026年稼働予定で建設中が2.5GW超",
+      "scope": "世界の水電解装置の導入容量（金額ではない）",
+      "source": "https://www.iea.org/reports/global-hydrogen-review-2026/production"
+    },
+    {
+      "figure": "20.8億ドル（2025年）→144.8億ドル（2031年）、年平均38.2%",
+      "scope": "世界の水電解装置（スタックと周辺機器。制御ソフト単体ではない）",
+      "source": "https://www.marketsandmarkets.com/PressReleases/electrolyzers.asp"
+    },
+    {
+      "figure": "4.891億ドル（2023年）→523.223億ドル（2030年）、年平均94.9%（同じページの別の箇所では95.2%）",
+      "scope": "世界の水電解装置（制御ソフト単体ではない）",
+      "source": "https://www.grandviewresearch.com/industry-analysis/electrolyzer-market-report"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "FEV Intelligent Electrolyzer Control Software",
+      "url": "https://www.fev.com/app/uploads/2026/08/FEV_ER_IntelligentElectrolyzerControlSW.pdf",
+      "difference": "FEVは物理・経験式の劣化モデルとPLC制御。研究は実験データから学習した予測モデルと強化学習で電流と移行速度を決める。性能の優劣を比べた資料はない"
+    },
+    {
+      "name": "Enapter のAI搭載電解装置",
+      "url": "https://enapter.com/en/press-release/enapter-presents-the-worlds-first-ai-powered-electrolyzer/",
+      "difference": "Enapterは自社機専用で、270万運転時間のデータを持つ。研究の手法は他社機にも使える可能性があるが未実証"
+    },
+    {
+      "name": "Pulsenics",
+      "url": "https://h2-tech.com/news/2025/10-2025/pulsenics-and-endua-to-deploy-ai-powered-electrolyzer-monitoring-for-green-h2/",
+      "difference": "専用計測器とAIによる監視・予測。記事には装置を制御するとの記載がない。研究は運転そのものを決める"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "装置メーカー向けソフト提供＋適合・試運転の役務",
+      "example": "FEV（価格は非公開）",
+      "url": "https://www.fev.com/app/uploads/2026/08/FEV_ER_IntelligentElectrolyzerControlSW.pdf"
+    },
+    {
+      "name": "装置に組み込み、無線更新で機能を追加",
+      "example": "Enapter（価格は非公開）",
+      "url": "https://enapter.com/en/press-release/enapter-presents-the-worlds-first-ai-powered-electrolyzer/"
+    },
+    {
+      "name": "計測ハードウェア＋解析ソフト",
+      "example": "Pulsenics と Endua",
+      "url": "https://h2-tech.com/news/2025/10-2025/pulsenics-and-endua-to-deploy-ai-powered-electrolyzer-monitoring-for-green-h2/"
+    }
+  ],
+  "delivery": [
+    "装置メーカーのPLCに組み込む制御モジュール（15分ごとに電流の目標値を出す）",
+    "水素製造事業者向けに、制御はせず運転計画を提案するWebアプリ",
+    "試験設備を持つ研究所・メーカー向けの劣化予測モデル作成ツール"
+  ],
+  "stack": [
+    "PyTorch（物理情報ニューラルネット）",
+    "Gymnasium 互換の環境と強化学習ライブラリ",
+    "OPC UA / Modbus によるPLC接続",
+    "時系列データベース",
+    "電力の市場価格データ",
+    "安全範囲を守る上下限制御",
+    "実機の長期運転データ"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "劣化は実在の課題で、製品寿命の目安は2020年時点でAEM型0.5万時間、PEM型5〜8万時間（経産省資料）。ただし寿命延長にいくら払うかを示す出典は見つからなかった。",
+      "source": "https://www.meti.go.jp/shingikai/sankoshin/green_innovation/energy_structure/pdf/029_06_00.pdf"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "×",
+      "why": "世界の導入容量は2025年に倍増して4GW超だが、増加は主に中国の大型案件。2030年までの計画は10Mt減って27Mtになった。制御ソフトだけの市場規模は確認できず、装置市場の一部にとどまる。",
+      "source": "https://www.iea.org/reports/global-hydrogen-review-2026/production"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "FEVはAEMを含む劣化考慮の制御ソフトと、AEM向けの劣化状態に基づく最適制御の実績を掲げ、Enapterは自社AEM機へAI制御を無線更新で配る。学習方式の違いはあるが、既存のものでは足りない顧客を出典つきで示せなかった。",
+      "source": "https://www.fev.com/app/uploads/2026/08/FEV_ER_IntelligentElectrolyzerControlSW.pdf"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "△",
+      "why": "200時間のAEM実験まで。TRL 4前後と推定（自分の見立て）。セルの大きさと試行数はMITの記事になく、他方式や大型スタックでの実証は確認できていない。",
+      "source": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "ソフトの試作は小さく始められるが、方式や機種ごとの劣化データと実機の長時間試験が要る。金額の出典はない。",
+      "source": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "水素設備の運転に介入するため、高圧ガス保安などの確認が必要になりうる。今回は出典で確認していない。",
+      "source": ""
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "特許、コードの公開、利用条件は確認できなかった。NSFのSTTR Phase I（2528067）の助成があり、研究者側が自ら事業化を進める可能性がある（推測）。",
+      "source": "https://api.crossref.org/works/10.1038/s44286-026-00478-w"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "×",
+      "why": "制御を書き換えるには装置メーカーの協力と保証条件の調整が要ると考えられる（推測）。Enapterのようにメーカー自身がAI機能を配る例があり、第三者が入る経路を示せなかった。",
+      "source": "https://enapter.com/en/press-release/enapter-presents-the-worlds-first-ai-powered-electrolyzer/"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "FEV、Enapterとも価格は非公開で、単価の相場を確かめられなかった。導入先の数が限られ、継続課金の積み上げも見込みにくい。",
+      "source": "https://www.fev.com/app/uploads/2026/08/FEV_ER_IntelligentElectrolyzerControlSW.pdf"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "200時間の効果が数万時間続く保証がない。打ち手は、装置メーカーとの共同試験で長期データを得てから製品化すること。",
+      "source": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222"
+    }
+  ],
+  "sources": [
+    "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+    "https://api.crossref.org/works/10.1038/s44286-026-00478-w",
+    "https://www.iea.org/reports/global-hydrogen-review-2026/production",
+    "https://www.marketsandmarkets.com/PressReleases/electrolyzers.asp",
+    "https://www.grandviewresearch.com/industry-analysis/electrolyzer-market-report",
+    "https://www.yano.co.jp/market%5Freports/C68103400",
+    "https://www.meti.go.jp/shingikai/sankoshin/green_innovation/energy_structure/pdf/029_06_00.pdf",
+    "https://www.fev.com/app/uploads/2026/08/FEV_ER_IntelligentElectrolyzerControlSW.pdf",
+    "https://enapter.com/en/press-release/enapter-presents-the-worlds-first-ai-powered-electrolyzer/",
+    "https://h2-tech.com/news/2025/10-2025/pulsenics-and-endua-to-deploy-ai-powered-electrolyzer-monitoring-for-green-h2/"
+  ]
+}

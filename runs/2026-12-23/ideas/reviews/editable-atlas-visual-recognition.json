@@ -1,0 +1,54 @@
+{
+  "verdict": "revise",
+  "scores": {
+    "research": 2,
+    "novelty": 4,
+    "market_data": 4,
+    "differentiation": 4,
+    "viability": 3,
+    "beginner_friendly": 4,
+    "no_hype": 4,
+    "product_concrete": 5,
+    "figures": 5
+  },
+  "issues": [
+    {
+      "severity": "must",
+      "where": "### なぜ事業になるのか「部品を照合する4択問題」「正解画像を追加」（表の列名と「正解画像だけでは」の段落）",
+      "problem": "FORGE の問題の中身が正しく伝わらない。WorkVeri の画像問題は、写真に写った複数の部品から、指定の型番・仕様と違うものが混じっている1つを選ぶ「混入の発見」で、写真から品番を当てる問題ではない。「正解画像」も、答えの画像ではなく仕様どおりの正常な部品の見本写真（3枚）。このままだと、読者はミワケ帖と同じ作業の成績だと受け取る。",
+      "fix": "「写真に並ぶ部品の中から、指定の仕様と違う1つを選ぶ問題（1問の例では4択、偶然の正解率25%）」と書き、列名を「正常品の見本写真を追加」に変える。続けて「品番を当てる問題ではないので、ミワケ帖の精度の目安にはならない」と明記する。検証の表の「FORGEの部品照合も最高85.23%」も同じ説明に直す。検討メモの3章と8章、.json の reason も同じ誤りなので合わせて直す。",
+      "evidence": "https://arxiv.org/html/2604.07413 付録E.1 の指示文「detect which part in the test image deviates from that specification」、4.2 の Ref-Cond の定義「reference images of correct, normal assemblies」"
+    },
+    {
+      "severity": "must",
+      "where": "### なぜ事業になるのか「判断の手順がわかる解答例まで渡すと」「見分け方を文章で渡す設計を、間接的に支える結果です」",
+      "problem": "事業の根拠の中心だが、出典の実験より強く書かれている。解答例の定義は「質問・入力データ・正解」の組で、付録に載る WorkVeri の実例でも、渡しているのは画像、質問と「Answer: C」だけで、見分け方の説明はない。論文の考察には reasoning demonstrations という表現があるが、この実例からは、見分け方の文章が効いたとは言えない。",
+      "fix": "「似た問題と正解の組も渡すと、この表の上位3モデルは見本なしより上がった」と事実だけにする。「間接的に支える」は「写真を足すだけでは足りない場合があることを示すが、見分け方の文章が効くかはこの実験ではわからない」に弱め、文章の効果は3条件の比較で初めて確かめる仮説だと書く。検討メモの理由と3章の「判断の手順まで示すと」も直す。",
+      "evidence": "https://arxiv.org/html/2604.07413 4.2 の ICD の定義「each containing a query, input data, and the correct answer」、付録E.1 の WorkVeri PCs scenario ICD"
+    },
+    {
+      "severity": "should",
+      "where": "## 検証「CALIPERという研究では、寸法の情報を足すと…ミワケ帖で寸法の入力を最初から入れるのはこのためです」",
+      "problem": "CALIPER は深度つきカメラ（RGB-D）で実寸を測る手法。定規を写す方法や手入力で同じ改善が出るとは示されていないが、その違いが書かれていない。",
+      "fix": "「深度つきカメラで測った寸法を足すと」と条件を書き、「定規の撮影や手入力で同じ効果が出るかは未検証」と1文足す。",
+      "evidence": "https://arxiv.org/abs/2609.17820"
+    },
+    {
+      "severity": "should",
+      "where": "### なぜ事業になるのか「4モデルのうち3つで正解率が下がりました」",
+      "problem": "FORGE は18モデルを評価しているのに、4つを抜き出したことが書かれていない。",
+      "fix": "「18モデルから4つを抜粋」と添える。全体では、同じ表の画像問題で見本写真だけを足すと18のうち13が下がり、解答例も足すと18のうち14が見本なしより上がる（当方の集計）。この数を使うほうが根拠として強い。",
+      "evidence": "https://arxiv.org/html/2604.07413 表3 WorkVeri / Image"
+    }
+  ],
+  "checked_urls": [
+    "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-03.html",
+    "https://digitalpr.jp/r/151189",
+    "https://arxiv.org/html/2604.07413",
+    "https://atmarkit.itmedia.co.jp/ait/spv/2308/31/news055.html",
+    "https://prtimes.com/main/html/rd/p/000000015.000044562.html",
+    "https://arxiv.org/abs/2609.17820",
+    "https://jpn.nec.com/rapid/document/parts_service_2.pdf",
+    "https://it.impress.co.jp/articles/-/21138"
+  ]
+}

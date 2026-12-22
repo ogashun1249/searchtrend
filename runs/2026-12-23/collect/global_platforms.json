@@ -1,0 +1,296 @@
+{
+ "group": "global_platforms",
+ "collected_at": "2026-12-22T16:00:00Z",
+ "items": [
+  {
+   "title": "The 7.4 kernel has been released",
+   "summary_ja": "Linux 7.4 が12月20日に公開された。約24,000件の非マージ変更と約3,500人の貢献者という過去最大の開発サイクルで、sched-ext の lazy preemption / proxy execution、VM 向けの steal time ベースの governor、BPF ループ検証の改善、TCP 輻輳制御 ROCCET などが入った。",
+   "urls": [
+    "https://lwn.net/Articles/1115143/",
+    "https://www.kernel.org/feeds/kdist.xml",
+    "https://lwn.net/headlines/rss",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-20",
+   "signals": "kernel.org・LWN・Phoronix の3媒体。LWN は非マージ変更 23,816 件と報道",
+   "impact": "Linux のメジャーリリース。クラウド事業者やディストリビューションを通じ世界中のサーバーに入る。",
+   "entities": [
+    "Linux 7.4",
+    "sched-ext",
+    "BPF",
+    "TCP ROCCET"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux 7.3 Confirmed As This Year's LTS Kernel",
+   "summary_ja": "2026年の長期サポート版（LTS）が Linux 7.3 と正式に宣言された。",
+   "urls": [
+    "https://www.phoronix.com/rss.php",
+    "https://lwn.net/Articles/1115143/"
+   ],
+   "published": "2026-12-22",
+   "signals": "Phoronix の記事と LWN のコメント欄で言及",
+   "impact": "LTS はディストリビューション、組み込み、クラウドが長期採用する基準になる。",
+   "entities": [
+    "Linux 7.3 LTS"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux 7.5 Prepares Attestation Subsystem",
+   "summary_ja": "Linux 7.5 に向けた TSM（Trusted Security Module）の変更がマージされ、構成証明（attestation）サブシステムの初版が入った。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-21",
+   "signals": "Phoronix 掲載",
+   "impact": "Confidential Computing の構成証明をカーネル側で扱う基盤で、TEE を提供するクラウドと利用企業に関係する。",
+   "entities": [
+    "Linux 7.5",
+    "TSM",
+    "attestation"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linux 7.5 merge window: VFS and Landlock performance improvements",
+   "summary_ja": "Linux 7.5 のマージ期間で、大きなディレクトリの一覧が8〜21%速くなる変更、Landlock の特定操作の時間を1/18にする最適化、4K Direct I/O 読み込みの高速化、ディレクトリの作成とオープンを一度に行う機能などが取り込まれた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-21",
+   "signals": "Phoronix が複数記事で報道",
+   "impact": "ファイル操作の性能とサンドボックスに影響し、次期カーネルを使う全利用者に効く。",
+   "entities": [
+    "Linux 7.5",
+    "VFS",
+    "Landlock"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Unpatched vulnerability affecting Forgejo instances",
+   "summary_ja": "コードホスティングの Forgejo に、ログインユーザーが Forgejo Actions 経由で悪用できる未修正の脆弱性があると公表された。修正が出るまで Actions の無効化が推奨されている。詳細は未公開。",
+   "urls": [
+    "https://lwn.net/Articles/1115798/",
+    "https://lwn.net/headlines/rss"
+   ],
+   "published": "2026-12-22",
+   "signals": "LWN 掲載",
+   "impact": "Forgejo を自前運用する組織や公開インスタンスに直接影響する。",
+   "entities": [
+    "Forgejo",
+    "Forgejo Actions"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "OpenWrt 25.12.7 fixes critical vulnerability",
+   "summary_ja": "OpenWrt 25.12.7 は、Web 管理画面の uHTTPd に到達できれば認証なしで root としてコマンドを実行できる欠陥などを修正した。更新が強く推奨されている。",
+   "urls": [
+    "https://lwn.net/Articles/1115634/",
+    "https://lwn.net/headlines/rss"
+   ],
+   "published": "2026-12-21",
+   "signals": "LWN 掲載、コメント3件以上",
+   "impact": "広く使われるルーター向け Linux の重大な脆弱性で、LAN 側からの攻撃が可能。",
+   "entities": [
+    "OpenWrt 25.12.7",
+    "uHTTPd"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Git 2.98.0 released",
+   "summary_ja": "Git 2.98.0 が公開された。git history の squash サブコマンドやコマンドラインの一貫性向上などが入り、版番号の飛びは2027年予定の Git 3.0 に向けた準備とされる。",
+   "urls": [
+    "https://lwn.net/Articles/1115628/",
+    "https://lwn.net/headlines/rss",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-21",
+   "signals": "LWN・Phoronix。GitHub と GitLab も解説記事を公開",
+   "impact": "ほぼ全ての開発者が使う基盤ツール。3.0 移行の前段にあたる。",
+   "entities": [
+    "Git 2.98.0",
+    "Git 3.0"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Kubernetes v1.38: kubectl user preferences (kuberc) are now stable",
+   "summary_ja": "Kubernetes 1.38 で kubectl のユーザー設定ファイル kuberc が GA になった。エイリアス、フラグの既定値、実行を許す認証プラグインのポリシーを利用者ごとに設定できる。",
+   "urls": [
+    "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/"
+   ],
+   "published": "2026-12-21",
+   "signals": "Kubernetes 公式ブログ",
+   "impact": "全 kubectl 利用者が対象。誤削除の防止や認証プラグインの制限など企業運用に効く。",
+   "entities": [
+    "Kubernetes 1.38",
+    "kubectl",
+    "kuberc"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Beyond one Pod per Agent: Inside Agent Substrate on Kubernetes",
+   "summary_ja": "CNCF ブログが、AI エージェントのセッションを Pod と1対1にせず実行する CNCF Sandbox のランタイム Agent Substrate（Apache 2.0）を解説した。",
+   "urls": [
+    "https://www.cncf.io/blog/2026/12/21/beyond-one-pod-per-agent-inside-agent-substrate-on-kubernetes/"
+   ],
+   "published": "2026-12-21",
+   "signals": "CNCF 公式ブログ",
+   "impact": "AI エージェントを Kubernetes で大量に動かす事業者・企業向けの新しい実行方式。",
+   "entities": [
+    "Agent Substrate",
+    "Kubernetes",
+    "CNCF Sandbox"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Arch Linux AUR Will Reopen \"When It's Ready\"",
+   "summary_ja": "Arch Linux の AUR は大量のマルウェア投稿への対応で停止しており、再開時期は未定と伝えられた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-22",
+   "signals": "Phoronix 掲載",
+   "impact": "広く使われるコミュニティパッケージ配布のサプライチェーン問題。",
+   "entities": [
+    "Arch Linux",
+    "AUR"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Aurora Silicon Beta Brings Linux To Apple M1 To M6 SoCs",
+   "summary_ja": "AI を活用して開発する Aurora Silicon がベータ版を公開し、Apple M1〜M6 に対応した（機種ごとに対応度は異なる）。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-22",
+   "signals": "Phoronix 掲載。同日の記事で Gravity Linux の M4 対応にも言及",
+   "impact": "Apple Silicon で Linux を使う開発者と、AI 支援のドライバー開発に関係する。",
+   "entities": [
+    "Aurora Silicon",
+    "Apple Silicon",
+    "Asahi Linux"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Benchmarking The AI+Rust Created NVDRIVER Against Nouveau vs. NVIDIA R620 Linux GPU Drivers",
+   "summary_ja": "AI が生成しリバースエンジニアリングで作られた NVIDIA GPU 向けオープンソースドライバー NVDRIVER を、Nouveau と NVIDIA R620 と比較する測定記事が出た。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-21",
+   "signals": "Phoronix レビュー",
+   "impact": "AI 生成の低レイヤーコードがどこまで実用になるかの材料。",
+   "entities": [
+    "NVDRIVER",
+    "Nouveau",
+    "Rust"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Google VROOOM: New Vulkan Rust Driver In Development",
+   "summary_ja": "Google が Mesa に基づかない Rust 製の Vulkan ドライバー VROOOM をオープンソースで開発していることが分かった。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-22",
+   "signals": "Phoronix 掲載",
+   "impact": "GPU ドライバーを Rust で書く動き。影響範囲はまだ示されていない。",
+   "entities": [
+    "VROOOM",
+    "Vulkan",
+    "Rust"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Microsoft Releases New LiteBox For Its Security-Focused, Open-Source Library OS",
+   "summary_ja": "Microsoft の Rust 製サンドボックス向けライブラリ OS「LiteBox」の新版が出た。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-22",
+   "signals": "Phoronix 掲載",
+   "impact": "信頼できないコードの隔離実行に関係する。",
+   "entities": [
+    "LiteBox",
+    "Rust"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Fluid-Sinapis: Intelligent cloud native cache management",
+   "summary_ja": "CNCF ブログが、Kubernetes 上の分散キャッシュ基盤 Fluid のキャッシュ管理機能 Fluid-Sinapis を紹介した。",
+   "urls": [
+    "https://www.cncf.io/feed/"
+   ],
+   "published": "2026-12-21",
+   "signals": "CNCF 公式ブログ",
+   "impact": "Kubernetes で大容量データや AI 処理を扱う運用者向け。",
+   "entities": [
+    "Fluid",
+    "Kubernetes"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Proposal to endorse Web Sustainability Guidelines (WSG) as a W3C Statement",
+   "summary_ja": "W3C で Web Sustainability Guidelines を W3C Statement として承認する提案が出された。",
+   "urls": [
+    "https://www.w3.org/news/feed/"
+   ],
+   "published": "2026-12-22",
+   "signals": "W3C 公式",
+   "impact": "持続可能な Web 制作の指針が W3C の公式文書になる可能性がある。",
+   "entities": [
+    "W3C",
+    "WSG"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "W3C invites implementations of RDF 1.2 N-Triples",
+   "summary_ja": "W3C が RDF 1.2 N-Triples の実装を募集した。トリプル自体を目的語にできる triple term が追加される。",
+   "urls": [
+    "https://www.w3.org/news/feed/"
+   ],
+   "published": "2026-12-22",
+   "signals": "W3C 公式",
+   "impact": "ナレッジグラフ等で使う Web 標準の更新。",
+   "entities": [
+    "RDF 1.2",
+    "N-Triples"
+   ],
+   "hands_on_possible": true
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.amd.com/en/developer/sev.html",
+   "reason": "curl が接続失敗（HTTP 000）。WebSearch で代替したが期間内の新着なし"
+  },
+  {
+   "url": "https://www.phoronix.com/",
+   "reason": "個別記事は403。RSS (rss.php) は取得できたので要約に基づく"
+  },
+  {
+   "url": "https://developer.nvidia.com/blog/tag/confidential-computing/",
+   "reason": "RSS が実質空"
+  },
+  {
+   "url": "https://docs.redhat.com/en/documentation/openshift_container_platform/",
+   "reason": "未取得。RSS と WebSearch で代替"
+  }
+ ],
+ "notes": "対象は 2026-12-20 以降。Phoronix 由来の項目は記事ページが403のため出典を RSS の URL にしている（本文未読、RSS 要約に基づく）。OpenStack・OpenShift・Confidential Computing Consortium・Chrome・web.dev・Mozilla・Linux Foundation・MDN は期間内に目立つ新着を確認できなかった。Confidential Containers の最新版は v0.24.0（11月25日）、TC39 は期間内の段階変更を確認できず（いずれも WebFetch の保存版が12月上旬時点のため限定的）。kernelnewbies の取得版は 7.2 時点で古い。WebFetch は2回使用。"
+}

@@ -1,0 +1,154 @@
+{
+  "id": "flashprove-provable-inference",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "技術の前進は大きいが、公式に「研究用の試作」とされ、独立したセキュリティ監査がない。証明を作るのは推論事業者で、第三者だけでは始められない。モデルの同一性を確かめたい需要の兆しはあるものの、ハードウェア方式（TEE など）が先に商用化しており、それでは足りず暗号証明にお金を払う顧客を出典で示せなかったため、no-go とする。",
+  "market": [
+    {
+      "figure": "2026年 4.92億ドル → 2030年 10億ドル超",
+      "scope": "AIガバナンス基盤への世界の支出（Gartner）。推論の証明だけの市場ではない",
+      "source": "https://gartner.com/en/newsroom/press-releases/2026-02-17-gartner-global-ai-regulations-fuel-billion-dollar-market-for-ai-governance-platforms"
+    },
+    {
+      "figure": "2033年 35.902億ドル",
+      "scope": "AIガバナンスの世界市場（Grand View Research。Gartner とは範囲が異なる。検索結果の表題で確認し、本文は未読）",
+      "source": "https://www.grandviewresearch.com/press-release/global-ai-governance-market"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Tinfoil",
+      "url": "https://tinfoil.sh/llms.txt",
+      "difference": "TEE で重みの指紋を実行環境に結び付ける商用 API。FlashProve はハードウェア製造元を信用しなくてよく、モデルの種類も隠せるが、証明の計算が重い"
+    },
+    {
+      "name": "Lucid Computing",
+      "url": "https://dealroom.co/news/169774-lucid-computing-raises-13m-seed-for-verifiable-ai-infrastructure/",
+      "difference": "配備モデルが評価時と同じかを確かめる、狙いの近い企業。約1,300万ドルを調達し、最初の商用契約があるとされる。FlashProve はソフトウェアだけで証明できる"
+    },
+    {
+      "name": "Lagrange DeepProve",
+      "url": "https://www.lagrange.dev/blog/lagranges-year-in-review-2025",
+      "difference": "証明による推論検証の先行企業。Anthropic の比較では Gemma 3 で約1.4トークン/秒で、FlashProve は大型 MoE を高速に証明できる。ただし条件が違い、直接の比較ではない"
+    },
+    {
+      "name": "Inference Labs",
+      "url": "https://www.theblock.co/post/360011/inference-labs-raises-6-3m-to-secure-ai-agents-through-verifiable-inference-protocol",
+      "difference": "630万ドルを調達した検証可能な推論の企業。FlashProve は大型 LLM での実証がある"
+    },
+    {
+      "name": "Kimi Vendor Verifier（OSS）",
+      "url": "https://www.kimi.com/en/blog/kimi-vendor-verifier",
+      "difference": "ベンチマークで品質のずれを見つける。応答1件ごとの証明はできないが、事業者の証明器の導入は要らない"
+    },
+    {
+      "name": "さくらインターネット・Acompany（検証段階）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000133.000046917.html",
+      "difference": "国内 GPU での秘匿推論とリモートアテステーションの検証。FlashProve はハードウェアへの信頼を減らせる"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "推論 API の従量課金に検証を含める",
+      "example": "Tinfoil（トークン課金、企業向けは個別見積もり）",
+      "url": "https://tinfoil.sh/llms.txt"
+    },
+    {
+      "name": "企業・政府向けの検証基盤の契約",
+      "example": "Lucid Computing（価格は非公開）",
+      "url": "https://dealroom.co/news/169774-lucid-computing-raises-13m-seed-for-verifiable-ai-infrastructure/"
+    }
+  ],
+  "delivery": [
+    "推論事業者の GPU 基盤に入れる証明器と、買い手側で動く検証 SDK（抜き取りで証明）",
+    "AI評価機関・監査人向けの、評価済みモデルのコミットメント登録簿と検証記録の Web サービス",
+    "LLM ゲートウェイのプラグイン（証明を受け取り、検証結果をログに残す）"
+  ],
+  "stack": [
+    "FlashProve（証明器は CUDA、検証器は CPU。新版に Rust の検証器）",
+    "NVIDIA H100（新しい証明器の測定は8枚構成）",
+    "vLLM などの推論サーバー",
+    "Lean 4 の形式証明、Aeneas",
+    "証明を置くオブジェクトストレージ、コミットメントの公開台帳、検証 API",
+    "TEE（Intel TDX、NVIDIA Confidential Computing）との併用"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "ソフトウェアだけの監査ではモデルのすり替えを確実に見つけられないという研究があり、課題は実在する。暗号証明に支払う顧客は確認できなかった",
+      "source": "https://arxiv.org/abs/2504.04715v2"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "AIガバナンス基盤は2026年4.92億ドル、2030年10億ドル超の予測。推論の証明だけの市場規模は見つからない",
+      "source": "https://gartner.com/en/newsroom/press-releases/2026-02-17-gartner-global-ai-regulations-fuel-billion-dollar-market-for-ai-governance-platforms"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "ハードウェアを信用しない点は明確に新しい。しかし TEE 方式は GPU での性能低下が4〜8%と軽く、商用品もある。TEE では足りず暗号証明を買う顧客を具体的に示せない",
+      "source": "https://arxiv.org/abs/2509.18886"
+    },
+    {
+      "item": "技術の成熟度（TRL）",
+      "grade": "×",
+      "why": "TRL 4 程度と判断（筆者の目安）。研究用の試作で、独立監査なし、GPU 証明器は形式証明の対象外",
+      "source": "https://www.anthropic.com/research/progress-on-flashprove"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "検証側だけなら少人数で作れる。証明側は H100 と暗号の監査が要る。金額と期間の出典はない",
+      "source": "https://www.anthropic.com/research/progress-on-flashprove"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "金融庁の文書は外部事業者のリスク管理を求めるが、推論の証明には触れていない。暗号の輸出管理は該否を未確認",
+      "source": "https://www.fsa.go.jp/news/r7/sonota/20260303/aidp_version1.1.pdf"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "初版は Apache 2.0。12月の更新版のライセンス表記と特許は未確認。Llama 4 の重みは Meta のライセンスに従う",
+      "source": "https://www.anthropic.com/research/provable-inference"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "証明を作る推論事業者の協力が必須で、買い手だけに売っても動かない。採用した事業者は確認できなかった",
+      "source": "https://www.anthropic.com/research/provable-inference"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "追加の計算費が重く、実際に近い負荷では vLLM の6〜16倍、長いエージェント処理では160〜190倍の時間がかかる。証明の単価の実例はない",
+      "source": "https://www.anthropic.com/research/progress-on-flashprove"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "コードは保守されず、外部からの変更も受け付けない（11月時点の README）。協力する推論事業者1社と、費用を払う監査側1社が見つかるまで着手しない",
+      "source": "https://github.com/anthropics/FlashProve"
+    }
+  ],
+  "sources": [
+    "https://www.anthropic.com/research/progress-on-flashprove",
+    "https://www.anthropic.com/research/provable-inference",
+    "https://github.com/anthropics/FlashProve",
+    "https://arxiv.org/abs/2504.04715v2",
+    "https://arxiv.org/abs/2509.18886",
+    "https://tinfoil.sh/llms.txt",
+    "https://dealroom.co/news/169774-lucid-computing-raises-13m-seed-for-verifiable-ai-infrastructure/",
+    "https://www.kimi.com/en/blog/kimi-vendor-verifier",
+    "https://www.lagrange.dev/blog/lagranges-year-in-review-2025",
+    "https://www.theblock.co/post/293176/peter-thiel-founders-fund-seed-round-lagrange-labs",
+    "https://www.theblock.co/post/360011/inference-labs-raises-6-3m-to-secure-ai-agents-through-verifiable-inference-protocol",
+    "https://prtimes.jp/main/html/rd/p/000000133.000046917.html",
+    "https://www.fsa.go.jp/news/r7/sonota/20260303/aidp_version1.1.pdf",
+    "https://gartner.com/en/newsroom/press-releases/2026-02-17-gartner-global-ai-regulations-fuel-billion-dollar-market-for-ai-governance-platforms",
+    "https://www.grandviewresearch.com/press-release/global-ai-governance-market"
+  ]
+}

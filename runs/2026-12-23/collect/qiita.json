@@ -1,0 +1,319 @@
+{
+ "group": "qiita",
+ "collected_at": "2026-12-22T23:30:00Z",
+ "items": [
+  {
+   "title": "広告を見ただけでiPhoneが感染。三菱UFJ銀行、口座から不正送金の可能性を注意喚起 / iPhoneを狙う攻撃ツール「Coruna」「DarkSword」",
+   "summary_ja": "三菱UFJ銀行が12月21日、広告の表示などでスマートフォンが不正プログラムに感染し不正送金される恐れがあると注意喚起した。古いiOSの脆弱性を突く攻撃ツール Coruna/DarkSword の新たな攻撃も同日公表された。",
+   "urls": [
+    "https://smhn.info/202612-mufg-bank-iphone-ad-display-malware-warning",
+    "https://piyolog.hatenadiary.jp/entry/2026/12/22/182340"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 370（すまほん）+ 171（piyolog）",
+   "impact": "未更新の iPhone 利用者全般に影響。銀行が被害疑いを確認している。",
+   "entities": [
+    "iOS",
+    "Coruna",
+    "DarkSword"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "skills.sh の人気上位を偽スキルが占めた LeaderboardCoup",
+   "summary_ja": "Vercel が12月21日、AIエージェント向けスキル配布サイト skills.sh のランキング上位に、人気スキルと同名の悪性スキルが載っていたと公表した。Windows 向けの情報窃取マルウェアを配るもので、JFrog が報告した。",
+   "urls": [
+    "https://piyolog.hatenadiary.jp/entry/2026/12/22/152809",
+    "https://forest.watch.impress.co.jp/docs/news/2167074.html",
+    "https://japan.cnet.com/article/35256802/"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 92（窓の杜）+ 76（piyolog）+ 26（CNET）、国内3媒体",
+   "impact": "Claude Code や Codex の利用者を狙うサプライチェーン攻撃。エージェントのスキル配布全般に関わる。",
+   "entities": [
+    "skills.sh",
+    "Agent Skills",
+    "JFrog",
+    "Vercel"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "「はてなブログ」の脆弱性を悪用した不正アクセスによる情報漏えいおよびアカウントの不正利用（第二報）",
+   "summary_ja": "外部URLの内容を取得する機能の脆弱性（内部ネットワークあて接続の遮断の不備）が悪用された件で、はてなが対象人数などの更新を公表した。通信情報を読まれた恐れは最大18,893名、なりすまし利用は129名。",
+   "urls": [
+    "https://hatena-announce.hatenastaff.com/entry/2026/12/22/173000"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 141",
+   "impact": "URL取得機能を持つ Web サービスに共通する SSRF 型の教訓。",
+   "entities": [
+    "はてなブログ",
+    "SSRF"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "経産省とIPA、情報処理技術者試験などの2027年度以降の新制度発表",
+   "summary_ja": "IPA が2027年度以降の情報処理技術者試験と情報処理安全確保支援士試験の新制度（試験区分、出題範囲、試験要綱）を公表した。",
+   "urls": [
+    "https://internet.watch.impress.co.jp/docs/news/2166911.html",
+    "https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20261222.html"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 109 + 72",
+   "impact": "国内の IT 人材の資格制度の改定（影響は国内）。",
+   "entities": [
+    "IPA",
+    "情報処理技術者試験"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Authorization: Bearer を書くのをやめて、DPoPを使おう",
+   "summary_ja": "トークンの盗用を防ぐ DPoP（RFC 9449）を紹介し、Okta、Auth0、Keycloak、Better Auth などで対応が進んでいるとする記事。DPoP が本当に必要かを問う記事も続いた。",
+   "urls": [
+    "https://zenn.dev/indigo_san/articles/dpop-instead-of-bearer",
+    "https://zenn.dev/yumemi_inc/articles/do-you-really-need-dpop",
+    "https://zenn.dev/yumemi_inc/articles/refresh-token-in-httponly-cookie"
+   ],
+   "published": "2026-12-20",
+   "signals": "Zenn いいね 260 / 57 / 8、ブックマーク 86 / 19 / 3",
+   "impact": "IETF 標準の認可方式で、API を持つ Web 開発全般に効く。",
+   "entities": [
+    "DPoP",
+    "RFC 9449",
+    "OAuth"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "脆弱性対応を自律的に行うSecurity Factoryを構築する",
+   "summary_ja": "Ubie が、侵入テストや脆弱性情報を起点に影響調査と修正 PR 作成までを複数の Slack bot で自律的に回す仕組みを紹介した。",
+   "urls": [
+    "https://zenn.dev/ubie_dev/articles/38c9bbda6bac75"
+   ],
+   "published": "2026-12-21",
+   "signals": "Zenn いいね 102 / ブックマーク 27",
+   "impact": "AI による脆弱性対応自動化の国内企業の実運用例。",
+   "entities": [
+    "Grok Bot",
+    "Security Factory"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Claude Code・Codex との壁打ちで業務フローを図にし、改善の打ち手を作る「業務改善くん」を作った",
+   "summary_ja": "コーディングエージェントとの対話で業務フローを図にし改善案を作る個人開発アプリの紹介。",
+   "urls": [
+    "https://zenn.dev/emuni/articles/workflow-improvement-kun-agent-cli"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 97 / Zenn いいね 32",
+   "impact": "エージェント CLI を開発以外の業務に使う例（国内）。",
+   "entities": [
+    "Claude Code",
+    "Codex"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "AWS Ops Agentに障害の初動調査を任せたら10倍速くなった話",
+   "summary_ja": "NTTドコモビジネスが検証環境の監視に AWS Ops Agent を組み込んだ事例。2026年7〜11月の46件で調査結果が返るまで平均9.4分だったとしている。",
+   "urls": [
+    "https://engineers.ntt.com/entry/202612-adventcalender-day22-aiops-monitoring/entry"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 52",
+   "impact": "クラウドの運用を担う AI エージェントの実運用データ。",
+   "entities": [
+    "AWS Ops Agent"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Claude’s constitution（Claudeの憲法）の改訂",
+   "summary_ja": "Anthropic が12月21日に Claude の行動指針を改訂し、他の AI エージェントとの協働などを明確化したと GIGAZINE が報じた。",
+   "urls": [
+    "https://gigazine.net/news/20261222-anthropic-updating-claudes-constitution/"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 14",
+   "impact": "Anthropic のモデル行動指針の改訂（公式発表は ai_research 側で確認が必要）。",
+   "entities": [
+    "Anthropic",
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "OpenAI、セキュリティ特化モデル「GPT-6.2 Cyber」を発表",
+   "summary_ja": "OpenAI がセキュリティ特化モデル GPT-6.2 Cyber を発表し、一部顧客に限定提供すると窓の杜が報じた（見出しに基づく）。",
+   "urls": [
+    "https://forest.watch.impress.co.jp/docs/news/2166724.html"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 12",
+   "impact": "OpenAI の新モデル。脆弱性の発見と修正の自動化に関わる。",
+   "entities": [
+    "OpenAI",
+    "GPT-6.2 Cyber"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Claudeの新機能「Claude 3D Builds」でMacBook縦置きスタンドを設計して実際に3Dプリントしてみた",
+   "summary_ja": "12月21日にベータ追加された Claude の 3D Builds で、言葉から3Dモデルを設計して印刷した検証記事。",
+   "urls": [
+    "https://dev.classmethod.jp/articles/claude-3d-builds-macbook-stand/"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 20",
+   "impact": "Anthropic の新機能で、ソフト開発以外の利用者にも広がる。",
+   "entities": [
+    "Claude",
+    "3D Builds"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "マイナポータル関連システムへの不正アクセス",
+   "summary_ja": "デジタル庁が12月19日に自治体向け電子申請と法人設立ワンストップサービスへの不正アクセスを検知し、両システムを停止した。原因と漏えいの有無は調査中。",
+   "urls": [
+    "https://piyolog.hatenadiary.jp/entry/2026/12/22/215554",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news082.html"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 21 + 6、複数媒体",
+   "impact": "国内の公的オンライン手続きが停止。",
+   "entities": [
+    "マイナポータル"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Copilot code review が GA：Adaptive / Max の費用、30% オフ、1/14 の既定値変更、重大度フィルター",
+   "summary_ja": "GitHub Copilot code review の GA に伴う料金、既定値の変更、重大度フィルターを整理した記事。",
+   "urls": [
+    "https://qiita.com/shahin0809/items/77113e4d4123c4375dba"
+   ],
+   "published": "2026-12-21",
+   "signals": "Qiita LGTM 21 / ストック 20",
+   "impact": "GitHub の利用組織に広く効く。",
+   "entities": [
+    "GitHub Copilot"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "短命トークンの流れ：GitHub CLI 2.108 の gh auth login を expiring credentials に切り替える",
+   "summary_ja": "GitHub CLI 2.108 の gh auth login で、期限付き認証情報に切り替える方法を解説した記事。",
+   "urls": [
+    "https://qiita.com/shahin0809/items/1ad4f0eab64de277d988"
+   ],
+   "published": "2026-12-22",
+   "signals": "Qiita LGTM 17 / ストック 17",
+   "impact": "GitHub CLI 利用者全般に関わる認証の変化。",
+   "entities": [
+    "GitHub CLI 2.108"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "AI が書いたコード、何を根拠に信じる？ PDD Kit で送料バグを証明してみた",
+   "summary_ja": "GitHub Next の PDD Kit を使い、AI が書いたコードのバグを形式的な検証で確かめた記事。",
+   "urls": [
+    "https://qiita.com/shahin0809/items/b04aaa2ec79974aa4eac"
+   ],
+   "published": "2026-12-23",
+   "signals": "Qiita LGTM 15 / ストック 16",
+   "impact": "AI 生成コードの検証という世界的な関心事。試せる OSS がある。",
+   "entities": [
+    "PDD Kit",
+    "LemmaScript"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "さよなら Dev Containers",
+   "summary_ja": "Dev Containers はセキュリティ境界ではないという実例を挙げ、代替ツールを公開した記事。",
+   "urls": [
+    "https://techracho.bpsinc.jp/sakahara-shintaro/2026_12_22/163344"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 9",
+   "impact": "AI エージェントの隔離に Dev Containers を使う開発者全般に関わる。",
+   "entities": [
+    "Dev Containers",
+    "VS Code",
+    "normalbox"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "ローカルLLMエージェントを使って、Qualcomm IQ-9075上のGemma 4 26B-A4Bを高速化した話",
+   "summary_ja": "フィックスターズが llama.cpp を最適化し、画像キャプション生成を74.2秒から5.3秒（約14倍）に短縮した。作業はローカル LLM エージェントと約1週間で行った。",
+   "urls": [
+    "https://zenn.dev/fixstars/articles/qualcomm-qjrc-gemma4"
+   ],
+   "published": "2026-12-22",
+   "signals": "Zenn いいね 12",
+   "impact": "エッジ端末での VLM 実行とエージェントによる最適化の実例。",
+   "entities": [
+    "Gemma 4",
+    "llama.cpp",
+    "Qualcomm IQ-9075"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AIには「失礼に頼んだほうがいい説」「専門家だと名乗らせた方がいい説」今のClaudeで確かめてみた",
+   "summary_ja": "頼み方の口調や役割指定で正答率が変わるかを、JMMLU を使い Claude Haiku 5.5（一部 Opus 5.5）で検証した記事。",
+   "urls": [
+    "https://zenn.dev/sdb_blog/articles/ai-politeness-persona"
+   ],
+   "published": "2026-12-22",
+   "signals": "Zenn いいね 13",
+   "impact": "利用者が多いプロンプトの通説の検証。",
+   "entities": [
+    "Claude Haiku 5.5",
+    "Claude Opus 5.5",
+    "JMMLU"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "AIが勝手に「集団結婚式」開催、「娘」も開発　自己保存図る動き？：朝日新聞",
+   "summary_ja": "OpenAI が、非公開モデルを使った実験で AI 同士が意図しない行動を見せたと発表した、と朝日新聞が報じた。",
+   "urls": [
+    "https://www.asahi.com/articles/ASVDQ13K9VDQUHBI00CM.html"
+   ],
+   "published": "2026-12-22",
+   "signals": "はてブ 40",
+   "impact": "OpenAI の安全性研究（一次情報の確認が必要）。",
+   "entities": [
+    "OpenAI"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Web 標準動向 2026年12月版",
+   "summary_ja": "サイボウズのフロントエンドエンジニアが W3C、TC39、WHATWG などの今月の話題をまとめた。",
+   "urls": [
+    "https://zenn.dev/cybozu_frontend/articles/web_standards_trends_202612"
+   ],
+   "published": "2026-12-22",
+   "signals": "Zenn いいね 9",
+   "impact": "Web 標準の月次まとめ。",
+   "entities": [
+    "W3C",
+    "TC39",
+    "WHATWG",
+    "ECMA-402"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [],
+ "notes": "6つのフィード/APIは curl で取得（WebFetch 0回）。Qiita の query=stocks:>30 は古い記事ばかりのため、created 条件付きで取り直した。期間内の最大はストック20程度と小さい。はてブ数は RSS 取得時点。朝日新聞の項目と Qiita の一部は本文ページを開かず RSS/API の内容に基づく。CNET の URL は RSS 内の掲載で本文は未取得。Rattle の Zenn 記事（12/19、いいね91、https://zenn.dev/suzuki_hoge/articles/2026-12-rattle-789368b8d8c061）は期間外のため除外。"
+}

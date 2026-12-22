@@ -1,0 +1,176 @@
+{
+  "id": "toshiba-atlas-fine-grained-recognition",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "no-go。写真から品番を探すサービスは国内外にあり、言葉や寸法での検索、画像なしで説明文から始める製品も出ている。残る差は「熟練者の見分け方を書き足して版管理すること」だが、それで部品の識別精度が上がる証拠も、既存のものでは足りないという顧客の証拠も見つからず、東芝自身が同じ仕組みの現場適用を進めるとしている。根拠にしていた FORGE は、混入した1個を選ぶ別の問題で、見分け方の文章の効果は試していないため、参入の余地を出典で示せない。",
+  "market": [
+    {
+      "figure": "2024年度 440億円 → 2029年度 920億円（年平均15.6%）",
+      "scope": "国内のAI画像認識ソリューション市場（デロイト トーマツ ミック経済研究所、2025年9月。東芝の発表から引用）",
+      "source": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-03.html"
+    },
+    {
+      "figure": "2022年度 93億円 → 2027年度 340億円（年平均29.6%）",
+      "scope": "国内の画像認識市場の売上金額（ITR、2023年8月）",
+      "source": "https://atmarkit.itmedia.co.jp/ait/spv/2308/31/news055.html"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "NTC「AI画像識別ソリューション」",
+      "url": "https://prtimes.jp/main/html/rd/p/000000015.000044562.html",
+      "difference": "1製品3〜10枚程度で品番を返し、API連携もある（2021年開始）。最も近い競合。2021年の発表に見分け方を文章で編集する機能の記載はないが、記載がないことは、ないことの証拠にはならない"
+    },
+    {
+      "name": "NEC AI画像認識 部品分類サービス",
+      "url": "https://jpn.nec.com/rapid/document/parts_service_2.pdf",
+      "difference": "分類カテゴリごとに最大100枚を使い、NEC がモデルを作る。検証レポートは100万円。図鑑型なら見本と文章の追加で対象を増やせる"
+    },
+    {
+      "name": "日立ソリューションズ・クリエイト 刻印認識サービス",
+      "url": "https://it.impress.co.jp/articles/-/21138",
+      "difference": "刻印の文字を読む製品で、クラウドは月20万〜30万円（2021年）。刻印がない、または読めない部品の見分けが本案の対象"
+    },
+    {
+      "name": "キヤノンITS ANOMALY WATCHER",
+      "url": "https://it.impress.co.jp/articles/-/28602",
+      "difference": "VLM と自然言語の条件で異常を検知（永続ライセンス80万円）。監視カメラの異常検知が主で、多品種の類似品を品番まで絞る用途ではない"
+    },
+    {
+      "name": "nyris（ドイツ）",
+      "url": "https://www.nyris.io/blog-posts/nyris-raises-10-million-euros-to-revolutionize-spare-part-identification-in-the-manufacturing-industry",
+      "difference": "CADデータから合成画像を大量に作る方式。2023年3月に1,000万ユーロを調達。CADのない他社製・旧型部品を少数の写真と文章で登録する点で分ける"
+    },
+    {
+      "name": "Partium",
+      "url": "https://www.partium.io/en/blog/partium-raises-15-million-in-a-series-a-round",
+      "difference": "大手の保守部門向け部品検索。2024年9月に1,500万ドルを調達。写真のほか、言葉・寸法・メーカーなどでも絞り込め、特定の人の知識への依存を減らすと訴求している（https://www.partium.io/products/partium-find?hsLang=en）。製品ページの言語の選択肢に日本語はないが、それだけで国内の余地があるとは言えない"
+    },
+    {
+      "name": "東芝（図鑑型画像認識AI）",
+      "url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-03.html",
+      "difference": "本案の差別化の中心である「熟練者が見分け方を書き足す図鑑」を自社で開発した。提供時期の記載はないが、ものづくりや物流への適用を進めるとしており、将来の直接の競合になりうる"
+    },
+    {
+      "name": "Quanos IQ Parts Catalog（ドイツ）",
+      "url": "https://quanos.com/blog/details/spare-part-recognition-via-photo-reality-check-part-2",
+      "difference": "部品カタログの写真検索。画像や CAD がなくても、品番と短い・長い説明文だけで始められるとしている。説明文を使うだけでは差にならない。見た目が同じで大きさだけ違う部品は、写真だけでは確実に見分けられないとも書いている"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "有償の検証から始める",
+      "example": "NEC 画像解析レポートサービス（100万円）",
+      "url": "https://jpn.nec.com/rapid/document/parts_service_2.pdf"
+    },
+    {
+      "name": "SaaS 月額",
+      "example": "日立ソリューションズ・クリエイト 刻印認識サービス（クラウド月20万〜30万円、2021年）",
+      "url": "https://it.impress.co.jp/articles/-/21138"
+    },
+    {
+      "name": "ライセンス＋個別構築",
+      "example": "キヤノンITS ANOMALY WATCHER（永続ライセンス80万円、構築費は別）",
+      "url": "https://it.impress.co.jp/articles/-/28602"
+    }
+  ],
+  "delivery": [
+    "スマートフォン対応の Web アプリ: 倉庫の入荷・返品担当が、コードのない部品を撮り、根拠つきの上位候補から品番を確定する",
+    "図鑑の編集画面: 熟練者が、取り違えた2品の違いを文章と写真で書き足し、版ごとの正解率を確かめる",
+    "API: 在庫・倉庫管理・保守システムの画面から候補検索を呼び出す"
+  ],
+  "stack": [
+    "画像と文章を扱うモデル: 商用API、または Qwen3-VL（Apache 2.0）",
+    "画像埋め込みとベクトル検索による候補の絞り込み",
+    "図鑑のデータベース（見本写真、特徴の文章、寸法、版、編集者）",
+    "上位候補だけを見比べる推論と「該当なし」の判定",
+    "寸法の補助: 定規・マーカーの撮影、手入力、必要なら深度カメラ",
+    "Web アプリ、API、認証、操作記録、顧客ごとの評価セット"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "技能継承が「うまくいっている」「ややうまくいっている」の合計は33.3%、将来に不安がある企業は計85.5%（JILPT、2026年5月）。物流倉庫822社への NTC の独自調査では、全製品にコード表記がある割合は17%（2021年）。ただし類似部品の写真識別に払う意思を直接示す統計は見つからなかった。倉庫の調査: https://prtimes.jp/main/html/rd/p/000000015.000044562.html",
+      "source": "https://monoist.itmedia.co.jp/mn/articles/2607/03/news055_2.html"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "国内のAI画像認識ソリューションは2024年度440億円から2029年度920億円の予測。検品・監視など広い範囲の数字で、部品識別だけの規模は確かめられなかった。",
+      "source": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-03.html"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "既存のものがあるからではなく、参入の余地を出典で示せないため ×。言葉や寸法での検索（Partium、https://www.partium.io/products/partium-find?hsLang=en）、説明文だけから始められる写真検索（Quanos、https://quanos.com/blog/details/spare-part-recognition-via-photo-reality-check-part-2）がすでにあり、NTC は国内の倉庫を狙っている。残る差は見分け方の文章の編集と版管理だが、部品での効果も、既存のものでは足りないという顧客の証拠も見つからなかった。東芝が同じ仕組みの現場適用を進めるとしており、汎用VLMでも似た仕組みを作れるため守りも弱い。",
+      "source": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-03.html"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "△",
+      "why": "TRL 3〜4 程度（当方の推定）。東芝の65.4%は公開データの結果で、現場データの検証はこれから。熟練者の追記の効果も数値がない。FORGE は仕様と違う部品を選ぶ別の問題なので、本案の精度の目安には使わない。",
+      "source": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-03.html"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "専用機器も大規模学習も要らず、公開モデルやAPIで試作できる。数人・3〜6か月、数百万〜数千万円は当方の推定で、出典はない。",
+      "source": ""
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "部品の写真だけなら特別な許認可は想定しにくい（当方の見立てで、専門家の確認は未実施）。人物や顧客設備の写り込み、図面などの営業秘密、クラウド送信の可否は契約で決める。医療・航空など安全に直結する部品は初期の対象から外す。",
+      "source": ""
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "東芝の発表にコード公開・特許・ライセンスの記載はなく、特許の有無は確かめられなかった。代わりの部品として、Qwen3-VL-8B は Apache 2.0、Fine-R1-7B は MIT と表示されている。開始前に特許調査が要る。",
+      "source": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/raw/main/README.md"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "倉庫管理・在庫・保守システムの販売会社経由と、検証サービスの直販を想定。NTC も倉庫管理システムとの API 連携を訴求している。提携先の確認はしていない。",
+      "source": "https://prtimes.jp/main/html/rd/p/000000015.000044562.html"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "近い国内サービスの価格は月20万〜30万円（日立ソリューションズ・クリエイトの刻印認識、2021年）、検証レポート100万円（NEC）。需要の目安にはなるが、本案に同額を払う証拠ではない。検証の価格: https://jpn.nec.com/rapid/document/parts_service_2.pdf",
+      "source": "https://it.impress.co.jp/articles/-/21138"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "大きさだけが違うねじなどは写真で見分けにくい。CALIPER は、深度つきカメラ（RGB-D）で測った実寸の情報を足し、未学習の2種のねじで精度が最大37.4ポイント改善した。定規の撮影や手入力で同じ効果が出るかは未検証。寸法の入力、上位候補の提示、「該当なし」、人の確定が必要になる。",
+      "source": "https://arxiv.org/abs/2609.17820"
+    }
+  ],
+  "sources": [
+    "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-03.html",
+    "https://atmarkit.itmedia.co.jp/ait/spv/2308/31/news055.html",
+    "https://prtimes.jp/main/html/rd/p/000000015.000044562.html",
+    "https://jpn.nec.com/rapid/document/parts_service_2.pdf",
+    "https://it.impress.co.jp/articles/-/21138",
+    "https://it.impress.co.jp/articles/-/28602",
+    "https://www.nyris.io/blog-posts/nyris-raises-10-million-euros-to-revolutionize-spare-part-identification-in-the-manufacturing-industry",
+    "https://www.partium.io/en/blog/partium-raises-15-million-in-a-series-a-round",
+    "https://digitalpr.jp/r/151189",
+    "https://huggingface.co/StevenHH2000/Fine-R1-7B",
+    "https://arxiv.org/html/2604.07413",
+    "https://arxiv.org/abs/2609.17820",
+    "https://arxiv.org/abs/2508.04136v3",
+    "https://arxiv.org/html/2603.17729",
+    "https://arxiv.org/abs/2502.09057",
+    "https://forval-shoukei.jp/car_lp/column/buhin-hinban-dx.html",
+    "https://cloud.watch.impress.co.jp/docs/news/2062639.html",
+    "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/raw/main/README.md",
+    "https://monoist.itmedia.co.jp/mn/articles/2607/03/news055_2.html",
+    "https://arxiv.org/html/2508.04136v3",
+    "https://www.partium.io/products/partium-find?hsLang=en",
+    "https://quanos.com/blog/details/spare-part-recognition-via-photo-reality-check-part-2"
+  ]
+}

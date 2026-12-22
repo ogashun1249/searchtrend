@@ -1,0 +1,296 @@
+{
+  "group": "oss_releases",
+  "collected_at": "2026-12-22T23:20:14Z",
+  "items": [
+    {
+      "title": "The 7.4 kernel has been released",
+      "summary_ja": "Linux 7.4が公開された。非マージ変更約2.4万件、貢献者約3,500人(うち初参加1,000人超)で記録的な規模。sched-extの遅延プリエンプションとproxy execution、仮想化向けsteal timeベースのgovernor、BPFのループ検証改善、TCP輻輳制御ROCCET、AMDGPUのHDMI 2.1既定有効化などが入る。",
+      "urls": [
+        "https://lwn.net/Articles/1115143/",
+        "https://www.phoronix.com/news/Linux-7.4-Released",
+        "https://www.kernel.org/"
+      ],
+      "published": "2026-12-20",
+      "signals": "LWN・Phoronixで報道。kernel.orgのmainlineが7.4に更新",
+      "impact": "Linuxカーネルの新版。今後クラウド、企業サーバー、端末に広がる",
+      "entities": [
+        "Linux 7.4",
+        "sched-ext",
+        "eBPF",
+        "TCP ROCCET"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Claude Opus 5.6 and Sonnet 5.6",
+      "summary_ja": "AnthropicがClaude Opus 5.6とSonnet 5.6を公開した。価格は前世代と同じ(Opus $4/$20、Sonnet $2/$10、100万トークンあたり)。thinkingは常に有効で、無効化するリクエストはエラーになる。同日にClaude Code 2.1.354、GitHub Copilot、AWS(Bedrock)でも利用可能になった。",
+      "urls": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/",
+        "https://claude.com/changelog/claude-opus-5-6-data-retention",
+        "https://news.ycombinator.com/item?id=50995718"
+      ],
+      "published": "2026-12-21",
+      "signals": "HN 1282pt/1378コメント。データ保持要件(HN 604pt)や安全策による拒否を巡る投稿もHN上位に多数",
+      "impact": "世界の開発者と主要クラウドが使うモデルの世代交代。APIの挙動に非互換がある",
+      "entities": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "Amazon Bedrock",
+        "GitHub Copilot"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Claude Code 2.1.354 - 2.1.356",
+      "summary_ja": "Claude Code 2.1.354で既定のOpus/Sonnetが5.6になり(プランやクラウドにより異なる)、effortの初期値がmediumになった。コネクタとのローカルファイル送受信、sandbox.filesystem.askなどの追加と多数の修正も含む。2.1.355と356はバグ修正のみ。",
+      "urls": [
+        "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+        "https://registry.npmjs.org/@anthropic-ai%2fclaude-code"
+      ],
+      "published": "2026-12-22",
+      "signals": "npmで12-21から22にかけ3版",
+      "impact": "利用者の多いコーディングエージェントの既定モデルが変わる。Bedrock等を使う企業は設定確認が必要",
+      "entities": [
+        "Claude Code 2.1.356",
+        "Claude Code 2.1.354",
+        "sandbox.filesystem.ask"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Git 2.98.0 released",
+      "summary_ja": "Git 2.98.0が公開された。git historyにsquashサブコマンドが追加され、新しい公式チュートリアルも入った。版番号は2027年予定の3.0に向けて2.56系から2.98に飛んだ。",
+      "urls": [
+        "https://lwn.net/Articles/1115628/",
+        "https://www.phoronix.com/news/Git-2.98-Released",
+        "https://blog.github.com/open-source/git/highlights-from-git-2-98/"
+      ],
+      "published": "2026-12-21",
+      "signals": "LWN・Phoronix・GitHub Blogで解説",
+      "impact": "ほぼ全ての開発者が使う基盤ツール。3.0への移行準備",
+      "entities": [
+        "Git 2.98.0",
+        "git history squash",
+        "Git 3.0"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Linux 7.3 Confirmed As This Year's LTS Kernel",
+      "summary_ja": "Greg Kroah-Hartman氏が2026年のLTSを7.4ではなく7.3と正式に指定した。少なくとも2028年10月まで保守される。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.3-LTS-Confirmed",
+        "https://lwn.net/Articles/1115143/"
+      ],
+      "published": "2026-12-22",
+      "signals": "PhoronixとLWNのコメント欄で言及",
+      "impact": "ディストリビューションや企業が長期採用するカーネルが決まる",
+      "entities": [
+        "Linux 7.3 LTS"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Linux 7.5 Prepares Attestation Subsystem",
+      "summary_ja": "Linux 7.5向けに、TPM2、TDX、SEV-SNP、Arm CCAなどの信頼の基点を共通モデルで扱うAttestation Subsystemの最初の部分がマージされた。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-Attestation-Subsystem"
+      ],
+      "published": "2026-12-21",
+      "signals": "Phoronixで報道",
+      "impact": "Confidential Computingの構成証明をハードウェアに依存せず扱う土台。クラウド事業者に影響",
+      "entities": [
+        "Linux 7.5",
+        "TSM",
+        "TDX",
+        "SEV-SNP",
+        "Arm CCA"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "OpenWrt 25.12.7 fixes critical vulnerability",
+      "summary_ja": "OpenWrt 25.12.7が公開された。uHTTPdの欠陥により、Web管理画面に到達できる者が認証なしでroot権限のコマンドを実行できた。更新が強く推奨されている。",
+      "urls": [
+        "https://lwn.net/Articles/1115634/"
+      ],
+      "published": "2026-12-21",
+      "signals": "LWNで報道",
+      "impact": "世界中の家庭・小規模拠点のルーターで使われる配布物の重大な脆弱性",
+      "entities": [
+        "OpenWrt 25.12.7",
+        "uHTTPd"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Unpatched vulnerability affecting Forgejo instances",
+      "summary_ja": "Forgejoが、ログインユーザーがForgejo Actions経由で悪用できる未修正の脆弱性を公表した。修正版が出るまでActionsの無効化を推奨している。",
+      "urls": [
+        "https://lwn.net/Articles/1115798/"
+      ],
+      "published": "2026-12-22",
+      "signals": "LWNで報道",
+      "impact": "セルフホストのコード共有基盤の運用者に影響",
+      "entities": [
+        "Forgejo",
+        "Forgejo Actions"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Svelte 5.63.0 ($state.deep / $derived.deep)",
+      "summary_ja": "Svelte 5.63.0で、深いリアクティブ性を明示する$state.deepと$derived.deepが追加され、ミュートされていない自動再生メディアへの警告も加わった。",
+      "urls": [
+        "https://raw.githubusercontent.com/sveltejs/svelte/main/packages/svelte/CHANGELOG.md",
+        "https://registry.npmjs.org/svelte"
+      ],
+      "published": "2026-12-20",
+      "signals": "npmで12-19に5.62.0、12-20に5.63.0",
+      "impact": "主要なWebフレームワークの新API",
+      "entities": [
+        "Svelte 5.63.0",
+        "$state.deep",
+        "$derived.deep"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Kubernetes v1.38: kubectl user preferences (kuberc) are now stable",
+      "summary_ja": "Kubernetes 1.38でkubectlの利用者設定ファイルkubercが安定版になった。推奨の既定値では、applyはserver-side、deleteは対話確認が有効になる。",
+      "urls": [
+        "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/"
+      ],
+      "published": "2026-12-21",
+      "signals": "公式ブログの1.38機能解説",
+      "impact": "kubectlを使う全運用者の誤操作対策に関わる",
+      "entities": [
+        "Kubernetes 1.38",
+        "kubectl",
+        "kuberc"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "GPT-Ada private preview (OpenAI Voyager program)",
+      "summary_ja": "OpenAIのGPT-Adaが、限定公開のVoyagerプログラムとしてAmazon BedrockとGitHub Copilotで一部顧客向けに提供開始された。長時間の複雑なコーディング向けとされる。",
+      "urls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/",
+        "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+      ],
+      "published": "2026-12-21",
+      "signals": "HN: OpenAI Voyager 639pt/423コメント",
+      "impact": "次世代モデルの限定提供が主要基盤に同時に入った",
+      "entities": [
+        "GPT-Ada",
+        "OpenAI Voyager"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock",
+      "summary_ja": "サイバーセキュリティ向けのGPT-6.2 CyberがAmazon Bedrockで利用可能になった。OpenAIのDaybreakアクセスへの登録と承認が必要。",
+      "urls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/"
+      ],
+      "published": "2026-12-21",
+      "signals": "AWS公式発表",
+      "impact": "防御目的の特化モデルがクラウドで提供される",
+      "entities": [
+        "GPT-6.2 Cyber",
+        "Amazon Bedrock"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Amazon SQS now supports up to 100 message attributes",
+      "summary_ja": "Amazon SQSのメッセージ属性の上限が10から100に増えた。raw配信を有効にしたSNSからSQSへの配信にも適用される。",
+      "urls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/"
+      ],
+      "published": "2026-12-21",
+      "signals": "AWS公式発表",
+      "impact": "広く使われるキューサービスの長年の制限が緩和",
+      "entities": [
+        "Amazon SQS",
+        "Amazon SNS"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Linux stable 7.3.10 / longterm 6.18.70",
+      "summary_ja": "安定版・長期保守版カーネルが更新された(12-19に7.3.10、6.12.123、6.6.166、6.1.196、12-20に6.18.70)。",
+      "urls": [
+        "https://www.kernel.org/",
+        "https://lwn.net/Articles/1115166/"
+      ],
+      "published": "2026-12-20",
+      "signals": "LWNに告知",
+      "impact": "サーバーやクラウドの保守対象カーネル。前回収集と一部重複",
+      "entities": [
+        "Linux 7.3.10",
+        "Linux 6.18.70"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Aurora Silicon Beta Brings Linux To Apple M1 To M6 SoCs",
+      "summary_ja": "AIを活用して開発するAurora Siliconが、Apple M1からM6向けLinuxのベータ版を公開した。対応の度合いはSoCごとに異なる。",
+      "urls": [
+        "https://www.phoronix.com/news/Aurora-Silicon-Beta"
+      ],
+      "published": "2026-12-22",
+      "signals": "HN 696pt/591コメント",
+      "impact": "AI支援開発でのハードウェア対応の例。Macの利用者に関わる",
+      "entities": [
+        "Aurora Silicon",
+        "Apple Silicon"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "How to Sandbox Claude Code: Run It Unattended, Safely",
+      "summary_ja": "Dockerが、Claude CodeをmicroVM型のDocker Sandboxesで無人実行する方法を公式ブログで解説した。ローカル実行は無料。",
+      "urls": [
+        "https://www.docker.com/blog/how-to-sandbox-claude-code/"
+      ],
+      "published": "2026-12-21",
+      "signals": "Docker公式ブログ",
+      "impact": "エージェントの隔離実行という運用課題への公式手順",
+      "entities": [
+        "Docker Sandboxes",
+        "Claude Code"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Vite 8.4.5",
+      "summary_ja": "Vite 8.4.5が公開された。Lightning CSSのes2026ビルドターゲット対応と多数のバグ修正が入った。",
+      "urls": [
+        "https://raw.githubusercontent.com/vitejs/vite/main/packages/vite/CHANGELOG.md",
+        "https://registry.npmjs.org/vite"
+      ],
+      "published": "2026-12-21",
+      "signals": "パッチリリース",
+      "impact": "利用者の多いビルドツールの小規模更新",
+      "entities": [
+        "Vite 8.4.5",
+        "Lightning CSS"
+      ],
+      "hands_on_possible": true
+    }
+  ],
+  "unreachable": [
+    {
+      "url": "https://api.github.com/",
+      "reason": "403 (全32リポジトリ)"
+    },
+    {
+      "url": "https://github.com/<repo>/releases.atom",
+      "reason": "403"
+    }
+  ],
+  "notes": "GitHubのリリースページは読まず、npm/PyPI/公式フィード/raw CHANGELOG/endoflife.date/LWN/Phoronixをcurlで確認。WebFetch未使用。期間外(12-19より前)のため未収録だが前回収集にも無い大きな話題: Bun 1.5 (2026-12-18T22:12Z、AOTコンパイル・破壊的変更あり、https://bun.com/blog/bun-v1.5)。Node.js 26.15.1(12-17)、Cilium 1.20.6(12-17)、VS Code 1.151(12-15)、Python 3.15.3(12-08)、Go 1.27.5(12-08)、containerd 2.4.3(12-03)、Terraform 1.17.3(12-02)は期間外。OpenStack・OpenShiftは期間内の新しい発表を確認できず。llama.cppやOllama本体の版は未確認。"
+}

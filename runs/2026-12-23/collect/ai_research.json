@@ -1,0 +1,413 @@
+{
+ "group": "ai_research",
+ "collected_at": "2026-12-22T23:20:10Z",
+ "items": [
+  {
+   "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+   "summary_ja": "AnthropicがClaude Opus 5.6とSonnet 5.6を公開。コーディング・分析・視覚処理を改善し価格は前世代と同じ。生物・サイバー・LLM事前学習・暗号の領域には、該当する依頼を以前のモデルに回す安全策を入れた。",
+   "urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+    "https://news.ycombinator.com/item?id=50995718"
+   ],
+   "published": "2026-12-21",
+   "signals": "HN 1282点 / 1378コメント",
+   "impact": "Anthropicの新モデル2種。無料プランの既定がSonnet 5.6になり、Amazon Bedrockでも提供。",
+   "entities": [
+    "Claude Opus 5.6",
+    "Claude Sonnet 5.6",
+    "Amazon Bedrock"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Opus 5.6 safeguards / Ask HN: Where did you move to from Claude Code",
+   "summary_ja": "Opus 5.6の安全策が数論の研究や家系調査などの依頼を拒むという利用者の不満と、Claude Codeからの移行先を尋ねる投稿がHNで大きく伸びた。いずれも利用者の投稿で、挙動は未検証。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51002896",
+    "https://news.ycombinator.com/item?id=51000903",
+    "https://news.ycombinator.com/item?id=50999499",
+    "https://news.ycombinator.com/item?id=51010557",
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 1240点/507コメント、833点/130、699点/141、238点/120",
+   "impact": "多数の開発者が使うコーディングエージェントの安全策と使い勝手をめぐる反応。",
+   "entities": [
+    "Claude Opus 5.6",
+    "Claude Code"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Claude Opus 5.6 and data retention",
+   "summary_ja": "Opus 5.6の法人向けデータ保持の扱いを公表。セルフサーブのAPI利用では30日保持し、企業向けには顧客側で暗号化保存するEnterprise Frontier SafeguardsやZDRの選択肢がある。個人向けプランは変更なし。",
+   "urls": [
+    "https://claude.com/changelog/claude-opus-5-6-data-retention",
+    "https://news.ycombinator.com/item?id=51009951"
+   ],
+   "published": "2026-12-21",
+   "signals": "HN 604点 / 264コメント",
+   "impact": "企業がAPIを導入する際の契約・コンプライアンス条件に影響する。",
+   "entities": [
+    "Claude Opus 5.6",
+    "Enterprise Frontier Safeguards",
+    "Zero Data Retention"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "summary_ja": "Mistralが科学研究の専任チームMistral Discoveryを発表し、Mistral 5のFlash・Nanoが物理・数学ベンチマークでオープンウェイト首位だと自社発表。方法・データ・思考トレースを公開するとしている。",
+   "urls": [
+    "https://mistral.ai/news/mistral-discovery/",
+    "https://github.com/mistral/mistral-5-discovery-release-20261222",
+    "https://news.ycombinator.com/item?id=51008586"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 1193点 / 245コメント",
+   "impact": "研究用途のオープンウェイトモデルと再現資料の公開。",
+   "entities": [
+    "Mistral Discovery",
+    "Mistral 5 Flash",
+    "Mistral 5 Nano"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "OpenAI Voyager",
+   "summary_ja": "OpenAIが次の能力水準のモデルを企業・研究者に提供するプログラムVoyagerを発表。最初のモデルはGPT-Ada。",
+   "urls": [
+    "https://openai.com/index/voyager",
+    "https://news.ycombinator.com/item?id=50990681"
+   ],
+   "published": "2026-12-21",
+   "signals": "HN 639点 / 423コメント",
+   "impact": "OpenAIの次世代モデルの提供開始。利用はプログラム経由。",
+   "entities": [
+    "OpenAI Voyager",
+    "GPT-Ada"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "GPT‑Ada helps physicists make progress on decades-old problems",
+   "summary_ja": "OpenAIは、物理学者がGPT-Adaを使い、M理論での加速膨張宇宙モデルと、標準模型の実時間シミュレーションに向けた2本のプレプリントをまとめたと発表。",
+   "urls": [
+    "https://openai.com/index/gpt-ada-physics",
+    "https://news.ycombinator.com/item?id=50990663"
+   ],
+   "published": "2026-12-21",
+   "signals": "HN 361点 / 170コメント",
+   "impact": "フロンティアモデルを基礎物理の研究に使った事例。",
+   "entities": [
+    "GPT-Ada"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "summary_ja": "OpenAIが脆弱性の発見・悪用検証・修正に特化したGPT-6.2 Cyberを、Daybreakの一部顧客に提供開始。Amazon Bedrock経由でも使える。",
+   "urls": [
+    "https://openai.com/index/introducing-gpt-6-2-cyber",
+    "https://news.ycombinator.com/item?id=50996913"
+   ],
+   "published": "2026-12-21",
+   "signals": "HN 27点",
+   "impact": "サイバー防御向けの専用モデル。提供先は審査を通った組織に限られる。",
+   "entities": [
+    "GPT-6.2 Cyber",
+    "Daybreak",
+    "GPT-6.3 Astra"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Bringing real-time security oversight to AI agents",
+   "summary_ja": "Google DeepMindがエージェントの操作を実行前に検査する監督エージェントの初期評価を公表。Gemini 3.8 Flashでのテストで、成功するプロンプトインジェクションを約3分の1に減らしたとしている。",
+   "urls": [
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/"
+   ],
+   "published": "2026-12-22",
+   "signals": "DeepMindとGoogle公式ブログの2か所で掲載",
+   "impact": "エージェント導入で共通の課題であるプロンプトインジェクション対策。ホワイトペーパーあり。",
+   "entities": [
+    "Google DeepMind",
+    "Gemini 3.8 Flash"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "How we got Gemini back to the frontier",
+   "summary_ja": "GoogleがGeminiの事後学習とエージェント安全についてのQ&Aを公開。前週にGemini Titanium（サイバー向け）とGemini Heliumを出したことにも触れている。",
+   "urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+    "https://news.ycombinator.com/item?id=51012173"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 159点 / 52コメント",
+   "impact": "Geminiの最新系列（Neon、Helium）の開発体制の説明。新規の発表ではない。",
+   "entities": [
+    "Gemini Helium",
+    "Gemini Neon",
+    "Gemini Titanium"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Updating Claude’s constitution",
+   "summary_ja": "AnthropicがClaudeの性格と行動指針を定めた文書をv2に改訂。他のAIエージェントとの協働などを明確化した。変更履歴はGitHubにある。",
+   "urls": [
+    "https://www.anthropic.com/news/updating-claudes-constitution",
+    "https://github.com/anthropics/claude-constitution/blob/main/CHANGELOG.md",
+    "https://news.ycombinator.com/item?id=50994192"
+   ],
+   "published": "2026-12-21",
+   "signals": "HN 38点（パロディ版の投稿は98点）",
+   "impact": "主要モデルの振る舞いの基準の改訂。",
+   "entities": [
+    "Claude constitution v2"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Piloting a speed limit on AI self-improvement",
+   "summary_ja": "Anthropicが、新しいフロンティアモデルを14日間は能力向上の研究に使わず安全研究に限る試行の1回目を終え、得られた知見を公表。",
+   "urls": [
+    "https://www.anthropic.com/news/piloting-a-speed-limit"
+   ],
+   "published": "2026-12-21",
+   "signals": "公式ニュース一覧に掲載",
+   "impact": "AIによるAI開発の速度を抑える運用の実例で、政策議論に関わる。",
+   "entities": [
+    "Anthropic"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "How AI is changing AI research",
+   "summary_ja": "Anthropicが社内の研究データを公表。研究者のAIエージェント利用額（API価格換算）の中央値は1月から約100倍になり、完全に自律している研究領域はないとした。",
+   "urls": [
+    "https://www.anthropic.com/research/ai-changing-ai-research"
+   ],
+   "published": "2026-12-21",
+   "signals": "公式研究一覧に掲載",
+   "impact": "研究開発の進め方がエージェント管理型に移っていることを示す一次データ。",
+   "entities": [
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Sharing our current approach to aligning Claude",
+   "summary_ja": "Anthropicがアライメントの訓練手法と評価手法をまとめた2本の技術報告を公開。",
+   "urls": [
+    "https://www.anthropic.com/research/aligning-claude"
+   ],
+   "published": "2026-12-21",
+   "signals": "公式研究一覧に掲載",
+   "impact": "大手ラボの安全訓練の手法の公開。",
+   "entities": [
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Will Claude discover dark matter? No, but it can help (a lot)",
+   "summary_ja": "UC Berkeleyの物理学者がアクシオン探索実験の開発にClaudeを使っている事例を寄稿。関連コードはGitHubにある。",
+   "urls": [
+    "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+    "https://github.com/bsafdi/axionMultiPhysics"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 1点",
+   "impact": "AIを実験物理の設計に使う事例。",
+   "entities": [
+    "Claude",
+    "CAL experiment"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "An update on OpenAI’s approach to safety cases",
+   "summary_ja": "OpenAIが、推論を伴うすべての研究ジョブに承認済みのsafety caseを必須にし、中央システムで強制していると公表。黒塗り版のsafety caseも公開した。",
+   "urls": [
+    "https://openai.com/index/openai-safety-cases-update",
+    "https://news.ycombinator.com/item?id=51015090"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 15点",
+   "impact": "フロンティアモデル開発の内部安全管理の公開。",
+   "entities": [
+    "OpenAI",
+    "Control Room"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Introducing Mistral Crash Dynamics",
+   "summary_ja": "Mistralが車両の前面衝突時の変形を数秒で予測する物理基盤モデルCrashtralを早期プレビューで発表。重みは2027年1月に公開予定。",
+   "urls": [
+    "https://mistral.ai/news/mistral-crash-dynamics/"
+   ],
+   "published": null,
+   "signals": "公式ニュース一覧に掲載（日付はページで確認できず、一覧上はDiscoveryの次）",
+   "impact": "製造業の設計シミュレーションをAIで代替・高速化する動き。",
+   "entities": [
+    "Mistral Crash Dynamics",
+    "Crashtral"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+   "summary_ja": "LLMエージェントのチームが役割や人数を自分たちで組み直す方式SMATを提案。ProgramBenchでは32エージェントの固定チームを8.9ポイント上回り、費用は43%低いと報告。コードのURLは掲載を確認できない。",
+   "urls": [
+    "https://huggingface.co/papers/2612.34628"
+   ],
+   "published": "2026-12-21",
+   "signals": "HF Papers upvote 174",
+   "impact": "マルチエージェントの組み方に関わる研究。",
+   "entities": [
+    "SMAT",
+    "Terminal-Bench 4.1"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+   "summary_ja": "リポジトリ単位の脆弱性発見エージェントを測る合成ベンチマーク。9つの最先端モデルで最高でも検証済み再現率61.7%だった。",
+   "urls": [
+    "https://huggingface.co/papers/2612.18102",
+    "https://github.com/cyberplayground-bench/cyberplayground",
+    "https://cyberplayground-bench.github.io/"
+   ],
+   "published": null,
+   "signals": "HF Papers upvote 167 / GitHub 53スター / 12-22のDaily Papersに掲載（論文公開は12-11）",
+   "impact": "コード監査エージェントの評価基盤。",
+   "entities": [
+    "CyberPlayground"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Intellect-4",
+   "summary_ja": "Prime Intellectが284BのMoEモデルINTELLECT-4を発表。データ生成から強化学習まで一体で事後学習し、比較した6つのオープンウェイトモデルの中で総合首位だと報告。",
+   "urls": [
+    "https://huggingface.co/papers/2612.35428",
+    "https://www.primeintellect.ai/blog/intellect-4"
+   ],
+   "published": "2026-12-21",
+   "signals": "HF Papers upvote 25",
+   "impact": "オープンな長時間エージェント向けモデル。",
+   "entities": [
+    "INTELLECT-4",
+    "DeepSeek-V4-Flash"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Ichnia: From General to Medical Deep Research",
+   "summary_ja": "一般向けと医療向けの深い調査を行う35B級エージェントモデル群Ichniaを提案。",
+   "urls": [
+    "https://huggingface.co/papers/2612.34550",
+    "https://github.com/AQ-MedAI/Ichnia"
+   ],
+   "published": "2026-12-20",
+   "signals": "HF Papers upvote 44",
+   "impact": "医療の根拠調査を自動化する研究。",
+   "entities": [
+    "Ichnia"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture",
+   "summary_ja": "エージェントの実行基盤を小さなカーネル構造で形式検証するvHarnessを提案。PiとDeepSeek Harnessに適用し、過去の不具合の52%を防ぎ、遅延の増加は約1msと報告。",
+   "urls": [
+    "https://huggingface.co/papers/2612.20556",
+    "https://github.com/vharness/veriDSH"
+   ],
+   "published": null,
+   "signals": "HF Papers upvote 13 / GitHub 218スター / 12-21のDaily Papersに掲載（論文公開は12-13）",
+   "impact": "コーディングエージェントの基盤の信頼性に関わる。",
+   "entities": [
+    "vHarness",
+    "Pi",
+    "DeepSeek Harness"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+   "summary_ja": "Liquid AIがLFM3向けの投機的デコード用ドラフトモデルを公開。Galaxy S26 Ultraで4.5倍、M5 Maxで3.4倍速くなり、出力は元モデルと同じだとしている。",
+   "urls": [
+    "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+    "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2",
+    "https://github.com/Liquid4All/lfm3-metal"
+   ],
+   "published": "2026-12-21",
+   "signals": "HF blog upvote 28",
+   "impact": "端末上の小型LLMを高速化でき、手元で試せる。",
+   "entities": [
+    "LFM3",
+    "DFlash2"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Learning Continually from Inference Compute",
+   "summary_ja": "UC Berkeleyなどの研究者が、微小な差を付けた複数のモデルで利用者に応答し、成績に応じて統合することで推論の計算だけで学習を続ける方式を提案。",
+   "urls": [
+    "https://bair.berkeley.edu/blog/2026/12/21/population-serving/"
+   ],
+   "published": "2026-12-21",
+   "signals": "BAIRブログに掲載",
+   "impact": "配信中のモデルの継続学習の新しい方式。",
+   "entities": [
+    "population serving",
+    "UC Berkeley",
+    "IBM Research"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Hardening Neural Networks for Space",
+   "summary_ja": "宇宙線などによる重みのビット反転を推論時に検出・修復するProjection Healingを提案。一般的なハードウェアで耐性が約2倍になると報告。",
+   "urls": [
+    "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/"
+   ],
+   "published": "2026-12-22",
+   "signals": "BAIRブログに掲載",
+   "impact": "宇宙や放射線環境でのAI運用に関わる。",
+   "entities": [
+    "Projection Healing",
+    "UC Berkeley"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
+   "summary_ja": "MITが、変動する条件下で水素電解槽の出力の上げ下げを決めて材料の劣化を抑えるAIシステムを発表。",
+   "urls": [
+    "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222"
+   ],
+   "published": "2026-12-22",
+   "signals": "MIT Newsに掲載",
+   "impact": "再生可能エネルギー由来の水素製造の設備寿命に関わる。",
+   "entities": [
+    "MIT",
+    "electrolyzer"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://github.com/anthropics/crypto-notes",
+   "reason": "403（このセッションではリポジトリにアクセス不可）"
+  }
+ ],
+ "notes": "curlのみで取得（WebFetchは0回）。openai.comはRSSと個別ページ、DeepMindはRSSで確認。Meta AI blogは静的HTMLに7月以前の記事しかなく、Microsoft Researchの最新は12-14、Sakana AIは12-15、Stanford HAI・Ai2は一覧から期間内の項目を確認できず、RIKENは12-18が最新、NIIは期間内の項目を確認せず、CMUは期間内の項目なし。arXiv RSSは個別確認には使わず。期間外で除外: Claude Conjectures（12-17）、Anthropic・OpenAIの暗号に関する共同声明（ページ上の日付は12-05と読める）、Gemini Titanium/Heliumの発表（前週）。前回（12-18分まで）との重複なし。Ask HN等の利用者の反応は事実確認していない。HNの点数は取得時点（12-22 23時UTC頃）。"
+}

@@ -1,0 +1,168 @@
+{
+  "week": "2026-W52",
+  "topics": [
+    {
+      "slug": "bun-1-5-compile-aot-benchmark",
+      "title_idea": "Bun 1.5の bun compile を実測 Expressの起動とメモリはNode.jsからどこまで減るか",
+      "why_trending": "12-18 公式発表、12-21 Publickey が報道、The New Stack ほか海外メディアが相次ぎ解説。Claude Code が AOT に切り替わり CPU とメモリを約40%減らした事例つき",
+      "impact": {
+        "score": 4,
+        "why": "世界中で使われる JavaScript/TypeScript を、書き換えずに機械語へ事前コンパイルできる。サーバー・CLI・サーバーレスの起動とメモリに効く"
+      },
+      "buzz": {
+        "score": 4,
+        "ja": [
+          "Publickey: https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html"
+        ],
+        "global": [
+          "The New Stack: https://thenewstack.io/bun-javascript-aot-compiler/",
+          "computingforgeeks: https://computingforgeeks.com/bun-compile-aot-linux/"
+        ],
+        "well_known_product": true
+      },
+      "value": {
+        "innovation": "○ 動的言語を丸ごと事前コンパイル",
+        "applications": "○ CLI 配布、サーバーレスのコールドスタート、小さなコンテナ",
+        "easy_to_try": "○ npm だけで試せる",
+        "business": "○ サーバー台数・メモリ課金の削減",
+        "easy_to_adopt": "○ 既存の Express・Hono のコードに1コマンド"
+      },
+      "evidence": [
+        {
+          "source": "it_news",
+          "url": "https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html"
+        },
+        {
+          "source": "official",
+          "url": "https://bun.com/blog/bun-v1.5"
+        },
+        {
+          "source": "official_docs",
+          "url": "https://bun.com/docs/compiler/aot"
+        }
+      ],
+      "verify_plan": "npm の公式パッケージ bun@1.5.0（版を固定）を作業場所の中に入れる。(1) 同じ小さな API を Express と Hono で書き、node:http 版も用意する。(2) 同じコードを Node.js / Bun(JIT) / bun compile の3通りで動かし、プロセス開始から最初の応答までの時間（20回以上、中央値とばらつき）、負荷をかけた時の最大 RSS、成果物のファイルサイズ、コンパイル時間を測る。(3) 1つの CLI（Prettier か Terser、公式と同じ版）でも起動時間と、3通りの出力が同じことを確かめる。(4) 暖まった後の処理量を測り、AOT が JIT に負ける場面があるか確かめる（公式も『暖機後は AOT が11%遅い』と書いている）。(5) 公式文書の制限（eval・動的 import など）を1つ以上動かして、どう失敗するか記録する。Node.js の版は手元で使えるものでよいが、公式の 26.15.0 と違うなら条件差として必ず書く。npm の node パッケージ等で 26 系が取れるなら使う。負荷ツールは npm の autocannon など。止め条件: bun compile の成果物が1つも応答を返せなければ failed。確かめない部分: Claude Code 自体の40%減、macOS/Windows、バイナリの安全性。",
+      "official_claims": [
+        {
+          "metric": "起動時間 Express（最初の応答まで）",
+          "value": "Node.js 112ms / Bun JIT 78ms / bun compile 22ms",
+          "source_url": "https://bun.com/blog/bun-v1.5",
+          "conditions": "公式: Linux x64、Intel Xeon 2.5GHz、Node.js 26.15.0。起動は4コアで31回、負荷は1コア・64接続で7回、中央値。サーバーは test/aot/servers のAPI。10%未満の差は誤差"
+        },
+        {
+          "metric": "起動時間 Hono",
+          "value": "Node.js 104ms / Bun JIT 22ms / bun compile 9ms",
+          "source_url": "https://bun.com/blog/bun-v1.5",
+          "conditions": "公式: Linux x64、Intel Xeon 2.5GHz、Node.js 26.15.0。起動は4コアで31回、負荷は1コア・64接続で7回、中央値。サーバーは test/aot/servers のAPI。10%未満の差は誤差。Hono は Bun では Bun.serve、Node では @hono/node-server"
+        },
+        {
+          "metric": "最大メモリ Express",
+          "value": "Node.js 98MiB / Bun JIT 88MiB / bun compile 53MiB",
+          "source_url": "https://bun.com/blog/bun-v1.5",
+          "conditions": "公式: Linux x64、Intel Xeon 2.5GHz、Node.js 26.15.0。起動は4コアで31回、負荷は1コア・64接続で7回、中央値。サーバーは test/aot/servers のAPI。10%未満の差は誤差"
+        },
+        {
+          "metric": "起動時間 Terser 5.51.4",
+          "value": "Node.js 87ms / Bun JIT 54ms / bun compile 15ms",
+          "source_url": "https://bun.com/blog/bun-v1.5",
+          "conditions": "公式: Linux x64、Intel Xeon 2.5GHz、Node.js 26.15.0。起動は4コアで31回、負荷は1コア・64接続で7回、中央値。サーバーは test/aot/servers のAPI。10%未満の差は誤差"
+        },
+        {
+          "metric": "暖機後の処理量",
+          "value": "AOT は JIT より 11% 遅い",
+          "source_url": "https://bun.com/blog/bun-v1.5",
+          "conditions": "公式: Linux x64、Intel Xeon 2.5GHz、Node.js 26.15.0。起動は4コアで31回、負荷は1コア・64接続で7回、中央値。サーバーは test/aot/servers のAPI。10%未満の差は誤差"
+        }
+      ],
+      "search_keywords": [
+        "Bun 1.5",
+        "bun compile",
+        "Bun AOT",
+        "JavaScript 事前コンパイル"
+      ],
+      "competition": {
+        "ja_hands_on_articles": 2,
+        "urls": [
+          "https://zenn.dev/sdotdevjp/articles/bun-aot-tried",
+          "https://zenn.dev/kodo8/articles/0945e97d2b12c8",
+          "https://computingforgeeks.com/bun-compile-aot-linux/"
+        ],
+        "gaps": "日本語は 1.5 正式版より前（11-19）の試用と、CSS ビルドの話。公式の数字と同じアプリを並べて再現し、初心者向けにしくみを図解した日本語記事は検索では見つからなかった",
+        "our_angle": "公式値と手元値を並べて再現できた所・できなかった所を示し、JIT と AOT の違いを図で説明する。遅くなる場面と動かないコードも載せる"
+      },
+      "affiliate_angle": "関連書籍（TypeScript・Node.js）",
+      "apply_angle": "社内 CLI の単一ファイル配布、サーバーレスのコールドスタート短縮、メモリ課金のコンテナの小型化。常時高負荷のサーバーでは JIT の方が合う場合があることも書く"
+    }
+  ],
+  "agenda_used": [
+    {
+      "id": "d-20261219-1",
+      "used": false,
+      "note": "12-21 に記事化済み"
+    },
+    {
+      "id": "d-20261219-2",
+      "used": false,
+      "note": "基盤 OSS のリリースではない題材を選んだため対象外（型の3列表は使わない）"
+    },
+    {
+      "id": "d-20261221-1",
+      "used": false,
+      "note": "検討した。Bun 1.5 の方が新しく（12-18 発表、12-21 に国内報道）、公式と同じアプリで数字を再現できるため今回は見送り。期限内の 12-25 の回の候補として残す"
+    },
+    {
+      "id": "d-20261221-2",
+      "used": false,
+      "note": "検討した。直近3日の新しい動きが無く、話題性で Bun 1.5 を優先。Linux 7.5 に attestation サブシステムが入る話と合わせて 12-25 の回の候補に残す"
+    },
+    {
+      "id": "d-20261221-3",
+      "used": true,
+      "note": "Bun 公式の起動時間・メモリ・CPU 時間の数字を official_claims に入れ、表に公式値と手元値の列を置く"
+    }
+  ],
+  "runner_up": [
+    {
+      "slug": "typescript-7-1-zod-benchmark",
+      "impact": 4,
+      "reason": "other",
+      "note": "会議の承認題材 d-20261221-1。12-25 の回で優先"
+    },
+    {
+      "slug": "sev-snp-min-tcb-go-sev-guest",
+      "impact": 4,
+      "reason": "other",
+      "note": "会議の承認題材 d-20261221-2。12-25 の回の候補"
+    },
+    {
+      "slug": "chrome-157-html-in-canvas",
+      "impact": 4,
+      "reason": "other",
+      "note": "既定で有効になった新 API。手元の Chromium の版で動くか未確認"
+    },
+    {
+      "slug": "git-2-98-history-squash",
+      "impact": 4,
+      "reason": "duplicate",
+      "note": "12-19 に Git 3 の記事を出したばかりで近い"
+    },
+    {
+      "slug": "claude-opus-5-6",
+      "impact": 5,
+      "reason": "env_blocked",
+      "note": "話題性は最大だが API キーが要り、公式の数字を手元で確かめられない"
+    },
+    {
+      "slug": "linux-7-4",
+      "impact": 5,
+      "reason": "env_blocked",
+      "note": "新しいカーネルを起動できない"
+    },
+    {
+      "slug": "anthropic-rattle-verified-parser",
+      "impact": 4,
+      "reason": "other",
+      "note": "前回の次点。今回は新しい動きが無い"
+    }
+  ]
+}

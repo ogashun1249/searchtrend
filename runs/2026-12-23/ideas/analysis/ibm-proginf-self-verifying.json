@@ -1,0 +1,153 @@
+{
+  "id": "ibm-proginf-self-verifying",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "顧客の一番の困りごとは要件漏れだが、ProgInf は生成プログラムが落とした要件や読み違えた要件を検出できず、指示追従の平均も8Bで46.3にとどまる。日本語での結果は確認できず、アダプタも未公開でライセンスの記載がない。入札の提案書では提案書くんPlusとNJSSがすでに要件照合を提供しており、様式検査や少額案件向けという余地は仮説の段階で、出典では確かめきれなかった。",
+  "market": [
+    {
+      "figure": "令和6年度 11兆3,728億円（うち中小企業・小規模事業者向け5兆4,003億円、47.5%）",
+      "scope": "国等（各府省・独立行政法人・公庫等）の官公需の契約額。地方公共団体は含まず、ソフトの市場ではない",
+      "source": "https://www.chusho.meti.go.jp/keiei/torihiki/jisseki/r6.pdf"
+    },
+    {
+      "figure": "約28兆円（2026年現在とする記載）",
+      "scope": "国内の公共入札市場の契約額。うるるの発表に基づく報道で、ソフトの市場ではない",
+      "source": "https://voix.jp/biz/?p=174592"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "提案書くんPlus（NovaEdge）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000001.000175593.html",
+      "difference": "自治体プロポーザルの募集要項・仕様書と提案書を照合し、該当ページつきで指摘。2026-09-28開始。単発49,800円、月74,800円（3案件）から。様式・文字数・ページ数の検査は発表に明記なし。ProgInf は数えられる要件を Python で検査し、実行記録を残せる"
+    },
+    {
+      "name": "NJSS 提案書作成アシスト機能 β版（うるる）",
+      "url": "https://voix.jp/biz/?p=174592",
+      "difference": "要件整理からたたき台まで作り、別のAIが要件を再検証する二段階チェック。2026-07-16開始、料金は記事に記載なし。様式の検査は明記なし。ProgInf との差は、AI同士の確認でなくコードによる検査を混ぜる点"
+    },
+    {
+      "name": "GovDash（米国）",
+      "url": "https://www.bci.ca/govdash-raises-30m-series-b/",
+      "difference": "政府調達向けAIソフト。シリーズBで3,000万ドルを調達（検索結果の見出しで確認、本文は未確認）。日本の自治体の様式への対応は未確認"
+    },
+    {
+      "name": "Mellea（OSS、IBM系）",
+      "url": "https://github.com/generative-computing/mellea",
+      "difference": "検査つきのLLMプログラムを人が書く土台。ProgInf はそのプログラムを依頼ごとに自動で書く"
+    },
+    {
+      "name": "Guardrails AI（OSS）",
+      "url": "https://github.com/shreyar/guardrails",
+      "difference": "LLM の出力を検証する枠組み（本文は未確認）。ProgInf は要件文から検査自体を作る点が異なる"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "案件単位の従量＋月額SaaS",
+      "example": "提案書くんPlus: 単発49,800円、月74,800円（3案件）、追加1件24,800円",
+      "url": "https://prtimes.jp/main/html/rd/p/000000001.000175593.html"
+    },
+    {
+      "name": "入札情報サービスへの機能追加",
+      "example": "NJSS: 案件詳細ページから提案書作成アシストを起動",
+      "url": "https://voix.jp/biz/?p=174592"
+    },
+    {
+      "name": "オープンウェイト＋商用サポート",
+      "example": "Granite 4.1 8B（Apache 2.0）を閉域で動かし、導入と保守で課金する案。Granite はモデル側の例で、この課金の実例は未確認",
+      "url": "https://huggingface.co/ibm-granite/granite-4.1-8b"
+    }
+  ],
+  "delivery": [
+    "Webアプリ: 募集要項と提案書を上げると、要件一覧を人が承認した後に、ページ数・文字サイズ・社名の混入などをコードで検査し、記録を出す（中小企業の提案担当者が提出前に使う）",
+    "API: 入札支援・文書作成サービスの裏側で、依頼ごとの検査と部分的なやり直しを担う",
+    "閉域版: 提案書を外部に出せない企業の社内サーバーで小型モデルを動かす"
+  ],
+  "stack": [
+    "Granite 4.1 3B/8B（実行役）",
+    "ProgInf の LoRA アダプタ（公開とライセンスの確認待ち）",
+    "Mellea（プログラムの実行と再試行）",
+    "隔離した Python 実行環境",
+    "PDF・Word の解析（ページ数、文字サイズ、メタデータ）",
+    "要件一覧の承認画面と検査記録の保存",
+    "日本語の募集要項と正解要件の評価データ"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "書類審査で落選した企業の約88.2%が、仕様書の要件漏れなど「お作法」の不備を原因に挙げた。ただし入札支援を売る、うるる自身の調査（入札ロス白書2026）を報道経由で確認したもの。",
+      "source": "https://voix.jp/biz/?p=174592"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "調達額は大きい（国等だけで令和6年度11兆3,728億円）が、これは契約額でありソフトの市場ではない。提案書の検査ツールの市場規模と成長率は確かめられなかった。",
+      "source": "https://www.chusho.meti.go.jp/keiei/torihiki/jisseki/r6.pdf"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "案件ごとの要件照合は提案書くんPlusとNJSSがすでに提供。残る余地の候補は、様式の機械的な検査、検査記録、少額案件に合う価格。ただし2社の資料に記載がないだけで、機能がないとは確認できていない。",
+      "source": "https://prtimes.jp/main/html/rd/p/000000001.000175593.html"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "×",
+      "why": "TRL 3〜4 相当（当方の見立て）。生成プログラムが要件を落とすか読み違えると検出できず、顧客の一番の困りごとである要件漏れを保証できない。指示追従の平均は8Bで46.3。日本語の結果と検査器の誤り率は、読んだ範囲に記載がない。アダプタは未公開。",
+      "source": "https://arxiv.org/pdf/2612.08326"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "既存モデルとOSSで試作はできるので small。ただし日本語の募集要項での評価データ作りと、アダプタの公開待ちまたは自前学習が要る。金額と期間は根拠がなく見積もっていない。",
+      "source": "https://research.ibm.com/blog/programmatic-inference-compiling-requests-into-self-verifying-programs"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "補助金の申請書類を報酬を得て代わりに作るのは行政書士の独占業務とされ、代行型は避ける必要がある。提案書は未公表の営業情報を含むため、保管と学習利用の扱いも契約で定める。個別の法的判断は専門家の確認が必要。",
+      "source": "https://atsoho.com/blog/gyoseishoshi-grant-application-ai-writing-compare"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "Granite 4.1 8B は Apache 2.0。ProgInf のアダプタのライセンスはブログにも論文の読んだ範囲にも記載がない。特許は調べられていない。",
+      "source": "https://huggingface.co/ibm-granite/granite-4.1-8b"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "NJSS は案件詳細ページから提案書機能を直接起動でき、案件探しからの導線を持つ。新規参入者は行政書士、商工団体、入札支援会社などとの提携が要る（提携先は当方の案で、需要は未確認）。",
+      "source": "https://voix.jp/biz/?p=174592"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "1案件49,800円、月74,800円（3案件）という価格の実例はある。支払い実績や継続率は確認できない。安い価格で入ると、人の確認費用が粗利を圧迫する。",
+      "source": "https://prtimes.jp/main/html/rd/p/000000001.000175593.html"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "最大のリスクは「検査済み」と表示した書類に要件漏れが残ること。打ち手は、抽出した要件の一覧を人が承認する、未検査の項目を明示する、合格を保証しない、の3つ。これを入れると自動化の価値は小さくなる。",
+      "source": "https://research.ibm.com/blog/programmatic-inference-compiling-requests-into-self-verifying-programs"
+    }
+  ],
+  "sources": [
+    "https://research.ibm.com/blog/programmatic-inference-compiling-requests-into-self-verifying-programs",
+    "https://arxiv.org/pdf/2612.08326",
+    "https://huggingface.co/ibm-granite/granite-4.1-8b",
+    "https://prtimes.jp/main/html/rd/p/000000001.000175593.html",
+    "https://voix.jp/biz/?p=174592",
+    "https://www.chusho.meti.go.jp/keiei/torihiki/jisseki/r6.pdf",
+    "https://www.city.fukuoka.lg.jp/kankyo/keikaku/business/documents/01aigomikouboyoukou.pdf",
+    "https://sogyotecho.jp/news/20261117shinjigyou-monodukuri/",
+    "https://atsoho.com/blog/gyoseishoshi-grant-application-ai-writing-compare",
+    "https://a-x.inc/blog/ai-bidding-document-creation/",
+    "https://www.bci.ca/govdash-raises-30m-series-b/",
+    "https://github.com/generative-computing/mellea",
+    "https://github.com/shreyar/guardrails"
+  ]
+}

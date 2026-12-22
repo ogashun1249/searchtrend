@@ -1,0 +1,4 @@
+ホバー説明あり（初出に1回）: VLM、画像埋め込み、ベクトル検索、強化学習、API、版、ライセンス、CADデータ、クラウド、MVP、TRL
+本文でその場で説明: ACCV（画像認識の国際会議）、FORGE（製造部品でAIを評価したもの）、CALIPER、UniFGVC、SARE、Fine-R1（既存手法）、JILPT（労働政策研究・研修機構）
+固有名詞・モデル名のため説明なし: 東芝、GPT-5、Gemini-3-Flash、Qwen3-VL、NTC、NEC、日立ソリューションズ・クリエイト、キヤノンITS、ANOMALY WATCHER、nyris、Partium、ITR、デロイト トーマツ ミック経済研究所、Apache 2.0、MIT
+一般語と判断し説明なし: AI、モデル、データ、データベース、Webアプリ、スマホ、システム、サービス、コード、マーカー、カメラ、リスク
