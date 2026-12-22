@@ -1,0 +1,169 @@
+{
+ "group": "jp_public",
+ "collected_at": "2026-12-23",
+ "candidates": [
+  {
+   "id": "aist-tife-nitride-lowpurity-h2",
+   "research_title": "低純度水素に対しても性能劣化しない水素吸蔵合金およびその表面処理技術を開発（Surface Nitridation of TiFe-Based Alloys for Improved Hydrogen Storage under Low-Purity Conditions）",
+   "org": "産業技術総合研究所（KAIST、米ローレンス・リバモア国立研究所と共同）",
+   "published": "2026-12-22",
+   "primary_url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261222/pr20261222.html",
+   "paper_url": "https://doi.org/10.1038/s41467-026-79913-8",
+   "what_is_new": "TiFe系合金の粉末を窒素中で熱処理し、水素は通してCO2の表面到達を防ぐ窒化チタンの薄い層を作る。低純度水素から精製せずに吸蔵することを狙う技術で、論文は Nature Communications（2026-12-10）。",
+   "evidence_of_usefulness": "プレスリリース本文: CO2 10vol%混合水素に2時間（20℃、30bar）で、600℃処理品は1.08wt%、未処理品は0.01wt%を吸蔵（約100倍）。600℃処理品はCO2混合水素で50サイクル後、速度と容量の低下がわずか。",
+   "existing_products": [
+    {
+     "name": "日本製鋼所の水素吸蔵合金関連製品（イプロス掲載）",
+     "url": "https://mono.ipros.com/product/detail/2000697199",
+     "note": "水素吸蔵合金の製品。CO2混入耐性をうたうかは未確認"
+    },
+    {
+     "name": "三徳の水素関連資料（近畿経産局の水素データ集）",
+     "url": "https://www.kansai.meti.go.jp/5-1shiene/smart_energy_initiative/hydrogen_data/japanese/42_santoku.pdf",
+     "note": "合金メーカーの掲載資料。内容は本文未確認"
+    }
+   ],
+   "implementation_level": "none",
+   "business_hint": "バイオガス改質や副生水素を扱う事業者が、精製装置を減らして水素を貯められるようにする。",
+   "scale_guess": "large",
+   "notes": "実験室の粉末試験の段階。窒化層を厚くすると純水素での容量が下がる。試験した不純物はCO2のみで、他の不純物と処理のスケールアップは今後の課題。特許と実用化時期の記載はページに無い。CO2耐性をうたう製品は検索で見つからなかった（網羅的ではない）。",
+   "moat": {},
+   "oss_overlap": [],
+   "country": "JP"
+  },
+  {
+   "id": "aist-dual-cnt-pure-si-anode",
+   "research_title": "2種類のカーボンナノチューブで高容量・高耐久のリチウムイオン電池用負極を開発（Decoupling Surface Coverage and Electrode Connectivity in Near-Pure Silicon Anodes）",
+   "org": "産業技術総合研究所",
+   "published": "2026-12-16",
+   "primary_url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261216/pr20261216.html",
+   "paper_url": "https://doi.org/10.1016/j.ensm.2026.105702",
+   "what_is_new": "シリコン粒子を化学修飾した薄く柔らかいCNTで覆い、長く結晶性の高いCNTで粒子間をつなぐ、ほぼ純シリコンの負極設計。表面被覆と電極内の接続を別々のCNTに担わせる。",
+   "evidence_of_usefulness": "プレスリリース本文: Si 95%のハーフセルで約3300mAh/g、200サイクル後に80%超を維持。NMC/NCA正極とのフルセルで20〜30mAh/cm2、100サイクル後に80%超を維持。同等の面積容量の先行研究に比べサイクル寿命は約3〜4倍と産総研は説明。",
+   "existing_products": [
+    {
+     "name": "Sila（シリコン負極材）",
+     "url": "https://techcrunch.com/2025/09/23/sila-opens-u-s-factory-to-make-silicon-anodes-for-energy-dense-ev-batteries",
+     "note": "米国に工場を開設。シリコン負極は商用化が進むが方式は別"
+    },
+    {
+     "name": "Group14（シリコン炭素複合負極）",
+     "url": "https://www.energy-storage.news/us-startup-group14-positions-silicon-carbon-composite-anodes-for-ai-data-centre-stationary-bess-applications/",
+     "note": "複合材であり、本研究のほぼ純Siとは違う"
+    },
+    {
+     "name": "Berzelius + OCSiAl（単層CNTを使う純シリコン負極）",
+     "url": "https://ocsial.com/news/berzelius-unveils-high-performance-pure-silicon-anode-enhanced-by-ocsial-single-wall-carbon-nanotubes/",
+     "note": "CNTを使う純Si負極で近い競合"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "電池メーカーが、ドローンなど軽さを重視する機器向けにエネルギー密度の高いセルを作れるようにする。",
+   "scale_guess": "large",
+   "notes": "本文内で3200mAh/g超の条件がSi 95%と98%で食い違う。フルセルは100サイクルまで。特許の記載はページに無い。シリコン負極は競合が多い。",
+   "moat": {},
+   "oss_overlap": [],
+   "country": "JP"
+  },
+  {
+   "id": "aist-droplet-phenotype-screening",
+   "research_title": "世界初、ドロップレット表現型スクリーニングシステムを開発しました",
+   "org": "長岡技術科学大学、産業技術総合研究所、広島大学、オンチップ・バイオテクノロジーズ、ニコンソリューションズ（NEDO事業）",
+   "published": "2026-10-06",
+   "primary_url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261006/pr20261006.html",
+   "what_is_new": "微小な液滴で微生物を培養し、一次選別、画像による二次選別、回収までを一連で行うシステム。未培養・難培養微生物の培養化と、有用機能を持つ液滴の100万規模の探索を狙う。",
+   "evidence_of_usefulness": "プレスリリース本文: 100万ドロップレット規模の探索・取得。従来比の数値や具体的な実証結果はこのページに無い（大幅な効率化という定性的な説明のみ）。詳細はNEDOの発表 https://www.nedo.go.jp/news/press/AA5_101973.html を要確認（未取得）。",
+   "existing_products": [
+    {
+     "name": "オンチップ・バイオテクノロジーズ（共同開発企業）",
+     "url": "https://kepple.co.jp/articles/qnwn05b1r24",
+     "note": "微生物スクリーニング技術を持つ開発参加企業。本システムの販売状況は未確認"
+    },
+    {
+     "name": "Sphere Fluidics Cyto-Mine",
+     "url": "https://www.the-scientist.com/sphere-fluidics-announces-enhanced-cyto-mine-capability-and-performance-68775",
+     "note": "液滴を使う単一細胞解析・選別装置の市販品。画像での表現型選別とは別系統とみられる"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "バイオものづくり企業が、有用な微生物を探す手間を減らせるようにする（受託探索の形が考えられる）。",
+   "scale_guess": "large",
+   "notes": "定量的な根拠が弱い。開発参加企業が自ら事業化する可能性が高い。受託サービスを小資本で行うには装置の入手条件の確認が必要。",
+   "paper_url": "",
+   "moat": {},
+   "oss_overlap": [],
+   "country": "JP"
+  },
+  {
+   "id": "aist-ceramic-image-strength-ai",
+   "research_title": "AIでセラミックスの微細組織画像から強度を予測する新技術を開発しました",
+   "org": "産業技術総合研究所、横浜国立大学、中京大学（NEDO事業）",
+   "published": "2026-12-01",
+   "primary_url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261201/pr20261201.html",
+   "what_is_new": "2次元の微細組織画像からAIで粒子・粒界・気孔を認識して数値化し、3次元構造を再構築する。その構造を使うシミュレーションで曲げ強度の平均値とばらつきの傾向を予測する。",
+   "evidence_of_usefulness": "プレスリリース本文: 曲げ強度の平均値とばらつきの傾向を予測できることを確認。精度・画像枚数などの数値はこのページに無い。詳細はNEDOの発表 https://www.nedo.go.jp/news/press/AA5_101981.html を要確認（未取得）。",
+   "existing_products": [
+    {
+     "name": "MIPAR（画像解析ソフトのセラミックス向け資料）",
+     "url": "https://pdf.directindustry.com/pdf/mipar/ceramics-infographic/4570193-1050935.html",
+     "note": "組織画像の解析まで。強度予測の有無は未確認"
+    },
+    {
+     "name": "AIを活用したセラミック製品の解析手法の共同開発（MONOist、2024年）",
+     "url": "https://monoist.itmedia.co.jp/mn/articles/2406/26/news044.html",
+     "note": "解析期間短縮をうたう別の取り組み。本研究との重なりは本文未確認"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "セラミックス部品メーカーが、破壊試験の回数を減らして品質のばらつきを早く把握できるようにする。",
+   "scale_guess": "small",
+   "notes": "論文・特許の記載はページに無く、数値の根拠が弱い。事業化にはメーカーの画像と強度データが必要。",
+   "paper_url": "",
+   "moat": {},
+   "oss_overlap": [],
+   "country": "JP"
+  }
+ ],
+ "errors": [
+  {
+   "url": "https://www.nedo.go.jp/news/press/",
+   "code": "webfetch_failed",
+   "reason": "client_error。今回も一覧を取得できず、WebSearchで代替した"
+  },
+  {
+   "url": "https://www.nii.ac.jp/news/release/",
+   "code": "not_tried",
+   "reason": "WebFetchの上限6回"
+  },
+  {
+   "url": "https://www.nict.go.jp/press/",
+   "code": "not_tried",
+   "reason": "WebFetch上限。WebSearchでは2026年12月の該当発表を確認できず"
+  },
+  {
+   "url": "https://www.u-tokyo.ac.jp/focus/ja/press/",
+   "code": "not_tried",
+   "reason": "WebFetchの上限6回"
+  },
+  {
+   "url": "https://www.kyoto-u.ac.jp/ja/research-news",
+   "code": "not_tried",
+   "reason": "WebFetchの上限6回"
+  },
+  {
+   "url": "https://www.titech.ac.jp/news",
+   "code": "not_tried",
+   "reason": "WebFetchの上限6回"
+  },
+  {
+   "url": "https://www.osaka-u.ac.jp/ja/news/topics",
+   "code": "not_tried",
+   "reason": "WebFetchの上限6回"
+  },
+  {
+   "url": "https://www.nedo.go.jp/news/press/AA5_101973.html",
+   "code": "webfetch_limit",
+   "reason": "ドロップレットとセラミックス（AA5_101981）のNEDO詳細ページは未取得"
+  }
+ ]
+}

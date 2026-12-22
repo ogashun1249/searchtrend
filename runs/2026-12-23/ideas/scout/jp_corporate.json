@@ -1,0 +1,58 @@
+{
+  "group": "jp_corporate",
+  "collected_at": "2026-12-22",
+  "candidates": [
+    {
+      "id": "toshiba-atlas-fine-grained-recognition",
+      "research_title": "高精度な識別と人の知見を両立する「図鑑型画像認識AI」を開発（Atlas-Guided Reasoning for Fine-Grained Visual Recognition）",
+      "org": "東芝",
+      "country": "JP",
+      "published": "2026-12-17",
+      "primary_url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-03.html",
+      "paper_url": "",
+      "what_is_new": "マルチモーダルLLMが見本画像から判別の手掛かりを拡大して読み取り、特徴を文章の「図鑑」として外部に持つ。熟練者が特徴を書き足せて、新しい対象は見本画像を図鑑に追加するだけで再学習なしに扱える。ACCV2026で発表。",
+      "evidence_of_usefulness": "詳細分類の公開データセット（FGVC-Aircraft、CUB-200-2011、Stanford Cars/Dogs、Oxford Flowers/Pets）で、学習していない画像の正解率65.4%（比較した最先端手法は61.3%）。一次情報ページに記載。現場データでの実証は未実施で今後の予定。",
+      "existing_products": [
+        {"name": "岐阜大学発表の、2枚の画像だけで品質検査する汎用外観検査AI", "url": "https://kyodonewsprwire.jp/release/202312204587", "note": "少数の見本で検査する点が近い（検索結果の題名で確認、本文は未確認）。図鑑を人が文章で編集する仕組みかは未確認"},
+        {"name": "外観検査AI製品の一覧（AIsmiley）", "url": "https://aismiley.co.jp/category_page/visual-inspection/", "note": "外観検査AIの製品は多数ある。文章の図鑑で識別知識を編集する製品は、今回の検索では見つからなかった"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "部品・品種・不具合の細かな違いを熟練者の目に頼っている中小の製造・点検現場が、見本写真とコツの文章を足すだけで識別支援を使えるようにする。",
+      "scale_guess": "small",
+      "notes": "正解率65.4%は検査の自動判定には低く、人の確認を前提にした支援向け。論文URL、コード公開、製品化時期、特許の記載はない。東芝の実装は利用できない前提で、公開の手法で作れるかの確認が必要。",
+      "moat": {},
+      "oss_overlap": [
+        {"name": "Fine-R1（ICLR 2026、重みを公開。東芝が脚注で比較に挙げた詳細分類手法）", "url": "https://huggingface.co/StevenHH2000/Fine-R1-7B/blob/main/README.md"}
+      ]
+    },
+    {
+      "id": "toshiba-sock-dry-couplant",
+      "research_title": "液体接触媒質を使わずに配管肉厚を測定できる「ソックス型ドライ接触媒質」を開発",
+      "org": "東芝",
+      "country": "JP",
+      "published": "2026-11-19",
+      "primary_url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2611-01.html",
+      "paper_url": "",
+      "what_is_new": "超音波厚さ計の探触子にかぶせる靴下型の柔軟な膜で、曲面の配管と探触子の両方に密着して界面の空気を押し出し、液体の接触媒質なしで超音波を伝える。USE2026で発表。",
+      "evidence_of_usefulness": "150A炭素鋼の90度ロングエルボ（肉厚約8mm）の8箇所を各60回測定し、液体接触媒質との差は±0.2mm以内。10,000回の押し当て後も信号を検出。液体の塗布・養生・拭き取りが不要になる（作業時間の短縮値は記載なし）。一次情報ページに記載。",
+      "existing_products": [
+        {"name": "東京電力の「フレックスドライUTM」配管連続肉厚測定システム", "url": "https://www.tepco.co.jp/technology/research/stable_supply/utm.html", "note": "ドライ方式の配管肉厚測定。靴下型の後付け部品ではなく測定システム（検索結果の題名で確認、本文は未確認）"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "プラントや設備保全の点検員が、多数の配管測定点で行う接触媒質の塗布と拭き取りの手間をなくす。",
+      "scale_guess": "small",
+      "notes": "研究段階で製品化時期の記載はない。小径配管、異なる曲率、粗面、塗膜、高温は未評価。特許の記載はないが、東芝が権利を持つ可能性があり、事業化にはライセンスか協業の確認が必要（推測）。",
+      "moat": {},
+      "oss_overlap": []
+    }
+  ],
+  "errors": [
+    {"url": "https://group.ntt/jp/newsrelease/", "code": "not_tried", "reason": "今回は指示により未取得の4社を優先"},
+    {"url": "https://jpn.nec.com/press/", "code": "other", "reason": "取得できたのは保存された古い版で一覧なし。WebSearchで12月の発表（屋外QKD、光ネットワーク制御）は確認したが、一次情報の本文は未確認のため候補にしていない"},
+    {"url": "https://www.hitachi.co.jp/New/cnews/", "code": "webfetch_limit", "reason": "hitachi.com/ja-jp/press/ へ転送。回数の上限のため再取得せず。全固体電池の分析技術、LFP電池の非破壊診断はWebSearchで見つけたが一次情報未確認"},
+    {"url": "https://www.toshiba.co.jp/rdc/rd/topics/", "code": "webfetch_failed", "reason": "client_error。global.toshiba の研究開発ニュースで代替して取得できた"},
+    {"url": "https://www.sony.com/ja/SonyInfo/News/", "code": "not_tried", "reason": "回数の上限。WebSearchでは期間内の対象研究を特定できず"},
+    {"url": "https://www.preferred.jp/ja/news/", "code": "not_tried", "reason": "回数の上限（過去の実行では取得不可）"},
+    {"url": "https://sakana.ai/", "code": "not_tried", "reason": "回数の上限"}
+  ]
+}

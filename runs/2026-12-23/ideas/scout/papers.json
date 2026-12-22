@@ -1,0 +1,97 @@
+{
+  "group": "papers",
+  "collected_at": "2026-12-23",
+  "candidates": [
+    {
+      "id": "microwave-plasma-cement",
+      "research_title": "Sustainable cement production via a liquid-phase pathway",
+      "org": "UC Berkeley / Stanford University / Lawrence Berkeley National Laboratory",
+      "country": "US",
+      "published": "2026-11-30",
+      "primary_url": "https://engineering.berkeley.edu/news/2026/11/researchers-develop-faster-more-sustainable-way-to-make-cement/",
+      "paper_url": "https://www.nature.com/articles/s41586-026-11313-w",
+      "what_is_new": "マイクロ波と短い炭素繊維で作るプラズマにより、原料や廃セメントペーストを約2400℃で溶かし、約20秒で結晶化させてセメントクリンカーを作る。従来のキルンは約1450℃で約1時間かける。",
+      "evidence_of_usefulness": "Berkeley Engineering の発表によると、廃ペーストと再エネ電力を使う場合のCO2排出は約9割減（クリンカー1tあたり0.1t未満）、米国平均の電力網では従来の約40%。エネルギーは約2.5GJ/t（キルンは3GJ超）。実証は数グラム単位のラボ規模で、最大100kgバッチの反応器は製作済み。",
+      "existing_products": [
+        {"name": "SaltX / Holcim の電化クリンカー製造", "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/043026-saltx-and-holcim-produce-cement-clinker-using-only-electricity", "note": "電気だけでクリンカーを作る別方式。電化セメントという点で競合"},
+        {"name": "Sublime Systems", "url": "https://www.weforum.org/stories/all/meet-the-electric-vehicle-of-cement-making-sublime-systems/", "note": "電化による低炭素セメントのスタートアップ。方式が異なる"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "解体コンクリートの廃セメントを持て余す解体・生コン事業者と、低炭素セメントを調達したい建設発注者に、廃材を電気で短時間にクリンカーへ戻す装置や地域小型プラントを提供できそう。",
+      "scale_guess": "large",
+      "notes": "発表自身が、現在の電力価格では製造コストが従来セメントより高いと述べている。連続生産は未達。特許の記載は発表ページに無い。日付は大学の発表日（論文のオンライン公開日は未確認、論文ページは開いていない）。",
+      "moat": {"type": "hardware", "why": "反応器の設計とスケールアップ（数グラムから100kgバッチ、連続化）が必要で、ソフトウェアの公開だけでは置き換わらない。", "url": "https://engineering.berkeley.edu/news/2026/11/researchers-develop-faster-more-sustainable-way-to-make-cement/"},
+      "oss_overlap": []
+    },
+    {
+      "id": "fluorine-free-battery-binder",
+      "research_title": "Fluorine-free polymer binder enables circular manufacturing and recycling of lithium-ion batteries",
+      "org": "UC San Diego (Zheng Chen lab) / Toyota Research Institute of North America",
+      "country": "US",
+      "published": "2026-10-09",
+      "primary_url": "https://today.ucsd.edu/story/battery-manufacturing-and-recycling-could-go-green-with-this-glue",
+      "paper_url": "https://www.nature.com/articles/s41467-026-78215-3",
+      "what_is_new": "安価な2種の高分子（ポリアクリル酸とカルボキシメチルセルロース）をクエン酸で架橋した、フッ素を含まない水溶性の電池用バインダー。有毒な溶媒を使わずに製造でき、リサイクル工程も簡単になる（Nature Communications）。",
+      "evidence_of_usefulness": "UC San Diego の発表によると、初期性能は従来電池と同等で、数百から数千サイクルの容量維持は従来より長く、再生材料で作ったセルも従来の回収法の材料と同等。発表ページに数値は無く、論文で確認が必要。",
+      "existing_products": [
+        {"name": "GRST の水系バインダー技術", "url": "https://www.grst.com/materials-technology", "note": "水系の電池製造とリサイクルを掲げる香港企業。用途がかなり近い"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "PFAS規制と溶剤回収コスト、電池リサイクルの手間に悩む電池メーカー・再生事業者に、水系でそのまま使えるバインダー配合と工程導入支援を提供できそう。",
+      "scale_guess": "large",
+      "notes": "研究チームは産業パートナーと商用化する計画で、トヨタ系研究所が共同主導のため権利関係の確認が必要。特許の記載は発表ページに無い。",
+      "moat": {},
+      "oss_overlap": []
+    },
+    {
+      "id": "resistive-protein-biosensor-30s",
+      "research_title": "Antibody-detecting resistive biosensor for protein biomarkers",
+      "org": "東北大学（小野崇人研究室ほか）",
+      "country": "JP",
+      "published": "2026-10-06",
+      "primary_url": "https://www.tohoku.ac.jp/japanese/2026/10/press20261006-01-resistive.html",
+      "paper_url": "https://doi.org/10.1038/s41378-026-01465-0",
+      "what_is_new": "抗原抗体反応を、蛍光色素や酵素を使わず電気抵抗の変化として読むバイオセンサー。金ナノ粒子の量をパーコレーション転移付近に調整し、高価な微細加工なしで高い感度を得る。抗体を替えれば別のタンパク質も狙える。",
+      "evidence_of_usefulness": "東北大学の発表によると、約30秒で GDF-15 を測定でき、測定範囲は健常成人の生理的な濃度域（約200〜1200 pg/mL）を含む。ELISA との比較は定性的で、検出限界の数値と患者検体での検証は発表ページに記載が無い。論文は Microsystems & Nanoengineering（2026-10-05）。",
+      "existing_products": [
+        {"name": "Roche Elecsys GDF-15", "url": "https://diagnostics.roche.com/gb/en/products/params/elecsys-gdf-15.html", "note": "検査室の大型装置向けの GDF-15 測定試薬。現場の30秒測定ではない"},
+        {"name": "Thermo Fisher Human GDF15 Rapid ELISA Kit", "url": "https://www.thermofisher.com/elisa/product/Human-GDF15-Rapid-ELISA-Kit/EELR090", "note": "研究用の迅速 ELISA キット。装置と操作が必要"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "検査結果を外注で待っている研究室や診療所に、抗体を差し替えられる小型のタンパク質迅速測定チップと読み取り器を提供できそう。",
+      "scale_guess": "small",
+      "notes": "患者検体での性能、選択性、保存安定性が未確認。診断用途は薬事承認が必要なので、研究用途から始める形になる。特許の記載は発表ページに無い。実装状況の調査は抵抗パルス法と GDF-15 検査の検索にとどまり、同方式の製品は見当たらなかった。",
+      "moat": {},
+      "oss_overlap": []
+    },
+    {
+      "id": "infergen-pytorch-incremental-inference",
+      "research_title": "No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference",
+      "org": "Wizard Intelligence Learning Lab / 北京大学 / 清華大学 / 上海財経大学",
+      "country": "other",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/html/2612.18018v1",
+      "paper_url": "https://arxiv.org/pdf/2612.18018",
+      "what_is_new": "無改造の PyTorch の forward と入力の約束ごとから、差分計算と状態管理を自動で導き、vLLM、SGLang、Transformers、独自ランタイム向けに変換するコンパイラとランタイム InferGen。",
+      "evidence_of_usefulness": "論文によると、9モデルを30秒未満でコンパイルし、vLLM 非対応モデルでは全文再計算に比べ最大789.1倍、手書きの逐次デコーダーに比べ最大78.0倍のスループット。vLLM 対応の6モデルではネイティブ vLLM と同等（幾何平均1.00倍）。",
+      "existing_products": [
+        {"name": "vLLM", "url": "https://en.wikipedia.org/wiki/VLLM", "note": "対応済みモデルは高速に推論できる。未対応モデルは手作業の実装が必要という点が研究の対象"},
+        {"name": "infergen-repro（第三者の再現実装）", "url": "https://github.com/Micdiane/infergen-repro", "note": "個人による独立再現。製品ではない"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "独自アーキテクチャのモデルを作る企業や研究チームに、推論エンジンへの対応を手作業で書かずに済む変換サービスを提供できそう。",
+      "scale_guess": "small",
+      "notes": "査読前の arXiv プレプリントで、主な所属は日米以外の企業と大学なので、発表元の基準としては弱い。本文の読めた範囲に公式コードの公開先は無く、末尾約2万字は未読。推論エンジン本体に取り込まれると価値が残りにくい。",
+      "moat": {},
+      "oss_overlap": [
+        {"name": "vLLM", "url": "https://en.wikipedia.org/wiki/VLLM"},
+        {"name": "infergen-repro", "url": "https://github.com/Micdiane/infergen-repro"}
+      ]
+    }
+  ],
+  "errors": [
+    {"url": "https://www.nature.com/nature/research-articles", "code": "webfetch_failed", "reason": "idp.nature.com の認証へリダイレクトされ取得できず"},
+    {"url": "https://www.science.org/journal/science", "code": "not_tried", "reason": "search_only のため WebFetch せず、WebSearch のみ（直接使える候補は得られず）"},
+    {"url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40", "code": "not_tried", "reason": "search_only のため API は呼ばず、WebSearch で代替（新着の網羅はできていない）"}
+  ]
+}

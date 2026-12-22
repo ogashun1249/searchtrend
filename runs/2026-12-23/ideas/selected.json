@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-23",
+  "selected": [
+    {
+      "id": "flashprove-provable-inference",
+      "slug_idea": "provable-llm-inference-audit",
+      "research_title": "Progress on FlashProve: New features and improved efficiency",
+      "org": "Anthropic",
+      "published": "2026-12-17",
+      "primary_url": "https://www.anthropic.com/research/progress-on-flashprove",
+      "why": "Anthropic の公開研究。LLM の応答がコミットしたモデルから出たことを、重みを見せずに証明できる新しい性質。証明速度が大きく改善し、検証は CPU 1コアで済む。Confidential Computing に隣接する世界的分野。",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-23/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ LLM API の契約監査・規制対応・安全対策の実行証明",
+        "easy_to_try": "△ 証明は GPU、検証は CPU",
+        "business": "○",
+        "easy_to_adopt": "△ 推論事業者側の協力が要る"
+      }
+    },
+    {
+      "id": "ibm-proginf-self-verifying",
+      "slug_idea": "self-verifying-document-generation",
+      "research_title": "Programmatic Inference: Compiling Language-Model Requests into Self-Verifying Programs",
+      "org": "IBM Research",
+      "published": "2026-12-17",
+      "primary_url": "https://research.ibm.com/blog/programmatic-inference-compiling-requests-into-self-verifying-programs",
+      "why": "IBM Research。依頼から検査つきプログラムを自動生成し、小型モデルでも指示追従が上がる。検査の実行記録が残る点が新しい価値。",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-23/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 書式の厳しい文書作成・帳票・申請書",
+        "easy_to_try": "△ アダプタ未公開、デモあり",
+        "business": "○",
+        "easy_to_adopt": "○ 既存の LLM 呼び出しの前段に入る"
+      }
+    },
+    {
+      "id": "toshiba-atlas-fine-grained-recognition",
+      "slug_idea": "editable-atlas-visual-recognition",
+      "research_title": "高精度な識別と人の知見を両立する「図鑑型画像認識AI」を開発（Atlas-Guided Reasoning for Fine-Grained Visual Recognition）",
+      "org": "東芝",
+      "published": "2026-12-17",
+      "primary_url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-03.html",
+      "why": "東芝、ACCV2026。熟練者が文章で書き足せる『図鑑』で、再学習なしに細かな違いを識別する。VLM が業務の価値になる手本に近い。",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-23/ideas/scout/jp_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 部品識別・点検・生物種・中古品の型番判定",
+        "easy_to_try": "○ 汎用 VLM で構成を試せる",
+        "business": "○",
+        "easy_to_adopt": "○ 写真と文章だけで導入"
+      }
+    },
+    {
+      "id": "electrolyzer-degradation-aware-rl-control",
+      "slug_idea": "electrolyzer-life-extension-control",
+      "research_title": "Learning framework for degradation-aware dynamic control of water electrolyzers",
+      "org": "MIT (Ju Li group, Pulkit Agrawal ほか)、Georgia Tech",
+      "published": "2026-12-22",
+      "primary_url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+      "why": "MIT、Nature Chemical Engineering。劣化を予測しながら運転を決める制御で、200時間実験で電圧上昇を約60%抑制。",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-23/ideas/scout/us_public.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 蓄電池・燃料電池の運転制御",
+        "easy_to_try": "× 実機が要る",
+        "business": "△ 顧客が限られる",
+        "easy_to_adopt": "○ 装置を替えずソフトで追加",
+        "moat": "data: 実機の長期運転データを持つ事業者が有利（推論を含む） https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222"
+      }
+    }
+  ],
+  "agenda_used": [
+    {
+      "id": "d-20261219-1",
+      "used": false,
+      "note": "articles 向けのため idea_select では対象外"
+    },
+    {
+      "id": "d-20261219-2",
+      "used": false,
+      "note": "articles 向けのため idea_select では対象外"
+    },
+    {
+      "id": "d-20261221-1",
+      "used": false,
+      "note": "articles 向けのため idea_select では対象外"
+    },
+    {
+      "id": "d-20261221-2",
+      "used": false,
+      "note": "articles 向けのため idea_select では対象外"
+    },
+    {
+      "id": "d-20261221-3",
+      "used": false,
+      "note": "articles 向けのため idea_select では対象外"
+    }
+  ],
+  "rejected": [
+    "microwave-plasma-cement（us_public と papers の両方が挙げた同じ研究）: 数グラムの実証で連続生産は未達、現在の電力価格では従来より高コストと研究者自身が説明、研究者が会社を立ち上げ中",
+    "narcissus-video-real-to-sim: 査読前で要約に数値が無く、コードのライセンス未確認",
+    "infergen-pytorch-incremental-inference: 査読前で主な所属が日米以外。推論エンジンに取り込まれると価値が残りにくい",
+    "toshiba-sock-dry-couplant: 研究段階の部材で、東芝の権利に依存する",
+    "resistive-protein-biosensor-30s: 患者検体での性能・選択性・保存安定性が未確認",
+    "fluorine-free-battery-binder: 発表に性能の数値が無く、共同研究の企業と商用化する計画",
+    "aist-tife-nitride-lowpurity-h2: 粉末の実験室段階で、試した不純物は CO2 だけ",
+    "aist-dual-cnt-pure-si-anode: シリコン負極は商用の競合が多く、フルセルは100サイクルまで",
+    "aist-droplet-phenotype-screening / aist-ceramic-image-strength-ai: 発表に定量的な根拠が無い"
+  ]
+}

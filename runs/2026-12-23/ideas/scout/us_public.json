@@ -1,0 +1,134 @@
+{
+ "group": "us_public",
+ "collected_at": "2026-12-23",
+ "candidates": [
+  {
+   "id": "electrolyzer-degradation-aware-rl-control",
+   "research_title": "Learning framework for degradation-aware dynamic control of water electrolyzers",
+   "org": "MIT (Ju Li group, Pulkit Agrawal ほか)、Georgia Tech",
+   "country": "US",
+   "published": "2026-12-22",
+   "primary_url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+   "paper_url": "https://www.nature.com/articles/s44286-026-00478-w",
+   "what_is_new": "物理情報ニューラルネットで、電流の変化と運転履歴から長期劣化を含むセル電圧を予測する。そのシミュレーションで学習した強化学習が、電流密度と状態間の移行の速さを15分ごとに決める。Nature Chemical Engineering に掲載。",
+   "evidence_of_usefulness": "陰イオン交換膜（AEM）水電解の200時間実験で、コストだけを考える制御と比べ平均セル電圧の上昇を約60%抑え、水素生産量は同程度（MIT News 本文）。",
+   "existing_products": [
+    {
+     "name": "Enapter のAI搭載電解装置",
+     "url": "https://enapter.com/en/press-release/enapter-presents-the-worlds-first-ai-powered-electrolyzer/",
+     "note": "自社AEM装置向けのAI機能。近い。内容は検索結果の題名で確認したのみで、劣化を考慮した制御かは未確認"
+    },
+    {
+     "name": "FEV Intelligent Electrolyzer Control Software",
+     "url": "https://www.fev.com/app/uploads/2026/08/FEV_ER_IntelligentElectrolyzerControlSW.pdf",
+     "note": "電解装置の制御ソフト。本文は未確認"
+    },
+    {
+     "name": "Vireo Energy",
+     "url": "https://international.austrade.gov.au/en/news-and-analysis/success-stories/vireo-energy-forecasting-more-efficient-use-of-electricity-to-save-hydrogen-production-costs",
+     "note": "電力の使い方を予測して水素製造コストを下げる。劣化抑制が主目的ではないとみられる（本文未確認）"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "再エネの変動で電解装置が早く傷む水素製造事業者に、装置を交換せず寿命を延ばす運転制御ソフトを提供できそう。",
+   "scale_guess": "small",
+   "notes": "単セルかスタックかは MIT News に書かれていない。実証は200時間のみ。研究者自身も、これだけではグリーン水素の普及に不十分かもしれないと述べている。特許の記載なし。顧客は電解装置の保有者に限られる。制御ソフト自体は小資本でも、検証には実機が要る。日本語検索では直接の製品は見つからなかった。",
+   "moat": {
+    "type": "data",
+    "why": "手法は装置の運転履歴から劣化を学ぶため、実機の長期運転データを持つ事業者が有利になりうる（推論を含む）。",
+    "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222"
+   },
+   "oss_overlap": []
+  },
+  {
+   "id": "microwave-plasma-cement-clinker",
+   "research_title": "炭素短繊維を使ったマイクロ波プラズマによるセメントクリンカーの急速製造（Nature 掲載。論文の原題は未確認）",
+   "org": "Stanford University、UC Berkeley、Lawrence Berkeley National Laboratory",
+   "country": "US",
+   "published": "2026-12-16",
+   "primary_url": "https://news.stanford.edu/stories/2026/12/faster-sustainable-cement-production-process",
+   "paper_url": "https://www.nature.com/articles/s41586-026-11313-w",
+   "what_is_new": "石灰石と粘土、または再生した硬化セメントペーストの粉に短い炭素繊維を混ぜてマイクロ波を当て、プラズマで約2400度に加熱して約20秒でクリンカーにする。繊維はふるい分けて再利用する。",
+   "evidence_of_usefulness": "従来の窯は約1450度で約1時間。エネルギーは約2.5GJ/t（窯は3GJ超）。再生ペーストと再エネ電力なら排出を約90%削減でき、硬化体の強度は市販セメントと同等（Stanford Report 本文。排出とエネルギーは研究者の試算を含む）。",
+   "existing_products": [
+    {
+     "name": "SaltX と Holcim の電化クリンカー",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/043026-saltx-and-holcim-produce-cement-clinker-using-only-electricity",
+     "note": "電気だけでクリンカーを製造。方式は別"
+    },
+    {
+     "name": "Heidelberg Materials のプラズマ加熱窯の試験",
+     "url": "https://globalcement.com/news/19069-heidelberg-materials-conducts-successful-tests-using-plasma-heated-kiln-at-slite-plant",
+     "note": "プラズマ電化の実機寄り試験。マイクロ波方式ではない"
+    },
+    {
+     "name": "University of California の技術移転案件（マイクロ波誘起プラズマ加熱によるセメント系材料製造）",
+     "url": "https://techtransfer.universityofcalifornia.edu/NCD/33878.html",
+     "note": "ライセンス候補の案件。製品ではない"
+    }
+   ],
+   "implementation_level": "none",
+   "business_hint": "解体コンクリートの処理と低炭素セメントの調達に困る建設・セメント会社に、廃ペーストを電気でクリンカーに戻す設備やサービスを提供できそう。",
+   "scale_guess": "large",
+   "notes": "実験は一度に数グラム。100kgまでのバッチ炉は作ったが連続生産はこれから。現在の電力価格では従来より高コスト。新しい石灰石を使うと石灰石由来のCO2は残る。研究者はセメント再生の会社を立ち上げ中（社名の記載なし）。Berkeley の元の発表は2026年11月（日は未確認）: https://engineering.berkeley.edu/news/2026/11/researchers-develop-faster-more-sustainable-way-to-make-cement/ （published は Stanford Report の日付）。",
+   "moat": {
+    "type": "hardware",
+    "why": "専用のマイクロ波反応炉と連続化の技術が要り、大学の技術移転案件になっているため、OSSに取り込まれる性質の技術ではない。",
+    "url": "https://techtransfer.universityofcalifornia.edu/NCD/33878.html"
+   },
+   "oss_overlap": []
+  }
+ ],
+ "errors": [
+  {
+   "url": "https://www.darpa.mil/news",
+   "code": "webfetch_limit",
+   "reason": "WebFetch 上限のため WebSearch のみ。一次情報の確認まで至った候補なし"
+  },
+  {
+   "url": "https://www.nih.gov/news-events/news-releases",
+   "code": "webfetch_limit",
+   "reason": "WebFetch 上限のため WebSearch のみ。見つかったTB検査は2025年発表で期間外"
+  },
+  {
+   "url": "https://news.stanford.edu/",
+   "code": "webfetch_limit",
+   "reason": "一覧は未取得。WebSearch と個別ページ（セメント）で確認"
+  },
+  {
+   "url": "https://www.berkeley.edu/news/",
+   "code": "webfetch_limit",
+   "reason": "WebFetch 上限のため WebSearch のみ"
+  },
+  {
+   "url": "https://www.cmu.edu/news/",
+   "code": "webfetch_limit",
+   "reason": "WebFetch 上限のため WebSearch のみ。数値のある新発表は確認できず"
+  },
+  {
+   "url": "https://www.nist.gov/news-events/news",
+   "code": "webfetch_limit",
+   "reason": "WebFetch 上限のため WebSearch のみ"
+  },
+  {
+   "url": "https://news.mit.edu/topic/research",
+   "code": "webfetch_limit",
+   "reason": "一覧は未取得。WebSearch と個別ページで確認"
+  },
+  {
+   "url": "https://hai.stanford.edu/news",
+   "code": "not_tried",
+   "reason": "WebFetch 上限のため未取得"
+  },
+  {
+   "url": "https://www.energy.gov/science/listings/science-highlights",
+   "code": "other",
+   "reason": "取得できたが12月3日時点の保存版。12月の新着は未確認。未採用の新着は基礎研究が中心"
+  },
+  {
+   "url": "https://arxiv.org/abs/2611.13452",
+   "code": "webfetch_limit",
+   "reason": "MIT の SLIC（小型LMによるアナログ回路設計）は、MIT News に数値がなく論文を開けないため候補から外した。次回、論文の数値を確認する価値あり"
+  }
+ ]
+}

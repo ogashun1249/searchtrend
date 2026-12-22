@@ -1,0 +1,142 @@
+{
+  "week": "2026-12-23",
+  "created_at": "2026-12-22T23:08:42+00:00",
+  "stages": {
+    "collect": {
+      "status": "pending",
+      "note": ""
+    },
+    "select": {
+      "status": "pending",
+      "note": ""
+    },
+    "verify": {
+      "status": "pending",
+      "note": ""
+    },
+    "draft": {
+      "status": "pending",
+      "note": ""
+    },
+    "review": {
+      "status": "pending",
+      "note": ""
+    },
+    "seo": {
+      "status": "pending",
+      "note": ""
+    },
+    "build": {
+      "status": "pending",
+      "note": ""
+    },
+    "publish": {
+      "status": "pending",
+      "note": ""
+    },
+    "scout": {
+      "status": "done",
+      "note": "candidates=15 webfetch_limit=13 webfetch_failed=4"
+    },
+    "idea_select": {
+      "status": "done",
+      "note": "selected=4"
+    },
+    "analyze": {
+      "status": "in_progress",
+      "note": ""
+    },
+    "idea_draft": {
+      "status": "pending",
+      "note": ""
+    },
+    "idea_review": {
+      "status": "pending",
+      "note": ""
+    },
+    "idea_build": {
+      "status": "pending",
+      "note": ""
+    },
+    "idea_publish": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_select": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_make": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_review": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_build": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_publish": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_brief": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_propose": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_critique": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_rebut": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_decide": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_apply": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_publish": {
+      "status": "pending",
+      "note": ""
+    }
+  },
+  "topics": {},
+  "log": [
+    {
+      "at": "2026-12-22T23:08:47+00:00",
+      "stage": "scout",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-22T23:11:08+00:00",
+      "stage": "scout",
+      "status": "done",
+      "note": "candidates=15 webfetch_limit=13 webfetch_failed=4"
+    },
+    {
+      "at": "2026-12-22T23:11:08+00:00",
+      "stage": "idea_select",
+      "status": "done",
+      "note": "selected=4"
+    },
+    {
+      "at": "2026-12-22T23:11:08+00:00",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    }
+  ],
+  "updated_at": "2026-12-22T23:11:08+00:00"
+}

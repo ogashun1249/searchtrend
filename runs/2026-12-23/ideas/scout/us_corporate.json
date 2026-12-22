@@ -1,0 +1,145 @@
+{
+  "group": "us_corporate",
+  "collected_at": "2026-12-22",
+  "candidates": [
+    {
+      "id": "flashprove-provable-inference",
+      "research_title": "Progress on FlashProve: New features and improved efficiency",
+      "org": "Anthropic",
+      "country": "US",
+      "published": "2026-12-17",
+      "primary_url": "https://www.anthropic.com/research/progress-on-flashprove",
+      "paper_url": "",
+      "what_is_new": "AI事業者の応答が事前にコミットしたモデルと整合することを、重みを公開せずに証明する研究用オープンソース試作の更新版。アーキテクチャを隠した証明、安全対策チェックの実行証明、Lean で形式検証した検証器などが追加された。",
+      "evidence_of_usefulness": "発表ページによると、1kトークンの要求で H100 1枚あたり最大3,680トークン/秒（従来110）、コストは vLLM の prefill の約3〜5倍、検証は CPU 1コアで0.3〜0.6秒。Llama 4 Maverick と Nemotron 3 Super で概念実証。",
+      "existing_products": [
+        {
+          "name": "Lagrange DeepProve",
+          "url": "https://lagrange.dev/deepprove",
+          "note": "ゼロ知識証明による AI 推論の検証。近い競合（性能比較は未確認）"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "LLM API を買う企業や監査人が、契約したモデルと安全対策が実際に使われたかを確かめられない困りごとを、証明の発行・検証・監査記録のサービスで解決する。",
+      "scale_guess": "small",
+      "notes": "初版は2026年11月公開（https://www.anthropic.com/research/provable-inference）。応答は厳密一致ではなく近さの証明。独立したセキュリティ監査なし、GPU 証明器は形式証明なし。ページにライセンス名の記載なし（https://github.com/anthropics/FlashProve で要確認）。証明には推論事業者側の協力が要る。",
+      "moat": {},
+      "oss_overlap": [
+        {
+          "name": "FlashProve（本体が公開 OSS）",
+          "url": "https://github.com/anthropics/FlashProve"
+        }
+      ]
+    },
+    {
+      "id": "ibm-proginf-self-verifying",
+      "research_title": "Programmatic Inference: Compiling Language-Model Requests into Self-Verifying Programs",
+      "org": "IBM Research",
+      "country": "US",
+      "published": "2026-12-17",
+      "primary_url": "https://research.ibm.com/blog/programmatic-inference-compiling-requests-into-self-verifying-programs",
+      "paper_url": "https://arxiv.org/abs/2612.08326",
+      "what_is_new": "依頼ごとに、要件を検査して失敗時に再試行する Python プログラムを小型モデル（Granite 4.1 + LoRA）が生成し、ベースモデルで実行する。どの検査が走ったかの実行記録が残る。",
+      "evidence_of_usefulness": "ブログによると直接推論比で指示追従7ベンチマーク平均が 3B で37.4→42.1、8B で41.0→46.3。ProgInf 付き 3B が直接推論の 8B を上回る（同ブログの結果）。",
+      "existing_products": [
+        {
+          "name": "Mellea",
+          "url": "https://mellea.ai/",
+          "note": "IBM 系の土台となる OSS。検査付き LLM プログラムを手で書くもの"
+        },
+        {
+          "name": "Guardrails AI",
+          "url": "https://appsecsanta.com/guardrails-ai",
+          "note": "出力検証と再試行の OSS（リンクは第三者レビュー）。要件から検査を自動生成する点は異なる"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "書式や条件の多い文書を LLM で作る中小企業が、指示の抜けを人手で確認している困りごとを、検査記録付きの生成サービスで解決する。",
+      "scale_guess": "small",
+      "notes": "ブログのメタデータの日付が本文の日付と矛盾（本文は2026-12-17）。アダプタと提供用ツールは「近く公開予定」で未公開。ライセンスはブログに記載なし。プログラムが要件を落とすと検出できない。生成トークンが増える。デモ: HuggingFace Spaces の ibm-granite/programmatic-inference。",
+      "moat": {},
+      "oss_overlap": [
+        {
+          "name": "Mellea",
+          "url": "https://github.com/generative-computing/mellea"
+        }
+      ]
+    },
+    {
+      "id": "narcissus-video-real-to-sim",
+      "research_title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+      "org": "arXiv 論文（著者に Yuke Zhu、Linxi Fan、Song Han ら。所属は要約ページに記載なし、NVIDIA の研究とする二次情報あり）",
+      "country": "US",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.26114",
+      "paper_url": "https://arxiv.org/abs/2612.26114",
+      "what_is_new": "任意の動画と任意のロボットから現実をシミュレーションに写し、そこでエージェントを改良して実機へ移すオープンソースの枠組み。",
+      "evidence_of_usefulness": "要約によると、較正に実物のモザイク1つを使い、未見の5配置へ転移し、安全停止と人手のリセットは0回。要約にベンチマークの点数は無い（詳細は本文で要確認）。",
+      "existing_products": [
+        {
+          "name": "Persim Labs",
+          "url": "https://theaiinsider.tech/2026/12/17/persim-labs-raises-12m-in-seed-funding-to-train-robots-using-human-videos-and-simulation/",
+          "note": "人の動画とシミュレーションでロボットを訓練する新興企業（1200万ドル調達）。近いが人の動作の動画が中心（記事見出しに基づく）"
+        },
+        {
+          "name": "Agile Robots Robot Academy",
+          "url": "https://www.techtimes.com/articles/328829/20261013/agile-robots-unveils-robot-academy-worker-video-generates-training-data-without-teleoperation.htm",
+          "note": "作業者の動画から学習データを作る企業サービス"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "ロボット導入のたびに現場の再現と教示に時間がかかる中小の工場や研究室に、作業動画からシミュレーション環境と動作プログラムを作る受託サービスを提供する。",
+      "scale_guess": "small",
+      "notes": "査読前。コードとライセンスは https://jin-cao-tma.github.io/narcissus/ で要確認（未確認）。数値の根拠が弱いので business 検討前に本文を読むこと。類似研究（SimFoundry https://arxiv.org/abs/2606.28276 など）が多い。",
+      "moat": {},
+      "oss_overlap": []
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://developer.nvidia.com/blog/tag/confidential-computing/",
+      "code": "webfetch_failed",
+      "reason": "client_error で取得できず"
+    },
+    {
+      "url": "https://openai.com/research/",
+      "code": "not_tried",
+      "reason": "WebSearch のみ。直近の個別発表を特定できず"
+    },
+    {
+      "url": "https://deepmind.google/discover/blog/",
+      "code": "not_tried",
+      "reason": "WebSearch のみ。CellGemma（https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/）は取得上限で一次情報を未確認のため候補にせず。次回確認の価値あり"
+    },
+    {
+      "url": "https://ai.meta.com/blog/",
+      "code": "not_tried",
+      "reason": "WebSearch のみ。直近の個別発表を特定できず"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/category/research/",
+      "code": "not_tried",
+      "reason": "WebSearch のみ"
+    },
+    {
+      "url": "https://confidentialcomputing.io/blog/",
+      "code": "not_tried",
+      "reason": "WebSearch のみ。ニュースまとめと月報が中心で新研究を特定できず"
+    },
+    {
+      "url": "https://research.google/blog/",
+      "code": "webfetch_limit",
+      "reason": "WebSearch のみ"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/blog/",
+      "code": "webfetch_limit",
+      "reason": "取得せず"
+    },
+    {
+      "url": "https://www.amazon.science/blog",
+      "code": "webfetch_limit",
+      "reason": "取得せず"
+    }
+  ]
+}
