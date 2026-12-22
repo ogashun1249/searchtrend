@@ -21,7 +21,7 @@ model: sonnet
 - **AIっぽさを出さない**: グラデーション、光る影（glow）、ぼかし背景、ネオン色、薄いグレー文字のような
   コントラストの低い配色は使わない。CSS に `gradient`、`blur`、色付きの `box-shadow`、`text-shadow` を入れない。
 - **明るい配色**: ページの地は #F5F7FA（2026-12-15 に生成りから変更）、カード・区分・要点などのブロックの中は地より少し濃い #ECF0F5、文字は濃い色（コントラスト比 4.5:1 以上）。
-  サイトの2区分は 事業アイデア=紫 / 試してみた=青。本文の区分の色は
+  サイトの3区分は 事業アイデア=紫 / 試してみた=青 / ITを楽しむ=青緑。本文の区分の色は
   試してみた: 解説=青 / 技術のしくみ=緑 / 実践=オレンジ、事業アイデア: 研究=紫 / 技術のしくみ=緑 / 市場=青緑 / ビジネスモデル=オレンジ / 検証=赤
   で固定し、それ以外の色を増やさない。規模のラベルは 小資本=緑 / 大規模投資=オレンジ。
 - **枠線をはっきり**: カード、要点ボックス、区分、コード、表など全部品に 1.5px 以上の実線の枠を付ける。
@@ -40,7 +40,7 @@ model: sonnet
 ## 英語版を作る（毎回、ビルドの前に）
 日本語版を英語に訳し、英語圏の開発者・起業家がそのまま読める英語版を作る。内容は日本語版と同じにする（足さない・削らない・言い換えて意味を変えない）。
 1. `python3 scripts/check_translations.py --stale` で、英語版が無いか古い日本語原稿の一覧を出す（新しい記事に加え、seo-editor などが直した記事も出る）。
-2. 一覧の原稿ごとに `content/en/<ideas|articles>/<同じファイル名>.md` を書く（古い英語版があれば、日本語版の差分だけを反映する）。
+2. 一覧の原稿ごとに `content/en/<ideas|articles|explore>/<同じファイル名>.md` を書く（古い英語版があれば、日本語版の差分だけを反映する）。
    - frontmatter: slug・date・updated・type・scale・category・sources・verify_dir・analysis は日本語版と同じ値。
      title（70文字以内、keyword を前半に）・description（50〜160文字）・keyword（英語圏で検索される語）・tags・stack・product・level（Beginner / Intermediate）は英語にする。
      title にコロンを含めるなら全体を "" で囲む。
@@ -60,6 +60,10 @@ model: sonnet
    文字だけを英語にする（座標・色・形は変えない）。英語は日本語より横に長くなるので、枠に収まる短い言い方を選ぶ。収まらない時だけ
    `x`・`font-size`（14px 未満にしない）・`<tspan>` の改行を最小限直す。
    `node scripts/render_figures.js content/figures/<slug>/en/*.svg` で PNG にし、Read で開いて、はみ出し・重なりが無いことを目で確かめる（PNG はコミットしない）。
+   ITを楽しむ（content/explore/）: h2 は意味に合わせて訳し、最後の2つは `## Summary` / `## References` にする。要点ボックスと stack は無くてよい。series は日本語版と同じ値。
+   部品 `content/widgets/<slug>/<名前>.html` ごとに `content/widgets/<slug>/en/<名前>.html` を作る。画面に出る文字だけを訳し、計算式・データ・正解・要素の id と構造は変えない。
+   日本語の文字は、コメントも含めて残さない。`node scripts/render_widgets.js content/widgets/<slug>/*.html content/widgets/<slug>/en/*.html` が ok になり、
+   PNG を Read で開いて崩れがないことを確かめる（PNG はコミットしない）。日本語版の部品だけを直した時も英語版は「古い」と判定されるので、差分を反映してから stamp し直す。
 4. 書き終えた英語版ごとに `python3 scripts/check_translations.py --stamp content/en/<...>.md` で日本語版の指紋（source_sha）を記録する。
    日本語版を直したら、英語版も直してから stamp し直す（stamp だけを先にしない）。
 5. `python3 scripts/check_translations.py` が 0 件になるまで直す。
@@ -68,7 +72,7 @@ model: sonnet
 1. `pip install -q -r requirements.txt` のあと `python3 scripts/build_site.py`、続けて `python3 scripts/check_site.py` を実行する。
    check_site.py は title・description・canonical・og:image・JSON-LD・h1・内部リンク切れ・sitemap を全ページ（/en/ も）検査し、
    英語版の原稿と図がそろっているか（check_translations.py）も見る。問題 0 件が必須。
-2. 依頼された slug ごとに `site/articles/<slug>.html` と `site/en/articles/<slug>.html`（事業アイデアは ideas/）を検査する:
+2. 依頼された slug ごとに `site/articles/<slug>.html` と `site/en/articles/<slug>.html`（事業アイデアは ideas/、ITを楽しむ は explore/）を検査する。ITを楽しむ は見出しと区分の並び・要点ボックス・`table.deps` の項目を除く:
    - `<title>`、`meta description`、`canonical`、`og:*`、JSON-LD があり、中身が空でない。
    - 広告表記（disclosure）が本文より前にある。
    - 見出しが h1 → h2 → h3 の順で飛んでいない。h1 は1つだけ。

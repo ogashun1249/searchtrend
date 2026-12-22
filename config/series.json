@@ -1,0 +1,37 @@
+{
+  "_comment": "「ITを楽しむ」（/explore）に載せる企画（シリーズ）の一覧。/meeting の承認で増やし、評価して続けるか終えるかを決める。/explore-run がここから1つ選んで作る。status: trial（試験中）/ active（定番）/ ended（新しく作らない。公開済みのページは残す）。review_on はその企画を評価する日。",
+  "limits": {
+    "_comment": "会議が守る上限。変えるのはユーザーだけ。",
+    "new_per_meeting": 1,
+    "max_trial": 4,
+    "max_open": 8
+  },
+  "series": [
+    {
+      "slug": "mini-tools",
+      "name": "使えるミニツール",
+      "name_en": "Mini Tools",
+      "desc": "数字を入れるだけで答えが出る、ITの計算・診断ツール",
+      "desc_en": "Small calculators and checkers that answer everyday tech questions",
+      "format": "ページの中で動く小さな道具を1つ（widget 必須）。入力は3〜5項目、最初から例の値で結果を出しておく。計算式と前提の出典を本文に書く。例: 手元のPCで動くLLMの大きさの目安、Kubernetes の requests 見積もり。",
+      "widget": "required",
+      "status": "trial",
+      "since": "2026-12-22",
+      "review_on": "2027-01-05",
+      "decision_id": "user-20261222"
+    },
+    {
+      "slug": "quiz",
+      "name": "3分クイズ",
+      "name_en": "3-Minute Quiz",
+      "desc": "話題の技術を5問で確かめるクイズ",
+      "desc_en": "Five questions to check what you know about trending tech",
+      "format": "話題の技術を1つ選び、4択を5問（widget 必須）。答えると正解と理由がその場で出る。すべての正解に出典を付け、公開済みの記事に関係があればリンクする。引っかけや、年月ですぐ変わる答えは避ける。",
+      "widget": "required",
+      "status": "trial",
+      "since": "2026-12-22",
+      "review_on": "2027-01-05",
+      "decision_id": "user-20261222"
+    }
+  ]
+}

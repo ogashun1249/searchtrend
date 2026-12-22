@@ -1,8 +1,9 @@
 # Search Trend Weekly
 
-2日に1回、次の2種類の日本語記事を作り、Cloudflare（qwer.date）に公開する仕組みです。
+2日に1回、次の3種類の日本語コンテンツ（と英語版）を作り、Cloudflare（qwer.date）に公開する仕組みです。
 - 事業アイデア（/ideas）: 公的機関や日米の企業・研究機関の新しい研究から、市場・競合・ビジネスモデル・提供形態まで検証した新規事業アイデア（`/idea-run`）。
 - 試してみた（/articles）: OSS の公式アップデート、AIの研究と公式発表、ITニュース、Qiita・Zenn・はてなブックマーク、Reddit から話題の技術を拾い、実際に動かして解説（`/daily-run`）。
+- ITを楽しむ（/explore）: ミニツールやクイズなど、上の2つ以外で見る人を増やす IT のコンテンツ（`/explore-run`）。企画は `config/series.json` にあり、自己改善の会議（`/meeting`）が増やし、結果を見て続けるか終えるかを決めます。
 記事の作成は Claude Code のサブエージェントが分担して行います。
 
 ## 使い方
@@ -12,9 +13,11 @@ pip install -r requirements.txt
 claude "/daily-run"        # 記事 3 本（既定）
 claude "/daily-run 2"      # 記事 2 本
 claude "/idea-run"         # 事業アイデア 最大 3 本
+claude "/explore-run"      # ITを楽しむ 1 本
+claude "/meeting"          # 自己改善の会議（新しい企画・題材・やり方）
 ```
 
-2日に1回の定期実行は Claude Code の scheduled task（クラウド）で `/idea-run` と `/daily-run` を順に呼びます。
+2日に1回の定期実行は Claude Code の scheduled task（クラウド）で `/idea-run`・`/daily-run`・`/explore-run`・`/meeting` を順に実行します。
 途中で止まった日は同じコマンドで、`runs/<日付>/progress.json` の続きから再開します。
 
 ## 構成（グラフ）

@@ -159,10 +159,10 @@ NG なら、出力をそのまま writer に渡して直させる（最大2回�
 
 `publisher` に「日付=<日付>」と依頼する。publisher が commit と push を行い、Cloudflare のデプロイ結果を確認する。
 
-## 7. meeting（自己改善の会議）
+## 7. explore-run と meeting（ITを楽しむ、自己改善の会議）
 
-/idea-run と /daily-run の両方が終わった後に、`.claude/commands/meeting.md` の手順で会議を1回開く
-（定期実行では、この3つを続けて実行する。手動の /daily-run だけの時は、meeting は任意）。
+/idea-run と /daily-run の両方が終わった後に、`.claude/commands/explore-run.md` の手順で「ITを楽しむ」を1つ作り、続けて `.claude/commands/meeting.md` の手順で会議を1回開く
+（定期実行では、この4つを続けて実行する。手動の /daily-run だけの時は、explore-run と meeting は任意）。
 
 ## 8. 終わりに
 

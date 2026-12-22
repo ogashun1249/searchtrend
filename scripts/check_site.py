@@ -11,6 +11,7 @@
   - sitemap.xml の URL がすべて存在し、canonical と一致し、noindex でない
   - 記事ページに BlogPosting と BreadcrumbList がある
   - style.css にグラデーション・ぼかし・文字の影がない（デザイン規約）
+  - config/series.json（ITを楽しむ の企画）の形と上限
   - 英語版（content/en/）の原稿と図が日本語版とそろっている（check_translations.py）
 """
 import json
@@ -74,6 +75,34 @@ def target(path: str) -> Path | None:
     return None
 
 
+def check_series() -> list[str]:
+    """会議が増やす企画の一覧が、決まった形と上限を守っているか。"""
+    cfg = json.loads((ROOT / "config/series.json").read_text(encoding="utf-8"))
+    out, items, lim = [], cfg["series"], cfg["limits"]
+    slugs = [s.get("slug", "") for s in items]
+    for s in items:
+        w = f"config/series.json: {s.get('slug')}"
+        for k in ("slug", "name", "name_en", "desc", "desc_en", "format", "status", "since", "review_on", "decision_id"):
+            if not s.get(k):
+                out.append(f"{w}: {k} がない")
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", s.get("slug", "")) or slugs.count(s.get("slug")) > 1:
+            out.append(f"{w}: slug が英小文字・数字・ハイフンでないか、重なっている")
+        if s.get("status") not in ("trial", "active", "ended"):
+            out.append(f"{w}: status は trial / active / ended")
+        if s.get("widget") not in ("required", "optional"):
+            out.append(f"{w}: widget は required / optional")
+        for k in ("since", "review_on"):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s.get(k) or ""):
+                out.append(f"{w}: {k} は YYYY-MM-DD")
+        if re.search(r"[\u3040-\u30ff\u3400-\u9fff]", s.get("name_en", "") + s.get("desc_en", "")):
+            out.append(f"{w}: name_en・desc_en に日本語が残っている")
+    trial = sum(s.get("status") == "trial" for s in items)
+    opened = sum(s.get("status") in ("trial", "active") for s in items)
+    if trial > lim["max_trial"] or opened > lim["max_open"]:
+        out.append(f"config/series.json: 企画が多すぎる（試験中 {trial}/{lim['max_trial']}、続けている企画 {opened}/{lim['max_open']}）")
+    return out
+
+
 def main() -> int:
     problems: list[str] = []
     pages: dict[Path, Page] = {}
@@ -102,7 +131,7 @@ def main() -> int:
                 types.append(json.loads(raw).get("@type"))
             except json.JSONDecodeError as e:
                 problems.append(f"{rel}: JSON-LD が壊れている ({e})")
-        if (rel.parts[1] if rel.parts[0] == "en" and len(rel.parts) > 2 else rel.parts[0]) in ("articles", "ideas"):
+        if (rel.parts[1] if rel.parts[0] == "en" and len(rel.parts) > 2 else rel.parts[0]) in ("articles", "ideas", "explore"):
             for t in ("BlogPosting", "BreadcrumbList"):
                 if t not in types:
                     problems.append(f"{rel}: JSON-LD の {t} がない")
@@ -138,6 +167,8 @@ def main() -> int:
     css = (SITE / "style.css").read_text() if (SITE / "style.css").exists() else ""
     if re.search(r"gradient|blur\(|text-shadow", css):
         problems.append("style.css にデザイン規約違反（gradient / blur / text-shadow）")
+
+    problems += check_series()
 
     # 英語版の原稿と図が日本語版とそろっているか（翻訳がない・古いも問題として数える）
     sys.path.insert(0, str(Path(__file__).resolve().parent))

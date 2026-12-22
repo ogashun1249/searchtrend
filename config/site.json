@@ -21,6 +21,10 @@
     "articles": {
       "days": "odd",
       "hour": 8
+    },
+    "explore": {
+      "days": "odd",
+      "hour": 8
     }
   },
   "author": "Search Trend 編集部",

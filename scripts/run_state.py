@@ -9,6 +9,7 @@
 
 stage: collect, select, verify, draft, review, seo, build, publish（試してみた: /daily-run）
        scout, idea_select, analyze, idea_draft, idea_review, idea_build, idea_publish（事業アイデア: /idea-run）
+       explore_select, explore_make, explore_review, explore_build, explore_publish（ITを楽しむ: /explore-run）
 status: pending, in_progress, done, failed, skipped
 """
 import argparse
@@ -20,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STAGES = ["collect", "select", "verify", "draft", "review", "seo", "build", "publish",
           "scout", "idea_select", "analyze", "idea_draft", "idea_review", "idea_build", "idea_publish",
+          "explore_select", "explore_make", "explore_review", "explore_build", "explore_publish",
           "meeting_brief", "meeting_propose", "meeting_critique", "meeting_rebut", "meeting_decide", "meeting_apply",
           "meeting_publish"]
 STATUSES = ["pending", "in_progress", "done", "failed", "skipped"]
@@ -75,7 +77,8 @@ def main() -> int:
     if a.cmd == "init":
         d = ROOT / "runs" / week
         for sub_dir in ["collect", "verify", "drafts", "reviews", "seo",
-                        "ideas/scout", "ideas/analysis", "ideas/drafts", "ideas/reviews"]:
+                        "ideas/scout", "ideas/analysis", "ideas/drafts", "ideas/reviews",
+                        "explore/drafts", "explore/reviews"]:
             (d / sub_dir).mkdir(parents=True, exist_ok=True)
         if not path_for(week).exists():
             save(week, {"week": week, "created_at": now(),
