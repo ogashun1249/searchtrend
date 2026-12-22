@@ -4,9 +4,11 @@
   pip install -r requirements.txt
   python3 scripts/build_site.py
 
-サイトは2つの区分からなる:
+サイトは3つの区分からなる:
   事業アイデア  content/ideas/*.md    -> /ideas/<slug>   （type: idea、scale: small / large）
   試してみた    content/articles/*.md -> /articles/<slug>
+  ITを楽しむ    content/explore/*.md  -> /explore/<slug>  （type: explore、series: config/series.json の slug）
+                企画（シリーズ）ごとの一覧は /series/<slug>。1本も無い言語では、入口も一覧もどこにも出さない
 英語版は同じファイル名で content/en/ideas/*.md・content/en/articles/*.md に置き、/en/ideas/<slug> などになる。
 英語版の図は content/figures/<slug>/en/<名前>.svg。英語版の原稿が無い記事は、英語版のサイトに出さない
 （check_site.py が「翻訳がない・古い」と報告する）。
@@ -19,6 +21,7 @@
 冒頭の「> **この記事のポイント**」（英語版は「> **Key points**」）の引用は要点ボックスになる。
 コードブロックは ```{ .go title="app/route.go" } でファイル名つきの枠になる。
 図は ![キャプション](fig:<名前>) と書くと content/figures/<slug>/<名前>.svg をページに埋め込む。
+操作できる部品は ![説明](widget:<名前>) と書くと content/widgets/<slug>/[en/]<名前>.html をページに埋め込む（ITを楽しむ だけ）。
 用語は {{用語|初心者向けの短い説明}} と書くと、ホバー・タップで説明が出る用語になる。
 frontmatter の stack: [...] はタイトルの下に「使用技術」として表示する。
 「### 環境と依存関係」（英語版は「### Environment and dependencies」）の直後の表は依存関係ボックスになる。
@@ -46,6 +49,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 CFG_ALL = json.loads((ROOT / "config/site.json").read_text())
 BASE = CFG_ALL["base_url"].rstrip("/")
+SERIES_ALL = json.loads((ROOT / "config/series.json").read_text())["series"]
 E = html.escape
 JST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(JST)
@@ -55,7 +59,7 @@ LANGS = ["ja", "en"]
 # ---------- 言語ごとの文言 ----------
 STR = {
     "ja": {
-        "ideas": "事業アイデア", "trials": "試してみた", "home": "ホーム", "menu": "メニュー", "crumb": "パンくずリスト",
+        "ideas": "事業アイデア", "trials": "試してみた", "explore": "ITを楽しむ", "home": "ホーム", "menu": "メニュー", "crumb": "パンくずリスト",
         "toc": "目次", "keypoints": "この記事のポイント", "deps": "環境と依存関係", "stack": "使用技術",
         "minutes": "約{n}分", "read_minutes": "約{n}分で読めます", "updated": "更新", "next_read": "次に読む",
         "count": "{n}本", "none_yet": "まだありません。", "share": "シェア", "aff": "関連リンク（PR）",
@@ -63,11 +67,16 @@ STR = {
         "site_info": "サイト情報", "about": "運営者情報", "privacy": "プライバシーポリシー", "list_of": "{x}の一覧",
         "see_all": "{x}をすべて見る", "new_of": "新着の{x}", "lang_name": "日本語",
         "route_idea": "新しい研究から、次の事業を考える", "route_trial": "公開されたばかりの技術を、実際に動かす",
+        "route_explore": "さわって、比べて、ITをもっと知る",
         "next_up": "次回更新", "next_up_fmt": "{m}月{d}日（{w}）{h}:00ごろ", "weekdays": "月火水木金土日",
         "trials_title": "試してみた：新しい技術を動かした記事の一覧",
         "trials_desc": "公開されたばかりのOSS、API、開発ツールを実際にインストールして動かし、手順と結果を初心者にもわかる日本語でまとめた記事の一覧です。",
         "ideas_title": "事業アイデア：最新の研究から考えた新規事業の一覧",
         "ideas_desc": "公的機関や日米の企業・研究機関が発表した新しい研究をもとに、市場規模、競合、ビジネスモデル、提供形態まで検討した新規事業アイデアの一覧です。",
+        "explore_title": "ITを楽しむ：ツール・クイズなどの一覧",
+        "explore_desc": "ITの計算や診断ができるミニツール、話題の技術のクイズなど、読むだけでなく自分でさわって楽しめるコンテンツの一覧です。登録なしで、すべて無料で使えます。",
+        "series_title": "{x}の一覧",
+        "series_desc": "「{x}」の一覧です。{d}。登録なしで、すべて無料で使えます。スマートフォンでもパソコンでも利用できます。",
         "cat_title": "{x}の記事一覧", "cat_empty": "このカテゴリーの記事はまだありません。",
         "cat_desc": "{x}（{d}）の新しい技術を、実際に動かして解説した記事の一覧です。",
         "tag_title": "{x} の記事一覧", "tag_desc": "{x} に関する記事の一覧です。{t}。",
@@ -84,7 +93,7 @@ STR = {
         ],
     },
     "en": {
-        "ideas": "Business Ideas", "trials": "Hands-on", "home": "Home", "menu": "Menu", "crumb": "Breadcrumb",
+        "ideas": "Business Ideas", "trials": "Hands-on", "explore": "Explore", "home": "Home", "menu": "Menu", "crumb": "Breadcrumb",
         "toc": "Contents", "keypoints": "Key points", "deps": "Environment and dependencies", "stack": "Tech stack",
         "minutes": "{n} min", "read_minutes": "{n} min read", "updated": "Updated", "next_read": "Read next",
         "count": "{n} posts", "none_yet": "Nothing here yet.", "share": "Share", "aff": "Related links (PR)",
@@ -92,11 +101,16 @@ STR = {
         "site_info": "About this site", "about": "About", "privacy": "Privacy policy", "list_of": "All {x}",
         "see_all": "See all {x}", "new_of": "Latest {x}", "lang_name": "English",
         "route_idea": "Turning new research into the next business", "route_trial": "Running brand-new tech for real",
+        "route_explore": "Play with tech, compare it, learn it",
         "next_up": "Next update", "next_up_fmt": "{w}, {mon} {d}, around {h}:00 JST", "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         "trials_title": "Hands-on: articles where we run new tech",
         "trials_desc": "We install and run newly released open source software, APIs and developer tools, then write up the steps and the measured results in plain English.",
         "ideas_title": "Business Ideas: new ventures built on recent research",
         "ideas_desc": "New business ideas built on recent research from institutions and labs in Japan and the US, checked for market size, competitors and business model.",
+        "explore_title": "Explore: tech tools, quizzes and more",
+        "explore_desc": "Mini tools that answer everyday tech questions, quizzes on trending technology and other things you can try yourself. Free, with no sign-up.",
+        "series_title": "{x}: full list",
+        "series_desc": "{x}: {d}. Free to use on your phone or computer, with no sign-up needed.",
         "cat_title": "{x} articles", "cat_empty": "No articles in this category yet.",
         "cat_desc": "Hands-on articles on new {x} tech, each tested on a real machine: {d}.",
         "tag_title": "Articles tagged {x}", "tag_desc": "Articles about {x}. {t}.",
@@ -123,18 +137,22 @@ CFG: dict = {}
 CATS: list = []
 CAT: dict = {}
 SCALES: dict = {}
-IDEAS_NAME = TRIALS_NAME = ""
+IDEAS_NAME = TRIALS_NAME = EXPLORE_NAME = ""
+SERIES: dict = {}          # 企画（config/series.json）。slug -> 今の言語の名前と説明
+HAS_EXPLORE = False        # 今の言語に「ITを楽しむ」のページが1本以上あるか
 OG_IMAGE = f"{BASE}/og.png"
 
 
 def set_lang(lang: str) -> None:
-    global LANG, PFX, T, CFG, CATS, CAT, SCALES, IDEAS_NAME, TRIALS_NAME
+    global LANG, PFX, T, CFG, CATS, CAT, SCALES, IDEAS_NAME, TRIALS_NAME, EXPLORE_NAME, SERIES
     LANG, PFX, T = lang, ("" if lang == "ja" else f"{lang}/"), STR[lang]
     CFG = {**CFG_ALL, **(CFG_ALL.get(lang) or {}), "language": lang} if lang != "ja" else dict(CFG_ALL)
     CATS = [{**c, "name": c.get(f"name_{lang}", c["name"]), "desc": c.get(f"desc_{lang}", c["desc"])}
             if lang != "ja" else c for c in CFG_ALL.get("categories", [])]
     CAT = {c["slug"]: c for c in CATS}
-    SCALES, IDEAS_NAME, TRIALS_NAME = T["scales"], T["ideas"], T["trials"]
+    SCALES, IDEAS_NAME, TRIALS_NAME, EXPLORE_NAME = T["scales"], T["ideas"], T["trials"], T["explore"]
+    SERIES = {s["slug"]: {**s, "name": s["name"] if lang == "ja" else s[f"name_{lang}"],
+                          "desc": s["desc"] if lang == "ja" else s[f"desc_{lang}"]} for s in SERIES_ALL}
 
 
 def cnt(n: int) -> str:
@@ -270,7 +288,9 @@ def page(title: str, body: str, *, desc: str = "", path: str = "", og_type: str 
     desc = desc or CFG.get("description") or CFG["tagline"]
     alt = {lg: path for lg in LANGS} if alt is None else {**alt, LANG: path}
     nav = "".join(f'<a href="/category/{E(c["slug"])}">{E(c["name"])}</a>' for c in CATS)
-    gnav = f'<a href="/ideas">{IDEAS_NAME}</a><a href="/articles">{TRIALS_NAME}</a>'
+    gnav = f'<a href="/ideas">{IDEAS_NAME}</a><a href="/articles">{TRIALS_NAME}</a>' + \
+        (f'<a href="/explore">{EXPLORE_NAME}</a>' if HAS_EXPLORE else "")
+    explore_ft = f'<a href="/explore">{T["list_of"].format(x=EXPLORE_NAME)}</a>' if HAS_EXPLORE else ""
     head_url = (f'<meta name="robots" content="noindex,follow">' if noindex
                 else f'<link rel="canonical" href="{E(url(path))}">')
     links = ""
@@ -330,7 +350,7 @@ def page(title: str, body: str, *, desc: str = "", path: str = "", og_type: str 
     <div><p class="ft-logo">{E(CFG['title'])}</p><p>{E(CFG['tagline'])}</p></div>
     <div><p class="ft-h">{IDEAS_NAME}</p><a href="/ideas#small">{SCALES["small"]["name"]}</a><a href="/ideas#large">{SCALES["large"]["name"]}</a>
     <p class="ft-h ft-h2">{TRIALS_NAME}</p>{nav}</div>
-    <div><p class="ft-h">{T['site_info']}</p><a href="/ideas">{T['list_of'].format(x=IDEAS_NAME)}</a><a href="/articles">{T['list_of'].format(x=TRIALS_NAME)}</a><a href="/about">{T['about']}</a>
+    <div><p class="ft-h">{T['site_info']}</p><a href="/ideas">{T['list_of'].format(x=IDEAS_NAME)}</a><a href="/articles">{T['list_of'].format(x=TRIALS_NAME)}</a>{explore_ft}<a href="/about">{T['about']}</a>
     <a href="/privacy">{T['privacy']}</a><a href="/feed.xml">RSS</a></div>
   </div>
   <p class="wrap ft-copy">© {TODAY.year} {E(CFG['author'])}</p>
@@ -414,6 +434,26 @@ def figures(h: str, slug: str) -> str:
     return re.sub(r'<p>\s*(<img[^>]*src="fig:[^"]+"[^>]*>)\s*</p>', lambda m: repl(m.group(1)), h)
 
 
+WIDGET_RE = re.compile(r'<p>\s*<img[^>]*src="widget:([\w-]+)"[^>]*>\s*</p>')
+
+
+def widget_path(slug: str, name: str, lang: str) -> Path:
+    d = ROOT / "content/widgets" / slug
+    return (d if lang == "ja" else d / lang) / f"{name}.html"
+
+
+def widgets(h: str, slug: str) -> str:
+    """<img src="widget:name"> を content/widgets/<slug>/[en/]<name>.html の中身に置き換える（ほかの変換が終わった後に呼ぶ）。"""
+    def repl(m):
+        alt = re.search(r'alt="([^"]*)"', m.group(0))
+        f = widget_path(slug, m.group(1), LANG)
+        if not f.exists():
+            raise SystemExit(f"部品がない: {f.relative_to(ROOT)}（{slug}）")
+        label = alt.group(1) if alt else ""
+        return f'<div class="widget" role="group" aria-label="{label}">{f.read_text(encoding="utf-8").strip()}</div>'
+    return WIDGET_RE.sub(repl, h)
+
+
 def stack_row(a: dict) -> str:
     st = a.get("stack") or []
     if isinstance(st, str):
@@ -471,11 +511,17 @@ def split_parts(h: str) -> tuple[str, str, list[tuple[str, str, str]]]:
                 break
         sub = heading[len(label):].lstrip("：: ") if heading.startswith(label) else ""
         inner = ch[m.end():]
-        title = f'<h2 id="{m.group(1)}"><span class="part-label">{E(label)}</span>' + \
+        # 決まった区分でない見出し（ITを楽しむ の自由な見出し）は、色のラベルにせず普通の見出しで出す
+        lab_cls = "part-sub" if cls == "other" else "part-label"
+        title = f'<h2 id="{m.group(1)}"><span class="{lab_cls}">{E(label)}</span>' + \
                 (f'<span class="part-sub">{E(sub)}</span>' if sub else "") + "</h2>"
         sections.append(f'<section class="part part-{cls}">{title}{inner}</section>')
         toc.append((m.group(1), label, cls))
     return head, "".join(sections), toc
+
+
+KIND = {"ideas": "idea", "articles": "trial", "explore": "explore"}
+FOLDER = {v: k for k, v in KIND.items()}
 
 
 def content_dir(folder: str, lang: str) -> Path:
@@ -488,7 +534,7 @@ def source_sha(p: Path) -> str:
 
 
 def load_articles(folder: str = "articles") -> list[dict]:
-    """今の言語の content/[en/]<folder>/*.md を読む。folder は articles（試してみた）か ideas（事業アイデア）。"""
+    """今の言語の content/[en/]<folder>/*.md を読む。folder は articles（試してみた）・ideas（事業アイデア）・explore（ITを楽しむ）。"""
     arts = []
     for p in sorted(content_dir(folder, LANG).glob("*.md")):
         meta, body = frontmatter.read(p)
@@ -504,10 +550,14 @@ def load_articles(folder: str = "articles") -> list[dict]:
         h = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
         h = keypoints(deps_box(code_blocks(h)))
         head, parts, toc = split_parts(h)
+        if folder == "explore":
+            if meta.get("series") not in SERIES:
+                raise SystemExit(f"config/series.json に無い series: {meta.get('series')}（{p.relative_to(ROOT)}）")
+            head, parts = widgets(head, meta.get("slug", "")), widgets(parts, meta.get("slug", ""))
         plain = re.sub(r"```.*?```", "", body, flags=re.S)
         minutes = (len(re.sub(r"\s", "", plain)) / 500) if LANG == "ja" else (len(plain.split()) / 220)
         arts.append({**meta, "tags": tags, "head": head, "parts": parts, "toc": toc, "file": p.name,
-                     "kind": "idea" if folder == "ideas" else "trial", "path": f"{folder}/{meta.get('slug', '')}",
+                     "kind": KIND[folder], "path": f"{folder}/{meta.get('slug', '')}",
                      "minutes": max(1, round(minutes))})
     arts.sort(key=lambda a: (a.get("date", ""), a.get("slug", "")), reverse=True)
     return arts
@@ -546,10 +596,19 @@ def scale_badge(a: dict) -> str:
             if s in SCALES else "")
 
 
+def series_badge(a: dict) -> str:
+    s = SERIES[a["series"]]
+    return f'<a class="badge badge-explore" href="/series/{E(s["slug"])}">{E(s["name"])}</a>'
+
+
+def badge_of(a: dict) -> str:
+    return {"idea": scale_badge, "explore": series_badge}.get(a.get("kind"), cat_badge)(a)
+
+
 def card(a: dict, big: bool = False) -> str:
     new = '<span class="new">NEW</span>' if is_new(a) else ""
     level = f'<span class="level">{E(a["level"])}</span>' if a.get("level") else ""
-    badge = scale_badge(a) if a.get("kind") == "idea" else cat_badge(a)
+    badge = badge_of(a)
     kind = f' card-{a.get("kind", "trial")}'
     return (f'<article class="card{kind}{" big" if big else ""}">'
             f'<div class="card-meta">{badge}{level}{new}</div>'
@@ -593,16 +652,18 @@ def share(a: dict) -> str:
 # ---------- ページ ----------
 
 def article_page(a: dict, arts: list[dict]) -> str:
-    idea = a.get("kind") == "idea"
-    cat = None if idea else CAT.get(a.get("category", ""))
+    idea, explore = a.get("kind") == "idea", a.get("kind") == "explore"
+    cat = None if idea or explore else CAT.get(a.get("category", ""))
+    group = "scale" if idea else "series" if explore else "category"
     mid = (f'<a href="/ideas">{IDEAS_NAME}</a>' if idea else
+           f'<a href="/explore">{EXPLORE_NAME}</a><a href="/series/{E(a["series"])}">{E(SERIES[a["series"]]["name"])}</a>' if explore else
            f'<a href="/articles">{TRIALS_NAME}</a>' + (f'<a href="/category/{E(cat["slug"])}">{E(cat["name"])}</a>' if cat else ""))
     crumb = (f'<nav class="crumb" aria-label="{T["crumb"]}"><a href="/">{T["home"]}</a>' + mid
              + f'<span aria-current="page">{E(a["title"])}</span></nav>')
     toc = "".join(f'<li class="toc-{c}"><a href="#{E(i)}">{E(lab)}</a></li>' for i, lab, c in a["toc"])
     others = sorted([o for o in arts if o is not a],
                     key=lambda o: (o.get("kind") != a.get("kind"),
-                                   o.get("category" if not idea else "scale") != a.get("category" if not idea else "scale"),
+                                   o.get(group) != a.get(group),
                                    -len(set(o["tags"]) & set(a["tags"]))))
     related = "".join(card(o) for o in others[:3])
     level = f'<span class="level">{E(a["level"])}</span>' if a.get("level") else ""
@@ -612,7 +673,7 @@ def article_page(a: dict, arts: list[dict]) -> str:
 <div class="art">
 <article class="post{' post-idea' if idea else ''}">
   <header class="post-hd">
-    <div class="card-meta">{scale_badge(a) if idea else cat_badge(a)}{level}</div>
+    <div class="card-meta">{badge_of(a)}{level}</div>
     <h1>{E(a['title'])}</h1>
     {stack_row(a)}
     <p class="post-meta"><time datetime="{E(a.get('date', ''))}">{E(a.get('date', ''))}</time>{updated}<span>{T['read_minutes'].format(n=a['minutes'])}</span></p>
@@ -634,8 +695,8 @@ def article_page(a: dict, arts: list[dict]) -> str:
 
 
 def article_ld(a: dict) -> list[dict]:
-    idea = a.get("kind") == "idea"
-    cat = None if idea else CAT.get(a.get("category", ""))
+    idea, explore = a.get("kind") == "idea", a.get("kind") == "explore"
+    cat = None if idea or explore else CAT.get(a.get("category", ""))
     org = {"@type": "Organization", "name": CFG["author"], "url": url("about")}
     post = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["title"],
             "description": a.get("description", ""), "image": [OG_IMAGE],
@@ -647,6 +708,10 @@ def article_ld(a: dict) -> list[dict]:
     if idea:
         post["articleSection"] = IDEAS_NAME
         mid = [(IDEAS_NAME, "ideas")]
+    elif explore:
+        s = SERIES[a["series"]]
+        post["articleSection"] = s["name"]
+        mid = [(EXPLORE_NAME, "explore"), (s["name"], f"series/{s['slug']}")]
     else:
         if cat:
             post["articleSection"] = cat["name"]
@@ -696,13 +761,17 @@ PRIVACY = {
 
 def build_lang(lang: str, sitemap: list[str]) -> dict:
     """1つの言語のページをすべて書き出す。sitemap に絶対 URL と lastmod を足していく。"""
+    global HAS_EXPLORE
     set_lang(lang)
     out = OUT / PFX if PFX else OUT
-    for d in ["articles", "ideas", "tags", "category"]:
+    for d in ["articles", "ideas", "explore", "series", "tags", "category"]:
         (out / d).mkdir(parents=True, exist_ok=True)
 
     arts = load_articles()
     ideas = load_articles("ideas")
+    explore = load_articles("explore")
+    HAS_EXPLORE = bool(explore)
+    everything = arts + ideas + explore
     other = "en" if lang == "ja" else "ja"
 
     def lastmod(items):
@@ -714,16 +783,16 @@ def build_lang(lang: str, sitemap: list[str]) -> dict:
     def add(path: str, mod: str):
         sitemap.append((url(path), mod))
 
-    for a in arts + ideas:
-        folder = "ideas" if a["kind"] == "idea" else "articles"
+    for a in everything:
+        folder = FOLDER[a["kind"]]
         has = translated(folder, a["file"], other)
         # 相手の言語に記事が無い時は、hreflang を出さず、言語の切り替えは相手の言語の一覧へ
-        alt = {other: a["path"] if has else folder}
+        alt = {other: a["path"] if has else ("" if folder == "explore" else folder)}
         extra = "".join(ld(o) for o in article_ld(a)) + \
             f'<meta property="article:published_time" content="{E(a.get("date", ""))}">' + \
             f'<meta property="article:modified_time" content="{E(a.get("updated") or a.get("date", ""))}">'
         write(f"{a['path']}.html",
-              page(a["title"], article_page(a, arts + ideas), desc=a.get("description", ""), path=a["path"],
+              page(a["title"], article_page(a, everything), desc=a.get("description", ""), path=a["path"],
                    og_type="article", extra_head=extra, body_class="is-article", alt=alt, hreflang=has))
         add(a["path"], a.get("updated") or a.get("date", ""))
 
@@ -739,11 +808,14 @@ def build_lang(lang: str, sitemap: list[str]) -> dict:
         return (f'<div class="scale-col scale-col-{k}"><h3 class="scale-h"><a href="/ideas#{k}">{E(SCALES[k]["name"])}</a>'
                 f'<span>{cnt(len(by_scale[k]))}</span></h3><div class="stack">{items}</div></div>')
 
-    routes = f"""<section class="routes" aria-label="{T['menu']}">
+    explore_route = f"""
+  <div class="route-box"><a class="route route-explore" href="/explore"><span class="route-k">{EXPLORE_NAME}</span>
+    <b>{T['route_explore']}</b><span class="route-n">{cnt(len(explore))}</span></a>{next_up('explore')}</div>""" if explore else ""
+    routes = f"""<section class="routes{' routes-3' if explore else ''}" aria-label="{T['menu']}">
   <div class="route-box"><a class="route route-idea" href="/ideas"><span class="route-k">{IDEAS_NAME}</span>
     <b>{T['route_idea']}</b><span class="route-n">{cnt(len(ideas))}</span></a>{next_up('ideas')}</div>
   <div class="route-box"><a class="route route-trial" href="/articles"><span class="route-k">{TRIALS_NAME}</span>
-    <b>{T['route_trial']}</b><span class="route-n">{cnt(len(arts))}</span></a>{next_up('articles')}</div>
+    <b>{T['route_trial']}</b><span class="route-n">{cnt(len(arts))}</span></a>{next_up('articles')}</div>{explore_route}
 </section>"""
     idea_sec = (f'<section class="home-sec"><h2 class="sec-h sec-idea">{T["new_of"].format(x=IDEAS_NAME)}</h2>'
                 f'<div class="scales">{scale_col("small", 3)}{scale_col("large", 3)}</div>'
@@ -752,7 +824,10 @@ def build_lang(lang: str, sitemap: list[str]) -> dict:
                  f'<div class="top"><div class="top-main"><div class="grid">{"".join(card(a) for a in arts[:4])}</div></div>'
                  f'<div class="top-side"><div class="cats">{cats}</div>'
                  f'<a class="btn" href="/articles">{T["see_all"].format(x=TRIALS_NAME)}</a></div></div></section>') if arts else ""
-    home = routes + idea_sec + trial_sec
+    explore_sec = (f'<section class="home-sec"><h2 class="sec-h sec-explore">{T["new_of"].format(x=EXPLORE_NAME)}</h2>'
+                   f'<div class="grid">{"".join(card(a) for a in explore[:3])}</div>'
+                   f'<a class="btn" href="/explore">{T["see_all"].format(x=EXPLORE_NAME)}</a></section>') if explore else ""
+    home = routes + idea_sec + explore_sec + trial_sec
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": CFG["title"], "url": url(""),
                "inLanguage": LANG, "description": CFG.get("description") or CFG["tagline"],
                "publisher": {"@type": "Organization", "name": CFG["author"], "url": url("about")}}
@@ -760,7 +835,7 @@ def build_lang(lang: str, sitemap: list[str]) -> dict:
     write("index.html", page(CFG["title"], f'<h1 class="sr">{E(CFG["title"])}</h1>{home}', path="",
                              full_title=f"{CFG['title']}{sep}{CFG['tagline']}", extra_head=ld(site_ld),
                              desc=CFG.get("description", "")))
-    add("", lastmod(arts + ideas))
+    add("", lastmod(everything))
 
     allcards = "".join(card(a) for a in arts)
     chips = "".join(f'<a class="tag" href="/category/{E(c["slug"])}">{E(c["name"])}</a>' for c in CATS if count(c["slug"]))
@@ -801,9 +876,41 @@ def build_lang(lang: str, sitemap: list[str]) -> dict:
         if items:
             add(path, lastmod(items))
 
+    # ITを楽しむ: 1本以上ある企画だけを出す。日英どちらかにしか無い時は hreflang を付けない
+    if explore:
+        def in_other(slug: str = "") -> bool:
+            return any(translated("explore", a["file"], other) for a in explore if not slug or a["series"] == slug)
+        used = [s for s in SERIES.values() if any(a["series"] == s["slug"] for a in explore)]
+        groups = ""
+        for s in used:
+            items = [a for a in explore if a["series"] == s["slug"]]
+            path = f"series/{s['slug']}"
+            groups += (f'<section class="idea-group"><h2 class="sec-h sec-explore"><a href="/{path}">{E(s["name"])}</a>'
+                       f'<span class="sec-n">{cnt(len(items))}</span></h2><p class="pg-sub">{E(s["desc"])}</p>'
+                       f'<div class="grid">{"".join(card(a) for a in items[:6])}</div></section>')
+            has = in_other(s["slug"])
+            write(f"{path}.html", page(
+                T["series_title"].format(x=s["name"]),
+                f'<nav class="crumb" aria-label="{T["crumb"]}"><a href="/">{T["home"]}</a><a href="/explore">{EXPLORE_NAME}</a>'
+                f'<span aria-current="page">{E(s["name"])}</span></nav>'
+                f'<h1 class="pg-h">{E(s["name"])}<span>{cnt(len(items))}</span></h1><p class="pg-sub">{E(s["desc"])}</p>'
+                f'<div class="grid">{"".join(card(a) for a in items)}</div>',
+                desc=T["series_desc"].format(x=s["name"], d=s["desc"]), path=path,
+                alt={other: path if has else ""}, hreflang=has,
+                extra_head=ld(breadcrumb_ld([(T["home"], ""), (EXPLORE_NAME, "explore"), (s["name"], path)]))))
+            add(path, lastmod(items))
+        has = in_other()
+        write("explore.html", page(
+            T["explore_title"],
+            f'<nav class="crumb" aria-label="{T["crumb"]}"><a href="/">{T["home"]}</a><span aria-current="page">{EXPLORE_NAME}</span></nav>'
+            f'<h1 class="pg-h">{EXPLORE_NAME}<span>{cnt(len(explore))}</span></h1>{next_up("explore")}{groups}', path="explore",
+            desc=T["explore_desc"], alt={other: "explore" if has else ""}, hreflang=has,
+            extra_head=ld(breadcrumb_ld([(T["home"], ""), (EXPLORE_NAME, "explore")]))))
+        add("explore", lastmod(explore))
+
     # タグページは記事が2本以上あるものだけ検索に出す（1本だけのページは中身が薄い）。タグ名は言語ごとに違うので切り替えはトップへ
     tags: dict[str, list] = {}
-    for a in arts + ideas:
+    for a in everything:
         for t in a["tags"]:
             tags.setdefault(t, []).append(a)
     for t, items in tags.items():
@@ -830,7 +937,7 @@ def build_lang(lang: str, sitemap: list[str]) -> dict:
                                      else f"Privacy policy of {CFG['title']}: advertising, affiliate links and analytics, and how cookies are used on this site.")))
 
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    recent = sorted(arts + ideas, key=lambda a: a.get("date", ""), reverse=True)
+    recent = sorted(everything, key=lambda a: a.get("date", ""), reverse=True)
     entries = "".join(
         f"<entry><title>{E(a['title'])}</title><link href=\"{url(a['path'])}\"/>"
         f"<id>{url(a['path'])}</id><updated>{E(a.get('updated') or a.get('date', ''))}T00:00:00Z</updated>"
@@ -839,7 +946,7 @@ def build_lang(lang: str, sitemap: list[str]) -> dict:
           f'<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{LANG}">'
           f'<title>{E(CFG["title"])}</title><link href="{url("")}"/><id>{url("")}</id><updated>{now}</updated>'
           f'{entries}</feed>')
-    return {"ideas": len(ideas), "articles": len(arts), "tags": len(tags)}
+    return {"ideas": len(ideas), "articles": len(arts), "explore": len(explore), "tags": len(tags)}
 
 
 def build() -> None:
@@ -863,7 +970,7 @@ def build() -> None:
     if client:
         (OUT / "ads.txt").write_text(f"google.com, {client.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
 
-    s = ", ".join(f"{lg}: {v['ideas']} ideas / {v['articles']} articles" for lg, v in stats.items())
+    s = ", ".join(f"{lg}: {v['ideas']} ideas / {v['articles']} articles / {v['explore']} explore" for lg, v in stats.items())
     print(f"built {s}; {len(sitemap)} urls in sitemap -> {OUT.relative_to(ROOT)}/")
 
 
