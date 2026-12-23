@@ -27,11 +27,11 @@
       "note": "内部リンク2件"
     },
     "build": {
-      "status": "in_progress",
+      "status": "done",
       "note": ""
     },
     "publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "scout": {
@@ -75,11 +75,11 @@
       "note": "pass"
     },
     "explore_build": {
-      "status": "in_progress",
+      "status": "done",
       "note": ""
     },
     "explore_publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "meeting_brief": {
@@ -398,7 +398,31 @@
       "stage": "explore_build",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-23T00:32:06+00:00",
+      "stage": "build",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:32:06+00:00",
+      "stage": "explore_build",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:32:06+00:00",
+      "stage": "publish",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:32:06+00:00",
+      "stage": "explore_publish",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-23T00:28:44+00:00"
+  "updated_at": "2026-12-23T00:32:06+00:00"
 }

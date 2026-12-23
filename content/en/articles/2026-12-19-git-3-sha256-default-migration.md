@@ -12,7 +12,7 @@ sources:
   - https://git-scm.com/docs/BreakingChanges
   - https://phoronix.com/news/Git-2.98-rc0
 verify_dir: runs/2026-12-19/verify/git-3-sha256-default-migration
-source_sha: ff48c320b6f3
+source_sha: abea559b2f6d
 ---
 
 > **Key points**
@@ -38,6 +38,8 @@ Git stores files and commits as {{objects|The units of data Git keeps inside the
 
 - With SHA-1, 20 bytes, or 40 hexadecimal digits.
 - With SHA-256, 32 bytes, or 64 hexadecimal digits.
+
+To see how many digits to keep when you shorten an ID to its prefix, use [How many digits should a Git short hash have? A commit-count calculator](/explore/git-short-hash-length-calculator).
 
 Because the ID is computed from the content, the same file gets a completely different ID in a different format. A commit also contains its parent commit's ID, so the IDs of the whole history change. Using the hash of the content as the ID is the same idea as the infohash covered in [Deterministic torrent infohash: why values drift, measured](/articles/deterministic-torrent-infohash-open-weight-models).
 
