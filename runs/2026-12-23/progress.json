@@ -19,15 +19,15 @@
       "note": "claims_table=yes"
     },
     "review": {
-      "status": "in_progress",
+      "status": "done",
       "note": ""
     },
     "seo": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "内部リンク2件"
     },
     "build": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "publish": {
@@ -67,15 +67,15 @@
       "note": "mini-tools: git-short-hash-length-calculator"
     },
     "explore_make": {
-      "status": "in_progress",
+      "status": "done",
       "note": ""
     },
     "explore_review": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "pass"
     },
     "explore_build": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "explore_publish": {
@@ -148,6 +148,10 @@
       "draft": {
         "status": "done",
         "note": ""
+      },
+      "review": {
+        "status": "done",
+        "note": "2回目で pass"
       }
     }
   },
@@ -345,7 +349,56 @@
       "stage": "explore_make",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-23T00:27:26+00:00",
+      "topic": "bun-1-5-compile-aot-benchmark",
+      "stage": "review",
+      "status": "done",
+      "note": "2回目で pass"
+    },
+    {
+      "at": "2026-12-23T00:27:26+00:00",
+      "stage": "review",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:27:26+00:00",
+      "stage": "seo",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:28:11+00:00",
+      "stage": "explore_make",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:28:11+00:00",
+      "stage": "explore_review",
+      "status": "done",
+      "note": "pass"
+    },
+    {
+      "at": "2026-12-23T00:28:43+00:00",
+      "stage": "seo",
+      "status": "done",
+      "note": "内部リンク2件"
+    },
+    {
+      "at": "2026-12-23T00:28:43+00:00",
+      "stage": "build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:28:44+00:00",
+      "stage": "explore_build",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-23T00:22:43+00:00"
+  "updated_at": "2026-12-23T00:28:44+00:00"
 }

@@ -1,0 +1,104 @@
+{
+ "verdict": "pass",
+ "scores": {
+  "correctness": 4,
+  "works": 5,
+  "usability": 4,
+  "usefulness": 4,
+  "honesty": 4,
+  "fun": 3
+ },
+ "recomputed": [
+  {
+   "input": "3.5万コミット, 5倍, 1組でも, 0.1%",
+   "expected": "13桁, 0.02176%, Git自動10（Python Decimal）",
+   "shown": "13桁, 0.022%, 10",
+   "ok": true
+  },
+  {
+   "input": "4,567,890オブジェクト, 10倍, 書いた1つ, 0.0001%",
+   "expected": "12桁, 0.00001623%, 自動12",
+   "shown": "12桁, 0.0001%未満, 12",
+   "ok": true
+  },
+  {
+   "input": "130万コミット, 2倍, 1組でも, 50%",
+   "expected": "13桁, 4.69%, 自動12",
+   "shown": "13桁, 4.7%, 12",
+   "ok": true
+  },
+  {
+   "input": "250コミット, 100倍, 書いた1つ, 0.1%",
+   "expected": "7桁, 0.07448%, 自動7",
+   "shown": "7桁, 0.074%, 7",
+   "ok": true
+  },
+  {
+   "input": "6,000万オブジェクト, 100倍, 書いた1つ, 1%",
+   "expected": "10桁, 0.5442%, 自動13",
+   "shown": "10桁, 0.54%, 13",
+   "ok": true
+  },
+  {
+   "input": "2オブジェクト, 1倍, 1組でも, 1%",
+   "expected": "計算上2桁、下限で7桁",
+   "shown": "7桁（計算上は2桁の説明あり）",
+   "ok": true
+  },
+  {
+   "input": "全角１２，３４５コミット, 1倍, 1組でも, 1%",
+   "expected": "10桁, 0.4426%, 自動9",
+   "shown": "10桁, 0.44%, 9",
+   "ok": true
+  },
+  {
+   "input": "1兆コミット, 100倍, 1組でも, 0.0001%",
+   "expected": "30桁, 自動22",
+   "shown": "30桁, 22",
+   "ok": true
+  },
+  {
+   "input": "空, 0, -3, 9e9, 99999999999999999",
+   "expected": "エラー文を出し、結果表を隠す",
+   "shown": "そのとおり",
+   "ok": true
+  },
+  {
+   "input": "本文: git 2.43.0 の自動桁数（自作のblobをfast-importでパック化）16,383 / 16,384 / 300,000個",
+   "expected": "7 / 8 / 10桁",
+   "shown": "本文も 7 / 8 / 10桁",
+   "ok": true
+  },
+  {
+   "input": "本文: 30万個の重なり（別の中身のblobで再実測）",
+   "expected": "期待値167.6 / 10.5 / 0.65。実測はSHA-1で150 / 14 / 2組、SHA-256で177 / 13 / 0組",
+   "shown": "本文は161 / 9 / 1組、SHA-256の7桁は171組。中身が違うので同数にはならないが、どちらも期待値に近い",
+   "ok": true
+  }
+ ],
+ "issues": [
+  {
+   "severity": "should",
+   "where": "calculator.html の「Git の自動設定…いまの n 個に対して d 桁から始めます」",
+   "problem": "Git が数えるのはパックに入ったオブジェクトだけで、本文にはあるが部品の文にはない。パック前のオブジェクトが多いと表示と実際が食い違う。",
+   "fix": "「すべてパックに入っている場合」と条件を添える。",
+   "evidence": "git 2.43.0 で 16,384 個をすべて loose（in-pack: 0）にすると git rev-parse --short は 7 桁。部品の計算は 8 桁。"
+  },
+  {
+   "severity": "should",
+   "where": "calculator.html の「1 コミットをオブジェクト 8 個と見なして計算します」",
+   "problem": "8 倍が Linux カーネルの比率からの仮の値だと、部品だけを見た人に分からない。",
+   "fix": "「Linux カーネルの比率からの目安」と短く添える。",
+   "evidence": "https://lkml.iu.edu/hypermail/linux/kernel/2412.0/07364.html （about 1/8th of the total objects）"
+  }
+ ],
+ "checked_urls": [
+  "https://lkml.iu.edu/hypermail/linux/kernel/2412.0/07364.html",
+  "https://people.kernel.org/kees/colliding-with-the-sha-prefix-of-linuxs-initial-git-commit",
+  "https://raw.githubusercontent.com/git/git/v2.43.0/object-name.c",
+  "https://git-scm.com/docs/git-config",
+  "https://git-scm.com/docs/git-count-objects",
+  "https://en.wikipedia.org/wiki/Birthday_problem"
+ ],
+ "notes": "git-config のページは取得した本文に core.abbrev の項が見つからず未確認（自動桁数は object-name.c と実測で確認）。Wikipedia は取得時に数式が欠落し、近似式の照合はできていない（計算は自分で式を立てて一致、実測も期待値に近い）。出典のうち git-rev-parse、hash-function-transition、Pro Git、git のコミット e6c587c は開いていない。1280px と 390px で操作し、JavaScript のエラー、外部通信、横のはみ出しなし。5つの入力欄は Tab で順に移動でき、選択欄は矢印キーで変更できた。"
+}

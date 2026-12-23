@@ -1,0 +1,171 @@
+<div class="w-row">
+  <div>
+    <label for="gsh-unit">数えたもの</label>
+    <select id="gsh-unit">
+      <option value="commits" selected>コミット数</option>
+      <option value="objects">オブジェクト数</option>
+    </select>
+  </div>
+  <div>
+    <label for="gsh-count">いまの数</label>
+    <input id="gsh-count" type="text" inputmode="numeric" autocomplete="off" value="10000" aria-describedby="gsh-hint">
+  </div>
+  <div>
+    <label for="gsh-growth">どこまで増えるか</label>
+    <select id="gsh-growth">
+      <option value="1">増えない（いまのまま）</option>
+      <option value="2" selected>いまの 2 倍</option>
+      <option value="5">いまの 5 倍</option>
+      <option value="10">いまの 10 倍</option>
+      <option value="100">いまの 100 倍</option>
+    </select>
+  </div>
+  <div>
+    <label for="gsh-scope">避けたいこと</label>
+    <select id="gsh-scope">
+      <option value="any" selected>1 組でも重なる</option>
+      <option value="mine">書いた 1 つが重なる</option>
+    </select>
+  </div>
+  <div>
+    <label for="gsh-risk">許せる確率</label>
+    <select id="gsh-risk">
+      <option value="0.5">50%（2 回に 1 回）</option>
+      <option value="0.01" selected>1%（100 回に 1 回）</option>
+      <option value="0.001">0.1%（1,000 回に 1 回）</option>
+      <option value="0.000001">0.0001%（100 万回に 1 回）</option>
+    </select>
+  </div>
+</div>
+<p class="w-note" id="gsh-hint">数えるコマンド: <code id="gsh-count-cmd"></code> <span id="gsh-count-note"></span></p>
+<div class="w-result" aria-live="polite">
+  <span id="gsh-lead"></span>
+  <strong class="w-value" id="gsh-value"></strong>
+  <span id="gsh-detail"></span>
+</div>
+<div id="gsh-more">
+  <p class="w-note" id="gsh-git"></p>
+  <div class="tbl">
+    <table>
+      <thead><tr id="gsh-head"></tr></thead>
+      <tbody id="gsh-rows"></tbody>
+    </table>
+  </div>
+  <p class="w-note">この桁数で出すコマンド: <code id="gsh-cmd"></code></p>
+</div>
+<noscript><p class="w-note">この計算ツールは JavaScript で動きます。式は下の「計算のしかた」にあります。</p></noscript>
+<script>
+(() => {
+  "use strict";
+  var LOCALE = "ja-JP";
+  var T = {
+    commits: { cmd: "git rev-list --count --all", note: "1 コミットをオブジェクト 8 個と見なして計算します（Linux カーネルの比率からの目安）。" },
+    objects: { cmd: "git count-objects -v", note: "出力の count と in-pack を足した数を入れます。" },
+    lead: "必要な桁数",
+    value: (d) => { return d + " 桁"; },
+    any: (n, d, p) => { return "オブジェクトが " + n + " 個になった時、" + d + " 桁でどこかに重なりが 1 組でもある確率は " + p + " です。"; },
+    mine: (n, d, p) => { return "オブジェクトが " + n + " 個になった時、" + d + " 桁で書いた 1 つが他と重なる確率は " + p + " です。"; },
+    floor: (d) => { return "計算上は " + d + " 桁で足りますが、Git の自動設定の下限に合わせて 7 桁にしています。"; },
+    git: (n, d) => { return "Git の自動設定（core.abbrev が auto）なら、いまの " + n + " 個がすべてパックに入っている場合、" + d + " 桁から始めます。将来の増加は見込んでいません。"; },
+    head: ["桁数", "1 組でも重なる", "書いた 1 つが重なる"],
+    need: "（必要）",
+    tiny: "0.0001% 未満",
+    full: "ほぼ 100%",
+    errLead: "計算できません",
+    errValue: "いまの数を直してください",
+    errEmpty: "いまの数が空です。1 以上の整数を入れてください。",
+    errInt: "1 以上の整数を入れてください。小数、負の数、文字は使えません。",
+    errBig: "大きすぎます。1 兆（1,000,000,000,000）以下で入れてください。"
+  };
+  var OBJECTS_PER_COMMIT = 8;
+  var MAX_COUNT = 1e12;
+  var GIT_FLOOR = 7;
+
+  function $(id) { return document.getElementById(id); }
+  function num(n) { return n.toLocaleString(LOCALE); }
+
+  function chance(scope, n, digits) {
+    var pairs = scope === "any" ? n * (n - 1) / 2 : n - 1;
+    return -Math.expm1(-pairs / Math.pow(16, digits));
+  }
+  function needed(scope, n, risk) {
+    var d = 1;
+    while (d < 40 && chance(scope, n, d) > risk) d++;
+    return d;
+  }
+  function gitAuto(n) {
+    var bits = 0;
+    while (n >= 1) { n = Math.floor(n / 2); bits++; }
+    return Math.max(GIT_FLOOR, Math.ceil(bits / 2));
+  }
+  function percent(p) {
+    if (p === 0 || p < 0.000001) return T.tiny;
+    if (p > 0.9995) return T.full;
+    return Number((p * 100).toPrecision(p > 0.99 ? 3 : 2)).toLocaleString(LOCALE, { maximumFractionDigits: 6 }) + "%";
+  }
+  function readCount() {
+    var s = $("gsh-count").value.normalize("NFKC").replace(/[,\s]/g, "");
+    if (s === "") return { error: T.errEmpty };
+    if (!/^\d+$/.test(s) || Number(s) < 1) return { error: T.errInt };
+    if (Number(s) > MAX_COUNT) return { error: T.errBig };
+    return { n: Number(s) };
+  }
+  function cell(tag, text) {
+    var el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+  }
+
+  function update() {
+    var input = readCount();
+    var source = T[$("gsh-unit").value];
+    $("gsh-count-cmd").textContent = source.cmd;
+    $("gsh-count-note").textContent = source.note;
+    $("gsh-more").hidden = !!input.error;
+    $("gsh-count").setAttribute("aria-invalid", input.error ? "true" : "false");
+    if (input.error) {
+      $("gsh-lead").textContent = T.errLead;
+      $("gsh-value").textContent = T.errValue;
+      $("gsh-detail").textContent = input.error;
+      return;
+    }
+    var scope = $("gsh-scope").value;
+    var now = input.n * ($("gsh-unit").value === "commits" ? OBJECTS_PER_COMMIT : 1);
+    var later = now * Number($("gsh-growth").value);
+    var raw = needed(scope, later, Number($("gsh-risk").value));
+    var d = Math.max(GIT_FLOOR, raw);
+
+    $("gsh-lead").textContent = T.lead;
+    $("gsh-value").textContent = T.value(d);
+    $("gsh-detail").textContent = T[scope](num(later), d, percent(chance(scope, later, d))) + (raw < d ? T.floor(raw) : "");
+    $("gsh-git").textContent = T.git(num(now), gitAuto(now));
+    $("gsh-cmd").textContent = "git rev-parse --short=" + d + " HEAD";
+
+    var list = [7, 8, 10, 12, d - 1, d, d + 1].filter((x, i, a) => {
+      return x >= GIT_FLOOR && a.indexOf(x) === i;
+    }).sort((a, b) => { return a - b; });
+    var rows = $("gsh-rows");
+    rows.textContent = "";
+    list.forEach((x) => {
+      var tr = document.createElement("tr");
+      var th = cell("th", T.value(x) + (x === d ? T.need : ""));
+      th.scope = "row";
+      th.style.whiteSpace = "normal";
+      tr.appendChild(th);
+      tr.appendChild(cell("td", percent(chance("any", later, x))));
+      tr.appendChild(cell("td", percent(chance("mine", later, x))));
+      rows.appendChild(tr);
+    });
+  }
+
+  T.head.forEach((text) => {
+    var th = cell("th", text);
+    th.scope = "col";
+    th.style.whiteSpace = "normal";
+    $("gsh-head").appendChild(th);
+  });
+  ["gsh-unit", "gsh-growth", "gsh-scope", "gsh-risk"].forEach((id) => { $(id).addEventListener("change", update); });
+  $("gsh-count").addEventListener("input", update);
+  update();
+})();
+</script>

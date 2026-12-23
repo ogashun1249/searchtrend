@@ -38,6 +38,8 @@ Git はファイルやコミットを{{オブジェクト|Git が .git フォル
 - SHA-1 なら 20 バイト、16 進数で 40 桁。
 - SHA-256 なら 32 バイト、16 進数で 64 桁。
 
+ID を先頭だけに短くして書く時の桁数は、[Gitの短縮ハッシュは何桁あれば安全？ コミット数から計算するツール](/explore/git-short-hash-length-calculator)で確かめられます。
+
 ID は中身から計算されるので、同じファイルでも形式が違えば ID はまったく別になります。コミットは親コミットの ID も含むため、履歴全体の ID が変わります。中身のハッシュを ID にする考え方は、[torrentのinfohashを決定的にする仕様 同じAIモデルで値がずれる理由を実測](/articles/deterministic-torrent-infohash-open-weight-models)で扱った infohash と同じ発想です。
 
 ![これまでの SHA-1 リポジトリと Git 3.0 で既定になる SHA-256 リポジトリの、.git/config と ID の長さの違い](fig:before-after)
