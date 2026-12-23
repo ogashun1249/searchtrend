@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-23",
+  "selected": {
+    "series": "mini-tools",
+    "slug": "git-short-hash-length-calculator",
+    "title_idea": "Gitの短縮ハッシュは何桁あれば安全？ コミット数から計算するツール",
+    "question": "git log --oneline で出る7桁ほどの短いハッシュは、リポジトリが大きくなっても1つのコミットを指せるのか。何桁にすればよいか",
+    "demand": [
+      "https://lore.kernel.org/all/20160929191609.maxggcli76472t4g@sigill.intra.peff.net/",
+      "https://lkml.iu.edu/hypermail/linux/kernel/2412.0/07364.html",
+      "https://people.kernel.org/kees/colliding-with-the-sha-prefix-of-linuxs-initial-git-commit",
+      "https://blog.github.com/open-source/git/highlights-from-git-2-98/"
+    ],
+    "existing": [
+      {
+        "url": "https://lwn.net/Articles/1002142",
+        "gap": "英語の議論で、自分のリポジトリの数を入れて桁数を出す道具ではない"
+      },
+      {
+        "url": "https://gist.github.com/kino6052/a0fc4716212249976c33ccf6d88389f2",
+        "gap": "検索で出た英語の gist。中身は未確認。日本語の計算ツールは2回の検索では見つからなかった（網羅的ではない）"
+      }
+    ],
+    "sources": [
+      "https://git-scm.com/docs/git-config（core.abbrev）",
+      "https://git-scm.com/docs/git-rev-parse（--short）",
+      "https://git-scm.com/docs/hash-function-transition",
+      "https://github.com/git/git/commit/e6c587c733b4634030b353f4024794b08bc86892（既定の桁数を物の数から決める変更。URL は要確認）",
+      "https://people.kernel.org/kees/colliding-with-the-sha-prefix-of-linuxs-initial-git-commit"
+    ],
+    "notes": "数えるのはコミット数だけでなくオブジェクト数（commit・tree・blob・tag）である点、偶然の重なりとわざと作る重なりは別である点、SHA-256 にしても同じ桁数なら偶然の重なりやすさは変わらない点を、一次情報で確かめて書く。計算は誕生日問題の近似",
+    "related_pages": [
+      "/articles/git-3-sha256-default-migration"
+    ]
+  },
+  "agenda_used": [],
+  "runner_up": [
+    {
+      "series": "mini-tools",
+      "title_idea": "ローカルLLMの必要VRAM計算",
+      "note": "日本語の計算ツールが既にある（https://www.oflight.co.jp/ja/tools/vram-calculator）"
+    },
+    {
+      "series": "quiz",
+      "title_idea": "Bun 1.5 と JIT/AOT の5問クイズ",
+      "note": "次回の候補。公開した記事と互いにリンクできる"
+    },
+    {
+      "series": "mini-tools",
+      "title_idea": "Kubernetes の requests の単位変換と見積もり",
+      "note": "公式文書に説明がある。前提の置き方をもう少し詰めたい"
+    }
+  ]
+}

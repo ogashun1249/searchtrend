@@ -63,11 +63,11 @@
       "note": "公開0本（基準を満たす研究なし）"
     },
     "explore_select": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "mini-tools: git-short-hash-length-calculator"
     },
     "explore_make": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "explore_review": {
@@ -333,7 +333,19 @@
       "stage": "explore_select",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-23T00:22:43+00:00",
+      "stage": "explore_select",
+      "status": "done",
+      "note": "mini-tools: git-short-hash-length-calculator"
+    },
+    {
+      "at": "2026-12-23T00:22:43+00:00",
+      "stage": "explore_make",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-23T00:19:34+00:00"
+  "updated_at": "2026-12-23T00:22:43+00:00"
 }

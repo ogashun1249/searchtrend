@@ -1,0 +1,54 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 4, "verification": 3, "sources": 4, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 3, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "must",
+      "where": "解説：「ふだん Node.js で動かしているコードも対象です。手元の Express と Hono のサーバーは、処理を書き換えずに変換できました。」",
+      "problem": "Hono で bun compile にかけたのは Bun 専用の起動部分（Bun.serve）を持つ hono-bun.ts だけで、Node.js 用の hono-node.ts（@hono/node-server）は変換していない。Node.js で動く Hono サーバーがそのまま変換できたと読めるが、検証していない。結果の表も、Hono の Node.js 値だけサーバーの受け口が違うことを示していない。",
+      "fix": "例:「手元の Express のサーバーは、Node.js で動かすのと同じコードのまま変換できました。Hono は API の処理は共通で、起動部分だけ Node.js 用（@hono/node-server）と Bun 用（Bun.serve）を分け、Bun 用を変換しました。」表の Hono 起動の行の「条件の違い」にも「Node.js は @hono/node-server、Bun は Bun.serve（公式と同じ組み合わせ）」と足す。",
+      "evidence": "app/build.sh（compile の対象は express http hono-bun、hono-node は build --target=node のみ）、app/src/hono-bun.ts、app/src/hono-node.ts。公式も https://bun.com/blog/bun-v1.5 に「Hono uses Bun.serve() on Bun and @hono/node-server on Node.js」と明記"
+    },
+    {
+      "severity": "must",
+      "where": "結果の表「CPU 時間」、ファイルサイズの「--trim」、動かないコードの「import()」「TypeError」、環境の表「仮想マシン」",
+      "problem": "初心者向け（level: 初級）なのに、説明のない用語が3つ以上ある。特に --trim は何をする指定か本文のどこにも書かれておらず、19.4MB の意味が分からない。",
+      "fix": "初出にホバー説明を付ける。例: {{--trim|プログラムが使わない Bun や Node.js の機能を、実行ファイルから取り除く指定}}、{{CPU 時間|CPU が実際に計算に使った時間の合計。少ないほど負担が軽い}}、{{import()|プログラムの実行中に、別のファイルのコードを読み込む書き方}}、{{TypeError|値の種類や使い方が正しくないときに JavaScript が出すエラー}}、{{仮想マシン|1台のコンピューターの中に、ソフトで作った別のコンピューター}}。",
+      "evidence": "審査基準7。--trim の定義は https://bun.com/blog/bun-v1.5「--trim also removes the Bun and Node.js APIs that your program never uses」"
+    },
+    {
+      "severity": "should",
+      "where": "起動とメモリは公式と同じ傾向：「起動はどれも bun compile が最速で、順位は測り直しても同じでした。」",
+      "problem": "表には Terser の起動も並ぶが、測り直したのは Express と Hono（と記事に出ない node:http）だけ。Terser は1回しか測っていない。",
+      "fix": "「起動はどれも bun compile が最速でした。測り直した Express と Hono では、順位も同じでした。」とする。",
+      "evidence": "log.md 4節（2回目は express / hono / http のみ）、7節（Terser は1回）"
+    },
+    {
+      "severity": "should",
+      "where": "結果の表「慣らし運転後の処理量 Hono」の公式値",
+      "problem": "数値（JIT 3.4 秒、AOT 3.7 秒）は正しいが、差は約9%で、公式自身が10%未満の差は誤差としている。断りがないと、公式も Hono で AOT が遅いと認めたように読める。",
+      "fix": "「（差は約9%。公式は10%未満を誤差としている）」と添える。",
+      "evidence": "https://bun.com/blog/bun-v1.5「Differences under 10% are noise on this machine.」、ウォームアップ後の表 Hono 3.7 s / 3.4 s"
+    },
+    {
+      "severity": "should",
+      "where": "解説：「Claude Code が AOT に切り替え…約 40% 減らしたという事例も伝えられています」",
+      "problem": "40% は公式ブログの発表値で正しいが、報道の伝聞のように書かれ、出どころが分からない。",
+      "fix": "「公式ブログは、Claude Code が AOT に切り替えて CPU とメモリの使用を 40% 減らしたと発表しています（手元では未検証）。」とし、Publickey の文と分ける。",
+      "evidence": "https://bun.com/blog/bun-v1.5「compiling Claude Code ahead of time cut its memory and CPU usage by 40%」「40% less memory 40% less CPU」。Publickey はこの一文の引用"
+    },
+    {
+      "severity": "should",
+      "where": "手順の冒頭と手順3",
+      "problem": "Node.js 26.15.0 を先に入れておく必要が手順に書かれていない。また手順3と4では bun の install script について npm の警告が出るが、触れていないので初心者が止まりやすい。",
+      "fix": "手順の前に「Node.js 26.15.0 が入っている前提です」と1文足し、手順3に「npm warn install-scripts と出ますが、手元ではそのまま進めました（npm 11.21.3）」と添える。",
+      "evidence": "log.md「追加確認（記事の手順の通し）」"
+    }
+  ],
+  "checked_urls": [
+    "https://bun.com/blog/bun-v1.5",
+    "https://bun.com/docs/compiler/aot",
+    "https://bun.com/docs/compiler/troubleshooting",
+    "https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html"
+  ]
+}
