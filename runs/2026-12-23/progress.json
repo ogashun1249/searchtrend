@@ -11,15 +11,15 @@
       "note": "bun-1-5-compile-aot-benchmark official_claims=5"
     },
     "verify": {
-      "status": "in_progress",
+      "status": "done",
       "note": ""
     },
     "draft": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "claims_table=yes"
     },
     "review": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "seo": {
@@ -63,7 +63,7 @@
       "note": "公開0本（基準を満たす研究なし）"
     },
     "explore_select": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "explore_make": {
@@ -138,6 +138,16 @@
       "idea_review": {
         "status": "skipped",
         "note": "再判定 no-go のため公開しない"
+      }
+    },
+    "bun-1-5-compile-aot-benchmark": {
+      "verify": {
+        "status": "done",
+        "note": "success"
+      },
+      "draft": {
+        "status": "done",
+        "note": ""
       }
     }
   },
@@ -279,7 +289,51 @@
       "stage": "verify",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-23T00:15:24+00:00",
+      "topic": "bun-1-5-compile-aot-benchmark",
+      "stage": "verify",
+      "status": "done",
+      "note": "success"
+    },
+    {
+      "at": "2026-12-23T00:15:24+00:00",
+      "stage": "verify",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:15:24+00:00",
+      "stage": "draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:19:34+00:00",
+      "topic": "bun-1-5-compile-aot-benchmark",
+      "stage": "draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:19:34+00:00",
+      "stage": "draft",
+      "status": "done",
+      "note": "claims_table=yes"
+    },
+    {
+      "at": "2026-12-23T00:19:34+00:00",
+      "stage": "review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-23T00:19:34+00:00",
+      "stage": "explore_select",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-22T23:23:29+00:00"
+  "updated_at": "2026-12-23T00:19:34+00:00"
 }

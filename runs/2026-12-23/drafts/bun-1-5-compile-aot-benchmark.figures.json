@@ -1,0 +1,39 @@
+[
+  {
+    "name": "how-it-works",
+    "section": "技術のしくみ",
+    "kind": "仕組み",
+    "must_show": [
+      "左: 入力のファイル。express.ts と data.ts、node_modules の express",
+      "中央: bun compile の箱。中に3段階『1つにまとめる → 型を調べる → 機械語に変換』を左から右への矢印で",
+      "右: 実行ファイル server（84.4MB）。その先に『起動 → 最初の応答』",
+      "下端: 注意として『変換時に含めていないファイルを実行時に import() すると失敗（--aot-allow-code-from-disk で動く）』"
+    ],
+    "novelty": [
+      "『機械語に変換』を赤の破線で囲み、吹き出し『ここが新しい: 実行する前に、機械語への変換を済ませる』",
+      "型を調べる段階から枝を出し『型の誤りがあると止まる（TS2322）』"
+    ],
+    "facts": [
+      "84.4MB、import() の失敗、TS2322: runs/2026-12-23/verify/bun-1-5-compile-aot-benchmark/REPORT.md『サイズとコンパイル時間』『制限』",
+      "AOT の内部の部品名は材料に無いので描かない"
+    ]
+  },
+  {
+    "name": "before-after",
+    "section": "技術のしくみ",
+    "kind": "比較",
+    "must_show": [
+      "3段を同じ並びで描く。1段目『Node.js（JIT）』、2段目『Bun（JIT）』、3段目『bun compile（AOT）』",
+      "JIT の2段: 1ファイルにまとめた JavaScript → 起動時にコードを読み込む → 動かしながら機械語に変換 → 応答",
+      "AOT の段: 変換済みの実行ファイル → 起動 → 応答（変換は起動の前に終わっている）",
+      "各段の右に、起動から最初の応答までの時間を同じ縮尺の横棒で: 70.9ms / 57.3ms / 18.0ms"
+    ],
+    "novelty": [
+      "AOT の段を赤の破線で囲み、吹き出し『変換は実行前に済んでいる』",
+      "数値強調『18.0ms（Node.js の約1/4）』。注記『自作の Express の API、31回の中央値。測り直しでは 87.0 / 78.0 / 23.5ms』"
+    ],
+    "facts": [
+      "起動時間: runs/2026-12-23/verify/bun-1-5-compile-aot-benchmark/REPORT.md『起動』の Express の行、log.md の 3・4 節"
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 492" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" fill="#14181f">
+<title>bun compile が実行ファイルを作るしくみ</title>
+<desc>express.ts、data.ts、node_modules の express を bun compile が1つにまとめ、型を調べ、機械語に変換して、84.4MB の実行ファイル server を作る。型の誤りがあると変換は止まる。</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+</defs>
+<text x="14" y="122" font-size="16" font-weight="700" fill="#0b57d0">入力のファイル</text>
+<rect x="14" y="136" width="152" height="56" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="26" y="160" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, monospace">express.ts</text>
+<text x="26" y="181" font-size="14">サーバー本体</text>
+<rect x="14" y="202" width="152" height="56" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="26" y="226" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, monospace">data.ts</text>
+<text x="26" y="247" font-size="14">応答に使うデータ</text>
+<rect x="14" y="268" width="152" height="56" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="26" y="292" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, monospace">node_modules</text>
+<text x="26" y="313" font-size="14">部品の express</text>
+<polyline points="166,230 202,230" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="206" y="110" width="372" height="216" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2" />
+<text x="222" y="138" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace" fill="#0f7b4f">bun compile</text>
+<rect x="222" y="180" width="96" height="100" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="270" y="226" font-size="16" font-weight="700" text-anchor="middle">1つに</text>
+<text x="270" y="250" font-size="16" font-weight="700" text-anchor="middle">まとめる</text>
+<polyline points="318,230 341,230" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="344" y="180" width="96" height="100" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="392" y="226" font-size="16" font-weight="700" text-anchor="middle">型を</text>
+<text x="392" y="250" font-size="16" font-weight="700" text-anchor="middle">調べる</text>
+<polyline points="440,230 455,230" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="466" y="180" width="96" height="100" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="514" y="226" font-size="16" font-weight="700" text-anchor="middle">機械語に</text>
+<text x="514" y="250" font-size="16" font-weight="700" text-anchor="middle">変換</text>
+<rect x="457" y="170" width="114" height="120" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="396" y="14" width="320" height="68" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2" />
+<path d="M496,81 L514,166 L528,81" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="498" y1="82" x2="526" y2="82" stroke="#fff1a8" stroke-width="4"/>
+<text x="410" y="40" font-size="16" font-weight="700">ここが新しい</text>
+<text x="410" y="66" font-size="15">実行する前に、機械語への変換を済ませる</text>
+<polyline points="578,230 616,230" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="620" y="122" font-size="16" font-weight="700" fill="#c2410c">できるもの</text>
+<rect x="620" y="136" width="166" height="122" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="634" y="162" font-size="15">実行ファイル</text>
+<text x="634" y="188" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace">server</text>
+<text x="634" y="222" font-size="22" font-weight="700">84.4MB</text>
+<text x="634" y="246" font-size="14">このファイルを動かす</text>
+<polyline points="703,258 703,280" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="660" y="284" width="86" height="36" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="703" y="308" font-size="16" font-weight="700" text-anchor="middle">起動</text>
+<polyline points="703,320 703,342" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="640" y="346" width="126" height="40" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="703" y="372" font-size="16" font-weight="700" text-anchor="middle">最初の応答</text>
+<polyline points="392,280 392,346" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="206" y="350" width="372" height="60" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
+<text x="220" y="375" font-size="15" font-weight="700" fill="#b91c1c">型の誤りがあると、ここで止まる（TS2322）</text>
+<text x="220" y="399" font-size="14" font-family="ui-monospace, Menlo, monospace">例: const port: number = "3000"</text>
+<rect x="14" y="426" width="772" height="54" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="2" />
+<text x="28" y="448" font-size="14"><tspan font-weight="700">注意</tspan>　変換時に含めていないファイルを、実行時に import() で読むと失敗する</text>
+<text x="28" y="470" font-size="14">--aot-allow-code-from-disk を付けて変換すると動く</text>
+</svg>

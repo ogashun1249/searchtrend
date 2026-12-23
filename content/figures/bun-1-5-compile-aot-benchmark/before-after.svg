@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" fill="#14181f">
+<title>Node.js、Bun の JIT、bun compile の起動の比較</title>
+<desc>JIT の2つは起動してからコードを読み込み、動かしながら機械語に変換する。bun compile は変換を起動の前に済ませる。最初の応答までの時間は順に 70.9ms、57.3ms、18.0ms。</desc>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker>
+</defs>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#0b57d0">起動する前</text>
+<text x="186" y="28" font-size="16" font-weight="700" fill="#0f7b4f">起動した後</text>
+<text x="548" y="28" font-size="16" font-weight="700" fill="#c2410c">起動から最初の応答まで</text>
+<line x1="168" y1="14" x2="168" y2="382" stroke="#AEB8C6" stroke-width="2"/>
+<rect x="20" y="44" width="200" height="26" fill="#ffffff"/>
+<text x="24" y="63" font-size="17" font-weight="700">Node.js（JIT）</text>
+<rect x="24" y="78" width="128" height="60" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="88" y="104" font-size="15" text-anchor="middle">1つにまとめた</text>
+<text x="88" y="125" font-size="15" text-anchor="middle">JavaScript</text>
+<polyline points="152,108 182,108" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="186" y="78" width="108" height="60" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="240" y="104" font-size="15" text-anchor="middle">コードを</text>
+<text x="240" y="125" font-size="15" text-anchor="middle">読み込む</text>
+<polyline points="294,108 314,108" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="318" y="78" width="118" height="60" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="377" y="104" font-size="15" text-anchor="middle">動かしながら</text>
+<text x="377" y="125" font-size="15" text-anchor="middle">機械語に変換</text>
+<polyline points="436,108 456,108" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="460" y="78" width="62" height="60" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="491" y="114" font-size="16" font-weight="700" text-anchor="middle">応答</text>
+<rect x="548" y="92" width="148.9" height="32" fill="#AEB8C6" stroke="#14181f" stroke-width="2"/>
+<text x="704.9" y="115" font-size="18" font-weight="700">70.9ms</text>
+<rect x="20" y="158" width="200" height="26" fill="#ffffff"/>
+<text x="24" y="177" font-size="17" font-weight="700">Bun（JIT）</text>
+<rect x="24" y="192" width="128" height="60" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="88" y="218" font-size="15" text-anchor="middle">1つにまとめた</text>
+<text x="88" y="239" font-size="15" text-anchor="middle">JavaScript</text>
+<polyline points="152,222 182,222" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="186" y="192" width="108" height="60" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="240" y="218" font-size="15" text-anchor="middle">コードを</text>
+<text x="240" y="239" font-size="15" text-anchor="middle">読み込む</text>
+<polyline points="294,222 314,222" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="318" y="192" width="118" height="60" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="377" y="218" font-size="15" text-anchor="middle">動かしながら</text>
+<text x="377" y="239" font-size="15" text-anchor="middle">機械語に変換</text>
+<polyline points="436,222 456,222" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="460" y="192" width="62" height="60" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="491" y="228" font-size="16" font-weight="700" text-anchor="middle">応答</text>
+<rect x="548" y="206" width="120.3" height="32" fill="#AEB8C6" stroke="#14181f" stroke-width="2"/>
+<text x="676.3" y="229" font-size="18" font-weight="700">57.3ms</text>
+<rect x="14" y="272" width="772" height="122" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="20" y="284" width="200" height="26" fill="#ffffff"/>
+<text x="24" y="303" font-size="17" font-weight="700">bun compile（AOT）</text>
+<rect x="24" y="318" width="128" height="60" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="88" y="344" font-size="15" font-weight="700" text-anchor="middle">変換済みの</text>
+<text x="88" y="365" font-size="15" font-weight="700" text-anchor="middle">実行ファイル</text>
+<polyline points="152,348 182,348" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="186" y="318" width="108" height="60" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="240" y="354" font-size="16" font-weight="700" text-anchor="middle">起動</text>
+<polyline points="294,348 456,348" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="460" y="318" width="62" height="60" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="491" y="354" font-size="16" font-weight="700" text-anchor="middle">応答</text>
+<rect x="548" y="332" width="37.8" height="32" fill="#c2410c" stroke="#14181f" stroke-width="2"/>
+<text x="595.8" y="348" font-size="24" font-weight="700">18.0ms</text>
+<text x="595.8" y="370" font-size="16" font-weight="700">Node.js の約1/4</text>
+<rect x="24" y="408" width="270" height="56" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2" />
+<path d="M76,409 L88,381 L102,409" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="78" y1="408" x2="100" y2="408" stroke="#fff1a8" stroke-width="4"/>
+<text x="38" y="431" font-size="16" font-weight="700">ポイント</text>
+<text x="38" y="454" font-size="15">変換は実行前に済んでいる</text>
+<text x="314" y="431" font-size="15">横棒は同じ縮尺。短いほど速い</text>
+<text x="24" y="490" font-size="14">自作の Express の API で測定。31回の中央値</text>
+<text x="24" y="511" font-size="14">測り直しでは、上から順に 87.0 / 78.0 / 23.5ms</text>
+</svg>
