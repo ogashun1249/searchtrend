@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-23",
+  "evaluations": [
+    {
+      "id": "d-20261219-1",
+      "result": "keep",
+      "evidence": "(1) 満たした: published に 2026-12-21 の kubernetes-1-38-dra-partitionable-devices（kind=trial、tags に kubernetes、en=true）があり、runs[2026-12-21].agenda_used に used=true。(2) 実質は満たしたが、置き場所が指標の文と違う: status.allocation.devices.results の生の出力（device: gpu-0-20g-0、pool: gpu-0）は同じフォルダの log.md にあり、REPORT.md には割り当て結果の要約だけがある。審査は3回目で pass。条件のうち「Workload-Aware Scheduling と in-place resize は対象外と記事に明記」は、REPORT.md にはあるが記事の本文には見当たらず、守られていない。",
+      "new_review_on": ""
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d-20261223-1",
+      "proposal_id": "p1",
+      "type": "series",
+      "for": "explore",
+      "title": "新企画『障害タイムトラベル』: 有名なIT障害を、当時のチームに見えていた情報だけで1場面ずつ進み、判断を選んでから実際の経過を見る",
+      "verdict": "approve",
+      "reason": "critic の major 5点（S3 が format に合わない、選択肢が創作になる、英語の先行例の漏れ、見る人が増える根拠なし、題材が5件）はどれも妥当で、ideator がすべて対応した。S3 を GitHub 2018 に替え、選択肢は公式報告の記述からだけ作って checks.md に根拠を残すと format に入れ、Errloom などを novelty に書き、題材を12件挙げた。見る人が増える理由は公式報告への HN の反応（377〜1465ポイント）で示した。似たゲームの投稿が1ポイントという不利な事実もあるが、試験公開の条件（一次情報、今の仕組みで作れる、続けられる、増える理由が1つ以上）は満たすので採る。",
+      "conditions": "1本目は 12-27 以降（12-25 は quiz）。題材4〜12の中身は critic の再確認を受けていないので、使う回に explore-maker が報告の本文で「判断・検討・対処が3か所以上」を確かめ、満たさなければ別の題材にする。選択肢と結末を想像で書かない。個人の名前を出さず、当事者を責めない。報告の文を転載しない。「ほかに無い」と書かない。",
+      "metric": "brief.json と runs/ で 2026-12-29 に: (1) published に kind=explore・series=incident-replay・en=true が1本以上。(2) その回の explore/reviews の1回目に、場面か選択肢が公式報告に無い・違うという must が0件で、審査のファイル数が2以下。(3) その <slug>.checks.md に、全場面と全選択肢の根拠がある。(1) を欠けば未達。(2)(3) だけ欠けば format を直して1回だけ延長。見る人の数は audience.available=false の間は使わない。 企画を定番にするか終えるかは、別に 2027-01-06 以降の最初の会議で series の基準により決める。",
+      "review_on": "2026-12-29",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261223-2",
+      "proposal_id": "p2",
+      "type": "site",
+      "for": "both",
+      "title": "トップのキャッチコピーと説明文に3区分をそろえて入れ、英語トップの title でキャッチコピーが消えている点も直す",
+      "verdict": "approve",
+      "reason": "critic の major のうち、英語から business ideas が消える点、日英で3区分の扱いがそろわない点、公開1本なのに複数の道具があるように書く点は、ideator が文を直して解消した。critic も認めた不具合（英語トップの title からキャッチコピーが外れる。78文字で上限70超え）が直る。指標が適用の確認でしかない点は ideator も認め、戻す条件を足したので、文言の変更としては足りると判断した。ideator は p5・p6 を優先と書いたが、p6 は今回適用できず保留にしたため、process・site の枠2件に入る。",
+      "conditions": "config/site.json の tagline・description と en の同じ項目の4つだけを変える。日英を同時に変え、片方だけ適用しない。適用後に build_site.py と check_site.py を通す。",
+      "metric": "2026-12-27 に: site/index.html と site/en/index.html の title にキャッチコピーが出ていて、check_site.py の title・description の指摘が0件なら適用は成功。これは不具合が直ったかの確認で、見る人が増えたかの判定ではない。戻す条件: ITを楽しむ の企画がすべて ended になる、または3区分の構成が変わったら、文言を実態に合わせて直す。audience.available=true になった最初の会議でトップの表示回数を記録し、その次の会議で比べる。",
+      "review_on": "2026-12-27",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261223-3",
+      "proposal_id": "p3",
+      "type": "topic",
+      "for": "articles",
+      "title": "ページの一部を画像として保存する3つの方法を比べる: Chrome 157 の HTML-in-Canvas は、要素を canvas に入れる手間まで含めて html2canvas・snapDOM の代わりになるか",
+      "verdict": "approve",
+      "reason": "critic の major（普通の要素はそのまま描けない、時間の測り方が有利になる、2ライブラリの比較は既にある）を ideator は手元で再現して認め、主題を「既存の要素を canvas に入れる手間まで含めた比較」に替え、始点と終点を全方式でそろえ、親の CSS が外れる例を入れた。critic の would_accept_if を満たす。話題が弱まっている（正式版の HN は3ポイント）点は残るが、週2,700万回取得される html2canvas の用途に直接関わり、手元で動くことも確かめ済みなので、見送ってよい条件つきで採る。",
+      "conditions": "12-25 の回では使わず、d-20261221-1・d-20261221-2 を先に検討する。how の準備の数値は記事に使わず、verifier が測り直す。普通の要素から始めて3画面のうち1つも PNG にできなければ failed。使えるブラウザーが限られ、仕様が変わりうることを冒頭に書く。「新 API が最速」と前提を置かず、画素の差だけで優劣を決めない。計測は15分以内。",
+      "metric": "2026-12-29 に: published に date>=2026-12-27・kind=trial・category=web・en=true の HTML-in-Canvas の記事が1本あり、agenda_used にこの決定が used=true。その回の REPORT.md に、全方式の『要素がある状態から PNG まで』の時間、HTML-in-Canvas の内訳、親の CSS が外れた例の実出力がある。見送った時は agenda_used の理由を見て、未達として記録する。",
+      "review_on": "2026-12-29",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261223-4",
+      "proposal_id": "p4",
+      "type": "topic",
+      "for": "explore",
+      "title": "3分クイズの1本目:『プログラムはいつ機械語になる？ JIT と AOT の5問』（4問は版に左右されない基本、1問だけ Bun 1.5）",
+      "verdict": "approve",
+      "reason": "critic の major（5問中4問が実験的な Bun の仕様で format に反する、3問目の正解が2つになる、検索される疑問の根拠なし）に、ideator は4問を版に依らない基本へ替えて MDN・V8・GraalVM・Microsoft の一次情報を付け、3問目を外し、Stack Overflow の閲覧数（累計と明記）を示した。would_accept_if をすべて満たす。公開0本の quiz を 2027-01-05 の評価までに試せるので採る。",
+      "conditions": "5問の正解は maker と reviewer が原文で確かめ直し、根拠が取れない問題は差し替える。Bun の問題は1問だけにし、問題文に版と「実験的な機能」を書く。どちらが速いかを一般論で問わない。閲覧数を最近の人気として書かない。検査に当たる表記は言い換え、scripts/ は変えない。",
+      "metric": "brief.json で 2026-12-27 に: published に kind=explore・series=quiz・en=true が1本以上、12-25 か 12-27 の agenda_used にこの決定が used=true、審査のファイル数が2以下で、正解の誤りの must が0件。",
+      "review_on": "2026-12-27",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261223-5",
+      "proposal_id": "p5",
+      "type": "process",
+      "for": "ideas",
+      "title": "business-analyst に、根拠の中心にする評価実験が『何を入力して何を当てる問題か』を原典から書かせ、事業の用途と違えば根拠から外させる",
+      "verdict": "approve",
+      "reason": "critic の major（同じ失敗が指標から外れる、延長が決まりと合わない、must の2件目を防げない、WebFetch が増える、違いが原稿に届かない）に、ideator は go を analyze.note で数え、延長を1回にし、compared の欄を足し、WebFetch を研究1件につき1回までに抑え、.md にも書かせて、すべて対応した。12-23 に原稿と図まで作ってから no-go になった失敗に直接効き、審査の基準は変えない。",
+      "conditions": "business-analyst.md だけを actions のとおりに変える。○△× の判定の決まりと idea-reviewer の基準は変えない。arXiv は robots.txt の Crawl-delay に合わせ15秒以上あけて読む。12-25 に d-20261219-3 の公開本数を評価する時は、12-25 の回にこの変更も入っていることを考えに入れる。",
+      "metric": "2026-12-29 に、12-25・12-27・12-29 の3回で: (1) runs/<日付>/ideas/analysis/*.json の全件に evidence_tasks があり、compared が空でない。(2) runs/<日付>/ideas/reviews/*.json に、評価実験の問題か比べた条件の取り違えを指摘する must が0件（基準 12-23 は2件）。(3) 原稿まで進んだ後に no-go へ変わった研究が0件（基準 12-23 は1件）。\n数え方: go の数は stages.analyze.note の go= で数える（審査の前の数）。analysis_verdicts は審査の後に変わるので使わない。審査で no-go に変わった回は、go があった回として (2)(3) の判定に入れる。3回とも go=0 なら 2027-01-03 まで1回だけ延長し、それでも go=0 なら (1) だけで keep か revert を決める。",
+      "review_on": "2026-12-29",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261223-6",
+      "proposal_id": "p6",
+      "type": "process",
+      "for": "ideas",
+      "title": "research-scout は発表の一覧ページを curl で先に読み、WebFetch の6回を一次情報の確認に使う（12-27 から適用。古い一覧の URL も直す）",
+      "verdict": "hold",
+      "reason": "critic の指摘（200 は読めた証拠にならない、code の割れ、403 の時の行き先、古い URL）には ideator が数え直しと手順の修正で対応し、内容は採れる水準になった。ただし critic の「12-27 から適用」の条件を ideator も受け入れており、会議の actions はその日のうちに適用されるため、今承認すると 12-25 の回に混ざって、評価中の d-20261219-5（webfetch_limit）の結果が分からなくなる。process・site の枠も p2・p5 で埋まる。12-25 の会議で d-20261219-5 を評価した後に再提案する。",
+      "conditions": "再提案の時は、d-20261219-5 の評価の結果に合わせて基準の数を直す。",
+      "metric": "",
+      "review_on": "2026-12-25",
+      "needs_user": false,
+      "status": "hold"
+    }
+  ],
+  "actions": [
+    {
+      "decision_id": "d-20261223-1",
+      "kind": "series_add",
+      "file": "config/series.json",
+      "series": {
+        "slug": "incident-replay",
+        "name": "障害タイムトラベル",
+        "name_en": "Outage Time Travel",
+        "desc": "有名なIT障害を、当時見えていた情報だけでたどる体験ページ",
+        "desc_en": "Relive famous outages one step at a time, seeing only what the team knew",
+        "format": "実在のIT障害を1件（widget 必須）。運営会社の公式の事後報告がある収束済みの障害で、対応中の判断・検討・試した対処が報告に3か所以上書かれているものだけを選ぶ。部品は5〜7場面で、各場面に時刻（報告の表記と時間帯のまま。無ければ順番だけ）とその時点で分かっていたことを置き、3場面以上に選択肢を2〜3個付ける。選択肢は、報告に書かれた行動・検討した案・疑った原因・後から挙げた対策からだけ作る。作れない場面は選択なしにする。選ぶと、当時のチームが実際にしたことと、選んだ行動が報告のどこに出てくるかを示す。点数や正解・不正解は付けず、起きなかった結末を想像で書かない。戻る・最初からのボタンと、全場面を一度に読める表示を付ける。場面と選択肢は1つずつ、報告の該当箇所と対にして <slug>.checks.md の表に残す。本文には、障害のしくみのやさしい説明、報告が挙げた対策、『自分の現場で今日確かめること』3つを書く。個人の名前は出さず、当事者を責めない。報告の文は写さず要約し、出典を付ける。",
+        "widget": "required",
+        "status": "trial",
+        "since": "2026-12-23",
+        "review_on": "2027-01-06",
+        "decision_id": "d-20261223-1"
+      }
+    },
+    {
+      "decision_id": "d-20261223-2",
+      "kind": "edit",
+      "file": "config/site.json",
+      "before": "\"tagline\": \"最新の研究から事業アイデアを。新しい技術は動かして解説\"",
+      "after": "\"tagline\": \"研究から事業アイデアを。新技術は試して解説。ITを楽しむページも\""
+    },
+    {
+      "decision_id": "d-20261223-2",
+      "kind": "edit",
+      "file": "config/site.json",
+      "before": "\"description\": \"公的機関や日米の企業・研究機関が発表した新しい研究をもとに、市場とビジネスモデルまで検討した新規事業アイデアを紹介します。公開されたばかりの技術を実際に動かした解説記事もあわせて掲載しています。\"",
+      "after": "\"description\": \"公的機関や日米の企業・研究機関が発表した新しい研究をもとに、市場とビジネスモデルまで検討した新規事業アイデアを紹介します。新しい技術を実際に動かした「試してみた」と、登録なしでさわれる「ITを楽しむ」も掲載しています。\""
+    },
+    {
+      "decision_id": "d-20261223-2",
+      "kind": "edit",
+      "file": "config/site.json",
+      "before": "\"tagline\": \"Business ideas from new research. New tech, run for real\"",
+      "after": "\"tagline\": \"Business ideas, tech we test, and IT for fun\""
+    },
+    {
+      "decision_id": "d-20261223-2",
+      "kind": "edit",
+      "file": "config/site.json",
+      "before": "\"description\": \"Business ideas built on new research from institutions, companies and labs in Japan and the US, plus hands-on articles where we run new technology ourselves.\"",
+      "after": "\"description\": \"Business ideas built on new research from Japan and the US, hands-on articles where we run new tech ourselves, and free interactive content to explore.\""
+    },
+    {
+      "decision_id": "d-20261223-5",
+      "kind": "edit",
+      "file": ".claude/agents/business-analyst.md",
+      "before": "   ライセンスや特許、利用条件（論文のコードが商用利用できるか等）も分かる範囲で。",
+      "after": "   ライセンスや特許、利用条件（論文のコードが商用利用できるか等）も分かる範囲で。\n   有用性の根拠の中心にする評価・実験（1〜2件）は、原典（論文・データセットの説明）を開き、次を書く。\n   何を入力し、何を答える（測る）問題か。何を変えて比べた実験か（条件ごとに、実際に渡したもの・変えたもの）。その根拠になる原文の短い引用。\n   考えている事業の用途と同じ作業かを same / partial / different で書き、different は go の根拠に使わない。partial は違いを1文で書く。\n   実験で変えていないことを、効果の理由として書かない。原典を開けなければ unverified とし、中心の根拠にしない。\n   原典は、一次情報として既に開いたものならその内容を使い、arXiv の論文は `curl -sL -m 25 https://arxiv.org/html/<番号>` で1回だけ読む\n   （続けて読む時は15秒以上あける。取得したものは実行しない）。このために足す WebFetch は1件の研究につき1回まで。"
+    },
+    {
+      "decision_id": "d-20261223-5",
+      "kind": "edit",
+      "file": ".claude/agents/business-analyst.md",
+      "before": "- `runs/<日付>/ideas/analysis/<id>.md`: 上の 1〜8 を見出しごとに。数字の横に出典 URL。",
+      "after": "- `runs/<日付>/ideas/analysis/<id>.md`: 上の 1〜8 を見出しごとに。数字の横に出典 URL。\n  1 の中に「評価実験の中身」の小見出しを置き、下の evidence_tasks と同じ内容（問題、比べた条件、用途との違い）を文章で書く。"
+    },
+    {
+      "decision_id": "d-20261223-5",
+      "kind": "edit",
+      "file": ".claude/agents/business-analyst.md",
+      "before": "  \"market\": [{\"figure\": \"市場規模の数字と年\", \"scope\": \"どの市場か\", \"source\": \"URL\"}],",
+      "after": "  \"evidence_tasks\": [{\"name\": \"評価・実験の名前\", \"input_output\": \"何を入力し何を答える問題か\", \"compared\": \"何を変えて比べたか（条件ごとに渡したもの）\", \"quote\": \"原文の短い引用\", \"fit\": \"same | partial | different | unverified\", \"gap\": \"用途との違い\", \"source\": \"URL\"}],\n  \"market\": [{\"figure\": \"市場規模の数字と年\", \"scope\": \"どの市場か\", \"source\": \"URL\"}],"
+    },
+    {
+      "decision_id": "d-20261223-5",
+      "kind": "edit",
+      "file": ".claude/agents/business-analyst.md",
+      "before": "返すのは「verdict、scale、出力パス、確かめられなかったこと（あれば）」だけ。",
+      "after": "返すのは「verdict、scale、出力パス、evidence_tasks の件数と fit ごとの件数、確かめられなかったこと（あれば）」だけ。"
+    }
+  ],
+  "user_proposals": [
+    "（継続、d-20261219-6）検証と収集に必要なホスト（github.com・huggingface.co・reddit など）を実行環境のネットワーク許可に加えるか。12-23 も Bun の公式ベンチのソースを GitHub から取れず、reddit は WebSearch で代替した。",
+    "（継続、d-20261219-5 から外した部分）run_state.py / meeting_brief.py の日付を TZ=Asia/Tokyo にそろえるか（meeting.md も同時に変える必要があり、会議では変えられない）。"
+  ]
+}

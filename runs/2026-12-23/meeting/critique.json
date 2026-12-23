@@ -1,0 +1,227 @@
+{
+  "round": 1,
+  "critiques": [
+    {
+      "proposal_id": "p1",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "実行",
+          "problem": "最初の3本のうち3本目（Amazon S3 2017）は、自分の format を満たせない。公式報告にあるのは時系列の説明だけで、対応中にチームが何と何で迷ったかの記述が無い。時刻が付いた出来事は 9:37、11:37（状態ページの更新が可能に）、12:26、1:18、1:54 だけで、9:37 の誤入力の後は再起動と回復の経過しか書かれていない。『5〜7場面、各場面に選択肢2〜3個、選ぶと当時のチームが実際にしたこと』を作るには、選択肢を想像で書くしかない。",
+          "evidence": "https://aws.amazon.com/message/41926/ の本文を 2026-12-23 に curl で全文確認"
+        },
+        {
+          "aspect": "実行",
+          "problem": "選択肢そのものの出典の決まりが無い。how と format が禁じているのは『取られなかった選択の結末を想像で書くこと』だけで、選択肢の中身は作者の創作になりうる。CLAUDE.md の『出典のない主張は記事に書かない』に触れないかを explore-reviewer が判定する基準も無い。さらに、実際と違う選択肢を選ぶたびに『公式報告には書かれていない』と出るので、選ばせる意味が薄く、読者には行き止まりに見える。",
+          "evidence": "proposals.json p1.how の『答えを作らないための決まり』、p1.series_def.format、CLAUDE.md『守ること』"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "実在の障害を元にしたブラウザーの体験は、英語ではすでに複数ある。(1) Errloom は Reddit・GitLab・Discord などの実際の障害を元にした15場面のオープンソースで、調べた後に実際の原因分析と比べる。提案の novelty に出てこない。(2) You Broke Prod は無料のブラウザーゲームで、終了後に Dyn 2016・Fastly 2021・Cloudflare 2020 の実例を見せる。提案では『見出しだけで未確認』のまま。(3) Incident Drill は GitLab などの有名障害の訓練ページを持つ（登録待ちの段階）。このサイトは英語版も出すので、英語での違いが要る。日本語で同じ型のページは、こちらの検索1回でも見つからなかった。",
+          "evidence": "https://dev.to/om_patel_4f179a05b0edc19a/errloom-platform-to-practice-debugging-real-production-outages-and-its-open-source-4al1 、https://dev.to/cdnsteve/how-i-turned-my-worst-on-call-nightmare-into-a-browser-game-36fa 、https://incident-drill-drb.pages.dev/incidents/gitlab-global-outage"
+        },
+        {
+          "aspect": "企画",
+          "problem": "見る人が増える根拠が書かれていない。why_now は『物語の型が無い』『一次情報がある』『古くならない』という作る側の理由で、検索される疑問も、話題になった類似のものの反応も示していない。会議の目的は見る人を増やすこと。",
+          "evidence": "proposals.json p1.why_now、.claude/commands/meeting.md『会議の目的』"
+        },
+        {
+          "aspect": "企画",
+          "problem": "続けられる証拠が5件しかない。10本分の題材が要るが、挙がっているのは最初の3本と在庫2件で、うち S3 は上の理由で format に合わない。リンク集（danluu/post-mortems）があることは、時刻と判断まで書かれた報告が10件あることの証拠にはならない。",
+          "evidence": "proposals.json p1.how の『題材の在庫』"
+        },
+        {
+          "aspect": "事実",
+          "problem": "確認できた点: 5本の公式報告は 200 で本文が取れた。GitLab の約19:00・約23:00・約23:30・約300GB、Cloudflare の 13:42・14:00・14:02・14:07・14:09、S3 の各時刻は原文と合う。細部では、S3 の 13:18・13:54 は原文では 1:18PM・1:54PM で、format の『公式報告の表記のまま』と提案自身がずれている。",
+          "evidence": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/ 、https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/ 、https://aws.amazon.com/message/41926/"
+        }
+      ],
+      "would_accept_if": "(1) 題材の条件に『公式報告に、対応中の判断や迷いが3か所以上書かれている』を入れ、S3 を外すか選択なしの場面として扱う。(2) 選択肢は公式報告に書かれた行動・検討・対策からだけ作り、根拠を checks.md に対で残すと format に書く。(3) その条件を満たす報告を10件、URL つきで挙げる。(4) Errloom と You Broke Prod を novelty に入れ、英語版で何が違うかを書く。(5) 検索される疑問か、類似のものの反応を URL つきで1つ以上示す。"
+    },
+    {
+      "proposal_id": "p2",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "価値",
+          "problem": "英語の新しい tagline から『事業アイデア』が消える。今の『Business ideas from new research. New tech, run for real』を『New research, new tech and tools to try』に替えると、サイトのメイン区分が英語トップの title と全ページのフッターから読み取れなくなり、研究ニュースのサイトに見える。日本語の案には『事業アイデア』が残るので、日英で伝える内容も食い違う。",
+          "evidence": "CLAUDE.md『事業アイデア（メイン、/ideas）』、config/site.json の en.tagline、scripts/build_site.py 350行・836行"
+        },
+        {
+          "aspect": "価値",
+          "problem": "title で『ITを楽しむ』を入れると言いながら、4つの『後』の文のどれにもこの区分名が無い。日本語の tagline は『新しい技術は動かして、さわって楽しむ』で、主語が『新しい技術』のまま。計算ツールやクイズの区分があるとは伝わらず、how が挙げた『さわれるページがあることを知れない』という問題がフッターと title では残る。",
+          "evidence": "proposals.json p2.title と p2.how"
+        },
+        {
+          "aspect": "事実",
+          "problem": "『計算ツールなど』『free interactive tools』と複数で書くが、公開済みは Git の短縮ハッシュの1本だけ。クイズは0本を理由に外しているのに、道具は1本で複数形にしており、基準がそろっていない。",
+          "evidence": "brief.json published（kind=explore は1件）、series.items[mini-tools].published=1"
+        },
+        {
+          "aspect": "指標",
+          "problem": "metric は、書いた文が書いたとおりに入ったかの確認だけで、適用すれば必ず達成になる。続けるか戻すかの判断に使えない。",
+          "evidence": "proposals.json p2.metric、brief.json audience.available=false"
+        },
+        {
+          "aspect": "実行",
+          "problem": "承認の枠を p5・p6 と取り合う。process と site は合わせて2件までなので、この3件は全部は通らない。",
+          "evidence": "`.claude/agents/approver.md` の『process・site は合わせて2件まで』"
+        },
+        {
+          "aspect": "事実",
+          "problem": "確認できた点: 英語トップの title は今『Search Trend Weekly』だけで、今の tagline と足すと78文字、上限は70文字。新しい案は61文字、description は日本語122文字・英語150文字で、検査の範囲に入る。title の欠けは実在する不具合。",
+          "evidence": "site/en/index.html、scripts/build_site.py 286行、scripts/check_site.py 117〜121行"
+        }
+      ],
+      "would_accept_if": "en.tagline に business ideas を残したまま、サイト名と合わせて70文字以内に収める。日英で3区分の扱いをそろえる。道具の数は公開済みの本数と合う書き方にする。"
+    },
+    {
+      "proposal_id": "p3",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "実行",
+          "problem": "題名の『Web ページの一部を画像として保存する』は、この API ではそのままできない。描けるのは canvas の子孫にある drawable 要素だけ。手元の Chromium 159.0.8154.112 で試すと、ページ上の普通の要素は、drawable を付けても InvalidStateError『The element can only be drawn into its nearest ancestor <canvas>』になった。複製を canvas に入れた直後も『No cached paint record for element』で失敗し、300ms 待つと描けた。html2canvas と snapDOM は既存の要素を渡せるので、作業が違う。提案の準備は最初から canvas の中に置いた要素だけで、この差に触れていない。",
+          "evidence": "2026-12-23 に Playwright の Chromium 159 で実行した結果。公式の手引きも『Place your HTML content inside the <canvas> element』と書く: https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/export-html-media-from-canvas"
+        },
+        {
+          "aspect": "指標",
+          "problem": "所要時間の比べ方が決まっていない。HTML-in-Canvas だけ、canvas へ移す手間と描画待ちが前にかかる。drawElementImage と toDataURL だけを測れば、必要な準備を除いた有利な数字になる。verify_plan の (4) には何を測るかの始点と終点が無い。",
+          "evidence": "proposals.json p3.how の verify_plan (4)、上の実行結果"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "2つのライブラリの比較は既にある。snapDOM は html2canvas 1.4.1 を含む計測結果を公開し、挙げている Zenn の記事もデモの比較で16.2倍という結果を載せている。新しいのは HTML-in-Canvas の列だけなので、上の差を主題にしないと『速度比較がもう1つ』になる。3方式を同じ画面で測った記事は、こちらの検索2回でも見つからなかった。",
+          "evidence": "https://raw.githubusercontent.com/zumerlab/snapdom/HEAD/BENCHMARKS.md 、https://zenn.dev/slowhand/articles/9f6437d7c8b54b"
+        },
+        {
+          "aspect": "価値",
+          "problem": "話題の動きは弱まっている。正式版の公開は 2026-10-26 で、記事が出る 12-27 には2か月たつ。正式版の HN 投稿は3ポイント。123ポイントは試験提供の告知への反応。Firefox と Safari では使えず、公式も『変わりうる』と注意している。",
+          "evidence": "https://developer.chrome.com/blog/html-in-canvas 、https://hn.algolia.com/api/v1/search?query=html-in-canvas&tags=story"
+        },
+        {
+          "aspect": "事実",
+          "problem": "確認できた点: npm の週27,268,034回、html2canvas 1.4.1 が 2022-01-22、snapDOM 3.11.0、HN の123ポイントは提案どおり。canvas の中の要素を描いて PNG にできることも手元で再現した。",
+          "evidence": "https://api.npmjs.org/downloads/point/last-week/html2canvas 、https://registry.npmjs.org/html2canvas"
+        }
+      ],
+      "would_accept_if": "題名と切り口を『canvas の中に置いた要素を画像にする』に合わせるか、既存の要素を canvas に入れて戻す手順を検証の対象に含める。所要時間は、どの方式も『ページ上の要素がある状態から PNG ができるまで』で測り、内訳を別に出す。移した時に親要素の CSS が外れて見た目が変わる例を1つ入れる。"
+    },
+    {
+      "proposal_id": "p4",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "方針",
+          "problem": "企画の format は『年月ですぐ変わる答えは避ける』と決めているが、5問のうち4問（2〜5）は Bun 1.5 の仕様で、公式は『The feature is experimental』と書いている。問題文に版を書けば誤りにはならないが、次の版で役に立たない問題になる。explore-run の『数か月たっても役に立つ』にも合わない。",
+          "evidence": "https://bun.com/bun-aot-how 、config/series.json の quiz.format、.claude/commands/explore-run.md の『題材の選び方』"
+        },
+        {
+          "aspect": "事実",
+          "problem": "3問目の正解『TypeError』は条件しだいで変わる。同じ公式ページは『If the store is on every path from entry the build fails』と書き、必ず通る場所で差し替えるとビルドが失敗する。自サイトの実測は try の中で差し替えた1例で、警告つきでビルドでき、実行時に TypeError になった。問題文に条件が無いと、正解が2つになる。",
+          "evidence": "https://bun.com/bun-aot-how の『Frozen built-ins』、runs/2026-12-23/verify/bun-1-5-compile-aot-benchmark/REPORT.md 80行と app/lim/proto.js"
+        },
+        {
+          "aspect": "価値",
+          "problem": "見る人が増える根拠が無い。explore-run は『多くの人が検索する・話題にしている疑問』を URL つきで求めるが、提案の理由は『企画が0本』『内部リンクが無い』というサイト側の都合。LLInt、new Function、組み込みの凍結は、3分クイズに来る初心者には細かい。",
+          "evidence": "proposals.json p4.why_now、.claude/commands/explore-run.md の explore_select"
+        },
+        {
+          "aspect": "事実",
+          "problem": "novelty に挙げた https://bun.com/docs/compiler/internals は、こちらの curl では 404 だった（検索結果には出る）。問題の根拠には使われていないが、参考リンクに入れると切れたリンクになる。",
+          "evidence": "2026-12-23 に curl で確認"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "内部リンクの効果は seo の数字に出ない。seo_audit.py が数えるのは content/articles だけなので、クイズからリンクしても Bun の記事の『孤立』の指摘は消えない。",
+          "evidence": "scripts/seo_audit.py 40行、brief.json seo.audit.articles の bun-1-5-compile-aot-benchmark"
+        },
+        {
+          "aspect": "指標",
+          "problem": "確認できた点: metric は published・agenda_used・審査のファイルから判定できる。1・2・4・5問目の根拠は公式ページの記述と合い、204〜264ms 対 91〜93ms も記事の本文と合う。",
+          "evidence": "https://bun.com/bun-aot-how の『Tradeoffs』と『Compiled program / Unknown code』、content/articles/2026-12-23-bun-1-5-compile-aot-benchmark.md 223行"
+        }
+      ],
+      "would_accept_if": "5問のうち3問以上を、版に左右されない JIT と AOT の基本にし、版に依る出典とは別の一次情報を付ける。Bun の仕様は最大2問にする。3問目は、どこで差し替えた場合かを問題文に書く。検索される疑問の URL を1つ以上示す。"
+    },
+    {
+      "proposal_id": "p5",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "指標",
+          "problem": "metric が、防ぎたい失敗そのものを数えられない。『go が0件の回は (2)(3) を判定に数えない』とあるが、12-23 は審査で no-go に変わった結果、brief.json の analysis_verdicts が4件とも no-go になっている。同じ失敗がまた起きると、その回は『go 0件』に見えて判定から外れる。stages.analyze.note には go=1 が残っており、どちらで数えるかが書かれていない。",
+          "evidence": "brief.json runs[2026-12-23].analysis_verdicts と stages.analyze.note（go=1 no-go=3）、stages.idea_review.note"
+        },
+        {
+          "aspect": "指標",
+          "problem": "『3回とも0件なら2回延長する』は、process の評価を延ばせるのは1回までという承認者の決まりと合わない。直近は go が1回に0〜1件なので、判定できないまま延びる見込みが高い。",
+          "evidence": ".claude/agents/approver.md『extend: 延長は1回まで』、brief.json runs[*].analysis_verdicts"
+        },
+        {
+          "aspect": "実行",
+          "problem": "新しい欄で防げるのは、12-23 の must 2件のうち1件目（問題の種類の取り違え）だけ。2件目は、比べた条件の中身（解答例は質問・入力・正解の組で、見分け方の説明は無い）を強く書きすぎたもの。name・input_output・quote・fit・gap のどこにも『何を変えて比べたか』を書く所が無い。",
+          "evidence": "runs/2026-12-23/ideas/reviews/editable-atlas-visual-recognition.json の issues[1]"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "WebFetch が増える。分析は1回4件なので、評価1〜3件の原典を開くと最大12回ほど足される。上限は全体で1時間100回で、12-23 は webfetch_limit が13件出た。analyst に curl を使わせるか、回数をどう抑えるかが書かれていない。",
+          "evidence": "brief.json runs[2026-12-23].stages.scout.note、runs[2026-12-15].handover.ideas（analyze を並べると上限に当たる）"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "evidence_tasks は .json にだけ足す案で、.md の章には出ない。idea-writer は両方を材料にするが、どう使うかの指示が無いので、partial の違いが記事に書かれる保証は無い。",
+          "evidence": ".claude/agents/idea-writer.md 17行、proposals.json p5.how"
+        },
+        {
+          "aspect": "事実",
+          "problem": "確認できた点: 12-23 の審査の must 2件、FORGE の取り違え、申し送りの内容は提案どおり。原因への対策としての向きは合っている。",
+          "evidence": "runs/2026-12-23/ideas/reviews/editable-atlas-visual-recognition.json、brief.json runs[2026-12-23].handover.ideas"
+        }
+      ],
+      "would_accept_if": "go の数は stages.analyze.note の go= で数えると決め、審査で no-go に変わった回も判定に入れる。延長は1回までにする。evidence_tasks に『何を変えて比べた実験か』の欄を足す。原典を読む回数の上限か、arXiv などを curl で読む手順を書く。"
+    },
+    {
+      "proposal_id": "p6",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "『16が 200』は、一覧が読めることの証拠にならない。16に数えた大阪大学と DARPA は、200 が返っても curl の本文に見出しが無い。大阪大学は年月の選択肢だけ、DARPA は広報の説明文だけだった。提案は状態コードだけを示し、見出しと日付が取れた数を示していない。",
+          "evidence": "2026-12-23 に curl で https://www.osaka-u.ac.jp/ja/news/topics と https://www.darpa.mil/news の本文を確認"
+        },
+        {
+          "aspect": "指標",
+          "problem": "errors の code が、同じ原因で割れている。12-23 は、上限で読めなかった一覧を jp_public が not_tried（『WebFetchの上限6回』）、us_public が webfetch_limit（『WebFetch 上限のため』）と書いた。書き方を変えるだけで webfetch_limit は5未満にできる。not_tried には、scout が開かない決まりの search_only のサイトも2件入っている。",
+          "evidence": "runs/2026-12-23/ideas/scout/{jp_public,us_public,papers}.json の errors"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "全体の WebFetch は減らない。6回の枠を残して一次情報の確認に回すので、5グループで最大30回のまま。候補が増えれば analyze も増える。『webfetch_limit が毎回5未満』につながる理由が示されていない。",
+          "evidence": "proposals.json p6.how（『6回以内に収める。』は残す）、brief.json runs[2026-12-21].handover.ideas"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "200 以外なら次へ進む決まりなので、curl で 403 のサイトは一覧を見る手段が無くなる。こちらの確認では NEDO、NEC、Sony、NIH、Stanford News が 403。WebSearch に回す指示が無い。Stanford と NEDO は過去に候補が出た発表元で、今の手順なら WebFetch で試せる。",
+          "evidence": "2026-12-23 の curl の結果、runs/2026-12-16/ideas/scout の候補（news.stanford.edu、nedo.go.jp）"
+        },
+        {
+          "aspect": "実行",
+          "problem": "古い URL が直らない。東芝の一覧と NVIDIA の2つ（blogs.nvidia.com の research、developer.nvidia.com の confidential-computing）は curl で 404 だった。config/idea_sources.json を変えないので、毎回エラーとして残る。",
+          "evidence": "2026-12-23 の curl の結果、config/idea_sources.json"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "評価中の d-20261219-5 と同じファイル・同じ指標を触る。12-25 から適用すると、12-25 の評価が前の変更の結果か今回の結果か分からなくなる。提案は適用日を承認者に任せている。process と site は合わせて2件までなので、p2・p5 とも枠を取り合う。",
+          "evidence": "brief.json decisions の d-20261219-5（review_on 2026-12-25）、.claude/agents/approver.md"
+        },
+        {
+          "aspect": "事実",
+          "problem": "確認できた点: not_tried 21・18、webfetch_limit 1・13 は集計と合う。理研、NII、MIT、IBM、Amazon、Google など多くの一覧は、curl の本文に見出しか日付が入っていた。NEC と Stanford News が 403 なのも提案どおり。",
+          "evidence": "runs/2026-12-21 と runs/2026-12-23 の ideas/scout/*.json、2026-12-23 の curl の結果"
+        }
+      ],
+      "would_accept_if": "適用を 12-27 からに決める。18の一覧について、見出しと日付が取れた数を示す。403 と見出しなしの時は site: の WebSearch に回すと書く。上限で読めなかった時の code を1つに決め、search_only のサイトを数えない指標にする。"
+    }
+  ]
+}

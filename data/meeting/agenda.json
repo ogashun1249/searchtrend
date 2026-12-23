@@ -1,14 +1,7 @@
 {
   "_comment": "自己改善の会議（/meeting）で承認された、次の実行で優先して検討する題材と型。approver が更新し、/idea-run と /daily-run の select が読む。expires を過ぎた項目は使わない。",
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "items": [
-    {
-      "id": "d-20261219-1",
-      "for": "articles",
-      "kind": "topic",
-      "text": "Kubernetes v1.38 で Stable になった DRA partitionable devices（KEP-4815）を、dl.k8s.io の公式バイナリ（sha256 照合）と Go で build した etcd（etcdmain.Main を呼ぶ別モジュール）だけでコントロールプレーンを立て、手で登録した Node・ResourceSlice・ResourceClaim に対する status.allocation の実出力を記録する試してみた記事を優先して検討する。詳しい verify_plan は runs/2026-12-19/meeting/proposals_v2.json の p1.how をそのまま使う。etcd が作れないか allocation が1回も出なければ verify は failed にし、フィーチャーゲート差分だけの記事は出さない（Workload-Aware Scheduling と in-place resize は対象外と明記）。",
-      "expires": "2026-12-23"
-    },
     {
       "id": "d-20261219-2",
       "for": "articles",
@@ -36,6 +29,27 @@
       "kind": "format",
       "expires": "2026-12-27",
       "text": "型『公式の数字を手元で再現する』: 公式発表に性能・精度・容量の数値があり手元（4コア15GiB、GPU なし）で同じ指標を測れる題材では、topics.json に official_claims を書き、記事の結果の表に「公式値（出典）」「手元値・条件の違い」の列を足す（d-20261219-2 の3列表を使う記事ではその表に足し、表は1つ）。測れない題材は official_claims を空にし、選ばない理由にはしない。select の note に official_claims=<件数>、draft の note に claims_table=<yes|no|na> を書く。"
+    },
+    {
+      "id": "d-20261223-4",
+      "for": "explore",
+      "kind": "topic",
+      "expires": "2026-12-27",
+      "text": "12-25 の explore-run は企画 quiz の1本目として『プログラムはいつ機械語になる？ JIT と AOT の5問』を作る。5問の骨子と出典は runs/2026-12-23/meeting/proposals_v2.json の p4.how を使い、4問は版に左右されない基本、Bun 1.5 は1問だけ（版と「実験的な機能」を問題文に書く）にする。正解は原文で確かめ直し、/articles/bun-1-5-compile-aot-benchmark へリンクする。"
+    },
+    {
+      "id": "d-20261223-1",
+      "for": "explore",
+      "kind": "topic",
+      "expires": "2026-12-29",
+      "text": "新企画 incident-replay（障害タイムトラベル）の1本目として、GitLab.com の 2017-01-31 のデータベース障害を 12-27 の explore-run で作る（12-25 には使わない。12-25 に quiz が出せなかった時は 12-27 を quiz、12-29 をこれにする）。場面の骨子は runs/2026-12-23/meeting/proposals_v2.json の p1.how の1を使い、場面と選択肢は公式報告（https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/）の記述からだけ作って、根拠を <slug>.checks.md に対で残す。"
+    },
+    {
+      "id": "d-20261223-3",
+      "for": "articles",
+      "kind": "topic",
+      "expires": "2026-12-29",
+      "text": "12-27 以降の回で（12-25 には使わない）、ページに既にある要素を画像として保存する方法を Chrome 157 の HTML-in-Canvas・html2canvas 1.4.1・snapDOM 3.11.0 で比べる試してみた記事を検討する。verify_plan は runs/2026-12-23/meeting/proposals_v2.json の p3.how を使い、時間は全方式で「要素がある状態から PNG ができるまで」にそろえ、canvas に入れる手間と親の CSS が外れる例を主題にする。impact 4 以上でもっと新しい動きがあれば、agenda_used に理由を残して見送ってよい。"
     }
   ]
 }

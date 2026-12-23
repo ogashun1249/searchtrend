@@ -1,0 +1,134 @@
+{
+  "round": 2,
+  "proposals": [
+    {
+      "id": "p1",
+      "type": "series",
+      "for": "explore",
+      "title": "新企画『障害タイムトラベル』: 有名なIT障害を、当時のチームに見えていた情報だけで1場面ずつ進み、判断を選んでから実際の経過を見る",
+      "why_now": "ITを楽しむ は今、計算ツールとクイズの2企画で、どちらも『答えを出す・当てる』型。読み進める型が無い。\n見る人が増える見込みの根拠（公式の事後報告そのものへの反応。2026-12-23 に HN の検索 API で確認）: Cloudflare 2025-11 は1465ポイント・916コメント（https://news.ycombinator.com/item?id=45973709）、Cloudflare 2019 は698・149（https://news.ycombinator.com/item?id=20421538）、Roblox 2021 は687・310（https://news.ycombinator.com/item?id=30013919）、GitHub 2018 は464・114（https://news.ycombinator.com/item?id=18341339）、GitLab 2017 は377・257（https://news.ycombinator.com/item?id=13619714）。『有名な障害と詳しい事後報告を教えて』という質問の投稿もある（24ポイント、https://news.ycombinator.com/item?id=30016992）。\n弱い点: これは報告への反応で、体験ページへの反応ではない。似たゲーム You Broke Prod の HN 投稿は1ポイントだった（https://news.ycombinator.com/item?id=47179807）。日本語の検索量は調べていない。だから試験公開で確かめる。",
+      "novelty": "英語には先行例がある。Errloom は実際の事後報告を元にした15場面のオープンソースで、ログや指標を見て端末風の画面でコマンドを打ち、原因を探して実際の経過と比べる（https://dev.to/om_patel_4f179a05b0edc19a/errloom-platform-to-practice-debugging-real-production-outages-and-its-open-source-4al1）。You Broke Prod は制限時間内にコマンドで診断する採点つきのゲームで、終了後に Dyn 2016・Fastly 2021・Cloudflare 2020 に触れる（https://dev.to/cdnsteve/how-i-turned-my-worst-on-call-nightmare-into-a-browser-game-36fa）。Incident Drill にも GitLab の訓練ページがある（https://incident-drill-drb.pages.dev/incidents/gitlab-global-outage、critic が確認）。\nこの企画の違い（英語版も同じ）: (1) 技術者の訓練や採点ではなく、コマンドを知らない人が読んで進める。(2) 会社名を出した1件の障害を、公式報告の順番どおりにたどる。(3) 各場面に公式報告の該当箇所への出典を付ける。\n日本語で同じ型のページは、こちらの WebSearch 4回と critic の1回で見つからなかったが、網羅的ではないので『ほかに無い』とは書かない。",
+      "value": {
+        "innovation": "失敗の記録を公開する文化と、そこから学ぶ方法を初心者にも開く",
+        "applications": "社内の障害対応訓練、新人研修、設計レビューの題材",
+        "easy_to_try": "開くだけで始まり、登録も環境構築も要らない",
+        "business": "障害訓練の教材づくりの見本になる（市場の大きさは調べていない）",
+        "easy_to_adopt": "各回の終わりに『自分の現場で今日確かめること』を3つ置く"
+      },
+      "how": "最初の3本（根拠は公式報告だけ。S3 2017 は判断の記述が無いので外し、GitHub 2018 に替えた）\n1. GitLab.com 2017-01-31（https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/）: max_wal_senders を3から32へ / 起動しないので max_connections を8000から2000へ / strace で待ちの原因を見る / データの置き場を消してやり直す（消したのは本番側で、約300GBが失われた）。\n2. Cloudflare 2019-07-02（https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/）: 攻撃を疑う / 14:00 に WAF と特定 / 14:02 に全世界での停止が提案される / 管理画面に入れず、別の経路を使う / 1都市だけで確かめて14:52に戻す。\n3. GitHub 2018-10-21（https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/）: 23:07 に配布の道具を止める / 2つの拠点に別々の書き込みがあり、データを守るため前に進む復旧を選ぶ / 23:19 に webhook と Pages を止める。\n題材の在庫: 判断・検討・試した対処が3か所以上あることを、2026-12-23 に本文で確かめた9件。上の3本と合わせて12件。\n4. Cloudflare 2025-11-18（https://blog.cloudflare.com/18-november-2025-outage/）: DDoS を疑う / 通信の調整と制限 / 13:05 に迂回 / 設定ファイルを前の版へ\n5. Cloudflare 2023-11（https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/）: 13:40 に予備拠点へ切り替え / 殺到した通信に回数制限 / 残りの作業を翌朝へ回す\n6. Slack 2021-01-04（https://slack.engineering/slacks-outage-on-january-4th-2021/）: その日の変更を戻す / 自動の縮小を止める / 1,200台を足そうとする\n7. Slack 2022-02-22（https://slack.engineering/slacks-incident-on-2-22-22/）: 起動の要求を絞る / 緩めすぎて再び悪化 / 絞り直して少しずつ戻す\n8. Roblox 2021-10（https://about.roblox.com/newsroom/2022/01/roblox-return-to-service-10-28-10-31-2021）: 機器の劣化を疑い交換 / 負荷を疑い全台を高性能機へ / 保存データから初期化 / Consul の利用を減らす\n9. Stripe 2019-07-10（https://stripe.com/rcas/2019-07-10）: 全台を再起動 / 前の版へ戻す / 2回目も同じ原因と考え同じ手順 / 設定を直す\n10. Monzo 2019-07-29（https://monzo.com/blog/2019/09/08/why-monzo-wasnt-working-on-july-29th）: 増設が原因という案をいったん外す / 予備の手順で修正を配布 / 設定サービスを通さず Cassandra を直接調べる / 新しいサーバーを1台ずつ外す\n11. Honeycomb（https://www.honeycomb.io/blog/incident-review-shepherd-cache-delays）: 間引きを強める / 台数を減らして大型化 / 配布を止める / キャッシュ自体を直す（時刻は無い）\n12. Travis CI 2015-08（https://www.traviscistatus.com/incidents/khzk8bg4p9sy）: OS X のビルドを止める / 一部を再開 / 再び止めて強い掃除 / 量を減らして再開\n選択肢の作り方: 公式報告に書かれた『した行動』『検討した案』『疑った原因』『後から挙げた対策』だけから作り、書かれていない案は足さない。同じ報告の別の場面の行動を選択肢に使ってよく、その時は『この行動が取られたのは◯の場面』と実際の位置を見せる（行き止まりにしない）。選択肢を2つ作れない場面は、選択なしの『読む場面』にする。\n結末を想像で書かない、点数や正解・不正解を付けない、個人の名前を出さない、失敗した人を笑わない、は前の案のまま。\n順番: 12-25 は quiz（p4）、この企画の1本目は 12-27。agenda.json に for=explore で『12-27 は incident-replay の1本目に GitLab 2017 を使う』（期限 12-29）。",
+      "series_def": {
+        "slug": "incident-replay",
+        "name": "障害タイムトラベル",
+        "name_en": "Outage Time Travel",
+        "desc": "有名なIT障害を、当時見えていた情報だけでたどる体験ページ",
+        "desc_en": "Relive famous outages one step at a time, seeing only what the team knew",
+        "format": "実在のIT障害を1件（widget 必須）。運営会社の公式の事後報告がある収束済みの障害で、対応中の判断・検討・試した対処が報告に3か所以上書かれているものだけを選ぶ。部品は5〜7場面で、各場面に時刻（報告の表記と時間帯のまま。無ければ順番だけ）とその時点で分かっていたことを置き、3場面以上に選択肢を2〜3個付ける。選択肢は、報告に書かれた行動・検討した案・疑った原因・後から挙げた対策からだけ作る。作れない場面は選択なしにする。選ぶと、当時のチームが実際にしたことと、選んだ行動が報告のどこに出てくるかを示す。点数や正解・不正解は付けず、起きなかった結末を想像で書かない。戻る・最初からのボタンと、全場面を一度に読める表示を付ける。場面と選択肢は1つずつ、報告の該当箇所と対にして <slug>.checks.md の表に残す。本文には、障害のしくみのやさしい説明、報告が挙げた対策、『自分の現場で今日確かめること』3つを書く。個人の名前は出さず、当事者を責めない。報告の文は写さず要約し、出典を付ける。",
+        "widget": "required"
+      },
+      "metric": "brief.json と runs/ で 2026-12-29 に: (1) published に kind=explore・series=incident-replay・en=true が1本以上。(2) その回の explore/reviews の1回目に、場面か選択肢が公式報告に無い・違うという must が0件で、審査のファイル数が2以下。(3) その <slug>.checks.md に、全場面と全選択肢の根拠がある。(1) を欠けば未達。(2)(3) だけ欠けば format を直して1回だけ延長。見る人の数は audience.available=false の間は使わない。",
+      "review_on": "2026-12-29",
+      "status": "revised",
+      "response_to_critique": "S3 は指摘どおり format に合わないので外した。選択肢は報告に書かれたことからだけ作ると決め、根拠を checks.md に対で残す。『書かれていない』で終わる行き止まりは、その行動が実際に出てくる場面を見せる形に変えた。条件を満たす報告は、本文を読んで12件を URL つきで挙げた。Errloom と You Broke Prod を novelty に入れ、英語版の違いを書いた。反応の根拠は HN の数字で示し、似たゲームの投稿が1ポイントだった不利な事実も書いた。時刻は報告の表記のままに直した。"
+    },
+    {
+      "id": "p2",
+      "type": "site",
+      "for": "both",
+      "title": "トップのキャッチコピーと説明文に3区分をそろえて入れ、英語トップの title でキャッチコピーが消えている点も直す",
+      "why_now": "2026-12-23 に ITを楽しむ の1本目を公開し、トップページに入口と新着の欄が出るようになった（scripts/build_site.py の route_explore と explore_sec）。しかし config/site.json の tagline と description は事業アイデアと試してみただけを説明している。description は検索結果の説明文の候補と構造化データに、tagline はトップの title・全ページのフッター・タグ一覧の説明文に使われる（build_site.py 288・350・832・836・921 行）。 さらに英語版トップの title は今『Search Trend Weekly』だけになっている。サイト名と今の en.tagline を足すと 78 文字で、build_site.py 286 行の上限70文字を超えて外されるため（site/en/index.html で確認）。",
+      "novelty": "サイト内の文言の更新で、外部との比較は対象外。",
+      "value": {
+        "innovation": "直接の貢献は小さい",
+        "applications": "記事を読む気がない人にも、使えるページがあると伝わる",
+        "easy_to_try": "文言だけの変更で戻しやすい",
+        "business": "該当なし",
+        "easy_to_adopt": "該当なし"
+      },
+      "how": "変えるのは config/site.json の4項目だけ。\n- tagline\n  前『最新の研究から事業アイデアを。新しい技術は動かして解説』\n  後『研究から事業アイデアを。新技術は試して解説。ITを楽しむページも』\n- description\n  前『公的機関や日米の企業・研究機関が発表した新しい研究をもとに、市場とビジネスモデルまで検討した新規事業アイデアを紹介します。公開されたばかりの技術を実際に動かした解説記事もあわせて掲載しています。』\n  後『公的機関や日米の企業・研究機関が発表した新しい研究をもとに、市場とビジネスモデルまで検討した新規事業アイデアを紹介します。新しい技術を実際に動かした「試してみた」と、登録なしでさわれる「ITを楽しむ」も掲載しています。』\n- en.tagline\n  前『Business ideas from new research. New tech, run for real』\n  後『Business ideas, tech we test, and IT for fun』\n- en.description\n  前『Business ideas built on new research from institutions, companies and labs in Japan and the US, plus hands-on articles where we run new technology ourselves.』\n  後『Business ideas built on new research from Japan and the US, hands-on articles where we run new tech ourselves, and free interactive content to explore.』\n長さ: トップの title は日本語52文字・英語66文字（上限70）。description は日本語109文字・英語151文字（検査は50〜160）。\n道具やクイズの本数を思わせる言い方は使わない（公開済みは1本のため）。適用後に build_site.py と check_site.py を通す。\n優先順: process と site は合わせて2件まで。3件とも残った時は p5・p6 を先にし、この案は次の会議へ回してよい。ただし英語トップの title の欠けは今もある不具合。",
+      "metric": "2026-12-27 に: site/index.html と site/en/index.html の title にキャッチコピーが出ていて、check_site.py の title・description の指摘が0件なら適用は成功。これは不具合が直ったかの確認で、見る人が増えたかの判定ではない。戻す条件: ITを楽しむ の企画がすべて ended になる、または3区分の構成が変わったら、文言を実態に合わせて直す。audience.available=true になった最初の会議でトップの表示回数を記録し、その次の会議で比べる。",
+      "review_on": "2026-12-27",
+      "status": "revised",
+      "response_to_critique": "英語のキャッチコピーに business ideas を戻し、日英とも3区分を同じ順で入れた。日本語は区分名『試してみた』『ITを楽しむ』を説明文に入れた。『計算ツールなど』『tools』はやめ、本数と食い違わない言い方にした。metric が適用の確認でしかない点は認め、そう明記して、戻す条件を足した。枠の取り合いは、p5・p6 を優先と書いた。"
+    },
+    {
+      "id": "p3",
+      "type": "topic",
+      "for": "articles",
+      "title": "ページの一部を画像として保存する3つの方法を比べる: Chrome 157 の HTML-in-Canvas は、要素を canvas に入れる手間まで含めて html2canvas・snapDOM の代わりになるか",
+      "why_now": "Chrome 157 で正式版になった（2026-10-26、https://developer.chrome.com/blog/html-in-canvas）。HN では試験提供の発表が 123pt・63コメント（2026-10-22、https://news.ycombinator.com/item?id=50200164）。画面を画像にする定番の html2canvas は npm で直近1週間に 27,268,034 回取得されていて（2026-12-15〜21、https://api.npmjs.org/downloads/point/last-week/html2canvas）、最新版は 2022-01 の 1.4.1（https://registry.npmjs.org/html2canvas）。使う人の多い用途に、ブラウザー標準の別の道ができた。12-23 の runner_up で『手元の Chromium の版で動くか未確認』だった点は、この提案の準備で解消した（下の how）。弱点: 正式版の公開から約2か月たち、正式版そのものの HN 投稿は 3pt にとどまる。",
+      "novelty": "2つのライブラリの速度比較は既にある（snapDOM の公開計測 https://raw.githubusercontent.com/zumerlab/snapdom/HEAD/BENCHMARKS.md 、日本語の記事 https://zenn.dev/slowhand/articles/9f6437d7c8b54b）。速度の表をもう1つ作るのではなく、『既にページにある要素を画像にしたい人が、新 API に置き換えると何をする必要があり、何が崩れるか』を主題にする。公式の手引きは要素を最初から canvas の中に書く前提で、この移し替えを扱っていない（https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/export-html-media-from-canvas）。3方式を同じ画面で比べた記事は、こちらの検索3回と critic の2回では見つからなかった（網羅的ではない）。",
+      "value": {
+        "innovation": "DOM と canvas の間の長年の壁を、標準 API で越える",
+        "applications": "請求書や統計画面の画像保存、OGP 画像、3D 画面の中の入力欄",
+        "easy_to_try": "Chrome 157 以降と HTML 1枚で試せる",
+        "business": "レポート出力やデザイン編集の機能を軽くできる",
+        "easy_to_adopt": "今のページの要素を移し替える手順と、使えないブラウザーで html2canvas に切り替える書き方を載せられる"
+      },
+      "how": "準備で実行したこと（提案者が 2026-12-23 に Playwright の Chromium 159.0.8154.112 で確認。記事の結果には使わず、verifier が測り直す）:\n- ページにある普通の要素をそのまま drawElementImage に渡すと InvalidStateError（『The element can only be drawn into its nearest ancestor <canvas>』）。critic の指摘を再現した。\n- 要素の複製を canvas に入れ、paint を待ってから描くと PNG になった。元の要素を移して描き、元へ戻す方法でも PNG になった。\n- canvas を元の親の中に置くと見た目が保たれた。body の直下に置くと、親のクラスに頼る枠・背景・余白・文字色が消えた。これを記事の『崩れる例』にする。\n- 要素がある状態から PNG までの中央値（表と入力欄1つの小さな画面、20回）: HTML-in-Canvas は約16ms で、ほとんどが描画待ち。html2canvas は約64ms。snapDOM は初回が約60ms、2回目以降の中央値が1.5ms で、使い回しが効いている可能性がある（原因は未確認）。つまり新 API がいつも最速とは言えない。\nverify_plan: (1) html2canvas 1.4.1 と @zumer/snapdom 3.11.0 を npm で入れる。(2) 自作の画面3種（日本語の表、CSS Grid と影と角丸、input と SVG）を普通の要素として置く。(3) HTML-in-Canvas は『複製して入れる』『移して戻す』の2通りで行い、手順のコードを載せる。(4) 時間は全方式で、始点を『ページに要素がある状態』、終点を『PNG の文字列ができた時』にそろえる。HTML-in-Canvas は準備・描画待ち・描画と書き出しの内訳も出す。初回と、2〜21回目の中央値を分け、snapDOM はページを開き直した場合も測る。(5) 正解画像は Playwright の要素スクリーンショット。画素の差の割合と画像を並べる。(6) 親の CSS が外れる例を1つ、別サイトの画像を含む例を1つ残す。計測は15分以内。\n止め条件: 普通の要素から始めて、HTML-in-Canvas で3画面のうち1つも PNG にできなければ failed。画素の差は文字の縁でも出るので、割合だけで優劣を決めない。\n確かめない部分: WebGL・WebGPU、Firefox と Safari、スマートフォン。使えるブラウザーが限られ、公式も変わりうると注意していることを冒頭に書く。\n順番: 12-25 は d-20261221-1 と d-20261221-2 を優先し、この題材は 12-27 以降（agenda の期限 12-29）。正式版から2か月たつので、その時に impact 4 以上でもっと新しい動きがあれば、理由を残して見送ってよい。",
+      "metric": "2026-12-29 に: published に date>=2026-12-27・kind=trial・category=web・en=true の HTML-in-Canvas の記事が1本あり、agenda_used にこの決定が used=true。その回の REPORT.md に、全方式の『要素がある状態から PNG まで』の時間、HTML-in-Canvas の内訳、親の CSS が外れた例の実出力がある。見送った時は agenda_used の理由を見て、未達として記録する。",
+      "review_on": "2026-12-29",
+      "status": "revised",
+      "response_to_critique": "指摘は正しく、手元で同じエラーを再現した。題名と主題を『既存の要素を canvas に入れる手間まで含めた比較』に変え、移し替えの2通りを検証に入れた。時間の始点と終点を全方式でそろえ、内訳を出す。親の CSS が外れる例は実際に再現できたので入れた。話題が弱まっている点は反論せず、見送ってよい条件として残した。"
+    },
+    {
+      "id": "p4",
+      "type": "topic",
+      "for": "explore",
+      "title": "3分クイズの1本目:『プログラムはいつ機械語になる？ JIT と AOT の5問』（4問は版に左右されない基本、1問だけ Bun 1.5）",
+      "why_now": "読む人の疑問の根拠: Stack Overflow の『JIT vs Interpreters』は約4.9万回（https://stackoverflow.com/questions/3718024/jit-vs-interpreters）、『Is the JVM a compiler or an interpreter?』は約10.4万回（https://stackoverflow.com/questions/7674839/is-the-jvm-a-compiler-or-an-interpreter）、『Does the Python 3 interpreter have a JIT feature?』は約8.3万回見られている（2026-12-23 に API で確認。公開からの累計で、最近の伸びではない）。\nサイト側の理由: 企画 quiz は公開0本で、評価日は 2027-01-05。12-23 の Bun 1.5 の実測記事と組にできる。",
+      "novelty": "WebSearch 2回では コンパイラとインタープリターの解説（例 https://zenn.dev/okznr/articles/6354b6c1ae9aac）は見つかったが、JIT と AOT の日本語のクイズは見つからなかった（網羅的ではない）。違いは、各問の理由に一次情報を付け、最後の1問で自サイトの実測値を使う点。",
+      "value": {
+        "innovation": "動かす前に変換する流れを、初心者に伝える",
+        "applications": "起動時間が効くコマンドラインの道具やサーバーレスの選び方",
+        "easy_to_try": "5問をスマートフォンで答えられる",
+        "business": "該当は小さい",
+        "easy_to_adopt": "間違えた問題から実測記事の該当する節へ進める"
+      },
+      "how": "12-25 の explore-run で作る。5問の骨子と根拠（URL は 2026-12-23 に本文が取れた。maker と reviewer が原文で確かめ直す）:\n1. JIT は、何を手がかりに機械語にする場所を選ぶ？ → 動かしながら調べ、よく実行される所を選ぶ（https://developer.mozilla.org/en-US/docs/Glossary/Just_In_Time_Compilation）。\n2. JIT が『たぶんこうだろう』と見込んで作った機械語は、見込みが外れるとどうなる？ → その機械語をやめ、最適化前の実行に戻る（deoptimization。https://v8.dev/blog/maglev）。問題文に『V8 では』と書く。\n3. 事前に全部を機械語にする方式で、実行中に新しいコードを読み込む機能が苦手なのはなぜ？ → 作る時点で全部のコードが分かっている前提だから（https://www.graalvm.org/latest/reference-manual/native-image/metadata/Compatibility/ の closed-world assumption。.NET の Native AOT も動的な読み込みに制限がある https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/）。\n4. AOT が、実行の記録なしでは JIT ほど良い機械語を作りにくいことがあるのはなぜ？ → 実際の動き方の情報が無いから。記録を渡す方法が PGO（https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/PGO/）。\n5. 【Bun 1.5 の bun compile】new Function で実行時に作ったコードはどうなる？ → 動くが、後ろに JIT が無いので遅くなる（https://bun.com/bun-aot-how）。実測の 204〜264ms 対 91〜93ms を添え、記事へリンクする。問題文に版と『実験的な機能』を書く。\n前の案の3問目（Array.prototype.push の差し替え）は、場所によってビルドの失敗にも TypeError にもなるので外した。どちらが速いかを一般論で問う問題は出さない。\n初心者向け: 1問目の前に『機械語』『インタープリター』を1文ずつ説明する。https://bun.com/docs/compiler/internals は参考リンクに入れない。\n部品では `function (` が禁止の `Function(` と誤検出されるため、アロー関数で書く。画面に出す new Function も先に検査で確かめ、当たるなら言い換える（scripts/ は変えない）。",
+      "metric": "brief.json で 2026-12-27 に: published に kind=explore・series=quiz・en=true が1本以上、12-25 か 12-27 の agenda_used にこの決定が used=true、審査のファイル数が2以下で、正解の誤りの must が0件。",
+      "review_on": "2026-12-27",
+      "status": "revised",
+      "response_to_critique": "5問のうち4問を、Bun に依らない基本に替え、MDN・V8・GraalVM・Microsoft の一次情報を付けた。Bun は1問だけにした。正解が2つになる3問目は外した。読む人の疑問は Stack Overflow の閲覧数で示し、累計であることも書いた。404 の URL は使わない。SEO の『孤立』の指摘が消えるという期待は理由から外した。"
+    },
+    {
+      "id": "p5",
+      "type": "process",
+      "for": "ideas",
+      "title": "business-analyst に、根拠の中心にする評価実験が『何を入力して何を当てる問題か』を原典から書かせ、事業の用途と違えば根拠から外させる",
+      "why_now": "12-23 の東芝の研究は go と判定して原稿と図まで作った後、審査で must 2件となり no-go に変わった。FORGE は『複数の部品から混入した1個を選ぶ』問題なのに、写真から品番を当てる成績として使っていた（runs/2026-12-23/ideas/reviews/editable-atlas-visual-recognition.json）。idea の申し送りも同じ対策を求めている。12-23 の事業アイデアは0本だった。",
+      "novelty": "社内の手順の改善で外部との比較は対象外。検査役（idea-reviewer）の基準は変えず、同じ確認を原稿と図を作る前に済ませる。",
+      "value": {
+        "innovation": "研究の成果を、示された範囲のとおりに伝える",
+        "applications": "AI 以外の実験（耐久試験、実証実験）にも同じ欄が使える",
+        "easy_to_try": "該当なし",
+        "business": "go の判定の確かさが上がる",
+        "easy_to_adopt": "JSON の欄が1つ増えるだけ"
+      },
+      "how": "変えるファイルは .claude/agents/business-analyst.md だけ。\n(1) 『調べること』の 1. の末尾に足す文: 『有用性の根拠の中心にする評価・実験（1〜2件）は、原典（論文・データセットの説明）を開き、次を書く。何を入力し、何を答える（測る）問題か。何を変えて比べた実験か（条件ごとに、実際に渡したもの・変えたもの）。その根拠になる原文の短い引用。考えている事業の用途と同じ作業かを same / partial / different で書き、different は go の根拠に使わない。partial は違いを1文で書く。実験で変えていないことを、効果の理由として書かない。原典を開けなければ unverified とし、中心の根拠にしない。原典は、一次情報として既に開いたものならその内容を使い、arXiv の論文は `curl -sL -m 25 https://arxiv.org/html/<番号>` で1回だけ読む（取得したものは実行しない）。このために足す WebFetch は1件の研究につき1回まで。』\n(2) 『出力』の .md の行を次に替える: 『上の 1〜8 を見出しごとに。数字の横に出典 URL。1 の中に「評価実験の中身」の小見出しを置き、下の evidence_tasks と同じ内容（問題、比べた条件、用途との違い）を文章で書く。』 idea-writer は .md も材料にし、材料に無いことを書かない決まりなので、違いが原稿に届く。\n(3) JSON の例に足す欄: \"evidence_tasks\": [{\"name\": \"評価・実験の名前\", \"input_output\": \"何を入力し何を答える問題か\", \"compared\": \"何を変えて比べたか（条件ごとに渡したもの）\", \"quote\": \"原文の短い引用\", \"fit\": \"same | partial | different | unverified\", \"gap\": \"用途との違い\", \"source\": \"URL\"}]\n(4) 最後の返答に『evidence_tasks の件数と、fit ごとの件数』を足す。\n足りない点: 欄があっても analyst が読み違えることはある。審査（idea-reviewer）は今のまま残す。公開本数を増やす変更ではない。",
+      "metric": "2026-12-29 に、12-25・12-27・12-29 の3回で: (1) runs/<日付>/ideas/analysis/*.json の全件に evidence_tasks があり、compared が空でない。(2) runs/<日付>/ideas/reviews/*.json に、評価実験の問題か比べた条件の取り違えを指摘する must が0件（基準 12-23 は2件）。(3) 原稿まで進んだ後に no-go へ変わった研究が0件（基準 12-23 は1件）。\n数え方: go の数は stages.analyze.note の go= で数える（審査の前の数）。analysis_verdicts は審査の後に変わるので使わない。審査で no-go に変わった回は、go があった回として (2)(3) の判定に入れる。3回とも go=0 なら 2027-01-03 まで1回だけ延長し、それでも go=0 なら (1) だけで keep か revert を決める。",
+      "review_on": "2026-12-29",
+      "status": "revised",
+      "response_to_critique": "go の数え方を stages.analyze.note に決め、審査で変わった回も判定に入れた。延長は1回までにした。must の2件目（比べた条件の読みすぎ）に効くよう compared の欄と『変えていないことを理由に書かない』を足した。WebFetch は研究1件につき1回までに抑え、arXiv は curl で読む。.md にも同じ内容を書かせ、idea-writer に届くようにした。"
+    },
+    {
+      "id": "p6",
+      "type": "process",
+      "for": "ideas",
+      "title": "research-scout は発表の一覧ページを curl で先に読み、WebFetch の6回を一次情報の確認に使う（12-27 から適用。古い一覧の URL も直す）",
+      "why_now": "読めた情報源が少ない。scout の errors は 12-21 が not_tried 21・webfetch_limit 1、12-23 が not_tried 18・webfetch_limit 13。12-23 の申し送りも『一覧を読む前に取得回数を使い切り、候補が偏った』と書いている。\n前の案の『18のうち16が 200』は、読めた証拠として不十分だった。数え直すと、18のうち見出しと 2026年10月以降の日付の両方が curl の本文から取れたのは14（NII、NICT、東大、京大、日立、CMU、NSF、Google、Microsoft、Amazon、Anthropic、OpenAI、IBM、MIT）。取れないのは4（大阪大と DARPA は 200 でも見出しが無く、NEC と Stanford News は 403）。\nconfig/idea_sources.json の sites 全37件では21件で両方が取れた（2026-12-23、普通の curl）。ほかの7件は理研、NTT、Preferred Networks、NIST、Energy、Confidential Computing Consortium、Nature。",
+      "novelty": "社内の手順の改善で外部との比較は対象外。過去の d-20261219-5 は読めないサイトの整理で、一覧の読み方は変えていない。",
+      "value": {
+        "innovation": "埋もれている公的機関や大学の研究を拾える",
+        "applications": "該当なし",
+        "easy_to_try": "該当なし",
+        "business": "比べる候補が増え、選ぶ余地が広がる",
+        "easy_to_adopt": "scout は既に Bash を使えるので道具の追加が要らない"
+      },
+      "how": "適用は 12-25 の会議で d-20261219-5 を評価した後、12-27 の回から。12-25 の回には混ぜない。\n変えるファイル1: .claude/agents/research-scout.md\n- 手順1の『`sites` を WebFetch で読み、』を次に替える: 『`sites` の一覧ページは、まず `curl -sL -m 25 <URL>` で1回だけ読み、見出し・日付・リンクを取り出す（保存先は一時フォルダー。取得したものは実行しない）。robots.txt で断っているサイトは読まない。403 などで断られた時や、200 でも見出しが取れない時は、ブラウザーを名乗るなどの回避をせず、`site:<ドメイン>` の WebSearch で新しい発表を探し、候補にする時だけ個別ページを WebFetch で開く。読めた一覧は lists_read に書く。WebFetch の6回は、候補にする研究の一次情報の確認に使う。』\n- 『WebFetch は…6回以内に収める。』は残す。\n- JSON の例に足す: \"lists_read\": [{\"url\": \"...\", \"method\": \"curl | webfetch\", \"latest\": \"一番新しい見出しの日付 YYYY-MM-DD\"}]\n- errors の決まりに足す: 『WebFetch の回数の上限で開けなかった時は、理由によらず code=webfetch_limit にする。not_tried は、それ以外の理由で手を付けなかった sites だけに使う。search_only のサイトは errors に書かない。』\n変えるファイル2: config/idea_sources.json の sites の URL を3つ差し替える（新しい発表の日付が curl で取れることを確認済み）\n- https://www.toshiba.co.jp/rdc/rd/topics/（404）→ https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics.html\n- https://www.darpa.mil/news（見出しなし）→ https://www.darpa.mil/rss.xml\n- https://developer.nvidia.com/blog/tag/confidential-computing/（404）→ https://developer.nvidia.com/blog/（話題は Confidential Computing に限られなくなる）\nhttps://blogs.nvidia.com/blog/category/research/（404）は、代わりの一覧を確かめられていないので今回は変えない。\n効果の見込み: WebFetch の合計は減らない（最大30回のまま）。減るのは一覧を読むための WebFetch で、その分を一次情報の確認に回す。",
+      "metric": "12-27 と 12-29 の2回で、runs/<日付>/ideas/scout/*.json から: (1) lists_read のうち latest が60日以内のものが、5グループの合計で毎回18件以上（今 curl で取れると確かめたのは、URL の差し替え込みで24件）。(2) errors の webfetch_limit と not_tried の合計が毎回12件以下（基準 12-21 は22、12-23 は31。書き分けを変えても動かないよう合計で見る。基準には search_only のサイトも少し入っている）。(3) 副作用の確認として candidates の合計が14件を下回らない。公開本数は記録だけにする。(1) を満たさなければ revert。",
+      "review_on": "2026-12-29",
+      "status": "revised",
+      "response_to_critique": "『200 が16』は根拠として弱かったので、見出しと日付が取れた数（18のうち14、全37のうち21）に替えた。403 と見出しなしの時は WebSearch に回す。code の決まりを1つにし、指標は webfetch_limit と not_tried の合計と、実際に読めた一覧の数にした。WebFetch の合計が減らないことは認めて書いた。古い URL は3つ直し、NVIDIA の1つは代わりを確かめられず残した。適用は 12-27 からに決め、d-20261219-5 の評価と分けた。"
+    }
+  ]
+}

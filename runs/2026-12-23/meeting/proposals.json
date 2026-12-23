@@ -1,0 +1,128 @@
+{
+  "round": 1,
+  "proposals": [
+    {
+      "id": "p1",
+      "type": "series",
+      "for": "explore",
+      "title": "新企画『障害タイムトラベル』: 有名なIT障害を、当時のチームに見えていた情報だけで1場面ずつ進み、判断を選んでから実際の経過を見る",
+      "why_now": "ITを楽しむ は今、計算ツールとクイズの2企画で、どちらも『答えを出す・当てる』型。物語として読み進める型が無い。元になる一次情報は企業が公開した公式報告で、時刻と判断が細かく書かれている。GitLab 2017（https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/）、AWS S3 2017（https://aws.amazon.com/message/41926/）、Cloudflare 2019（https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/）、GitHub 2018（https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/）、Cloudflare 2025-11（https://blog.cloudflare.com/18-november-2025-outage/）の5本が 2026-12-23 に curl で本文まで取れることを確かめた。過去の出来事なので古くならず、2日おきに続けられる。",
+      "novelty": "近いものはある。英語で有名障害10件を注釈つきでまとめた読み物（https://toolkit-v2.pages.dev/postmortems/ 、結末と教訓が最初から見える）、公式報告のリンク集（https://github.com/danluu/post-mortems）、当番の練習ゲーム Wheel of Misfortune（https://github.com/dastergon/wheel-of-misfortune）、ブラウザーの当番ゲーム（https://dev.to/cdnsteve/how-i-turned-my-worst-on-call-nightmare-into-a-browser-game-36fa、中身は検索結果の見出しだけで未確認）。日本語は GitLab 障害の報道（https://www.infoq.com/jp/news/2017/03/gitlab-outage-postmortem）が見つかった。WebSearch 4回では『実在の障害を、その時点の情報だけで場面ごとに進む日本語のページ』は見つからなかったが、網羅的な調査ではないので『ほかに無い』とは書かない。",
+      "value": {
+        "innovation": "失敗の記録を公開する文化と、そこから学ぶ方法を初心者にも開く",
+        "applications": "社内の障害対応訓練、新人研修、設計レビューの題材",
+        "easy_to_try": "開くだけで始まり、登録も環境構築も要らない",
+        "business": "障害訓練の教材づくりの見本になる（市場の大きさは調べていない）",
+        "easy_to_adopt": "各回の終わりに『自分の現場で今日確かめること』を3つ置く"
+      },
+      "how": "最初の3本（本文はすべて公式報告だけを根拠にする）\n1. GitLab.com 2017-01-31 データベース消失（https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/）。場面の候補: 約19:00 UTC に負荷が上がる / 約23:00 に複製が遅れて止まる / pg_basebackup が無言で待つ / 約23:30 に消す先を取り違え、約300GB が消える / バックアップを探すが S3 の置き場が空。\n2. Cloudflare 2019-07-02 の CPU 使い切り（https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/）。13:42 UTC にルールを配布 / 3分後に最初の呼び出し / 攻撃かと疑う / 14:00 に WAF と特定 / 14:02 に全世界で停止する案が出るが、管理画面に自分たちも入れない / 14:07 に停止し、14:09 に通信量と CPU が平常に戻る。\n3. Amazon S3 2017-02-28（https://aws.amazon.com/message/41926/）。9:37 PST に入力を誤ったコマンド / 索引と配置の2つの仕組みを全部再起動 / 12:26 に一部再開 / 13:18 に索引が回復 / 13:54 に通常に戻る。\n題材の在庫: GitHub 2018-10-21（https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/、43秒の切断から24時間11分の影響）、Cloudflare 2025-11-18（https://blog.cloudflare.com/18-november-2025-outage/）。\n答えを作らないための決まり: 選択に点数や正解・不正解を付けない。選んだ後に見せるのは『当時のチームが実際にしたこと』と、公式報告が後から挙げた対策だけ。実際には取られなかった選択の結末は想像で書かず、『公式報告には書かれていない』と出す。個人の名前は出さず、失敗した人を笑う書き方をしない。\n順番: 2026-12-25 は承認済みの企画 quiz（p4）、この企画の1本目は 2026-12-27。agenda.json に for=explore で『12-27 は incident-replay の1本目に GitLab 2017 を使う』と書く（期限 12-29）。部品は場面データを script の先頭に置く形にして、2本目から同じ作りを使い回す。",
+      "series_def": {
+        "slug": "incident-replay",
+        "name": "障害タイムトラベル",
+        "name_en": "Outage Time Travel",
+        "desc": "有名なIT障害を、当時見えていた情報だけでたどる体験ページ",
+        "desc_en": "Relive famous outages one step at a time, seeing only what the team knew",
+        "format": "実在のIT障害を1件（widget 必須）。運営会社の公式の事後報告がある、収束済みの障害だけを選ぶ。部品は5〜7場面で、各場面に時刻（公式報告の表記と時間帯のまま）、その時点で分かっていたこと、選択肢2〜3個を置く。選ぶと、当時のチームが実際にしたことと次の場面が出る。点数や正解・不正解は付けず、実際に取られなかった選択の結末は想像で書かず『公式報告には書かれていない』と示す。戻る・最初からのボタンと、全場面を一度に読める表示を付ける。各場面の根拠は、公式報告の該当箇所と対にして <slug>.checks.md の表に残す（全場面分）。本文には、障害のしくみのやさしい説明、公式報告が挙げた対策、『自分の現場で今日確かめること』3つを書く。個人の名前は出さず、当事者を責める書き方をしない。報告の文は写さず要約し、出典を付ける。",
+        "widget": "required"
+      },
+      "metric": "brief.json で 2026-12-29 に: (1) published に kind=explore・series=incident-replay・en=true が1本以上。(2) その回の explore/reviews の1回目に、場面の事実が公式報告と違うという must が0件、審査のファイル数が2以下。(3) explore_selected か explore_runner_up に、同じ企画の2本目の題材が一次情報 URL つきで1件以上ある（題材が続くか）。(1) を欠けば未達、(2) だけ欠けば format を直して1回延長。見る人の数は audience.available=false のため使わない。",
+      "review_on": "2026-12-29",
+      "status": "proposed"
+    },
+    {
+      "id": "p2",
+      "type": "site",
+      "for": "both",
+      "title": "トップの説明文とキャッチコピーに『ITを楽しむ』を入れる（今は3区分のうち2つしか書いていない）。英語トップの title でキャッチコピーが消えている点も直す",
+      "why_now": "2026-12-23 に ITを楽しむ の1本目を公開し、トップページに入口と新着の欄が出るようになった（scripts/build_site.py の route_explore と explore_sec）。しかし config/site.json の tagline と description は事業アイデアと試してみただけを説明している。description は検索結果の説明文の候補と構造化データに、tagline はトップの title・全ページのフッター・タグ一覧の説明文に使われる（build_site.py 288・350・832・836・921 行）。 さらに英語版トップの title は今『Search Trend Weekly』だけになっている。サイト名と今の en.tagline を足すと 78 文字で、build_site.py 286 行の上限70文字を超えて外されるため（site/en/index.html で確認）。",
+      "novelty": "サイト内の文言の更新で、外部との比較は対象外。",
+      "value": {
+        "innovation": "直接の貢献は小さい",
+        "applications": "記事を読む気がない人にも、使えるページがあると伝わる",
+        "easy_to_try": "文言だけの変更で戻しやすい",
+        "business": "該当なし",
+        "easy_to_adopt": "該当なし"
+      },
+      "how": "変えるのは config/site.json の4項目だけ。何が伝わっていないか: 初めて来た人が、計算ツールなどさわれるページがあることを、検索結果でもフッターでも知れない。\n- tagline 前『最新の研究から事業アイデアを。新しい技術は動かして解説』→ 後『研究から事業アイデアを。新しい技術は動かして、さわって楽しむ』\n- description 前『（前半は同じ）…公開されたばかりの技術を実際に動かした解説記事もあわせて掲載しています。』→ 後『公的機関や日米の企業・研究機関が発表した新しい研究をもとに、市場とビジネスモデルまで検討した新規事業アイデアを紹介します。公開されたばかりの技術を実際に動かした解説記事と、登録なしで使えるITの計算ツールなど、さわって楽しめるページもあります。』（122文字）\n- en.tagline 前『Business ideas from new research. New tech, run for real』→ 後『New research, new tech and tools to try』\n- en.description 前『Business ideas built on new research from institutions, companies and labs in Japan and the US, plus hands-on articles where we run new technology ourselves.』→ 後『Business ideas built on new research from Japan and the US, hands-on articles where we run new tech ourselves, and free interactive tools you can try.』（150文字）\nクイズはまだ1本も無いので文言に入れない。適用後に build_site.py と check_site.py を通す。 新しい en.tagline ならサイト名と合わせて 61 文字で、英語トップの title に出る。",
+      "metric": "2026-12-27 に: config/site.json の4項目が上の『後』の文と一致し、site/en/index.html の title が『Search Trend Weekly | New research, new tech and tools to try』で、12-25 と 12-27 の build.note か explore_build.note に title・description の長さの指摘が無い。文言で見る人が増えたかは audience.available=true になるまで判定しない（true になった最初の会議で表示回数を記録する）。",
+      "review_on": "2026-12-27",
+      "status": "proposed"
+    },
+    {
+      "id": "p3",
+      "type": "topic",
+      "for": "articles",
+      "title": "Chrome 157 の HTML-in-Canvas で『Web ページの一部を画像として保存する』を、html2canvas・snapDOM と同じ画面で比べる",
+      "why_now": "Chrome 157 で正式版になった（2026-10-26、https://developer.chrome.com/blog/html-in-canvas）。HN では試験提供の発表が 123pt・63コメント（2026-10-22、https://news.ycombinator.com/item?id=50200164）。画面を画像にする定番の html2canvas は npm で直近1週間に 27,268,034 回取得されていて（2026-12-15〜21、https://api.npmjs.org/downloads/point/last-week/html2canvas）、最新版は 2022-01 の 1.4.1（https://registry.npmjs.org/html2canvas）。使う人の多い用途に、ブラウザー標準の別の道ができた。12-23 の runner_up で『手元の Chromium の版で動くか未確認』だった点は、この提案の準備で解消した（下の how）。弱点: 正式版の公開から約2か月たち、正式版そのものの HN 投稿は 3pt にとどまる。",
+      "novelty": "公式には書き出しの手引きがある（https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/export-html-media-from-canvas）。日本語では snapDOM を試した記事（https://zenn.dev/slowhand/articles/9f6437d7c8b54b 、2025-10）がある。WebSearch 3回では、3つの方法を同じ画面で比べた日本語の実測記事は見つからなかった（網羅的ではない）。",
+      "value": {
+        "innovation": "DOM と canvas の間の長年の壁を、標準 API で越える",
+        "applications": "請求書や統計画面の画像保存、OGP 画像、3D 画面の中の入力欄",
+        "easy_to_try": "Chrome 157 以降と HTML 1枚で試せる",
+        "business": "レポート出力やデザイン編集の機能を軽くできる",
+        "easy_to_adopt": "使えるブラウザーだけ新 API、ほかは html2canvas に切り替える書き方を載せられる"
+      },
+      "how": "準備で実行したこと（提案者が 2026-12-23 に手元で確認）: scripts/render_widgets.js と同じ Playwright の Chromium 159.0.8154.112 で、300×120 の canvas に日本語の文と input を入れて drawElementImage を呼び、getImageData で 4,964 画素が描かれ、toDataURL も成功した。注意点: 試験提供の頃の属性 layoutsubtree では InvalidStateError になり、`<canvas content=\"drawable\">` と、描く要素の `drawable` 属性が要る。古い書き方の記事を写すと動かないこと自体が記事の材料になる。\nverify_plan: (1) npm で html2canvas 1.4.1 と @zumer/snapdom（確認時 3.11.0）を入れる。(2) 自作の画面3種（日本語の表、CSS Grid と影と角丸、input と SVG）を同じ大きさで、3つの方法で PNG にする。(3) 正解画像を Playwright の要素スクリーンショットとし、画素の違いの割合を出す。(4) 所要時間は各20回の中央値。最初の1回は別に書く。計測は全体で15分以内。(5) 別サイトの画像や iframe を含む時の結果も1例ずつ残す。\n止め条件: HTML-in-Canvas で3画面のうち1つも PNG にできなければ failed。画素の差は文字の縁のぼかしでも出るため、割合だけで優劣を決めず画像を並べる。\n確かめない部分: WebGL・WebGPU、Firefox と Safari（公式の手引きは1種類のブラウザーエンジンだけに入った変わりうる機能と注意している）、スマートフォン。公式の性能の数値は見つけていないので official_claims は空でよい。\n順番: d-20261221-1 と d-20261221-2 は 12-25 で期限が切れ、1回に出せるのは1本。12-25 はその2件を優先し、この題材は 12-27 以降（agenda の期限 12-29）。その時に impact 4 以上でもっと話題の動きがあれば、理由を残して見送ってよい。",
+      "metric": "brief.json で 2026-12-29 に: published に date>=2026-12-27・kind=trial・category=web・en=true の HTML-in-Canvas の記事が1本あり、agenda_used にこの決定が used=true。その回の REPORT.md に3つの方法それぞれの時間と画素の差の実出力がある。見送った時は agenda_used に理由があるかを見て、未達として記録する。",
+      "review_on": "2026-12-29",
+      "status": "proposed"
+    },
+    {
+      "id": "p4",
+      "type": "topic",
+      "for": "explore",
+      "title": "3分クイズの1本目:『先に機械語にすると何が変わる？ JIT と AOT の5問』を、公開済みの Bun 1.5 の記事と組にする",
+      "why_now": "企画 quiz は since 2026-12-22 で公開0本、評価日は 2027-01-05。1本も無いままでは続けるか判定できない。12-23 に Bun 1.5 の実測記事を公開し（/articles/bun-1-5-compile-aot-benchmark）、SEO の点検で『ほかの記事から内部リンクが張られていない』と出ている。explore の申し送りでも次の候補に挙がっている。",
+      "novelty": "WebSearch 1回では JIT と AOT の日本語クイズは見つからず、公式の解説（https://bun.com/bun-aot-how 、https://bun.com/docs/compiler/internals）と報道が並んだ。自サイトの実測値を理由の説明に使える点が違いになる。",
+      "value": {
+        "innovation": "動かす前に変換する流れを、初心者に伝える",
+        "applications": "起動時間が効くコマンドラインの道具やサーバーレスの選び方",
+        "easy_to_try": "5問をスマートフォンで答えられる",
+        "business": "該当は小さい",
+        "easy_to_adopt": "間違えた問題から実測記事の該当する節へ進める"
+      },
+      "how": "12-25 の explore-run で作る。5問の骨子と根拠（すべて https://bun.com/bun-aot-how の記述。maker と reviewer が原文で確かめ直す）:\n1. 事前に機械語にすると起動が速くなる理由 → 起動時の構文解析と段階的な最適化が要らない。\n2. 実行時に文字列から作ったコード（new Function）はどうなる → 動くが、後ろに JIT が無いインタープリターで実行される。自サイトの実測（204〜264ms 対 91〜93ms）を理由に添える。\n3. Array.prototype.push を自作の処理に差し替えると → TypeError。実測記事でも同じ結果。\n4. 大きなプログラムでメモリの面が有利になりうる理由 → バイトコード、実行の記録、JIT のコードを持たない。\n5. AOT で不利になるもの → 大きなプログラムのコード量（めったに動かない所も変換する）など。\n注意: 2〜5 は Bun 1.5 の仕様なので、問題文に『Bun 1.5 の bun compile では』と版を書き、AOT 一般の話にしない。どちらが速いかを一般論で問う問題は、記事の実測が公式と逆になったので出さない。\n部品では `function (` が禁止の `Function(` と誤検出されるため、アロー関数で書く。画面に出す文字列 new Function も検査に当たるか先に確かめ、当たるなら言い換える（scripts/ は変えない）。",
+      "metric": "brief.json で 2026-12-27 に: published に kind=explore・series=quiz・en=true が1本以上、12-25 か 12-27 の agenda_used にこの決定が used=true、審査のファイル数が2以下で、正解の誤りの must が0件。",
+      "review_on": "2026-12-27",
+      "status": "proposed"
+    },
+    {
+      "id": "p5",
+      "type": "process",
+      "for": "ideas",
+      "title": "business-analyst に、根拠の中心にする評価実験が『何を入力して何を当てる問題か』を原典から書かせ、事業の用途と違えば根拠から外させる",
+      "why_now": "12-23 の東芝の研究は go と判定して原稿と図まで作った後、審査で must 2件となり no-go に変わった。FORGE は『複数の部品から混入した1個を選ぶ』問題なのに、写真から品番を当てる成績として使っていた（runs/2026-12-23/ideas/reviews/editable-atlas-visual-recognition.json）。idea の申し送りも同じ対策を求めている。12-23 の事業アイデアは0本だった。",
+      "novelty": "社内の手順の改善で外部との比較は対象外。検査役（idea-reviewer）の基準は変えず、同じ確認を原稿と図を作る前に済ませる。",
+      "value": {
+        "innovation": "研究の成果を、示された範囲のとおりに伝える",
+        "applications": "AI 以外の実験（耐久試験、実証実験）にも同じ欄が使える",
+        "easy_to_try": "該当なし",
+        "business": "go の判定の確かさが上がる",
+        "easy_to_adopt": "JSON の欄が1つ増えるだけ"
+      },
+      "how": "変えるファイルは .claude/agents/business-analyst.md だけ。\n(1) 『調べること』の 1. の末尾に足す文: 『有用性の根拠の中心にする評価・実験（1〜3件）は、原典（論文・データセットの説明）を開き、「何を入力し、何を答える（測る）問題か」を1文で書き、その根拠になる原文を短く引用する。考えている事業の用途と同じ作業かを same / partial / different で書く。different のものは go の根拠に使わない。partial は違いを1文で書く。原典を開けなければ unverified とし、中心の根拠にしない。』\n(2) JSON の例に足す欄: \"evidence_tasks\": [{\"name\": \"評価・実験の名前\", \"input_output\": \"何を入力し何を答える問題か\", \"quote\": \"原文の短い引用\", \"fit\": \"same | partial | different | unverified\", \"gap\": \"用途との違い\", \"source\": \"URL\"}]\n(3) 最後の返答に『evidence_tasks の件数と、fit ごとの件数』を足す。\n正直な見込み: 誤った go を早く止めるための変更で、公開本数を増やす変更ではない。評価中の d-20261219-3（scout の moat）とは別のファイルを変える。",
+      "metric": "2026-12-29 に、12-25・12-27・12-29 の3回で: (1) runs/<日付>/ideas/analysis/*.json の全件に evidence_tasks がある。(2) brief.json の事業アイデアの審査で、評価実験の中身の取り違えを指摘する must が0件（基準: 12-23 は2件）。(3) idea_draft まで進んだ後に no-go へ変わった研究が0件（基準: 12-23 は1件）。go が0件の回は (2)(3) を判定に数えず、3回とも0件なら2回延長する。",
+      "review_on": "2026-12-29",
+      "status": "proposed"
+    },
+    {
+      "id": "p6",
+      "type": "process",
+      "for": "ideas",
+      "title": "research-scout は発表の一覧ページを curl で先に読み、WebFetch の6回を一次情報の確認に使う",
+      "why_now": "読めた情報源が少ない。scout の errors は 12-21 が not_tried 21・webfetch_limit 1、12-23 が not_tried 18・webfetch_limit 13（runs/<日付>/ideas/scout/*.json を集計）。12-23 の申し送りも『一覧を読む前に取得回数を使い切り、候補が偏った』『collector は curl で6グループとも集まった』と書いている。2026-12-23 に普通の curl（ブラウザーを名乗らない）で、未着手の多かった18の一覧を試すと16が 200 だった（NII、NICT、東大、京大、阪大、日立、DARPA、CMU、NSF、Google、Microsoft、Amazon、Anthropic、OpenAI、IBM、MIT）。NEC と Stanford News は 403。",
+      "novelty": "社内の手順の改善で外部との比較は対象外。過去の d-20261219-5 は読めないサイトの整理で、一覧の読み方は変えていない。",
+      "value": {
+        "innovation": "埋もれている公的機関や大学の研究を拾える",
+        "applications": "該当なし",
+        "easy_to_try": "該当なし",
+        "business": "比べる候補が増え、選ぶ余地が広がる",
+        "easy_to_adopt": "scout は既に Bash を使えるので道具の追加が要らない"
+      },
+      "how": "変えるファイルは .claude/agents/research-scout.md だけ（config/idea_sources.json の並びは変えない）。\n手順1の『`sites` を WebFetch で読み、』を次に替える: 『`sites` の一覧ページは、まず `curl -sL -m 25 <URL>` で1回だけ読み、見出し・日付・リンクを取り出す（保存先は一時フォルダーで、取得したものは実行しない）。200 以外なら、ブラウザーを名乗る、別の経路を使うなどの回避はせず、errors に code=curl_403 か other で書いて次へ進む。robots.txt で断っているサイトは読まない。中身が JavaScript で作られて見出しが取れない時だけ WebFetch を使う。WebFetch の6回は、候補にする研究の一次情報の確認を優先する。』\n同じ手順の『WebFetch は…6回以内に収める。』は残す。候補は今までどおり3〜6個で、数合わせはしない。\n評価が交ざる点: d-20261219-5 は 12-25 に webfetch_limit『毎回5未満』で判定するが、12-23 が13件なので、12-25 の結果にかかわらずその条件は未達。混ざりを避けるなら、この変更は 12-25 の評価が済んだ後、12-27 の回から適用してもよい（承認者が選べる）。p5 とは別のファイル。",
+      "metric": "適用後の2回（12-25 と 12-27、12-27 から適用なら 12-27 と 12-29）で: brief.json の stages.scout.note の webfetch_limit が毎回5未満（基準 12-23 は13）、runs/<日付>/ideas/scout/*.json の errors の not_tried の合計が毎回10件以下（基準 21・18）。副作用の確認として candidates の合計が14件を下回らない。公開本数は研究の質にも左右されるので記録だけにする。",
+      "review_on": "2026-12-29",
+      "status": "proposed"
+    }
+  ]
+}
