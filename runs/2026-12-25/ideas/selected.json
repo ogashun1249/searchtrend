@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-25",
+  "selected": [
+    {
+      "id": "slic-local-small-lm-analog-design",
+      "slug_idea": "local-small-lm-analog-circuit-sizing",
+      "research_title": "SLIC: Reinforcement Fine-Tuning Small LMs for Multi-Turn Analog Circuit Optimization",
+      "org": "MIT（RLE、MIT-IBM Computing Research Lab）、Analog Devices、IBM Research",
+      "published": "2026-11-23",
+      "primary_url": "https://news.mit.edu/2026/ai-driven-technique-could-help-engineers-design-analog-chips-faster-and-less-expensive-1123",
+      "why": "NeurIPS 2026 採択。小型モデルが社内のPCで動き、大型モデルを上回る新しい性質を示した。コード・モデル公開で試しやすい",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-25/ideas/scout/us_public.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 他のシミュレータ付き設計最適化",
+        "easy_to_try": "○ コードとモデルが公開",
+        "business": "○",
+        "easy_to_adopt": "○ 既存の回路シミュレータの隣で動く",
+        "moat": "vertical: 顧客ごとの非公開PDKと設計フローに合わせた追加学習と導入が必要になる。 https://news.mit.edu/2026/ai-driven-technique-could-help-engineers-design-analog-chips-faster-and-less-expensive-1123"
+      }
+    },
+    {
+      "id": "aist-smart-elisa-chip",
+      "slug_idea": "smart-elisa-onsite-allergen-test",
+      "research_title": "スマートELISA、企業向け供給を開始へ －世界中で使われているELISAをどこでも使える検査へ－",
+      "org": "産業技術総合研究所・AIST Solutions・ニッポー",
+      "published": "2026-12-08",
+      "primary_url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html",
+      "why": "公的機関の成果で、2026-12-08 に企業向け供給が始まり第三者が参入できる経路ができた。公定法との相関など有用性を確認済み",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-25/ideas/scout/jp_public.json",
+      "value": {
+        "innovation": "△ 基盤研究は以前から。供給開始が新しい",
+        "applications": "○ 食品・環境・感染症の現場検査",
+        "easy_to_try": "○ 評価用チップの出荷開始",
+        "business": "○",
+        "easy_to_adopt": "○ 既存のELISA試薬を使える",
+        "moat": "hardware: 特許で守られたチップとその量産部材の供給体制が前提になる。 https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html"
+      }
+    },
+    {
+      "id": "llm-binary-formal-verification",
+      "slug_idea": "llm-binary-proof-for-post-quantum-firmware",
+      "research_title": "Trusting the bytes: Automated formal verification at the machine code level",
+      "org": "Amazon Science",
+      "published": "2026-12-16",
+      "primary_url": "https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level",
+      "why": "LLM が機械語の全体を形式証明した新しい成果。耐量子暗号への移行という世界規模の需要がある",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-25/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 組み込み暗号・ブートローダー・決済端末",
+        "easy_to_try": "△ OSS の証明は試せる",
+        "business": "○",
+        "easy_to_adopt": "△ 仕様が明確な部品に限る",
+        "moat": "vertical: 証明の前提や仕様の正しさを確かめる専門作業が残り、特定の規格・CPUに通じた事業者に価値が残る。 https://github.com/pq-code-package/mlkem-native/blob/main/SOUNDNESS.md"
+      }
+    },
+    {
+      "id": "agentic-nmr-structure-elucidation",
+      "slug_idea": "agentic-nmr-structure-check",
+      "research_title": "Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data",
+      "org": "Google Research",
+      "published": "2026-12-23",
+      "primary_url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+      "why": "著名な研究機関のAI研究。候補を物理シミュレーションで検証する構成が単体モデルを大きく上回った",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-25/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 創薬・受託合成・品質管理",
+        "easy_to_try": "△ 上位モデルのAPIが要る",
+        "business": "○",
+        "easy_to_adopt": "○ 既存のNMR装置の出力を使う"
+      }
+    }
+  ],
+  "agenda_used": [],
+  "rejected": [
+    "nec-daylight-freespace-cvqkd: 装置開発力が要り、独の近い実証がある。PQC で足りる用途も多い",
+    "ntt-mmwave-rotating-blade-inspection: 実風車での異常検知は未評価",
+    "hitachi-physical-ai-control-guardrail: シミュレーションのみ、特許出願中",
+    "toshiba-fewshot-site-sound-detection: 工場の音での数値がなく F値62%",
+    "local5g-nfapi-uplink-proxy: 東芝の許諾が前提で商用基地局の実証なし",
+    "wearable-pinch-stiffness-sensor: 多人数の検証前",
+    "acorn-jasmonate-seed-priming: 市場が小さく農薬登録が要る可能性",
+    "auv-subsea-power-cable-survey: 国内初の調査だが海外に商用事業者があり、埋設深さの推定は見通しの段階",
+    "smartphone-single-image-3d-inspection: 0.1mm の測定条件を論文で確認できていない。次点",
+    "active-learning-early-stop-labeling: 著者の所属が不明",
+    "cellulose-nanocrystal-direct-from-biomass: 独中の研究で溶媒回収の費用が不明",
+    "chip-opo-stabilized-laser: 欧州の研究で製造設備が必要",
+    "llm-unlearning-adversarial-audit: 小型モデルと架空データだけの評価。次点",
+    "genfocal-regional-climate-risk: 競合が多く日本域は未確認",
+    "bottlebrush-dry-ultrasound-couplant: 人での長期装着と安全性が未確認",
+    "workspace-models-robot-memory: 成功率92%で本体の開発企業に取り込まれやすい",
+    "tracer-icu-video-delirium: 正答率61%で臨床に不十分"
+  ]
+}
