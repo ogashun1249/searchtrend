@@ -1,0 +1,152 @@
+{
+  "group": "us_public",
+  "collected_at": "2026-12-25",
+  "candidates": [
+    {
+      "id": "bottlebrush-dry-ultrasound-couplant",
+      "research_title": "Interpenetrating Bottle-Brush Elastomer for Low-Loss Soft Ultrasonic Interfaces",
+      "org": "MIT（Zhao Lab）、Singapore-MIT Alliance for Research and Technology",
+      "country": "US",
+      "published": "2026-11-19",
+      "primary_url": "https://news.mit.edu/2026/ultrasound-imaging-without-gel-1119",
+      "paper_url": "https://www.science.org/doi/10.1126/science.aef9553",
+      "what_is_new": "ボトルブラシ型高分子の網目を2つ組み合わせた、液体を含まない伸縮性エラストマーで、超音波ゲルの代わりに超音波を低損失で伝える。乾いた材料なので、ハイドロゲルのように乾燥して性能が落ちることがない。",
+      "evidence_of_usefulness": "MIT News（2026-11-19）によると、ファントムを使った連続試験で約9日間鮮明な画像を維持した。10分のランニングでは比較用シリコーンゴムに水がたまった一方、本材料は汗を逃がした。首に貼った小型探触子で30分の自転車走行中も血流の超音波画像を継続して取得した。論文はScience掲載。",
+      "existing_products": [
+        {
+          "name": "Parker Aquaflex Ultrasound Gel Pad",
+          "url": "https://www.alimed.com/products/parker-aquaflex-ultrasound-standoff-gel-pad",
+          "note": "水系の使い捨てゲルパッド。長時間装着向けの乾式材料ではない"
+        },
+        {
+          "name": "Evident Elastomer Couplant",
+          "url": "https://ims.evidentscientific.com/en/products/accessories/elastomer-couplant",
+          "note": "乾式エラストマー接触媒質の市販品。製品ページ名からは工業用の超音波検査向けとみられ、医療用の長時間装着とは用途が異なる（ページ本文は未確認）"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "超音波パッチを開発する企業や研究機関に、数日貼り続けても乾かない界面材料（シート・パッチ部材）を供給し、ゲルの塗り直しという装着型超音波の制約をなくす。",
+      "scale_guess": "large",
+      "notes": "医療機器として使うには皮膚への安全性評価と承認が必要。9日間の連続試験はファントム上で、人での長期装着の実証ではない（人での試験は10分の走行と30分の自転車）。合成法の特許の有無は未確認。工業検査や研究用途から小さく始める形は検討の余地がある。Science本体は403で開けず、数値はMIT Newsによる。",
+      "moat": {
+        "type": "hardware",
+        "why": "2つのボトルブラシ網目を化学的に組み合わせる材料製造が必要で、ソフトウェアのOSSには取り込まれない。",
+        "url": "https://news.mit.edu/2026/ultrasound-imaging-without-gel-1119"
+      },
+      "oss_overlap": []
+    },
+    {
+      "id": "slic-local-small-lm-analog-design",
+      "research_title": "SLIC: Reinforcement Fine-Tuning Small LMs for Multi-Turn Analog Circuit Optimization",
+      "org": "MIT（RLE、MIT-IBM Computing Research Lab）、Analog Devices、IBM Research",
+      "country": "US",
+      "published": "2026-11-23",
+      "primary_url": "https://news.mit.edu/2026/ai-driven-technique-could-help-engineers-design-analog-chips-faster-and-less-expensive-1123",
+      "paper_url": "https://arxiv.org/abs/2611.13452",
+      "what_is_new": "回路シミュレータの各ステップの結果を学習と推論の誘導に使う強化学習ファインチューニングで、40億パラメータ級の小型モデルに多段のアナログ回路最適化をさせる。社内の非公開PDKデータを外部のLLMに送らず手元で動かせる。41種の増幅器トポロジのベンチマークも公開する。",
+      "evidence_of_usefulness": "arXiv 2611.13452の要旨（NeurIPS 2026採択）: 学習分布内で8ターン以内の4仕様同時達成率87.1%で、763Bの DeepSeek-V4.1-Flash Think を48.5ポイント上回る。未学習トポロジで72.6%、商用TSMC 65nm PDKの未学習トポロジで49.9%。32ターンなら最大83.2%。MIT Newsは、ノートPCで動かせると説明。",
+      "existing_products": [
+        {
+          "name": "Cadence ViraStack AI Super Agent",
+          "url": "https://www.cadence.com/ja_JP/home/tools/custom-ic-analog-rf-design/virastack-ai-super-agent.html",
+          "note": "大手EDAのアナログ設計向けAIエージェント（検索結果で確認、本文未確認）"
+        },
+        {
+          "name": "Astrus",
+          "url": "https://betakit.com/with-new-funding-astrus-prepares-to-automate-one-of-the-biggest-bottlenecks-in-chip-design/",
+          "note": "アナログ設計者向けの物理設計（レイアウト）を強化学習で自動化。2026-09にシリーズA 1200万ドル。回路のサイジングとは工程が違う"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "PDKや回路データを外に出せない半導体企業のアナログ設計者に、社内で動く寸法最適化AIを社内データで追加学習して提供し、手作業の調整を減らす。",
+      "scale_guess": "small",
+      "notes": "評価は増幅器のみ。商用PDKでは達成率が49.9%に下がる。コードとモデルが公開されているため、価値は導入支援や社内PDK向けの追加学習に寄る。大手EDAとの競合がある。論文はCC BY 4.0。コードのライセンスは未確認。",
+      "moat": {
+        "type": "vertical",
+        "why": "顧客ごとの非公開PDKと設計フローに合わせた追加学習と導入が必要になる。",
+        "url": "https://news.mit.edu/2026/ai-driven-technique-could-help-engineers-design-analog-chips-faster-and-less-expensive-1123"
+      },
+      "oss_overlap": [
+        {
+          "name": "slic-agent",
+          "url": "https://github.com/slic-agent/slic-agent"
+        }
+      ]
+    },
+    {
+      "id": "workspace-models-robot-memory",
+      "research_title": "Workspace Models: Lightweight Robotic Memory via Saliency-Driven Supervision",
+      "org": "MIT CSAIL、Carnegie Mellon University",
+      "country": "US",
+      "published": "2026-09-17",
+      "primary_url": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
+      "paper_url": "https://arxiv.org/abs/2609.20820",
+      "what_is_new": "大型VLMへの問い合わせを学習時だけ行い、作業に重要な履歴を小さな潜在ベクトル（workspace token）に蒸留する。実行時はVLMを呼ばずに、長期の記憶が必要な操作をこなせる。",
+      "evidence_of_usefulness": "MIT News（2026-12-01）: シミュレーションと実機アームのテストで、キューブの出し入れに約92%成功し、キーフレームを検索するエージェント方式の次点を約25ポイント上回った。長期記憶を持つモデルの中で最速とも述べている。CoRL 2026の論文。",
+      "existing_products": [
+        {
+          "name": "Physical Intelligence MEM（研究）",
+          "url": "https://www.pi.website/download/Mem.pdf",
+          "note": "ロボットVLAに複数の時間尺度の記憶を持たせる企業の研究。市販製品ではない"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "組立や片付けのように手順の履歴が要る作業をロボットにさせる導入会社に、クラウドの大型モデルを実行時に呼ばずに動く記憶モジュールを作る学習サービスを提供する。",
+      "scale_guess": "small",
+      "notes": "実証は研究室の操作タスクで、現場での信頼性は未検証。92%は産業用途には低い。VLA本体の開発企業やLeRobotなどのOSSに取り込まれる可能性が高い。論文はCC BY 4.0。公開日はarXiv投稿日（MIT Newsは2026-12-01）。コード公開の有無は未確認。",
+      "moat": {},
+      "oss_overlap": []
+    },
+    {
+      "id": "tracer-icu-video-delirium",
+      "research_title": "TRACER: A Multimodal Harness for Patient Care in Hospitals",
+      "org": "Stanford University（Stanford HAI支援）",
+      "country": "US",
+      "published": "2026-10-15",
+      "primary_url": "https://hai.stanford.edu/news/ai-enabled-video-system-monitors-icu-patients-for-early-signs-of-delirium",
+      "paper_url": "https://arxiv.org/abs/2610.21266",
+      "what_is_new": "ICUのベッドサイド映像を1分単位の行動記録にし、電子カルテと合わせて1時間ごとの報告にまとめ、LLMエージェントが映像と記録を検索して質問に答える。患者データでの追加学習をしない構成をとる。",
+      "evidence_of_usefulness": "arXiv 2610.21266の要旨: 行動検出の精度は最大84.8%、ICU患者2人・264時間の記録に基づく144問の正答率は61.0%（同じ基盤モデルの最強ベースラインは49.3%）。280人・約6万カメラ時間の分析で、せん妄陽性の患者は目的のある活動が有意に少なかった（p<0.0001）。",
+      "existing_products": [
+        {
+          "name": "LookDeep Health（LeanTaaSが買収）",
+          "url": "https://www.fiercehealthcare.com/ai-and-machine-learning/leantaas-expands-iqueue-ambient-intelligence-lookdeep-acquisition",
+          "note": "病室のAI映像見守り。行動の長期要約やせん妄評価支援までするかは未確認"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "ICUや高齢者病棟の医師・看護師が巡回の合間に見落とすせん妄の兆し（活動の低下）を、数日分の映像の要約と検索で確認できるようにする。",
+      "scale_guess": "large",
+      "notes": "プレプリントで、QAの正答率61%は臨床判断には不十分。せん妄の早期検知そのものの性能は示していない（群間差の分析）。患者映像の同意・個人情報保護、医療機器該当性の確認が必要。コードはApache 2.0で公開。",
+      "moat": {},
+      "oss_overlap": [
+        {
+          "name": "zanedurante/tracer-harness",
+          "url": "https://github.com/zanedurante/tracer-harness"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://www.nih.gov/news-events/news-releases",
+      "code": "curl_403",
+      "reason": "curlで403。WebFetchは使わなかった"
+    },
+    {
+      "url": "https://news.stanford.edu/",
+      "code": "curl_403",
+      "reason": "curlで403。WebFetchは使わず、Stanford HAIのサイトで代替した"
+    },
+    {
+      "url": "https://www.darpa.mil/news",
+      "code": "other",
+      "reason": "HTTP 200だが記事リンクを抽出できなかった"
+    },
+    {
+      "url": "https://doi.org/10.1126/science.aef9553",
+      "code": "curl_403",
+      "reason": "Science本文は403。内容はMIT Newsで確認した"
+    }
+  ]
+}

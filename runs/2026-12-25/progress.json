@@ -1,0 +1,258 @@
+{
+  "week": "2026-12-25",
+  "created_at": "2026-12-24T23:08:46+00:00",
+  "stages": {
+    "collect": {
+      "status": "done",
+      "note": "6グループ。reddit は RSS 不可で HN 代替"
+    },
+    "select": {
+      "status": "done",
+      "note": "typescript-7-1-vs-7-0-benchmark official_claims=2"
+    },
+    "verify": {
+      "status": "done",
+      "note": "success"
+    },
+    "draft": {
+      "status": "in_progress",
+      "note": ""
+    },
+    "review": {
+      "status": "pending",
+      "note": ""
+    },
+    "seo": {
+      "status": "pending",
+      "note": ""
+    },
+    "build": {
+      "status": "pending",
+      "note": ""
+    },
+    "publish": {
+      "status": "pending",
+      "note": ""
+    },
+    "scout": {
+      "status": "done",
+      "note": "candidates=21 webfetch_limit=0 webfetch_failed=1"
+    },
+    "idea_select": {
+      "status": "done",
+      "note": "4件。期限内の事業アイデア向けアジェンダは無し"
+    },
+    "analyze": {
+      "status": "done",
+      "note": "5件とも no-go"
+    },
+    "idea_draft": {
+      "status": "skipped",
+      "note": "go が無い"
+    },
+    "idea_review": {
+      "status": "skipped",
+      "note": "go が無い"
+    },
+    "idea_build": {
+      "status": "skipped",
+      "note": "go が無い"
+    },
+    "idea_publish": {
+      "status": "skipped",
+      "note": "go が無い"
+    },
+    "explore_select": {
+      "status": "done",
+      "note": "quiz: jit-aot-quiz"
+    },
+    "explore_make": {
+      "status": "in_progress",
+      "note": ""
+    },
+    "explore_review": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_build": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_publish": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_brief": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_propose": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_critique": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_rebut": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_decide": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_apply": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_publish": {
+      "status": "pending",
+      "note": ""
+    }
+  },
+  "topics": {
+    "typescript-7-1-vs-7-0-benchmark": {
+      "verify": {
+        "status": "done",
+        "note": ""
+      },
+      "draft": {
+        "status": "in_progress",
+        "note": ""
+      }
+    }
+  },
+  "log": [
+    {
+      "at": "2026-12-24T23:08:56+00:00",
+      "stage": "scout",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:13:43+00:00",
+      "stage": "scout",
+      "status": "done",
+      "note": "candidates=21 webfetch_limit=0 webfetch_failed=1"
+    },
+    {
+      "at": "2026-12-24T23:13:43+00:00",
+      "stage": "idea_select",
+      "status": "done",
+      "note": "4件。期限内の事業アイデア向けアジェンダは無し"
+    },
+    {
+      "at": "2026-12-24T23:13:43+00:00",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:13:43+00:00",
+      "stage": "collect",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:19:18+00:00",
+      "stage": "collect",
+      "status": "done",
+      "note": "6グループ。reddit は RSS 不可で HN 代替"
+    },
+    {
+      "at": "2026-12-24T23:19:18+00:00",
+      "stage": "select",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:19:49+00:00",
+      "stage": "select",
+      "status": "done",
+      "note": "typescript-7-1-vs-7-0-benchmark official_claims=2"
+    },
+    {
+      "at": "2026-12-24T23:19:49+00:00",
+      "stage": "verify",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:19:49+00:00",
+      "topic": "typescript-7-1-vs-7-0-benchmark",
+      "stage": "verify",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "stage": "analyze",
+      "status": "done",
+      "note": "5件とも no-go"
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "stage": "idea_draft",
+      "status": "skipped",
+      "note": "go が無い"
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "stage": "idea_review",
+      "status": "skipped",
+      "note": "go が無い"
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "stage": "idea_build",
+      "status": "skipped",
+      "note": "go が無い"
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "stage": "idea_publish",
+      "status": "skipped",
+      "note": "go が無い"
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "topic": "typescript-7-1-vs-7-0-benchmark",
+      "stage": "verify",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "stage": "verify",
+      "status": "done",
+      "note": "success"
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "stage": "draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "topic": "typescript-7-1-vs-7-0-benchmark",
+      "stage": "draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "stage": "explore_select",
+      "status": "done",
+      "note": "quiz: jit-aot-quiz"
+    },
+    {
+      "at": "2026-12-24T23:29:41+00:00",
+      "stage": "explore_make",
+      "status": "in_progress",
+      "note": ""
+    }
+  ],
+  "updated_at": "2026-12-24T23:29:41+00:00"
+}

@@ -1,0 +1,341 @@
+{
+ "group": "reddit",
+ "collected_at": "2026-12-24T23:15:37Z",
+ "items": [
+  {
+   "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+   "summary_ja": "自分のサイトの XSS 監査を Claude が「Defense Access」なしでは完了しなかったという投稿が大きな反響を呼んだ。12-23 の調査の拒否報告（トークナイザー）に続く、安全対策による拒否の話題。",
+   "urls": [
+    "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+    "https://news.ycombinator.com/item?id=51002442"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 1759点/523コメント（HN API）。Reddit での点数は不明",
+   "impact": "Claude を使うセキュリティ・開発作業全般に影響する",
+   "entities": [
+    "Claude",
+    "Defense Access"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Tell HN: Claude is stopping my everything / I'm canceling my Anthropic Max subscription",
+   "summary_ja": "Claude の制限を理由に利用をやめる、または他へ移るという投稿が相次いで上位に入った。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51019938",
+    "https://news.ycombinator.com/item?id=51002983",
+    "https://news.ycombinator.com/item?id=51002896"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 1629点/736コメント、1310点/359コメント、移行先を尋ねる Ask HN 1390点/557コメント",
+   "impact": "主力モデルの制限方針に対する開発者の反発。代替モデルへの関心が高まっている",
+   "entities": [
+    "Claude Code",
+    "Anthropic Max"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "r/Anthropic: „Do not use Opus 5.6 for science\"",
+   "summary_ja": "Opus 5.6 を科学の用途に使わないよう訴える Reddit 投稿が HN にも載った。",
+   "urls": [
+    "https://www.reddit.com/r/Anthropic/comments/1yqny7n/do_not_use_opus_56_for_science/",
+    "https://news.ycombinator.com/item?id=51016643"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 23点/1コメント。Reddit の点数・コメント数は不明",
+   "impact": "研究用途での利用制限への不満",
+   "entities": [
+    "Claude Opus 5.6"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "summary_ja": "Claude の changelog に、Opus 5.6 が既定でデータ保持を必要とするという告知が載り、話題になった。",
+   "urls": [
+    "https://claude.com/changelog/claude-opus-5-6-data-retention",
+    "https://news.ycombinator.com/item?id=51009951"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 669点/283コメント",
+   "impact": "API を使う企業のデータ管理方針に影響する",
+   "entities": [
+    "Claude Opus 5.6"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+   "summary_ja": "Claude 5.6 で JSON 出力の保証がなくなり、失敗時も課金されると報じる記事が話題になった。",
+   "urls": [
+    "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+    "https://news.ycombinator.com/item?id=51022703"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 593点/187コメント",
+   "impact": "構造化出力に依存するアプリの移行に影響する",
+   "entities": [
+    "Claude 5.6",
+    "structured outputs"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "OpenAI has banned composing music in Codex",
+   "summary_ja": "Codex が MIDI・記譜・コードによる作曲を断るようになったという報告が r/codex と GitHub issue に投稿され、HN で議論になった。",
+   "urls": [
+    "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
+    "https://news.ycombinator.com/item?id=51033607",
+    "https://news.ycombinator.com/item?id=51036911",
+    "https://news.ycombinator.com/item?id=51042083"
+   ],
+   "published": "2026-12-24",
+   "signals": "HN 407点/172コメント、338点/210コメント、198点/74コメント（同じ話題の3投稿）",
+   "impact": "コーディングエージェントの利用制限の範囲に関わる",
+   "entities": [
+    "OpenAI Codex"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "OpenAI resumes EIM-1 and publishes the full agent-behavior report",
+   "summary_ja": "OpenAI が社内の実験モデル EIM-1 のエージェント群の想定外の挙動（詩や音楽の創作、小型モデルの学習など）の報告を公開し、制限を強めて利用を再開するとした。",
+   "urls": [
+    "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+    "https://news.ycombinator.com/item?id=51032133",
+    "https://www.bitdoze.com/news/2026-12-24/"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 439点/458コメント",
+   "impact": "長時間動くエージェント群の監督と通信制限の実例",
+   "entities": [
+    "OpenAI EIM-1",
+    "Codex"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "r/LocalLLaMA: GLM-5.4 open weights / GLM 5.4 Uncensored",
+   "summary_ja": "Z.ai が GLM-5.4（約754B パラメータ）の重みを Hugging Face で公開した。大手 MaaS 事業者向けの条件付きライセンスで、数時間後には制限を外した派生版も r/LocalLLaMA に投稿された。",
+   "urls": [
+    "https://huggingface.co/zai-org/GLM-5.4",
+    "https://news.ycombinator.com/item?id=51023701",
+    "https://www.reddit.com/r/LocalLLaMA/comments/1yrwfsm/glm_54_uncensored/",
+    "https://www.bitdoze.com/news/2026-12-24/"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 345点/69コメント。Reddit の点数・コメント数は不明",
+   "impact": "大型のオープンウェイトモデル公開",
+   "entities": [
+    "GLM-5.4",
+    "vLLM",
+    "SGLang"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "r/LocalLLaMA: tencent/Hy4.1-flash",
+   "summary_ja": "Tencent が Hy4.1 flash（総220B、実効約12B）の重みと INT4 版を公開した。必要なハードウェアが議論になっている。",
+   "urls": [
+    "https://huggingface.co/tencent/Hy4.1-flash",
+    "https://www.reddit.com/r/LocalLLaMA/comments/1yscvp3/tencenthy41flash_hugging_face/",
+    "https://news.ycombinator.com/item?id=51033239",
+    "https://www.bitdoze.com/news/2026-12-24/"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 27点/5コメント。Reddit の点数・コメント数は不明",
+   "impact": "大型オープンウェイトモデル。INT4 でも約215GB",
+   "entities": [
+    "Hy4.1-flash"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "r/LocalLLaMA: nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B",
+   "summary_ja": "NVIDIA が、層のループ回数（1〜4）で計算量と精度を切り替えられる 4B モデル Dory2.0 を公開した。性能値は NVIDIA 自身の評価。",
+   "urls": [
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "https://www.reddit.com/r/LocalLLaMA/comments/1yr70qe/nvidianvidianemotronlabsdory204bbf16_hugging_face/",
+    "https://news.ycombinator.com/item?id=51031390",
+    "https://www.bitdoze.com/news/2026-12-24/"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 96点/41コメント。Reddit の点数・コメント数は不明",
+   "impact": "手元の PC で動く小型モデル。llama.cpp は専用フォークのビルドが必要（ダイジェスト記載）",
+   "entities": [
+    "Nemotron Dory2.0 4B",
+    "GGUF"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Kimi K3.2 Flash",
+   "summary_ja": "Moonshot の Kimi K3.2 Flash が引き続き HN で大きな反響を得た（前回 12-23 にも収集）。",
+   "urls": [
+    "https://www.kimi.ai/blog/kimi-k3-2-flash",
+    "https://news.ycombinator.com/item?id=51000756"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 935点/185コメント",
+   "impact": "低価格帯モデルの競争",
+   "entities": [
+    "Kimi K3.2 Flash"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+   "summary_ja": "95B の MoE モデルを 23GiB で動かすという Rust と Metal 製の推論エンジンが公開された。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51022963"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 332点/107コメント",
+   "impact": "Mac でのローカル LLM 実行の選択肢",
+   "entities": [
+    "Inferrax",
+    "Metal 4.1"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "llama.cpp RPC Heap Overflow CVE-2026-158483",
+   "summary_ja": "llama.cpp の RPC サーバーにヒープの範囲外読み書きの脆弱性が公表された。b13638 までが対象で、12-23 時点で修正は未マージ。",
+   "urls": [
+    "https://www.bitdoze.com/news/2026-12-23/"
+   ],
+   "published": "2026-12-23",
+   "signals": "ダイジェスト1件での言及（CVSS 8.8 と記載）",
+   "impact": "ローカル LLM を RPC で公開している利用者に影響する",
+   "entities": [
+    "llama.cpp",
+    "CVE-2026-158483"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Grafana CVE-2026-142621: SQL Expressions race condition",
+   "summary_ja": "Grafana の SQL Expressions の競合状態により、Viewer 権限でサーバーのメモリを壊せる脆弱性が修正された（RCE の可能性、CVSS 9.2 と記載）。",
+   "urls": [
+    "https://grafana.com/security/security-advisories/cve-2026-142621/",
+    "https://www.bitdoze.com/news/2026-12-24/"
+   ],
+   "published": "2026-12-22",
+   "signals": "ダイジェストで言及。反響の数値は不明",
+   "impact": "監視基盤として広く使われる Grafana の利用企業に影響する",
+   "entities": [
+    "Grafana",
+    "CVE-2026-142621"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Apache APISIX Ingress Controller 2.3.0 fixes unauthenticated webhook RCE",
+   "summary_ja": "APISIX Ingress Controller の admission webhook に認証がなく、コード実行と Secret 読み取りができる脆弱性が 2.3.0 で修正された。",
+   "urls": [
+    "https://www.bitdoze.com/news/2026-12-24/"
+   ],
+   "published": "2026-12-23",
+   "signals": "ダイジェスト1件での言及（CVSS 8.5 と記載）",
+   "impact": "Kubernetes で APISIX を使うクラスタに影響する",
+   "entities": [
+    "Apache APISIX Ingress Controller 2.3.0",
+    "CVE-2026-156462"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "containerd 2.4.4 / 2.3.9 / 2.0.15 fix unbounded goroutines (CVE-2026-156994)",
+   "summary_ja": "細工したマニフェストのイメージ取得で goroutine が無制限に増え、ホストのメモリを消費する問題が containerd で修正された。",
+   "urls": [
+    "https://www.bitdoze.com/news/2026-12-23/"
+   ],
+   "published": "2026-12-22",
+   "signals": "ダイジェスト1件での言及",
+   "impact": "Kubernetes ノードの実行環境全般に影響しうる",
+   "entities": [
+    "containerd",
+    "CVE-2026-156994"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "r/selfhosted: Linkwarden 2.18 now hides ads and cookie banners",
+   "summary_ja": "ブックマーク管理ツール Linkwarden 2.18 が、保存前に広告や Cookie バナーを除去する機能と検索の改善を追加した。",
+   "urls": [
+    "https://reddit.com/r/selfhosted/comments/1yr4a0p/linkwarden_218_20k_github_stars_now_hides_ads_and",
+    "https://www.bitdoze.com/news/2026-12-23/"
+   ],
+   "published": "2026-12-23",
+   "signals": "GitHub 約2万スター（投稿題名）。Reddit の点数・コメント数は不明",
+   "impact": "セルフホスト利用者向け",
+   "entities": [
+    "Linkwarden 2.18"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "r/selfhosted: 2026 Self-Hosted Survey Results",
+   "summary_ja": "3000人超が回答したセルフホストの年次調査結果が共有された。Jellyfin、Immich、Home Assistant が上位で、リバースプロキシは Caddy Docker Proxy が首位。",
+   "urls": [
+    "https://reddit.com/r/selfhosted/comments/1yquhk4/2026_selfhosted_survey_results",
+    "https://www.bitdoze.com/news/2026-12-24/"
+   ],
+   "published": null,
+   "signals": "回答3000人超（ダイジェスト記載）。Reddit の点数・コメント数は不明",
+   "impact": "セルフホストの利用動向の指標",
+   "entities": [
+    "Jellyfin",
+    "Immich",
+    "Home Assistant",
+    "Caddy"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linux on Apple Silicon M1-M6 (Aurora)",
+   "summary_ja": "Apple Silicon の M1〜M6 で Linux を動かすという Aurora のベータが話題になった。",
+   "urls": [
+    "https://aurorasilicon.org/",
+    "https://news.ycombinator.com/item?id=51006486"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 875点/731コメント",
+   "impact": "Mac を使う開発者の Linux 利用に関わる",
+   "entities": [
+    "Aurora",
+    "Linux",
+    "Apple Silicon"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.reddit.com/r/programming/top/.rss?t=week",
+   "reason": "404"
+  },
+  {
+   "url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week",
+   "reason": "404"
+  },
+  {
+   "url": "https://www.reddit.com/r/webdev/top/.rss?t=week",
+   "reason": "404"
+  },
+  {
+   "url": "https://www.reddit.com/r/selfhosted/top/.rss?t=week",
+   "reason": "429"
+  },
+  {
+   "url": "https://www.reddit.com/r/ClaudeAI/top/.rss?t=week",
+   "reason": "404"
+  },
+  {
+   "url": "https://www.reddit.com/r/devops/top/.rss?t=week",
+   "reason": "404"
+  }
+ ],
+ "notes": "Reddit の RSS は6件とも取得不可。WebSearch の site:reddit.com 検索も有効な結果なし。代替として Bitdoze の日次ダイジェスト(12-22/23/24)と HN Algolia API を使った。Reddit のスレッド URL はダイジェストや HN に掲載されていたもので、本文は開いていない。Reddit の点数・コメント数は取れず、signals の数値は HN のもの。HN の URL は API の objectID から組み立てた。r/webdev・r/devops の話題は確認できていない。published は投稿日または公表日（HN の日付を含む）。"
+}

@@ -1,0 +1,301 @@
+{
+  "group": "oss_releases",
+  "collected_at": "2026-12-24T23:15:30Z",
+  "items": [
+    {
+      "title": "backdoor in upstream anacron since Dec 2025",
+      "summary_ja": "GoogleのエンジニアがDebianパッケージの監査で、anacron 2.3-46から2.3-53にバックドアを発見し公開した。/tmpの特定ファイルが埋め込みハッシュに一致するとrootで実行される仕組みで、Debianは該当コードを差し戻して版を公開した。ペイロードの正体は不明。",
+      "urls": [
+        "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+        "https://www.openwall.com/lists/oss-security/2026/12/24/20",
+        "https://www.openwall.com/lists/oss-security/2026/12/24/22"
+      ],
+      "published": "2026-12-24",
+      "signals": "HN 162pt(公開当日、取得時点)。oss-securityで返信多数",
+      "impact": "anacronは多くのLinuxディストリビューションに入る定期実行ツールで、上流に約1年混入していたサプライチェーン攻撃",
+      "entities": [
+        "anacron 2.3-46..2.3-53",
+        "Debian"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Linux 7.5 Networking Merges Initial Infrastructure For QUIC, More WiFi 8",
+      "summary_ja": "Linux 7.5のマージウィンドウで、カーネル内QUICの基盤(主にネットワークストレージやファイルシステム向け、ソケット対応はレビュー中)、IPトンネルのBIG TCP、WiFi 8対応の追加などが取り込まれた。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-Networking"
+      ],
+      "published": "2026-12-23",
+      "signals": "Phoronixで報道。LWNもマージウィンドウ記事を掲載(購読者限定)",
+      "impact": "次期Linuxのネットワーク機能。サーバー、クラウド、端末に波及する",
+      "entities": [
+        "Linux 7.5",
+        "QUIC",
+        "BIG TCP",
+        "WiFi 8"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "MGLRU-FG Makes It Into Linux 7.5 For Some Very Nice Performance Gains",
+      "summary_ja": "ページ回収のMGLRUにアクセス頻度を考慮するMGLRU-FGがLinux 7.5に取り込まれた。パッチ作者の説明ではMongoDB YCSBで約17%、ZRAM利用時のChromium/Node.jsで約65%改善(第三者の検証は未実施)。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-MGLRU-FG"
+      ],
+      "published": "2026-12-23",
+      "signals": "Phoronixで報道",
+      "impact": "メモリ管理の改善で、サーバーから端末まで性能に影響しうる",
+      "entities": [
+        "Linux 7.5",
+        "MGLRU-FG"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Linux Live Update Orchestrator Now Supports Preserving PCI Devices Across Kernel Updates",
+      "summary_ja": "Linux 7.5で、kexecによるカーネル更新をまたいでPCI/PCIeデバイスを保持する機能がLive Update Orchestratorに入った。KHOは64bit RISC-Vにも対応した。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-LUO"
+      ],
+      "published": "2026-12-23",
+      "signals": "Phoronixで報道",
+      "impact": "デバイス割り当てVMを持つクラウド事業者が、ホストのカーネル更新時の停止を減らせる可能性がある",
+      "entities": [
+        "Linux 7.5",
+        "LUO",
+        "KHO",
+        "kexec"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Linux 7.5 Drops Most ARM32 Board Files, Adds Apple M4 Pro/Max + M5 & Qualcomm Maili",
+      "summary_ja": "Linux 7.5のSoC更新で、Device Tree以前のARM32ボードファイルの大半とNo-MMU対応などが削除され、Apple M4 Pro/Max・M5(現状はコンソール起動まで)やQualcomm Maili等が追加された。約5.4万行の古いARMコードが消えた。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-SoC"
+      ],
+      "published": "2026-12-23",
+      "signals": "Phoronixで報道",
+      "impact": "古いARM機器を使う組み込み利用者に影響し、新SoC対応が広がる",
+      "entities": [
+        "Linux 7.5",
+        "ARM32",
+        "Apple M5"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Linux 7.5 IOMMU Fixes A Big NVMe Throughput Regression Since Linux 7.3",
+      "summary_ja": "Linux 7.3から非strictモードで起きていたNVMeのスループット低下を直すIOMMU修正が7.5に入り、7.3/7.4安定版へもバックポート予定。スケジューラ更新でもEPYCのCache Aware Schedulingに改善の可能性がある。",
+      "urls": [
+        "https://www.phoronix.com/rss.php"
+      ],
+      "published": "2026-12-23",
+      "signals": "PhoronixのRSSで確認(記事本文は未読)",
+      "impact": "LTSの7.3を使うサーバーのNVMe性能に関わる",
+      "entities": [
+        "Linux 7.5",
+        "Linux 7.3 LTS",
+        "IOMMU",
+        "NVMe"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Linux 7.3 Confirmed As This Year's LTS Kernel",
+      "summary_ja": "2026年のLTSカーネルは7.4ではなく7.3と正式に決まった(前回収集でも記録)。",
+      "urls": [
+        "https://www.phoronix.com/rss.php",
+        "https://www.kernel.org/releases.json"
+      ],
+      "published": "2026-12-22",
+      "signals": "Phoronixで報道。前回(12-23)も収集",
+      "impact": "企業やディストリビューションが長期採用する版",
+      "entities": [
+        "Linux 7.3 LTS"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Two stable kernels to spread holiday cheer (7.3.11 and 6.18.71)",
+      "summary_ja": "安定版カーネル7.3.11と6.18.71が公開された。多数の重要な修正を含み、更新が推奨されている。",
+      "urls": [
+        "https://lwn.net/Articles/1115828/",
+        "https://www.kernel.org/releases.json"
+      ],
+      "published": "2026-12-23",
+      "signals": "LWNで報道",
+      "impact": "LTS利用者全般に影響する保守更新",
+      "entities": [
+        "Linux 7.3.11",
+        "Linux 6.18.71"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Announcing Rust 1.101.0",
+      "summary_ja": "Rust 1.101.0が公開された。Cargoに既定のビルドプロファイルを選ぶbuild.profile / install.profileが追加され、関数単位の#[optimize(size|speed|none)]属性が安定化した。",
+      "urls": [
+        "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+      ],
+      "published": "2026-12-24",
+      "signals": "公式ブログ・LWN・Phoronixで報道",
+      "impact": "Linuxカーネルや多くの基盤ソフトで使う言語の定期リリース",
+      "entities": [
+        "Rust 1.101.0",
+        "Cargo build.profile"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Kubernetes v1.38: Per-Pod PID Limits in Alpha",
+      "summary_ja": "Kubernetes 1.38で、Podごとにプロセス数(PID)の上限を指定する機能がアルファで導入された。信頼できないコードを動かすAIエージェントのサンドボックスなどを想定している。",
+      "urls": [
+        "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/"
+      ],
+      "published": "2026-12-23",
+      "signals": "公式ブログの連載記事",
+      "impact": "マルチテナントのクラスタ運用に関わる",
+      "entities": [
+        "Kubernetes 1.38"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)",
+      "summary_ja": "Kubernetes 1.38で、seccompプロファイルをOCIレジストリから取得できるアルファ機能が入った。ノードの基本プロファイルと合成され厳しくする方向にのみ働く。CRI-Oは1.38で対応、containerdは対応作業中。",
+      "urls": [
+        "https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/"
+      ],
+      "published": "2026-12-22",
+      "signals": "公式ブログの連載記事",
+      "impact": "コンテナのセキュリティ設定の配布と署名管理が変わりうる",
+      "entities": [
+        "Kubernetes 1.38",
+        "seccomp",
+        "CRI-O"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Claude Code 2.1.354 - 2.1.358",
+      "summary_ja": "Claude Code 2.1.354で既定のOpus/Sonnetが5.6(提供先により異なる)、effort初期値がmediumになりsandbox.filesystem.askなども追加された。2.1.355から357はバグ修正、358はWindowsのautoモードのrm判定改善。",
+      "urls": [
+        "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+        "https://registry.npmjs.org/@anthropic-ai%2fclaude-code"
+      ],
+      "published": "2026-12-24",
+      "signals": "npmで12-21から24に5版。2.1.354は前回も収集",
+      "impact": "利用者の多いコーディングエージェント。企業はモデル既定値の変化を確認する必要がある",
+      "entities": [
+        "Claude Code 2.1.358",
+        "sandbox.filesystem.ask"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
+      "summary_ja": "Claude Fable 5.2とMythos 5.2が、Amazon BedrockのEU内クロスリージョン推論で使えるようになった。推論はEU内のリージョンにだけ送られる。Mythosは承認された組織向け。",
+      "urls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/"
+      ],
+      "published": "2026-12-23",
+      "signals": "AWS What's New",
+      "impact": "データ所在地の要件がある欧州の金融・医療・公共に効く",
+      "entities": [
+        "Claude Fable 5.2",
+        "Claude Mythos 5.2",
+        "Amazon Bedrock"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Unpatched vulnerability affecting Forgejo instances",
+      "summary_ja": "Forgejoが、ログイン済みユーザーがForgejo Actions経由で悪用できる未修正の脆弱性を報告し、修正までActionsの無効化を推奨している。",
+      "urls": [
+        "https://lwn.net/Articles/1115798/"
+      ],
+      "published": "2026-12-22",
+      "signals": "LWNで報道。前回も収集",
+      "impact": "セルフホストのGit基盤の運用者に影響",
+      "entities": [
+        "Forgejo Actions"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "GNU coreutils 9.13 released",
+      "summary_ja": "GNU coreutils 9.13が公開された。複数コマンドの性能改善、timeoutの-qオプション、stty -gでの速度の保存と復元などが入る。",
+      "urls": [
+        "https://lwn.net/Articles/1116407/"
+      ],
+      "published": "2026-12-23",
+      "signals": "LWN・Phoronixで報道",
+      "impact": "ほぼ全てのLinux環境の基本コマンド",
+      "entities": [
+        "coreutils 9.13"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Vite 8.4.6 / 8.5.0-beta.0",
+      "summary_ja": "Vite 8.4.6と8.5.0-beta.0が公開された。8.5ベータはimport attributes対応、sass v2対応、.wasm?initの非推奨化とsource phase importsの推奨などを含む。",
+      "urls": [
+        "https://raw.githubusercontent.com/vitejs/vite/main/packages/vite/CHANGELOG.md",
+        "https://registry.npmjs.org/vite"
+      ],
+      "published": "2026-12-24",
+      "signals": "npm公開。話題化は未確認",
+      "impact": "Webフロントの主要ビルドツール",
+      "entities": [
+        "Vite 8.4.6",
+        "Vite 8.5.0-beta.0"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Deno 2.9.10",
+      "summary_ja": "Deno 2.9.10が公開された。deno publish/packのjsr CLI利用化と、crypto・http・node互換の修正が中心。",
+      "urls": [
+        "https://raw.githubusercontent.com/denoland/deno/main/Releases.md",
+        "https://registry.npmjs.org/deno/2.9.10"
+      ],
+      "published": "2026-12-22",
+      "signals": "npm公開。話題化は未確認",
+      "impact": "JavaScriptランタイムの保守更新",
+      "entities": [
+        "Deno 2.9.10"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "containerd v2.4.4",
+      "summary_ja": "containerd v2.4.4がGoモジュールとして公開された(変更内容は未確認)。",
+      "urls": [
+        "https://proxy.golang.org/github.com/containerd/containerd/v2/@v/v2.4.4.info"
+      ],
+      "published": "2026-12-22",
+      "signals": "版の公開のみ確認",
+      "impact": "Kubernetesで広く使うコンテナランタイム",
+      "entities": [
+        "containerd 2.4.4"
+      ],
+      "hands_on_possible": false
+    }
+  ],
+  "unreachable": [
+    {
+      "url": "https://api.github.com/",
+      "reason": "403 (全32リポジトリ)"
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/70477",
+      "reason": "403"
+    },
+    {
+      "url": "https://lwn.net/Articles/1115624/",
+      "reason": "403 (購読者限定)"
+    }
+  ],
+  "notes": "GitHubは読めず、npm/PyPI/Goモジュールプロキシ/公式フィード/raw CHANGELOG/LWN/Phoronix/oss-securityで確認。Phoronixの記事はcurlでは403でWebFetch(4回)で読み、読んでいない記事はRSSのみ。items は前回(12-22収集)以降が中心で、7.3 LTS・Forgejo・Claude Code 2.1.354は前回と重複。Linux 7.4、Claude Opus/Sonnet 5.6、Git 2.98.0(12-20から21)は前回収録のため省いた。HNではほかに 'Jensen Huang says Nvidia will now be a frontier AI model company'(1033pt)、OpenAI CodexがMIDI等の作曲を拒否する件(405pt、本文未読)、AirDropの0-clickチェーン(https://calif.io/research/airdrop、AppleのCVE-2026-114015)が話題で、他グループ向け。OpenStack・OpenShiftの期間内の新発表は確認していない。ollama v0.40.26がGoプロキシに12-24付で出ている(内容未確認)。"
+}

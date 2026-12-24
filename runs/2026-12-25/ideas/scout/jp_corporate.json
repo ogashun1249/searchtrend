@@ -1,0 +1,150 @@
+{
+  "group": "jp_corporate",
+  "collected_at": "2026-12-25",
+  "candidates": [
+    {
+      "id": "toshiba-fewshot-site-sound-detection",
+      "research_title": "現場ごとに異なる設備音や発話を高精度に認識できる二つのAI技術（POP-SED: Prototype Orthogonal Projection for Robust Few-shot Sound Event Detection ほか）",
+      "org": "東芝（研究開発センター）",
+      "country": "JP",
+      "published": "2026-10-22",
+      "primary_url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2610-01.html",
+      "paper_url": "",
+      "what_is_new": "検出したい音の見本を数個登録するだけで、追加学習なしに長時間の収録から同じ種類の音の区間を検出する。背景雑音の特徴を推定して抑える方式を使う。あわせて、利用者の訂正記録のうち関係するものだけを LLM に渡して専門用語の書き起こしを直す技術も発表した。Interspeech 2026 で発表。",
+      "evidence_of_usefulness": "発表ページによると、DCASE 2024 Task 5 の検証用データで追加学習なしの F値 62.35%（追加学習する公開手法に匹敵）。リアルタイム検出も確認。音声認識は直近の訂正記録を使う比較方式に対し、LLM への入力文字数を英語 70.9%・日本語 71.7% 削減し、キーワードの F値が英語 83.6→85.6%、日本語 64.8→67.3%。",
+      "existing_products": [
+        {
+          "name": "Hmcomm 異音検知ソリューション（FAST-D）",
+          "url": "https://voix.jp/biz/?p=62690",
+          "note": "工場向けの異音検知サービス。数個の見本の登録だけで検出対象を切り替える方式かは未確認"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "設備音や警報音のデータを大量に集められない中小の工場や保守会社が、数個の録音を登録するだけで異音や警報を監視できる。",
+      "scale_guess": "small",
+      "notes": "F値 62% は単独で自動停止に使える精度ではなく、通知・区間の絞り込み向き。公開ベンチマーク (DCASE Task 5) は生物音が中心で、工場の音での数値は発表ページに無い。コード公開の記載なし、東芝の特許は未確認。事業化する場合は東芝からのライセンスか公開手法での代替になる。異音検知サービス全般は既存が多い。",
+      "moat": {
+        "type": "data",
+        "why": "現場ごとの音の見本と訂正記録が使うほど蓄積し、その現場の検出・書き起こしの質を左右する。",
+        "url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2610-01.html"
+      },
+      "oss_overlap": [
+        {
+          "name": "DCASE few-shot bioacoustic event detection のベースライン",
+          "url": "https://github.com/c4dm/dcase-few-shot-bioacoustic"
+        }
+      ]
+    },
+    {
+      "id": "ntt-mmwave-rotating-blade-inspection",
+      "research_title": "世界初、風力発電風車の無停止点検に向け、ブレード内部を調べる基礎技術を実証",
+      "org": "NTT（北拓、ジャパン・インフラ・ウェイマークと共同）",
+      "country": "JP",
+      "published": "2026-12-21",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/12/21/261221b.html",
+      "paper_url": "",
+      "what_is_new": "ドローン搭載のミリ波レーダで、回転中のブレードの内部の異常（水分の滞留、落雷用の導線の状態）を透過・反射波から推定する。発表は、運転を止めずに内部状態を非接触で調べる実証は世界初としている。",
+      "evidence_of_usefulness": "発表ページによると、回転する模型風車（距離1〜6m、SVM）で水分の有無の再現率93%、模擬アルミ棒の有無85%。実風車では約25mから回転中ブレードの反射波の取得を確認した（異常検知の性能は未評価）。2028年度末に技術確立、2029年度末にサービス化を目標。",
+      "existing_products": [
+        {
+          "name": "Quali Drone（RWE と AQUADA-GO）",
+          "url": "https://dk.rwe.com/en/press-and-news/2026-01-15-first-autonomous-inspection-of-operational-offshore-wind-turbines-demonstrated/",
+          "note": "回転中のブレード損傷をドローンで点検する実証。レーダでの内部の水分・導線の確認ではない"
+        },
+        {
+          "name": "日立パワーソリューションズの風車ブレード点検サービス",
+          "url": "https://monoist.itmedia.co.jp/mn/articles/2202/14/news063.html",
+          "note": "ドローンとAIによる点検サービス（2022年発表）。停止時の外観点検が中心"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "落雷のあと風車を止めて点検するか判断に困る風力発電事業者に、回したまま内部の一次スクリーニングを提供する。",
+      "scale_guess": "small",
+      "notes": "実風車での異常検知は未検証、模型は距離1〜6mで水分は満水と水なしの比較。再現率のみで誤検知率は本文で未確認。NTT 側の特許は未確認、サービス化目標が2029年度末のため第三者の参入はNTTとの連携が前提になりうる。ドローン・レーダは市販品でも実証は大がかり。",
+      "moat": {
+        "type": "vertical",
+        "why": "風車点検の現場知見とドローン飛行の運用を組み合わせないと検知対象や測定条件を決められない。",
+        "url": "https://group.ntt/jp/newsrelease/2026/12/21/261221b.html"
+      },
+      "oss_overlap": []
+    },
+    {
+      "id": "hitachi-physical-ai-control-guardrail",
+      "research_title": "社会インフラにおけるフィジカルAIの安全運用に向けたガードレール技術",
+      "org": "日立製作所 研究開発グループ",
+      "country": "JP",
+      "published": "2026-09-14",
+      "primary_url": "https://www.hitachi.com/ja-jp/press/articles/2026/09/0914/",
+      "paper_url": "",
+      "what_is_new": "仕様書や構造情報をナレッジグラフにして、AI でハザード分析と安全制約の抽出を支援する。実行時は AI が出した制御指令を Control Barrier Function で評価して必要な範囲だけ補正し、最終停止は AI と別系統の安全装置が担う。設計時と実行時を一貫してつなぐ。",
+      "evidence_of_usefulness": "発表ページによると、公開設計仕様を使った予備評価で主要ハザード22件中20件を抽出（専門家レビュー前提）。自動走行システムのシミュレーションで、従来の非常時停止制御と比べ過度な停止を89%削減。一部を IEEE ITSC 2026 で発表予定と記載。",
+      "existing_products": [
+        {
+          "name": "NVIDIA Halos for Robotics",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-halos-for-robotics-the-industrys-first-full-stack-safety-system-for-physical-ai",
+          "note": "ロボット向けのフルスタック安全システム。大手の基盤で、近い領域"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "AI で搬送車やロボットを動かしたい工場・物流事業者の、安全のために止まりすぎて稼働率が落ちる困りごとを減らす。",
+      "scale_guess": "large",
+      "notes": "シミュレーションと予備評価のみで、規格適合を示すものではないと発表に明記。日立が特許出願中。CBF は一般的な制御手法で、取り込まれる先の OSS は未調査。安全認証と実機検証に時間と資金が要る。発表から約100日（lookback 内）。",
+      "moat": {
+        "type": "",
+        "why": "",
+        "url": ""
+      },
+      "oss_overlap": []
+    },
+    {
+      "id": "nec-daylight-freespace-cvqkd",
+      "research_title": "NEC、国内初、日中の屋外で空間光伝送による量子鍵配送の実証に成功",
+      "org": "日本電気（NEC）",
+      "country": "JP",
+      "published": "2026-12-03",
+      "primary_url": "https://jpn.nec.com/press/202612/20261203_01.html",
+      "paper_url": "",
+      "what_is_new": "光ファイバを使わず、連続量量子鍵配送（CV-QKD）で晴天の日中の屋外でも暗号鍵を共有した。単一光子検出器のような特殊機器が不要で、高速ステアリングミラーで大気の揺らぎによるビームのずれを補正する。",
+      "evidence_of_usefulness": "発表ページによると、約340mの屋外光路で、太陽光などのノイズを従来の BB84 方式の1/100以下に抑え、晴天の日中や曇天・雨天でも安定して鍵配送できることを確認した（2026年11月の実証）。",
+      "existing_products": [
+        {
+          "name": "KEEQuant の商用 CV-QKD 装置の空間光対応（QuINSiDa プロジェクト）",
+          "url": "https://www.laserfocusworld.com/quantum/article/55395214/quantum-safe-free-space-connectivity",
+          "note": "ドイツで商用 CV-QKD 装置を空間光に適応して実証。非常に近い"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "光ファイバを敷けない拠点間（港湾、キャンパス、仮設拠点など）で機密通信をしたい重要インフラ事業者向けの鍵配送。",
+      "scale_guess": "large",
+      "notes": "距離は約340mで、鍵生成レートは発表ページで確認できていない。総務省の研究開発委託の成果を含む。耐量子計算機暗号（PQC）で足りる用途も多く、市場は限られる。第三者の事業化には装置開発力か NEC との連携が要る。",
+      "moat": {
+        "type": "hardware",
+        "why": "光学系と追尾機構を含む装置の開発が要り、ソフトウェアだけでは再現できない。",
+        "url": "https://jpn.nec.com/press/202612/20261203_01.html"
+      },
+      "oss_overlap": []
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://www.sony.com/ja/SonyInfo/News/",
+      "code": "curl_403",
+      "reason": "403。WebSearch でも該当する新しい研究発表を特定できず"
+    },
+    {
+      "url": "https://www.toshiba.co.jp/rdc/rd/topics/",
+      "code": "other",
+      "reason": "404。https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics.html で代替して取得"
+    },
+    {
+      "url": "https://jpn.nec.com/press/",
+      "code": "other",
+      "reason": "一覧が curl の HTML に含まれない。WebSearch と個別ページで代替"
+    },
+    {
+      "url": "https://github.com/c4dm/dcase-few-shot-bioacoustic",
+      "code": "curl_403",
+      "reason": "403。存在は WebSearch の結果で確認し、中身は未読"
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+ "group": "global_platforms",
+ "collected_at": "2026-12-24T23:14:50Z",
+ "items": [
+  {
+   "title": "backdoor in upstream anacron since Dec 2025",
+   "summary_ja": "Debian パッケージの監査で、anacron 2.3-46 から 2.3-53 に root で任意のペイロードを実行できるバックドアが見つかったと、Google の研究者らが oss-security に報告した。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+    "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=60"
+   ],
+   "published": "2026-12-24",
+   "signals": "HN 162点 / 23コメント（取得時点）",
+   "impact": "定期実行デーモンの上流に約1年バックドアがあった事例で、該当版を取り込んだ Linux ディストリビューションの利用者に影響しうる（OSS サプライチェーン）",
+   "entities": [
+    "anacron 2.3-46..2.3-53",
+    "Debian"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Announcing Rust 1.101.0",
+   "summary_ja": "Rust 1.101.0 が公開された。関数単位でコンパイラの最適化設定を変える注釈、SyncView 型の追加、cargo がリモートリポジトリ取得に git コマンドを使う変更などが入る。",
+   "urls": [
+    "https://blog.rust-lang.org/feed.xml",
+    "https://lwn.net/Articles/1116414/",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-24",
+   "signals": "LWN・Phoronix・公式ブログで言及",
+   "impact": "Linux カーネルやクラウド基盤でも使われる言語の定期安定版",
+   "entities": [
+    "Rust 1.101.0",
+    "cargo"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "GNU coreutils 9.13 released",
+   "summary_ja": "coreutils 9.13 が公開された。複数のユーティリティの性能改善、timeout の -q オプション追加、stty -g での速度の保存・復元などを含む。",
+   "urls": [
+    "https://lwn.net/Articles/1116407/",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-23",
+   "signals": "LWN・Phoronix で言及",
+   "impact": "ほぼ全ての GNU/Linux 環境の基本コマンド群の更新",
+   "entities": [
+    "GNU coreutils 9.13"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux 7.3 Confirmed As This Year's LTS Kernel",
+   "summary_ja": "Linux 7.3 が 2026 年の長期サポート（LTS）カーネルに決まったと報じられた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-22",
+   "signals": "Phoronix の報道（本文は未読）",
+   "impact": "LTS 版はディストリビューション、組込み、クラウドで長期間使われる基準になる",
+   "entities": [
+    "Linux 7.3 LTS"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Two stable kernels to spread holiday cheer",
+   "summary_ja": "安定版カーネル 7.3.11 と 6.18.71（LTS）が公開され、利用者に更新が推奨された。",
+   "urls": [
+    "https://lwn.net/Articles/1115828/",
+    "https://www.kernel.org/feeds/kdist.xml"
+   ],
+   "published": "2026-12-23",
+   "signals": "LWN と kernel.org に掲載",
+   "impact": "稼働中の Linux サーバーが取り込む定常の修正版",
+   "entities": [
+    "Linux 7.3.11",
+    "Linux 6.18.71"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "MGLRU-FG Makes It Into Linux 7.5 For Some Very Nice Performance Gains",
+   "summary_ja": "メモリ回収方式 MGLRU の改良（頻度に基づくページ昇格、MGLRU-FG）が Linux 7.5 にマージされた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-23",
+   "signals": "Phoronix の報道（CachyOS の記事でも言及）",
+   "impact": "メモリが逼迫するサーバーや端末の性能に影響するカーネルのメモリ管理の変更",
+   "entities": [
+    "Linux 7.5",
+    "MGLRU-FG"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux 7.5 Networking Merges Initial Infrastructure For QUIC, More WiFi 8",
+   "summary_ja": "Linux 7.5 のネットワーク部分に、QUIC のカーネル内対応の最初の基盤と、WiFi 8 関連の追加がマージされた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-23",
+   "signals": "Phoronix の報道（本文は未読）",
+   "impact": "HTTP/3 の下位プロトコル QUIC がカーネルに入り始め、Web サーバーやクラウドの通信に関わる",
+   "entities": [
+    "Linux 7.5",
+    "QUIC"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linux Live Update Orchestrator Now Supports Preserving PCI Devices Across Kernel Updates",
+   "summary_ja": "再起動せず kexec でカーネルを更新する LUO/KHO が、Linux 7.5 で PCI デバイスの状態保持に対応した。Google 主導の取り組み。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-23",
+   "signals": "Phoronix の報道",
+   "impact": "VM を動かすクラウド事業者の無停止に近いホスト更新に効く",
+   "entities": [
+    "Linux 7.5",
+    "Live Update Orchestrator",
+    "KHO"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AMD EPYC Squeezing More Performance With Linux 7.5 Scheduler Update",
+   "summary_ja": "Linux 7.5 のスケジューラ更新がマージされ、Cache Aware Scheduling を使う AMD EPYC サーバーで性能向上が見込まれると報じられた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-22",
+   "signals": "Phoronix の報道",
+   "impact": "サーバー向け CPU でのスケジューリング性能に関わる",
+   "entities": [
+    "Linux 7.5",
+    "Cache Aware Scheduling",
+    "AMD EPYC"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux 7.5 IOMMU Fixes A Big NVMe Throughput Regression Since Linux 7.3",
+   "summary_ja": "Linux 7.3 から非 strict モードで起きていた NVMe の転送性能低下を直す IOMMU の修正が 7.5 にマージされた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-23",
+   "signals": "Phoronix の報道",
+   "impact": "7.3 は今年の LTS のため、サーバーのストレージ性能に影響しうる",
+   "entities": [
+    "Linux 7.5",
+    "Linux 7.3",
+    "IOMMU",
+    "NVMe"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linux 7.5 Makes Dynamic Debug Many Times Faster / Kernel Stack Traces Option",
+   "summary_ja": "Linux 7.5 で Dynamic Debug が大幅に高速化され、スタックトレースにソース行情報を含める CONFIG_KALLSYMS_LINEINFO も追加された。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-23",
+   "signals": "Phoronix の報道2本",
+   "impact": "カーネルの障害調査をする開発者・運用者に効く",
+   "entities": [
+    "Linux 7.5",
+    "dyndbg",
+    "CONFIG_KALLSYMS_LINEINFO"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux 7.5 Drops Most ARM32 Board Files, Adds Apple M4 Pro/Max + M5 & Qualcomm Maili",
+   "summary_ja": "Linux 7.5 の SoC 関連の大型マージで、ARM32 の多くのボードファイルが削除され、Apple M4 Pro/Max・M5 などの定義が追加された。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-23",
+   "signals": "Phoronix の報道",
+   "impact": "古い ARM32 組込み機器の利用者と、新しい Arm ハードの利用者に影響する",
+   "entities": [
+    "Linux 7.5",
+    "ARM32",
+    "Apple M4/M5"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Kubernetes v1.38: Per-Pod PID Limits in Alpha",
+   "summary_ja": "Kubernetes v1.38 の Alpha 機能として、Pod ごとにプロセス ID の上限を設定できるようになった。記事は AI エージェントのサンドボックスなど信頼できないコードの封じ込めを用途に挙げる。",
+   "urls": [
+    "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/"
+   ],
+   "published": "2026-12-23",
+   "signals": "Kubernetes 公式ブログ",
+   "impact": "マルチテナントや AI エージェントを動かすクラスタの隔離に効く",
+   "entities": [
+    "Kubernetes 1.38",
+    "PID limits"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)",
+   "summary_ja": "v1.38 の Alpha 機能で、Pod が seccomp プロファイルを OCI レジストリから取得できるようになった。CRI-O は 1.38 で対応し、containerd は対応作業中。",
+   "urls": [
+    "https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/"
+   ],
+   "published": "2026-12-22",
+   "signals": "Kubernetes 公式ブログ",
+   "impact": "システムコール制限をイメージと同じ方法で配布・署名できるようになる",
+   "entities": [
+    "Kubernetes 1.38",
+    "seccomp",
+    "CRI-O 1.38"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Fighting maintainer fatigue in Kyverno: Automation first, AI second, and an OpenShell sandbox around it all",
+   "summary_ja": "CNCF 卒業プロジェクト Kyverno で、増える PR・Issue に自動化と AI エージェントで対応し、エージェントはサンドボックス内で動かす取り組みが紹介された。",
+   "urls": [
+    "https://www.cncf.io/blog/2026/12/23/fighting-maintainer-fatigue-in-kyverno-automation-first-ai-second-and-an-openshell-sandbox-around-it-all/"
+   ],
+   "published": "2026-12-23",
+   "signals": "CNCF 公式ブログ",
+   "impact": "AI 生成の投稿が増える中の OSS 保守と、プロンプトインジェクション対策の実例",
+   "entities": [
+    "Kyverno",
+    "OpenShell"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Remediating CVEs across the stack",
+   "summary_ja": "Fairwinds が、直近の連続した CVE（Envoy の 13 件を含む Kubernetes 環境の各層）を管理対象クラスタ群で修正した経験を CNCF ブログで紹介した。",
+   "urls": [
+    "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/"
+   ],
+   "published": "2026-12-23",
+   "signals": "CNCF 公式ブログ",
+   "impact": "Kubernetes を運用する企業の脆弱性対応の参考",
+   "entities": [
+    "Envoy",
+    "Kubernetes",
+    "kgateway",
+    "cert-manager"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Unpatched vulnerability affecting Forgejo instances",
+   "summary_ja": "Forgejo は、ログイン済みユーザーが Forgejo Actions 経由で悪用できる未修正の脆弱性があるとして、修正まで Actions の無効化を推奨した。",
+   "urls": [
+    "https://lwn.net/Articles/1115798/"
+   ],
+   "published": "2026-12-22",
+   "signals": "LWN に掲載",
+   "impact": "Forgejo を自前運用する組織に直接影響する",
+   "entities": [
+    "Forgejo",
+    "Forgejo Actions"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "The beginning of the 7.5 merge window",
+   "summary_ja": "LWN が Linux 7.5 のマージウィンドウ前半の変更をまとめた（購読者限定で本文は未読）。",
+   "urls": [
+    "https://lwn.net/headlines/rss"
+   ],
+   "published": "2026-12-24",
+   "signals": "LWN 有料記事",
+   "impact": "次期カーネルの変更全体像",
+   "entities": [
+    "Linux 7.5"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Coreboot 26.12 Released With Updated AI Rules, New AMD EPYC Motherboards",
+   "summary_ja": "オープンソースのファームウェア Coreboot 26.12 が公開され、AI/LLM 利用に関する規則の更新と AMD EPYC マザーボード対応の追加が入った。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-24",
+   "signals": "Phoronix の報道",
+   "impact": "サーバーや PC のファームウェアを担う基盤 OSS の定期版",
+   "entities": [
+    "Coreboot 26.12"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Mold 3.1 High Speed Linker Now Supports macOS & Windows With Very Fast Results",
+   "summary_ja": "Rust で書き直された高速リンカ Mold 3 系の 3.1 が、macOS と Windows でのリンクに対応したと報じられた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-24",
+   "signals": "Phoronix の報道",
+   "impact": "大規模ビルドを行う開発者のビルド時間に効く",
+   "entities": [
+    "mold 3.1"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Proposal to endorse Web Sustainability Guidelines (WSG) as a W3C Statement",
+   "summary_ja": "Web Sustainability Guidelines を W3C Statement として承認する提案が出された。",
+   "urls": [
+    "https://www.w3.org/news/",
+    "https://www.w3.org/news/feed/"
+   ],
+   "published": "2026-12-22",
+   "signals": "W3C News",
+   "impact": "持続可能な Web 制作の指針の位置づけが上がる可能性がある",
+   "entities": [
+    "WSG",
+    "W3C"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "W3C invites implementations of RDF 1.2 N-Triples",
+   "summary_ja": "RDF 1.2 N-Triples の実装が募集された。トリプル自体を目的語にできる triple term が導入される。",
+   "urls": [
+    "https://www.w3.org/news/",
+    "https://www.w3.org/news/feed/"
+   ],
+   "published": "2026-12-22",
+   "signals": "W3C News",
+   "impact": "リンクトデータ・知識グラフの標準の更新",
+   "entities": [
+    "RDF 1.2"
+   ],
+   "hands_on_possible": true
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.phoronix.com/",
+   "reason": "個別記事は403。RSS (rss.php) の要約に基づく"
+  },
+  {
+   "url": "https://lwn.net/Articles/1115624/",
+   "reason": "購読者限定（403）"
+  },
+  {
+   "url": "https://github.com/tc39/proposals",
+   "reason": "curl の atom 取得が403。WebFetch は追加で使っていない"
+  },
+  {
+   "url": "https://www.amd.com/en/developer/sev.html",
+   "reason": "未取得（前回は接続失敗）。今回は確認していない"
+  },
+  {
+   "url": "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/overview.html",
+   "reason": "未取得（製品概要ページ）"
+  },
+  {
+   "url": "https://docs.redhat.com/en/documentation/openshift_container_platform/",
+   "reason": "未取得。Red Hat の RSS で代替"
+  }
+ ],
+ "notes": "対象は主に 2026-12-21 以降。12-23 回と重複しうる話題（7.3 LTS、Forgejo、W3C の2件など）を含むので選定時に確認すること。Phoronix 由来の項目は出典が RSS の URL（本文未読）。Confidential Computing は期間内の新着を確認できず（CCC と NVIDIA のフィードに該当なし、confidential-containers は v0.24.0 が最新だが WebFetch の保存版は12月4日時点）。Chrome・web.dev・WebKit・Mozilla Hacks・MDN のフィードにも 12-21 以降の記事なし。OpenStack・OpenShift の大型リリースは確認できず。kernelnewbies は今回未取得。WebFetch は1回使用。"
+}

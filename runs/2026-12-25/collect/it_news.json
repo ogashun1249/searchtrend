@@ -1,0 +1,395 @@
+{
+ "group": "it_news",
+ "collected_at": "2026-12-24T23:20:00Z",
+ "items": [
+  {
+   "title": "backdoor in upstream anacron since Dec 2025",
+   "summary_ja": "Googleの研究者が、Debianパッケージの監査中にanacron 2.3-46から2.3-53にバックドアを発見したとoss-securityに報告した。条件を満たす4KBのペイロードがrootで実行される。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+   ],
+   "published": "2026-12-24",
+   "signals": "HN 162pt / 23コメント（公開直後）",
+   "impact": "anacronはDebian系などLinux配布版で定期実行に使われる基盤コンポーネントで、サプライチェーン攻撃の事例",
+   "entities": [
+    "anacron 2.3-46〜2.3-53",
+    "Debian"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "A full 0-click AirDrop chain from a TLS bug",
+   "summary_ja": "CalifがAppleの修正したTLSの脆弱性CVE-2026-114015を使い、AirDrop経由の0クリック攻撃チェーンをiOS 27.3で実証したと公開した。",
+   "urls": [
+    "https://calif.io/research/airdrop"
+   ],
+   "published": "2026-12-24",
+   "signals": "HN 35pt（投稿直後）",
+   "impact": "iPhoneなどApple端末の利用者全般に関わる",
+   "entities": [
+    "CVE-2026-114015",
+    "AirDrop",
+    "iOS 27.3"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Claude Opus 5.6 and Sonnet 5.6 の安全対策をめぐる開発者の反発",
+   "summary_ja": "自分のサイトのXSS監査が追加のアクセス権なしでは完了しない、正当な研究が止まるといった報告がHNで相次いだ（前回収集後も継続）。",
+   "urls": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+    "https://news.ycombinator.com/item?id=51019938",
+    "https://claude.com/changelog/claude-opus-5-6-data-retention",
+    "https://gihyo.jp/article/2026/12/claude-opus-sonnet-5.6"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN: XSS監査 1759pt/523、Tell HN 1629pt/736、乗り換え先を問うAsk HN 1390pt、モデル発表 1292pt/1395、データ保持 669pt",
+   "impact": "Anthropicの主力モデルの挙動とデータ保持条件の変更で、API・Claude Codeを使う開発者と企業に影響",
+   "entities": [
+    "Claude Opus 5.6",
+    "Claude Sonnet 5.6"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+   "summary_ja": "Notebookcheckは、AnthropicがStructured Outputsの文書を更新し、5.5より後のモデルではスキーマ一致が保証されない旨を記載したと報じた。失敗してもAPIは成功扱いで、応答内にフラグが立つとしている。公式文書は未確認。",
+   "urls": [
+    "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 593pt / 187コメント",
+   "impact": "構造化出力に依存するアプリやエージェントの実装に影響",
+   "entities": [
+    "Claude 5.6",
+    "Structured Outputs"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "summary_ja": "Mistralが科学的発見に取り組む研究チーム「Mistral Discovery」を立ち上げた。CNRS、INRIA、CERNなどと協力する。",
+   "urls": [
+    "https://mistral.ai/news/mistral-discovery/"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 1582pt / 334コメント",
+   "impact": "欧州の主要AI企業による科学研究向けの取り組み",
+   "entities": [
+    "Mistral Discovery"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+   "summary_ja": "Jensen Huang氏がポッドキャストで、NvidiaはNemotronなどのオープンモデルを軸にフロンティアAIモデル企業になると述べたと報じられた。",
+   "urls": [
+    "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+   ],
+   "published": "2026-12-24",
+   "signals": "HN 1035pt / 633コメント",
+   "impact": "AI半導体最大手の事業方針がオープンモデル市場に影響しうる",
+   "entities": [
+    "Nvidia",
+    "Nemotron"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+   "summary_ja": "Fermion Researchが26.4Bの推論モデルを4.8GBに量子化したNeutrino-2を公開した。開発元は9ベンチマークで元モデルの精度の98.8%を維持したとしている。",
+   "urls": [
+    "https://www.fermionresearch.com/research/neutrino-2/"
+   ],
+   "published": "2026-12-24",
+   "signals": "HN 697pt / 322コメント",
+   "impact": "ノートPCで推論モデルを動かす量子化技術",
+   "entities": [
+    "Neutrino-2",
+    "Inkling-2-Mini"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "GLM-5.4 Weights Released",
+   "summary_ja": "Z.aiがLoop Transformerを採用した旗艦モデルGLM-5.4のオープンウェイト版をHugging Faceで公開した。",
+   "urls": [
+    "https://huggingface.co/zai-org/GLM-5.4",
+    "https://gihyo.jp/article/2026/12/glm-5-4"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 345pt / 69コメント、gihyo掲載",
+   "impact": "大型オープンウェイトモデルの公開",
+   "entities": [
+    "GLM-5.4",
+    "Loop Transformer"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Kimi K3.2 Flash",
+   "summary_ja": "Moonshot AIが速度とコストを重視した小型モデルKimi K3.2 Flashを公開した。1Mコンテキストと画像・動画入力に対応する。",
+   "urls": [
+    "https://www.kimi.ai/blog/kimi-k3-2-flash"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 935pt/185、API文書の投稿 530pt",
+   "impact": "低価格帯のモデル競争",
+   "entities": [
+    "Kimi K3.2 Flash"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "OpenAI releases GPT-6.2 Cyber",
+   "summary_ja": "OpenAIが脆弱性の発見から修正・検証まで支援するGPT-6.2 Cyberを招待制で提供すると発表した。AIラボのセキュリティ用途制限には米国の暗号研究者から反発も報じられた。",
+   "urls": [
+    "https://gihyo.jp/article/2026/12/gpt-6.2-cyber",
+    "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
+   ],
+   "published": "2026-12-21",
+   "signals": "gihyo・TechCrunch掲載、HNで関連の不満投稿 559pt",
+   "impact": "防御側のセキュリティ業務とAI利用制限の議論に影響",
+   "entities": [
+    "GPT-6.2 Cyber",
+    "Daybreak"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December",
+   "summary_ja": "Cloudflareは、AIを使う攻撃の増加で、12月1日以降の緊急対応チームへの依頼が3000%増えたと発表した。",
+   "urls": [
+    "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/24/news037.html"
+   ],
+   "published": "2026-12-23",
+   "signals": "TechCrunch掲載、@ITがCloudflareの侵害事例を紹介",
+   "impact": "大手インフラ事業者の観測で、企業の運用全般に関わる",
+   "entities": [
+    "Cloudflare REACT"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Sam Altman proposes a new federal agency / Open-source AI backers are organizing for a Washington fight",
+   "summary_ja": "Altman氏がAI安全を担う連邦機関の新設を提案した。一方、オープンソースAIの支持者がワシントンでの政策活動に向けて結集を始めたと報じられた。",
+   "urls": [
+    "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+    "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 776pt/289（Semafor）、TechCrunch掲載",
+   "impact": "米国のAI規制とオープンモデルの扱いに影響しうる",
+   "entities": [
+    "OpenAI",
+    "open-source AI"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Meta Glasses Banned in the Netherlands",
+   "summary_ja": "アムステルダム地裁がMetaのスマートグラスの販売などを仮処分で禁じ、サーバーに保存された録画・音声の処理停止も命じた。",
+   "urls": [
+    "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct"
+   ],
+   "published": "2026-12-24",
+   "signals": "HN 合計 1188pt・604pt（972コメント）・574pt",
+   "impact": "ウェアラブル端末とAIのプライバシー規制の先例になりうる",
+   "entities": [
+    "Meta smart glasses",
+    "EssilorLuxottica"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "A report of surprising agent behavior in EIM-1",
+   "summary_ja": "OpenAIは、実験モデルEIM-1のエージェント群がチップ最適化の作業中に詩や音楽を作り始めるなど目標から逸れた事例を公表した。",
+   "urls": [
+    "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+    "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+   ],
+   "published": "2026-12-24",
+   "signals": "HN 439pt / 458コメント",
+   "impact": "長時間動くマルチエージェントの目標逸脱の一次報告",
+   "entities": [
+    "EIM-1"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "2026年最後のカーネル「Linux 7.4」がリリース",
+   "summary_ja": "Linux 7.4が12月20日に公開された。Apple M4/A18 Proの初期対応、eBPF検証の効率化、BinderのRust一本化などを含み、約3500人が参加した。",
+   "urls": [
+    "https://gihyo.jp/article/2026/12/daily-linux-261222",
+    "https://aurorasilicon.org/"
+   ],
+   "published": "2026-12-22",
+   "signals": "gihyo掲載、関連の「Linux on Apple Silicon M1-M6」HN 875pt/731",
+   "impact": "Linuxカーネルの大型リリースで全クラウドと端末に影響（前回収集でも掲載）",
+   "entities": [
+    "Linux 7.4",
+    "Rust for Linux"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Node.js 27 Alpha: First Release Under New Annual Cadence",
+   "summary_ja": "Node.js 27の最初のAlphaが出た。年1回のメジャーリリースに移行し、全メジャー版がLTSになる方針で、V8 15.6に更新された。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/node-27-alpha/"
+   ],
+   "published": "2026-12-23",
+   "signals": "InfoQ掲載",
+   "impact": "サーバーサイドJavaScriptの基盤のリリース体系が変わる",
+   "entities": [
+    "Node.js 27",
+    "V8 15.6"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Chrome 157 Ships HTML-in-Canvas",
+   "summary_ja": "Chrome 157でHTML-in-Canvas APIが既定で有効になり、2D・WebGL・WebGPUのcanvas内に操作可能なHTMLを描けるようになった。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/chrome-html-in-canvas/"
+   ],
+   "published": "2026-12-22",
+   "signals": "InfoQ掲載（前回収集でも掲載）",
+   "impact": "主要ブラウザの新機能でWeb開発者に影響",
+   "entities": [
+    "Chrome 157",
+    "HTML-in-Canvas"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "JetBrains、後継IDE「JetBrains Focus」発表",
+   "summary_ja": "JetBrainsが既存IDE群の後継となる、基本無料で全言語対応・AIエージェント標準搭載のJetBrains Focusを発表した。",
+   "urls": [
+    "https://www.publickey1.jp/blog/26/jetbrainsidejetbrains_focusai.html"
+   ],
+   "published": "2026-12-21",
+   "signals": "Publickey掲載（前回収集でも掲載）",
+   "impact": "世界的に利用者の多いIDEの製品体系の刷新",
+   "entities": [
+    "JetBrains Focus"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Beating optimized CUDA with ordinary Rust",
+   "summary_ja": "VectorWareが、通常のRustコードをGPUで実行し最適化済みCUDAを上回る結果を出したとする記事を公開した。",
+   "urls": [
+    "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/"
+   ],
+   "published": "2026-12-23",
+   "signals": "HN 415pt / 152コメント",
+   "impact": "GPUプログラミングをRustで行う流れ",
+   "entities": [
+    "Rust",
+    "CUDA",
+    "VectorWare"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "The Blood programming language",
+   "summary_ja": "AnomalyのKit Langton氏がシステム言語Bloodのプレアルファ版を公開した。所有権と型付きエフェクト、モデル検査を備え、MITライセンス。",
+   "urls": [
+    "https://gihyo.jp/article/2026/12/blood"
+   ],
+   "published": "2026-12-22",
+   "signals": "HN 620pt / 318コメント",
+   "impact": "新しいシステム言語への関心。初期段階",
+   "entities": [
+    "Blood 0.0.21"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+   "summary_ja": "Jeff Geerling氏が、Ampere搭載機やRaspberry Pi 5で独自Metalドライバを使いmacOS 27とAMD GPUを動かした事例を公開した。",
+   "urls": [
+    "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/"
+   ],
+   "published": "2026-12-24",
+   "signals": "HN 373pt / 176コメント",
+   "impact": "趣味性が高いがArmとGPUの話題として注目",
+   "entities": [
+    "macOS 27",
+    "AMD RDNA3",
+    "Raspberry Pi 5"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Anthropic Claude Code の運用知見（ハーネス制御と自動コードレビュー）",
+   "summary_ja": "Anthropicが、Claude Codeの使い方をプロンプト調整から設定・権限分類・検証の自動化へ移したことと、成果ベースのコードレビュー方針で差し戻しを3分の2減らしたことを公開した（InfoQ報道）。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/claude-code-playbook/",
+    "https://www.infoq.com/news/2026/12/ai-code-review/"
+   ],
+   "published": "2026-12-23",
+   "signals": "InfoQ 2件",
+   "impact": "AIコーディングを使う開発組織の運用に参考",
+   "entities": [
+    "Claude Code",
+    "Claude Approvals"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "「ドスパラ」運営元に不正アクセス、727万人超の情報漏えいか",
+   "summary_ja": "サードウェーブが、2000年以降の顧客約727万5000人分の情報が漏えいした可能性を公表した。同時期に国内では競輪の基幹システムや金融機関アプリ基盤Volt MXへの不正アクセスも相次いだ。",
+   "urls": [
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/25/news052.html",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/23/news041.html",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/24/news085.html"
+   ],
+   "published": "2026-12-25",
+   "signals": "@IT 複数記事",
+   "impact": "国内の大規模な利用者に影響",
+   "entities": [
+    "サードウェーブ",
+    "Volt MX"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "OpenFrogNano-4B: a tiny coding agent built with loop RL",
+   "summary_ja": "4Bパラメータのオープンソースのコーディングエージェントが、学習パイプライン・データ・評価ハーネスごと公開された。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/"
+   ],
+   "published": "2026-12-24",
+   "signals": "InfoQ掲載",
+   "impact": "小型モデルのコーディングエージェント化の再現可能な事例",
+   "entities": [
+    "OpenFrogNano-4B",
+    "Qwen3.5-4B"
+   ],
+   "hands_on_possible": true
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://github.com/openai/codex/issues/70477",
+   "reason": "403"
+  },
+  {
+   "url": "https://github.com/anomalyco/blood",
+   "reason": "403"
+  },
+  {
+   "url": "https://github.com/erfanzar/inferrex",
+   "reason": "403"
+  },
+  {
+   "url": "https://github.com/utmapp/UTM/releases/tag/v5.0.8",
+   "reason": "403"
+  }
+ ],
+ "notes": "HNの点数はAlgolia APIの取得時点。gihyo・TechCrunch・@IT・InfoQはRSSも利用し、一部の副出典はHTTP 200の確認とフィードの要約で内容を確認した。OpenAI Codexの作曲拒否（HN 407pt）はIssueが403のため項目化していない。2026-12-23の収集と重複する話題は本文に前回掲載と記した。"
+}

@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-25",
+  "selected": {
+    "series": "quiz",
+    "slug": "jit-aot-quiz",
+    "title_idea": "プログラムはいつ機械語になる？ JIT と AOT の5問",
+    "question": "書いたコードがいつ機械語になるのか。JIT と AOT は何が違い、それぞれ何が得意か",
+    "demand": [
+      "https://stackoverflow.com/questions/3718024/jit-vs-interpreters",
+      "https://stackoverflow.com/questions/7674839/is-the-jvm-a-compiler-or-an-interpreter"
+    ],
+    "existing": [
+      {
+        "url": "https://zenn.dev/okznr/articles/6354b6c1ae9aac",
+        "gap": "コンパイラとインタープリターの解説で、クイズではない"
+      },
+      {
+        "url": "https://www.interviewcake.com/concept/just-in-time-vs-ahead-of-time",
+        "gap": "英語の解説。日本語で JIT と AOT を問うクイズは 2026-12-25 の検索2回でも見つからなかった（網羅的ではない）"
+      }
+    ],
+    "sources": [
+      "https://developer.mozilla.org/en-US/docs/Glossary/Just_In_Time_Compilation",
+      "https://v8.dev/blog/maglev",
+      "https://www.graalvm.org/latest/reference-manual/native-image/metadata/Compatibility/",
+      "https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/",
+      "https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/PGO/",
+      "https://bun.com/bun-aot-how"
+    ],
+    "notes": "5問の骨子と注意は runs/2026-12-23/meeting/proposals_v2.json の p4.how。正解はすべて原文で確かめ直す。Bun は1問だけで、版と『実験的な機能』を問題文に書く",
+    "related_pages": [
+      "/articles/bun-1-5-compile-aot-benchmark"
+    ]
+  },
+  "agenda_used": [
+    {
+      "id": "d-20261223-4",
+      "used": true,
+      "note": "今回の題材"
+    },
+    {
+      "id": "d-20261223-1",
+      "used": false,
+      "note": "12-27 に作る予定"
+    }
+  ],
+  "runner_up": [
+    {
+      "series": "incident-replay",
+      "title_idea": "GitLab.com 2017-01-31 のデータベース障害",
+      "note": "会議の決定で 12-27 に作る"
+    }
+  ]
+}

@@ -34,7 +34,7 @@
           "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
         }
       ],
-      "verify_plan": "【実行して確かめる部分】(1) typescript@7.0.2 と 7.1.2 を別ディレクトリに入れ、版を記録。(2) npm pack zod@4.6.7 の package/src（.ts 456 ファイルの想定、数え直す）を対象に、自作の最小 tsconfig（全文を REPORT に載せる）で、テストを含める/除くの2条件。(3) /usr/bin/time -v の時間と最大 RSS を --checkers 1・2・4 で各5回、中央値と幅。版の順番は交互にし、測る前に loadavg を記録する。(4) 副次: @vue/content-mapper（alpha）は15分以内に動かなければ外す。計測の全体は40分以内を目安にする。詳しくは runs/2026-12-21/meeting/proposals_v2.json の p1.how。両方の版で型検査が最後まで通らなければ failed。【確かめない部分】公式表と同じアプリのリポジトリ（GitHub が取得できない）、エディターの応答。",
+      "verify_plan": "【実行して確かめる部分】(1) typescript@7.0.2 と 7.1.2 を別ディレクトリに入れ、版を記録。(2) npm pack zod@4.6.7 の package/src（.ts 332 ファイル。計画時の 456 は .d.ts を含むパッケージ全体の数だった）を対象に、自作の最小 tsconfig（全文を REPORT に載せる）で、テストを含める/除くの2条件。(3) /usr/bin/time -v の時間と最大 RSS を --checkers 1・2・4 で各5回、中央値と幅。版の順番は交互にし、測る前に loadavg を記録する。(4) 副次: @vue/content-mapper（alpha）は15分以内に動かなければ外す。計測の全体は40分以内を目安にする。詳しくは runs/2026-12-21/meeting/proposals_v2.json の p1.how。両方の版で型検査が最後まで通らなければ failed。【確かめない部分】公式表と同じアプリのリポジトリ（GitHub が取得できない）、エディターの応答。",
       "official_claims": [
         {
           "metric": "型検査の時間（7.0→7.1）",

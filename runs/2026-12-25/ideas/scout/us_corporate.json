@@ -1,0 +1,191 @@
+{
+  "group": "us_corporate",
+  "collected_at": "2026-12-25",
+  "candidates": [
+    {
+      "id": "agentic-nmr-structure-elucidation",
+      "research_title": "Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data",
+      "org": "Google Research",
+      "country": "US",
+      "published": "2026-12-23",
+      "primary_url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+      "paper_url": "https://arxiv.org/abs/2612.28288",
+      "what_is_new": "分子式と実測の1D NMR(1H・13C)から分子構造を推定する、LLMエージェントのチームと前向きシミュレーションによる検証を組み合わせたパイプライン。2D相関(COSY、HSQC、HMBC、NOESY)もシミュレーションして類似異性体の判別に使い、Webやデータベースは参照しない。",
+      "evidence_of_usefulness": "arXiv 2612.28288 の要旨: 20化合物の実測ベンチマークでTop-1 95.0%(19/20)、Top-3 100%(20/20)。単体モデルは50〜80%。非交換性1Hの前向き予測MAEは4データセットで0.101〜0.168 ppm。同要旨の2x2アブレーションでは、単一エージェント+検証器は65%、検証器なしのチームは35%。",
+      "existing_products": [
+        {
+          "name": "Mnova Structure Elucidation (Bruker/Mestrelab)",
+          "url": "https://store.bruker.com/products/mnova-structure-elucidation",
+          "note": "NMRデータから構造決定を自動化する商用CASEプラグイン。従来型アルゴリズムで、近い用途"
+        },
+        {
+          "name": "ACD/Labs Structure Elucidator Suite",
+          "url": "https://www.acdlabs.com/?p=1399",
+          "note": "商用の構造解析ソフト。ページはcurlで403のため中身は未確認(検索結果の題名のみ)"
+        },
+        {
+          "name": "NMR-Solver (研究)",
+          "url": "https://arxiv.org/abs/2509.00640",
+          "note": "スペクトル照合と物理に基づく最適化による自動構造解析の研究。製品ではない"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "創薬・受託合成の研究者がNMRスペクトルから構造を確認する手間と追加測定の時間を、候補順位と根拠つきの自動解析で減らす。",
+      "scale_guess": "small",
+      "notes": "査読前のarXiv。ベンチマークは20問と小さく、うち半数は単体エージェントが苦手な問題から選んでいる。上位モデル(Gemini 4 Argon)に依存。参照仕様と手順は論文の補足資料で公開されると要旨に記載があり、模倣されやすい。arXivのライセンス表示はCC BY 4.0。",
+      "moat": {},
+      "oss_overlap": []
+    },
+    {
+      "id": "llm-unlearning-adversarial-audit",
+      "research_title": "Can LLMs Truly Forget? Revealing Unlearning Gaps Through Adversarial Evaluation",
+      "org": "Microsoft / University of Massachusetts Amherst",
+      "country": "US",
+      "published": "2026-11-30",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "paper_url": "https://arxiv.org/abs/2608.21606",
+      "what_is_new": "LLMの「忘れさせる」処理(unlearning)を、通常の質問だけでなく8種類の敵対的プロンプトで攻撃し、漏えい率(Attack Success Rate)で評価する手法を示した。標準指標で忘れたと判定されても情報が引き出せることを示した。",
+      "evidence_of_usefulness": "arXiv要旨とMSRブログ: Llama-3.2-3B-InstructとTOFUで、Forget Qualityが0.91を超える手法でもASRは72.8〜84.3%(未処理モデルは87.5%)。言い換えただけの多言語質問では漏えい2.95%。判定と人手の一致は10件中7件。",
+      "existing_products": [
+        {
+          "name": "Hirundo",
+          "url": "https://www.hirundo.io/",
+          "note": "unlearningでモデルの重みからリスクのある振る舞いを除去し再評価する商用サービス。近いが、個人情報の消去の第三者監査とは重点が異なる"
+        },
+        {
+          "name": "Forg3t Protocol",
+          "url": "https://www.producthunt.com/products/forg3t-protocol",
+          "note": "unlearning関連の製品掲載(検索結果の題名のみ、中身は未確認)"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "個人情報や権利物の削除を求められたAI事業者に、削除したはずの情報が引き出せないかを攻撃テストで検査し報告書を出す。",
+      "scale_guess": "small",
+      "notes": "arXiv初版は2026-08-21、ブログは2026-11-30。小型モデルと架空著者のデータでの結果で、大型モデルや実データでは未確認。人手確認は少数。コードはブログに掲載なし。類似のunlearning監査の研究が複数ある(例 https://arxiv.org/abs/2611.33525 、未読)。",
+      "moat": {
+        "type": "regulation",
+        "why": "GDPR17条の消去権は、LLMでは出力の抑制だけでは足りず検証可能な除去が必要だとする法学の論考があり、検査の証跡への需要が見込める。",
+        "url": "https://arxiv.org/abs/2612.05616"
+      },
+      "oss_overlap": []
+    },
+    {
+      "id": "llm-binary-formal-verification",
+      "research_title": "Trusting the bytes: Automated formal verification at the machine code level",
+      "org": "Amazon Science",
+      "country": "US",
+      "published": "2026-12-16",
+      "primary_url": "https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level",
+      "paper_url": "",
+      "what_is_new": "LLMが定理証明器HOL Lightで、コンパイル後の実行バイナリ全体が仕様どおり正しいことを証明した。さらに証明を保ったまま機械語を直接最適化させた。独立した検査器での証明の再実行と、仕様の標準との突き合わせで健全性の穴を塞ぐ。",
+      "evidence_of_usefulness": "ブログの要点: mlkem-nativeとmldsa-nativeの11個の完全なバイナリの検証が各3日以内(手作業では1年超)。LLMがアセンブリで直接書いたML-KEMは、最適化済みの基準より約1.2〜1.6倍速い。",
+      "existing_products": [
+        {
+          "name": "&Truth",
+          "url": "https://unite.ai/and-truth-raises-70m-seed-to-build-universal-verification-machine-for-code",
+          "note": "AIで形式証明を自動化する新興企業。2026-10-29に7000万ドルのシード調達を公表。コード全般が対象で近い"
+        },
+        {
+          "name": "Theorem",
+          "url": "https://venturebeat.com/security/theorem-wants-to-stop-ai-written-bugs-before-they-ship-and-just-raised-usd6m",
+          "note": "AI生成コードのバグ防止で600万ドル調達との記事(429のため本文未確認)"
+        },
+        {
+          "name": "Sequent",
+          "url": "https://businesscloud.co.uk/news/anthropics-series-a-lead-invester-backs-londons-sequent/",
+          "note": "ロンドンの検証関連の新興企業(検索結果の題名のみ、中身は未確認)"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "耐量子暗号などを組み込む機器・決済ベンダーに、出荷するバイナリが仕様どおりで安全だという証明を短期間で提供する。",
+      "scale_guess": "small",
+      "notes": "査読論文ではなく企業の技術ブログ。対象は暗号ライブラリという仕様が明確な領域で、一般のソフトに同じ速さが出るかは不明。検証分野は大型調達の競合が増えている。",
+      "moat": {
+        "type": "vertical",
+        "why": "証明の前提や仕様の正しさを確かめる専門作業が残り、特定の規格・CPUに通じた事業者に価値が残る。",
+        "url": "https://github.com/pq-code-package/mlkem-native/blob/main/SOUNDNESS.md"
+      },
+      "oss_overlap": [
+        {
+          "name": "mlkem-native",
+          "url": "https://github.com/pq-code-package/mlkem-native/"
+        },
+        {
+          "name": "s2n-bignum",
+          "url": "https://github.com/awslabs/s2n-bignum/blob/main/SOUNDNESS.md"
+        }
+      ]
+    },
+    {
+      "id": "genfocal-regional-climate-risk",
+      "research_title": "Regional climate risk assessment from climate models using probabilistic machine learning",
+      "org": "Google Research",
+      "country": "US",
+      "published": "2026-11-30",
+      "primary_url": "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/",
+      "paper_url": "https://www.nature.com/articles/s42256-026-01308-7",
+      "what_is_new": "粗い全球気候予測(約150km)を、整流フローによる分布合わせと条件付き拡散モデルで、2時間ごと・約25kmの地域の気象系列に変換する。日付の対応がないデータで学習でき、ハリケーンや数日続く蒸し暑い熱波を地域物理シミュレーションなしで表現する。コードも公開した。",
+      "evidence_of_usefulness": "Googleのブログ: 1980〜1999年で学習し、100メンバーのCESM2-LENS2の2010〜2019年を学習外で検証。粗いモデルでは不十分な大西洋のハリケーンの活動を再現した。Nature Machine Intelligence掲載。比較の数値はブログ後半と論文にあり、今回は未確認。",
+      "existing_products": [
+        {
+          "name": "Jupiter Intelligence",
+          "url": "https://www.jupiterintel.com/",
+          "note": "企業向けの物理的気候リスク分析。用途は近いが、GenFocalの利用は確認していない"
+        },
+        {
+          "name": "Verdantix: AI Innovations In Physical Climate Risk Software",
+          "url": "https://www.verdantix.com/insights/report/strategic-focus--ai-innovations-in-physical-climate-risk-software",
+          "note": "物理的気候リスクソフトのAI活用を扱う調査。分野に既存ベンダーがある"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "インフラ・保険・自治体の担当者が、自分の地域の将来の台風・熱波・電力需要ピークの確率を安く得られるようにする。",
+      "scale_guess": "small",
+      "notes": "コードがOSS公開されており手法自体は差別化にならない。気候リスク分析の競合は多く、GenFocal利用製品の有無は十分に調べきれていない。日本域への適用は未確認で、再学習が必要な可能性がある。OSSのライセンスは未確認。",
+      "moat": {},
+      "oss_overlap": [
+        {
+          "name": "google-research/swirl-dynamics (GenFocal)",
+          "url": "https://github.com/google-research/swirl-dynamics/tree/main/swirl_dynamics/projects/genfocal"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://blogs.nvidia.com/blog/category/research/",
+      "code": "other",
+      "reason": "404。/blog/tag/nvidia-research/ で代替したが新しい研究記事を確認できず"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/tag/confidential-computing/",
+      "code": "other",
+      "reason": "404"
+    },
+    {
+      "url": "https://deepmind.google/discover/blog/",
+      "code": "other",
+      "reason": "curlは200だが記事一覧を抽出できず"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "code": "curl_403",
+      "reason": "curlは403。WebFetchで取得"
+    },
+    {
+      "url": "https://www.nature.com/articles/s42256-026-01308-7",
+      "code": "other",
+      "reason": "503で論文本文は未確認"
+    },
+    {
+      "url": "https://venturebeat.com/security/theorem-wants-to-stop-ai-written-bugs-before-they-ship-and-just-raised-usd6m",
+      "code": "other",
+      "reason": "429"
+    },
+    {
+      "url": "https://www.acdlabs.com/?p=1399",
+      "code": "curl_403",
+      "reason": "製品ページの本文は未確認"
+    }
+  ]
+}

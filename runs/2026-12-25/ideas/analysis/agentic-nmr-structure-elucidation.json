@@ -1,0 +1,199 @@
+{
+  "id": "agentic-nmr-structure-elucidation",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "候補構造を前向き計算で検証する構成は有望だが、根拠は公開論文から選んだ20化合物の試験で、未公開の社内試料での性能は示されていない。構造確認の需要は大手製薬で確かめられたものの、そこには ACD/Labs などが既に入り、1D NMR だけの手軽な推定は汎用 LLM と Google 自身の再構築手順で代替できる。既存品では足りずに支払う顧客を出典で示せなかったため no-go とする。",
+  "evidence_tasks": [
+    {
+      "name": "20化合物の実測 NMR からの構造推定（逆問題）",
+      "input_output": "分子式、溶媒、実測の 1D 1H・13C のピーク表を入力し、原子のつながり（平面構造）を順位つきの候補で答える。採点は InChIKey の先頭14文字の一致で、立体化学は採点しない",
+      "compared": "エージェントのチーム（Gemini 4 Argon、RDKit と NMR の前向き計算による検証つき）と、単体の上位モデル5種。単体側は同じ分子式・溶媒・ピーク表を受け取るが、道具は RDKit だけで、NMR の検証は使えない。つまりチーム化と検証道具の両方が違う",
+      "quote": "All standalone single-agent baselines received the same formula, solvent, and peak lists in the standard RDKit-only single-agent environment",
+      "fit": "partial",
+      "gap": "想定用途は、合成した未公開化合物の生スペクトルから予定の構造かを確かめる作業で、試験は公開論文の純品について、整えられたピーク表から構造を当てる問題である",
+      "source": "https://arxiv.org/html/2612.28288"
+    },
+    {
+      "name": "2×2 の切り分け実験（チームの有無 × NMR 検証の有無）",
+      "input_output": "上と同じ20問。分子式と 1D NMR のピーク表から平面構造を答える",
+      "compared": "モデルは Gemini 4 Argon に固定。単体＋RDKit のみ 50%、単体＋NMR 検証 65%、チーム＋RDKit のみ 35%、チーム＋NMR 検証 95%",
+      "quote": "suggests this lift requires both multi-agent reasoning and the NMR verifier",
+      "fit": "partial",
+      "gap": "20問・1モデルでの切り分けで、予定構造の合否判定や、実測 2D NMR・自動ピーク検出を使う業務は試していない",
+      "source": "https://arxiv.org/abs/2612.28288"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2025年 12.3億ドル → 2030年 15.9億ドル（年5.17%）",
+      "scope": "NMR 分光の世界市場。装置を含む（Mordor Intelligence）",
+      "source": "https://www.mordorintelligence.com/industry-reports/nuclear-magnetic-resonance-spectroscopy-market"
+    },
+    {
+      "figure": "2025年 16.8億ドル → 2035年 28.7億ドル（2026〜2035年に年5.50%）",
+      "scope": "NMR 分光の世界市場（Precedence Research。上とは推計が異なる）",
+      "source": "https://www.precedenceresearch.com/nuclear-magnetic-resonance-spectroscopy-market"
+    },
+    {
+      "figure": "2025年 12.3億ドル → 2031年 20.6億ドル（2026〜2031年に年9.11%）",
+      "scope": "分光ソフト全体の世界市場。赤外・ラマン・質量分析などを含み、NMR だけの額ではない（Mordor Intelligence）",
+      "source": "https://www.mordorintelligence.com/industry-reports/spectroscopy-software-market"
+    },
+    {
+      "figure": "2025年度 1兆7683億円（前年度比6.5%増）",
+      "scope": "日本の医薬品製造業の研究費（総務省）。顧客側の予算の全体で、解析ソフトの市場ではない",
+      "source": "https://www.stat.go.jp/data/kagaku/kekka/youyaku/pdf/2026youyak.pdf"
+    },
+    {
+      "figure": "2025年 3,040億円（前年比105.1%）",
+      "scope": "日本の低分子医薬品原薬の受託製造（矢野経済研究所）。顧客候補の業界の規模",
+      "source": "https://www.yano.co.jp/press-release/show/press_id/4262"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "ACD/Labs NMR Workbook Suite（ASV）",
+      "url": "https://www.acdlabs.com/wp-content/uploads/download/app/nmr/appnote-automated-structure-verification-astrazeneca.pdf",
+      "difference": "AstraZeneca が2023年12月から全社の探索部門で試験導入。1H と HSQC を自動で取り込み、反応予測で作った候補を順位づけする。Google の研究は候補を自ら作り直して検証できるが、業務データでの比較はない"
+    },
+    {
+      "name": "Mnova Verify（Mestrelab / Bruker）",
+      "url": "https://mestrelab.com/main-product/verify",
+      "difference": "予定の構造が NMR・LC/GC-MS と合うかを一括で自動判定する製品。Google の研究は予定構造がなくても候補を出せる"
+    },
+    {
+      "name": "Mnova Structure Elucidation",
+      "url": "https://store.sciy.com/products/mnova-structure-elucidation-annual-industrial-single-license",
+      "difference": "1D・2D NMR から構造を組み立てる市販の CASE。Google の研究は 1D だけで候補を絞るが、直接の比較はない"
+    },
+    {
+      "name": "汎用 LLM（Claude など）",
+      "url": "https://www.anthropic.com/research/making-claude-a-chemist",
+      "difference": "分子式と 1D のピーク表を渡すだけで構造候補を出せる。検証の計算と証跡が付く点が差になるが、手軽な用途は代替される"
+    },
+    {
+      "name": "Google Antigravity での再構築",
+      "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+      "difference": "Google が技術報告を読み込ませて同種の仕組みを作る手順を公開している。後発企業が同じ構成を売る根拠を弱める"
+    },
+    {
+      "name": "NMRAgent・Inverse-IMPRESSION（研究）",
+      "url": "https://arxiv.org/abs/2606.29776",
+      "difference": "実測 NMR からの構造推定を狙う別の研究。同じ条件での比較はない"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "席数ごとの年間ライセンス",
+      "example": "Mnova Structure Elucidation 産業向け 年3,815ユーロ、Mnova Verify 産業向け 年750ユーロ（1名。Verify は Mnova NMR と NMRPredict が別に必要）",
+      "url": "https://store.sciy.com/products/mnova-structure-elucidation-annual-industrial-single-license"
+    },
+    {
+      "name": "1検体ごとの受託",
+      "example": "愛媛大学の受託試験料金（2018年の表）: 1H 23,000円、13C 38,000円、HH COSY 45,500円。測定の料金で、構造解析の料金ではない",
+      "url": "https://www.adres.ehime-u.ac.jp/bumon/jyutaku2018.pdf"
+    }
+  ],
+  "delivery": [
+    "合成化学者が、精製後の 1H・13C と予定構造・副生成物の候補を入れ、順位と食い違うピークを見る社内設置型の Web アプリ",
+    "Mnova などの処理済みデータを受け取り、候補の順位と根拠を返すプラグイン",
+    "受託合成会社が納品書に付ける、位置異性体の検討記録を作る 1検体ごとのサービス"
+  ],
+  "stack": [
+    "RDKit（構造の妥当性の検査と候補の操作）",
+    "NMRNet / Uni-Mol（化学シフトの前向き予測、CPU で動作）",
+    "ETKDGv3 / MMFF94s（立体配座の生成）",
+    "SciPy のハンガリアン法（ピークの割り当て）",
+    "外部 API または社内で動かす LLM と、エージェントの制御",
+    "NMR の生データの読み込みと自動ピーク検出",
+    "監査ログと、化合物登録システム・電子実験ノートとの連携"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "AstraZeneca のヨーテボリ拠点だけで週に数百化合物の構造を確認し、誤った構造は設計を誤らせるとされる。ただし大手の例で、中小企業の課題の強さは確認できなかった",
+      "source": "https://www.acdlabs.com/wp-content/uploads/download/app/nmr/appnote-automated-structure-verification-astrazeneca.pdf"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "分光ソフト全体で2025年12.3億ドル、年9.11%成長の推計。NMR の構造確認だけの額は確認できず、その一部にとどまる",
+      "source": "https://www.mordorintelligence.com/industry-reports/spectroscopy-software-market"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "大手には ACD/Labs が入り、個人向けには市販品と汎用 LLM がある。Google も再構築の手順を公開した。それらで足りない顧客が誰かを出典で具体的に示せなかった",
+      "source": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "△",
+      "why": "TRL 4 程度（筆者の見立て）。20化合物の試験で、分子式が既知、純品、ピーク検出済みが前提。2D は予測だけで実測との評価がない",
+      "source": "https://arxiv.org/pdf/2612.28288"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "前向き計算は CPU で動き、試作は少人数で可能。未公開の実測データを使った検証と、装置・社内システムとの連携が費用の中心になる（筆者の見立て）",
+      "source": "https://arxiv.org/html/2612.28288"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "未公開の化合物構造を外部の LLM に送ることへの顧客の制約が見込まれる。医薬品の品質管理に使う場合の要件と輸出管理は未調査",
+      "source": ""
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "論文は CC BY 4.0、NMRNet のコードは MIT、公開データは CC BY 4.0。Google の付属資料は個別の利用条件を確認できず、一部の部品は未公開。スタンフォード大学にも近い技術の案件（S24-328）がある",
+      "source": "https://raw.githubusercontent.com/Colin-Jay/NMRNet/main/LICENSE"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "装置メーカー系のストアと既存ソフトが化学者の接点を持つ。新規参入者はプラグインか、受託合成会社との共同検証から入ることになる",
+      "source": "https://store.sciy.com/products/mnova-verify-annual-industrial-single-license"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "既存品は1名あたり年750〜3,815ユーロで、価格の上限の目安になる。1化合物あたりの LLM の費用は論文で報告されず、粗利を見積もれない",
+      "source": "https://store.sciy.com/products/mnova-structure-elucidation-annual-industrial-single-license"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "もっともらしい誤りが化合物登録に入るのが最大のリスク。合否を自動で決めず、判定保留と追加測定の提案を必ず出し、顧客の過去データで誤判定率を先に測る",
+      "source": "https://www.acdlabs.com/wp-content/uploads/download/app/nmr/appnote-automated-structure-verification-astrazeneca.pdf"
+    }
+  ],
+  "sources": [
+    "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+    "https://arxiv.org/abs/2612.28288",
+    "https://arxiv.org/html/2612.28288",
+    "https://arxiv.org/pdf/2612.28288",
+    "https://www.acdlabs.com/wp-content/uploads/download/app/nmr/appnote-automated-structure-verification-astrazeneca.pdf",
+    "https://nmrdg.org.uk/wp/wp-content/uploads/2026/03/ASV2026-program-final.pdf",
+    "https://icml.cc/virtual/2026/73497",
+    "https://www.anthropic.com/research/making-claude-a-chemist",
+    "https://mestrelab.com/main-product/verify",
+    "https://store.sciy.com/products/mnova-structure-elucidation-annual-industrial-single-license",
+    "https://store.sciy.com/products/mnova-verify-annual-industrial-single-license",
+    "https://store.sciy.com/products/mnova-suite-chemist-annual-industrial-single-license",
+    "https://www.mordorintelligence.com/industry-reports/nuclear-magnetic-resonance-spectroscopy-market",
+    "https://www.precedenceresearch.com/nuclear-magnetic-resonance-spectroscopy-market",
+    "https://www.mordorintelligence.com/industry-reports/spectroscopy-software-market",
+    "https://www.stat.go.jp/data/kagaku/kekka/youyaku/pdf/2026youyak.pdf",
+    "https://www.yano.co.jp/press-release/show/press_id/4262",
+    "https://www.adres.ehime-u.ac.jp/bumon/jyutaku2018.pdf",
+    "https://raw.githubusercontent.com/Colin-Jay/NMRNet/main/LICENSE",
+    "https://zenodo.org/records/14279498",
+    "https://arxiv.org/abs/2606.29776",
+    "https://arxiv.org/abs/2607.09978",
+    "https://pubs.rsc.org/en/Content/ArticleLanding/2025/SC/D5SC06866E",
+    "https://techfinder.stanford.edu/technology/method-predict-molecular-identity-routine-h1-and-c13-nmr"
+  ]
+}

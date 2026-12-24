@@ -1,0 +1,95 @@
+{
+  "group": "papers",
+  "collected_at": "2026-12-25",
+  "candidates": [
+    {
+      "id": "smartphone-single-image-3d-inspection",
+      "research_title": "Deep learning enables 3D manufacturing inspection from a single image",
+      "org": "University of Illinois Urbana-Champaign, Grainger College of Engineering",
+      "country": "US",
+      "published": "2026-11-20",
+      "primary_url": "https://www.eurekalert.org/news-releases/1155969",
+      "paper_url": "https://doi.org/10.1038/s44334-026-00123-7",
+      "what_is_new": "撮った静止画ごとに、どれだけ正確に計測できるかをモデルが予測して写真を採点し、最も点の高い1枚から3D形状を復元する。スマートフォンのカメラとソフトウェアだけで動く。",
+      "evidence_of_usefulness": "発表元リリースによると誤差0.1mm以内、10秒未満。対象例として射出成形の樹脂部品と機械加工の金属部品の確認を挙げる（EurekAlert 2026-12-14 のリリース本文）。論文本文は未確認で、誤差の測定条件は分からない。",
+      "existing_products": [
+        {"name": "Rulerless（三菱電機デジタルイノベーション / MDIS の3D計測アプリ）", "url": "https://www.mitsubishielectric.co.jp/medigital/solution/rulerless/specification/", "note": "スマホで現場を3D計測するアプリ。部品の0.1mm級検査を狙うものかは仕様ページ未確認（検索結果の題名とURLのみ確認）"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "高価な3D測定機を買えない中小の成形・加工工場が、抜き取りの寸法確認をスマホで行えるようにする。",
+      "scale_guess": "small",
+      "notes": "コード公開・特許はリリースに記載なし。論文ページ（nature.com）は取得できず未読。反射面や透明部品への適用、0.1mm の条件を次の段階で確認する必要がある。実運用の導入はリリースに書かれていない。",
+      "moat": {"type": "", "why": "", "url": ""},
+      "oss_overlap": []
+    },
+    {
+      "id": "active-learning-early-stop-labeling",
+      "research_title": "Learning When to Stop: A Convergence-Predictor Cascade with Cold-Start Exits for Industrial Active Learning",
+      "org": "Akshay Koul, Sugumar Murugesan, Xiaoyu Chu, Prithvi Sen（所属は arXiv の HTML に記載を確認できず）",
+      "country": "other",
+      "published": "2026-12-22",
+      "primary_url": "https://arxiv.org/abs/2612.37991",
+      "paper_url": "https://arxiv.org/html/2612.37991v1",
+      "what_is_new": "分類器を作る能動学習で、固定の打ち切り規則の代わりに、過去の作業記録から学習した収束予測器で打ち切りを判断する。人のラベルが1件も増える前（反復0回目）でも打ち切れ、既存規則より遅くなることはない。",
+      "evidence_of_usefulness": "過去351件の記録の後ろ向き評価で人のラベル作業を期待値で66%削減。100個超の分類器で段階導入した環境ではラベル作業が79%減（要旨と Deployment 節）。",
+      "existing_products": [
+        {"name": "Amazon SageMaker Ground Truth の自動データラベリング", "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html", "note": "能動学習でラベル作業を減らす機能。学習した打ち切り予測とは別の仕組み。同ページは新規顧客の受付終了を明記"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "問い合わせや文書の分類器を何十個も作る企業が、ラベル付けを必要以上に続けて払う人件費を減らす。",
+      "scale_guess": "small",
+      "notes": "arXiv 版で、コメント欄に IAAI-27 採録の拡張版とある（査読付き論文集は未刊行）。所属不明のため発表元の信頼性は要確認。予測器の学習には過去の作業記録が必要。評価は著者の環境のみで、基準は既存規則との一致。コードは確認していない。",
+      "moat": {"type": "data", "why": "打ち切り予測器は結果の分かった過去のラベル付け記録で学習するため、記録を持つ運用者ほど精度を作りやすい。", "url": "https://arxiv.org/html/2612.37991v1"},
+      "oss_overlap": []
+    },
+    {
+      "id": "cellulose-nanocrystal-direct-from-biomass",
+      "research_title": "Ultrafast cellulose nanocrystals production from diverse lignocellulosic biomass",
+      "org": "University of Göttingen / Northeast Forestry University",
+      "country": "other",
+      "published": "2026-11-25",
+      "primary_url": "https://www.eurekalert.org/news-releases/1154621",
+      "paper_url": "https://www.nature.com/articles/s41893-026-01989-3",
+      "what_is_new": "先にセルロースを取り出す工程を省き、イオン液体を含む溶媒で未処理の植物原料から直接セルロースナノクリスタルを作る。溶媒は回収して再利用する。",
+      "evidence_of_usefulness": "微結晶セルロースは約15分、ポプラ・松・竹・ジュート・トウモロコシ茎などの原料は1時間未満。製造費は他の方法より55%低いと推定。10Lの規模で実施（EurekAlert 2026-12-04 のリリース本文）。",
+      "existing_products": [
+        {"name": "CelluForce（セルロースナノクリスタルの製造企業）", "url": "https://pitchbook.com/profiles/company/110580-76", "note": "CNC 自体は商用生産がある。未処理原料から直接作る本手法の商用化は検索で見つからなかった"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "製材端材や農業残渣の処分に困る事業者が、残渣を高付加価値の補強材原料に変える。",
+      "scale_guess": "large",
+      "notes": "主著機関はドイツと中国で、日米ではない（査読誌 Nature Sustainability）。55%は推定値。収率・温度はリリースに記載がなく、論文ページは取得できず未読。イオン液体の回収率とコストを要確認。特許の記載なし。",
+      "moat": {"type": "", "why": "", "url": ""},
+      "oss_overlap": []
+    },
+    {
+      "id": "chip-opo-stabilized-laser",
+      "research_title": "New laser system on a chip delivers extreme precision（Chalmers のリリース題。掲載誌は Nature Communications）",
+      "org": "Chalmers University of Technology / University of Twente / ALUVIA Photonics",
+      "country": "other",
+      "published": "2026-11-25",
+      "primary_url": "https://www.eurekalert.org/news-releases/1155436",
+      "paper_url": "https://doi.org/10.1038/s41467-026-79427-3",
+      "what_is_new": "窒化シリコンの光チップ上で、光パラメトリック発振器と約1.5mを渦巻き状に収めた帰還路を組み合わせ、周波数の揺らぎを抑える。安定性・出力・波長範囲を1枚のチップで両立する。",
+      "evidence_of_usefulness": "周波数の揺らぎは励起レーザーの15分の1。線幅は増幅なしで約10Hz、増幅器を集積して0.6Hz（EurekAlert 2026-12-21 のリリース本文）。",
+      "existing_products": [
+        {"name": "Beacon Photonics（チップ型レーザー、2000万ドル調達）", "url": "https://www.optics.org/news/beacon-photonics-lands-20m-for-chip-scale-laser-systems", "note": "チップ型レーザーの事業化例。本研究の方式とは別（検索結果の題名のみ確認）"},
+        {"name": "Solinide Photonics（光集積回路、400万ユーロのシード調達）", "url": "https://optics.org/news/pic-developer-solinide-photonics-closes-%E2%82%AC4-million-seed-funding", "note": "Chalmers の研究者 Victor Torres Company が共同創業・出資（リリースに記載）"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "大型で高価な安定化レーザーを使う計測・光ファイバセンシング・衛星通信の機器メーカーに、持ち運べる光源を提供する。",
+      "scale_guess": "large",
+      "notes": "研究者が成果の一部を特許出願中。利益相反として研究者の会社持分あり。半導体の製造設備が必要。欧州の研究（査読誌）。",
+      "moat": {"type": "hardware", "why": "窒化シリコン光回路の製造と出願中の特許が必要で、ソフトウェアの公開では代替されない。", "url": "https://www.eurekalert.org/news-releases/1155436"},
+      "oss_overlap": []
+    }
+  ],
+  "errors": [
+    {"url": "https://www.nature.com/nature/research-articles", "code": "other", "reason": "curl が HTTP 503。代わりに nature.com の RSS を curl で取得（一部の誌と個別論文ページも503）"},
+    {"url": "https://www.nature.com/articles/s44334-026-00123-7", "code": "webfetch_failed", "reason": "ROBOTS_UNREACHABLE。論文本文は未読"},
+    {"url": "https://www.eurekalert.org/news-releases/1154621", "code": "curl_403", "reason": "curl は403。WebFetch の保存版で確認"},
+    {"url": "https://www.science.org/journal/science", "code": "not_tried", "reason": "search_only。WebSearch では候補にできる直近の Science 論文を特定できなかった"},
+    {"url": "https://aismiley.co.jp/product/mdis_rulerless/", "code": "curl_403", "reason": "既存製品の詳細を確認できず"},
+    {"url": "https://www.plasticstoday.com/plastics-processing/smartphone-metrology-could-transform-factory-inspection", "code": "curl_403", "reason": "補足記事を読めず"}
+  ]
+}

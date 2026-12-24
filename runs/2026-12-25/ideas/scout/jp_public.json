@@ -1,0 +1,181 @@
+{
+  "group": "jp_public",
+  "collected_at": "2026-12-24",
+  "candidates": [
+    {
+      "id": "local5g-nfapi-uplink-proxy",
+      "research_title": "nFAPI Proxy: Transparent and Proactive Uplink Resource Requests for Low-Latency Private 5G",
+      "org": "東京大学大学院工学系研究科（中尾研究室）・東芝",
+      "country": "JP",
+      "published": "2026-12-11",
+      "primary_url": "https://www.t.u-tokyo.ac.jp/press/pr2026-12-11-001",
+      "paper_url": "",
+      "what_is_new": "基地局内部の標準インターフェース（FAPI/nFAPI）にプロキシソフトを差し込み、端末の周期送信のタイミングを把握して、端末に代わり上り通信枠を事前に要求する。基地局の既存ソフトや端末には手を加えない。IEEE GLOBECOM 2026で発表。",
+      "evidence_of_usefulness": "オープンソースの5Gソフトで組んだ評価環境で、上り遅延が従来の10.8～20.8ミリ秒から1.5～3.4ミリ秒に低減し、ばらつきも一定範囲に抑えた（プレスリリース本文）。実工場・商用基地局での実証は記載なし。",
+      "existing_products": [
+        {
+          "name": "標準の設定グラント等を使う低遅延ローカル5G",
+          "url": "https://www.t.u-tokyo.ac.jp/press/pr2026-12-11-001",
+          "note": "リリースによれば通信要求が不要な方式は専用の基地局・端末が必要。本技術は既存基地局への追加ソフトという違い"
+        },
+        {
+          "name": "BUSINESS NETWORKの報道（本技術）",
+          "url": "https://businessnetwork.jp/article/39025",
+          "note": "検索の範囲では本技術の製品化の発表は確認できず"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "ローカル5Gで搬送ロボットやセンサを動かす工場の、上り遅延が大きく制御に使いにくい困りごとを、基地局へのソフト追加で解消する。",
+      "scale_guess": "small",
+      "notes": "東芝が開発した技術で、特許・ライセンス条件はリリースに記載なし（事業化には東芝の許諾が要る可能性。推測）。対象は周期的な上り通信。FAPI/nFAPI対応の基地局が前提。評価に使ったOSS名は確認できず。",
+      "moat": {},
+      "oss_overlap": []
+    },
+    {
+      "id": "wearable-pinch-stiffness-sensor",
+      "research_title": "Wearable Soft Robotic Sensor for Stiffness Monitoring in Biological Tissues",
+      "org": "東京大学生産技術研究所・先端科学技術研究センター（松久直司准教授）、チェコ工科大学、ソウル大学",
+      "country": "JP",
+      "published": "2026-12-16",
+      "primary_url": "https://www.iis.u-tokyo.ac.jp/ja/news/5226/",
+      "paper_url": "https://doi.org/10.1016/j.device.2026.101369",
+      "what_is_new": "形状記憶合金のソフトアクチュエータと液体金属の伸縮ひずみセンサをゴムに一体化し、貼った対象を自分で『つまんで』硬さを測る。約1センチ角、厚さ1.4ミリで、約6Vで動く。",
+      "evidence_of_usefulness": "人工組織で圧縮試験・吸引式測定器と同じ傾向、皮膚の部位差を検出、無線回路で筋の硬さをスマートフォンにリアルタイム表示、手の甲で12時間安定測定、トマトの軟化を5日間記録（プレスリリース本文）。被験者数を増やした検証は今後。",
+      "existing_products": [
+        {
+          "name": "MyotonPRO（手持ち式の筋硬度測定器）",
+          "url": "https://www.southampton.ac.uk/healthsciences/research/projects/novel_technology_for_assessing_mussle_tone.page",
+          "note": "人が当てて測る装置。装着して連続測定する製品ではない"
+        },
+        {
+          "name": "Duke大学の組織硬さスマートセンサ（研究）",
+          "url": "https://pratt.duke.edu/news/smart-sensor-tissue-stiffness/",
+          "note": "近い目的の研究段階の例（検索結果の題名で確認、本文未読）"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "リハビリや介護で、むくみや筋の硬さの変化を通院時の触診でしか分からない困りごとを、貼るだけの連続測定で解決する（果物の熟度管理にも）。",
+      "scale_guess": "small",
+      "notes": "研究段階で、小型化・省電力化と多人数検証が課題。医療用途は薬機法の承認が要る可能性。形状記憶合金の発熱や応答速度、耐久性は論文で要確認。",
+      "moat": {},
+      "oss_overlap": []
+    },
+    {
+      "id": "aist-smart-elisa-chip",
+      "research_title": "スマートELISA、企業向け供給を開始へ －世界中で使われているELISAをどこでも使える検査へ－",
+      "org": "産業技術総合研究所・AIST Solutions・ニッポー",
+      "country": "JP",
+      "published": "2026-12-08",
+      "primary_url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html",
+      "paper_url": "",
+      "what_is_new": "既存のELISA用試薬を使い、マイクロ空間を利用した反応チップとスマートフォンまたは小型装置で定量する基盤。今回、量産に対応した部材供給と企業向け評価用チップの出荷が始まった（基盤研究自体は以前から）。",
+      "evidence_of_usefulness": "食物アレルゲン検査が約2日から90分になり公定法マイクロプレートELISAとの相関係数0.99、新型コロナ抗体3種を15分で定量、条件により最短10分、10社以上と連携評価（プレスリリース本文）。",
+      "existing_products": [
+        {
+          "name": "ニッポーの評価用チップ・部材供給（本技術）",
+          "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html",
+          "note": "部材と評価用チップの段階。用途別の検査製品・サービスはこれから"
+        },
+        {
+          "name": "SmartELISAアプリ",
+          "url": "https://apps.apple.com/us/app/smartelisa/id6759138576",
+          "note": "読み取り用アプリ"
+        },
+        {
+          "name": "スマートフォン型アレルゲン免疫測定の研究レビュー",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6096701",
+          "note": "類似の方向性の研究が多数あることを示す"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "食品工場や給食事業者が外注と日数のかかるアレルゲン検査を、現場で当日に定量できるようにする用途別キットとデータ管理サービス。",
+      "scale_guess": "small",
+      "notes": "産総研・日本ハム共有を含む多数の特許があり、許諾が前提。自社は用途別の試薬最適化とサービスを担う形。公定法の代替にはならず自主検査向けと考えられる（推測）。基盤研究は新しくないため、新規性は今回の供給開始。",
+      "moat": {
+        "type": "hardware",
+        "why": "特許で守られたチップとその量産部材の供給体制が前提になる。",
+        "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html"
+      },
+      "oss_overlap": []
+    },
+    {
+      "id": "acorn-jasmonate-seed-priming",
+      "research_title": "Methyl jasmonate treatment of acorns enhances long-term herbivory resistance in oak seedlings",
+      "org": "北海道大学・京都大学",
+      "country": "JP",
+      "published": "2026-12-23",
+      "primary_url": "https://www.kyoto-u.ac.jp/ja/research-news/2026-12-23-0",
+      "paper_url": "https://doi.org/10.1016/j.foreco.2026.124432",
+      "what_is_new": "ミズナラのドングリを播く前に5mMジャスモン酸メチルに36時間浸すだけで、防御反応を種子段階から準備させる。野外の樹木で複数年の効果を示した。",
+      "evidence_of_usefulness": "北海道大学雨龍研究林の伐採跡で2,800個を播種し、食害が対照区より1年目27%、3年目40%少なく、発芽・生存・成長への悪影響は検出されなかった（京大の発表本文）。",
+      "existing_products": [
+        {
+          "name": "針葉樹苗へのジャスモン酸メチル処理の研究",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10279954/",
+          "note": "苗木への散布で害虫抵抗性を高める先行研究。樹木種子の処理製品は検索の範囲で確認できず"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "植林・天然更新を担う林業事業者の、芽生えが虫に食べられて再造林をやり直す困りごとを、播種前の簡単な種子処理で減らす。",
+      "scale_guess": "small",
+      "notes": "論文のオンライン公開は2026-12-05（published は大学の発表日）。対象はミズナラと虫食害で、シカ食害は対象外。薬剤を植物防除に使うと農薬登録が要る可能性。播種造林の市場は小さいと思われる（推測）。",
+      "moat": {},
+      "oss_overlap": []
+    },
+    {
+      "id": "auv-subsea-power-cable-survey",
+      "research_title": "AUVによる洋上風力発電施設の電力ケーブル調査に成功",
+      "org": "東京大学生産技術研究所（ソーントン研究室）・いであ（戸田建設、ディープ・リッジ・テク協力）",
+      "country": "JP",
+      "published": "2026-12-22",
+      "primary_url": "https://www.iis.u-tokyo.ac.jp/ja/news/5231/",
+      "paper_url": "",
+      "what_is_new": "航行型AUVに磁力計2台を追加し、浮体式洋上風力の稼働中の海底電力ケーブルを、画像と磁界データで1回の航行で取得した。磁界から埋設区間の位置と深さを推定できる見通しを示した。",
+      "evidence_of_usefulness": "長崎県五島市沖で水深約20～100mを約2時間で往復約7km調査し、敷設状況を確認。稼働中の電力ケーブルのAUV大規模調査は国内初（プレスリリース本文）。",
+      "existing_products": [
+        {
+          "name": "WHOIの海底ケーブル調査研究",
+          "url": "https://www.whoi.edu/oceanus/feature/a-new-way-of-seeing-offshore-wind-power-cables",
+          "note": "同じ目的のAUV研究"
+        },
+        {
+          "name": "FreeStar（TenneT向けケーブル調査）",
+          "url": "https://oceannews.com/news/subsea-and-survey/freestar-delivers-rapid-multi-technology-cable-survey-for-tennet/",
+          "note": "欧州の商用ケーブル調査。方式は別の可能性（本文未読）"
+        },
+        {
+          "name": "Fugro（送電ケーブルルート調査）",
+          "url": "https://www.offshore-mag.com/renewable-energy/news/55416336/fugro-fugro-to-survey-north-sea-cable-routes-for-hazards-ahead-of-4-gw-lanwin-grid-projects",
+          "note": "大手の海洋調査サービス"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "洋上風力の事業者が船とダイバーやROVに頼る海底ケーブル点検の手間と費用を、AUVの定期調査で減らす。",
+      "scale_guess": "large",
+      "notes": "海外には商用の海底ケーブル調査事業者があるため、国内の浮体式向けの形が焦点。潮流で数mずれ、自律追従は開発中。内閣府の利用実証事業と連動。AUVと船の運用が要る。",
+      "moat": {
+        "type": "operations",
+        "why": "実海域の運用には発電事業者や海洋調査会社との連携と経験が要る。",
+        "url": "https://www.iis.u-tokyo.ac.jp/ja/news/5231/"
+      },
+      "oss_overlap": []
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://www.nedo.go.jp/news/press/",
+      "code": "curl_403",
+      "reason": "curl で 403。WebSearch で代替した"
+    },
+    {
+      "url": "https://www.titech.ac.jp/news",
+      "code": "other",
+      "reason": "取得はできたが一覧が本文に含まれず（移転先 isct.ac.jp も同様）、記事を確認できなかった"
+    },
+    {
+      "url": "https://www.osaka-u.ac.jp/ja/news/topics",
+      "code": "other",
+      "reason": "取得はできたが研究記事の一覧を抽出できなかった（ResOU も一覧が0件表示）"
+    }
+  ]
+}

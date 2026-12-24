@@ -1,0 +1,196 @@
+{
+  "id": "llm-binary-formal-verification",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "LLM によるバイナリ全体の証明は本物の進歩だが、標準の暗号ライブラリでは証明が無料で公開されている。公開証明にない Cortex-M や改造版には技術的な空きがあるものの、そこに費用を払う顧客を出典で確かめられなかった。受託大手は正しさ自体が買われにくいと述べ、認証側にも証明を求める記述が見つからないため no-go とする。",
+  "evidence_tasks": [
+    {
+      "name": "mlkem-native / mldsa-native の全体バイナリの機能的正しさの証明（11個）",
+      "input_output": "入力は C のライブラリを GCC と Clang で複数の最適化設定でコンパイルしたバイナリ。出力は、FIPS 203 / 204 の形式仕様どおりに計算し、許されたメモリだけに触れ、秘密情報に依存する分岐やメモリアクセスがないことの、HOL Light で検査できる証明",
+      "compared": "コンパイラ、最適化設定、対象ライブラリを変えて、証明が完成するかと所要日数を見た事例報告。モデルや人の関与を変えた対照実験ではない。『手作業では1年超』は mlkem-native の手書きルーチンを関数単位で証明した過去の実績で、今回のバイナリ全体とは対象の範囲が違う",
+      "quote": "Claude took a few hours to formalize the specifications and a day or two to prove each binary.",
+      "fit": "partial",
+      "gap": "バイナリを標準仕様に照らして証明する作業は同じだが、対象は仕様が公開され既存の証明も再利用できる自社保守の暗号ライブラリで、他社が改造したファームウェアや Cortex-M では示されていない",
+      "source": "https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level"
+    },
+    {
+      "name": "LLM がアセンブリで直接書いた ML-KEM の速度比較",
+      "input_output": "入力は FIPS 203 の仕様と、アセンブリで1つのプログラムとして書くという依頼。出力は証明付きの ML-KEM 実装で、処理の速さを測る",
+      "compared": "Arm、AVX2、AVX-512 向けに LLM が書いた実装と、最適化済みの mlkem-native の速さ。書き方のほかにハッシュ計算のまとめ方も変わっており、証明の有無の効果を比べたものではない",
+      "quote": "about 1.2 to 1.6 times as fast as the already highly optimized baseline",
+      "fit": "different",
+      "gap": "速度の最適化であり、顧客が出荷するバイナリの正しさを確かめる用途ではないため判定の根拠に使わない",
+      "source": "https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2026年 6.0億ドル → 2031年 38.0億ドル（年平均成長率 44.5%）",
+      "scope": "世界の耐量子暗号市場全体（MarketsandMarkets の2026年10月の発表）。形式検証サービスの市場ではない",
+      "source": "https://www.webull.com/news/15820564799696896"
+    },
+    {
+      "figure": "2025年 8.8億ドル → 2030年 46.0億ドル（年平均成長率 39.27%）",
+      "scope": "世界の耐量子暗号市場全体（Mordor Intelligence）。形式検証サービスの市場ではない",
+      "source": "https://www.mordorintelligence.com/industry-reports/post-quantum-cryptography-market"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "nativity / mlkem-native / mldsa-native（OSS）",
+      "url": "https://github.com/hol-light-family/nativity",
+      "difference": "AArch64、x86-64、RV32IM の特定ビルドは証明が無料で公開済み。違いを出せるのは、掲載のないコンパイラ設定や改造版、Cortex-M などに限られる"
+    },
+    {
+      "name": "Theorem（Anthropic と共同）",
+      "url": "https://www.anthropic.com/research/formal-verification",
+      "difference": "RISC-V バイナリで123ライブラリを証明し、他の OSS にも同じ処理を提供すると表明。同じ LLM を使うので手法自体の差は出ない。違いは暗号標準への準拠証明や国内対応だけになる"
+    },
+    {
+      "name": "Google DeepMind AlphaProof Code",
+      "url": "https://deepmind.google/blog/introducing-alphaproof-code/",
+      "difference": "Signal の64ビット Arm バイナリを4週間で検証。タイミング漏えいは対象外なので、定数時間の証明は違いになるが、nativity が既に扱っている"
+    },
+    {
+      "name": "Galois",
+      "url": "https://galois.com/articles/what-works-and-doesnt-selling-formal-methods",
+      "difference": "Apple、AWS などへの実績を持つ専門企業。小さな新会社は実績で不利。国内対応は違いになりうるが、需要の根拠は見つからない"
+    },
+    {
+      "name": "PQShield",
+      "url": "https://pqshield.com/",
+      "difference": "組み込み向けの耐量子暗号 IP そのものを売る。Microchip などで採用済み。顧客は自作コードを証明してもらう代わりに、ここから買える"
+    },
+    {
+      "name": "&Truth",
+      "url": "https://unite.ai/and-truth-raises-70m-seed-to-build-universal-verification-machine-for-code",
+      "difference": "2026年10月に7,000万ドルのシード調達を公表。任意の言語のコードを証明する汎用機を目指す。暗号とCPUへの特化が違いになる"
+    },
+    {
+      "name": "pereq（旧 Cryspen のサイト）",
+      "url": "https://cryspen.com/",
+      "difference": "Rust のソース向け検証ツール。バイナリを対象にする点が違う"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "ツールの月額 + 個別見積もりの検証",
+      "example": "Certora（AutoProver Pro は月120ドル + 使用量、Enterprise は月3,000ドルから。形式検証は個別見積もり。主な対象はスマートコントラクト）",
+      "url": "https://www.certora.com/pricing"
+    },
+    {
+      "name": "専門家による受託",
+      "example": "Galois（AWS LibCrypto の証明、Apple 向けの変換ツール開発）",
+      "url": "https://security.apple.com/blog/formal-verification-corecrypto"
+    },
+    {
+      "name": "検証済み・評価済みの暗号 IP のライセンス",
+      "example": "PQShield（Microchip、Lattice などで採用）",
+      "url": "https://pqshield.com/"
+    }
+  ],
+  "delivery": [
+    "CI 連携の証明サービス: 暗号ライブラリの開発者がビルドを変えるたびにバイナリを送り、証明と前提の一覧を受け取る",
+    "受託の検証 + 報告書: 決済端末やブートローダーの開発部門が、改造した ML-KEM / ML-DSA の出荷版を確かめる",
+    "証明の再検査と前提の監査: 他社の証明を独立した検査器で再生し、証明されていない範囲を日本語で説明する"
+  ],
+  "stack": [
+    "LLM（ブログでは Claude Opus 5.5）と証明用のエージェント",
+    "HOL Light + s2n-bignum（Arm、x86-64、RISC-V の命令モデル）",
+    "nativity の FIPS 203 / 204 仕様と補題",
+    "独立検査器 HolLean / HOLTrace",
+    "CBMC、valgrind、ACVP / Wycheproof テスト",
+    "多コアのサーバー（64コア機で1ビルドの再検査に約20分〜3時間）",
+    "Cortex-M に広げる場合は Thumb-2 の命令モデルと実機照合"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "×",
+      "why": "正しさの証明にお金を払う組み込み企業を確かめられなかった。受託大手の Galois の担当者は、正しさ自体は買われにくく、購買に効くのは認証試験だと書く。その FIPS 140-3 の実装ガイダンスにも、形式証明を求める・試験の代わりに認める記述は見つからなかった（語の検索による確認）",
+      "source": "https://galois.com/articles/what-works-and-doesnt-selling-formal-methods"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "耐量子暗号全体は伸びる予測だが、証明サービスに使われる金額の出典はない",
+      "source": "https://www.webull.com/news/15820564799696896"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "公開済みの証明は特定の版・設定・3種の命令セットに限られ、Cortex-M や改造版には技術的な空きがある。ただしその空きに払う顧客の出典がなく、Theorem や DeepMind も同じ方向に進んでいる",
+      "source": "https://github.com/hol-light-family/nativity/blob/main/mlx-native/README.md"
+    },
+    {
+      "item": "技術の成熟度（TRL の目安）",
+      "grade": "△",
+      "why": "公開ライブラリでは実証済み（目安 TRL 5〜6、当方の見立て）。第三者のファームウェアでは未実証（目安 TRL 3〜4）。Amazon 自身も一般化できる範囲は不明とする",
+      "source": "https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "既存の3種の命令セットなら少人数で試作できる見込み。Cortex-M は命令モデル作りと実機照合が先に要る。費用の実測値はなく、証明には数億トークンかかる場合がある",
+      "source": "https://www.anthropic.com/research/formal-verification"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "EU サイバーレジリエンス法は2027年12月11日に全面適用だが、形式証明を義務づける出典は確認できない。暗号技術の輸出管理への該当性は未確認",
+      "source": "https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "○",
+      "why": "nativity と s2n-bignum は Apache-2.0 / ISC / MIT 系で商用利用の障害は小さい。特許は未調査",
+      "source": "https://github.com/awslabs/s2n-bignum"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "認証試験機関や半導体ベンダー経由が考えられるが、提携の実例は確認できない。国内では NTTテクノクロスのようなライブラリ提供元が先に顧客を持つ",
+      "source": "https://monoist.itmedia.co.jp/mn/articles/2611/13/news045.html"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "ビルドごとに証明が要るため継続課金の理屈は立つ。一方、バイナリ証明の価格の実例はなく、LLM の進歩と無料公開で単価は下がりやすい",
+      "source": "https://www.certora.com/pricing"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "検証済みをうたうライブラリでも、仕様や証明の側を含む13件の脆弱性が報告された。前提の一覧と独立した再検査で説明責任を果たす必要がある",
+      "source": "https://eprint.iacr.org/2026/192"
+    }
+  ],
+  "sources": [
+    "https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level",
+    "https://github.com/hol-light-family/nativity",
+    "https://github.com/hol-light-family/nativity/blob/main/mlx-native/README.md",
+    "https://github.com/pq-code-package/mlkem-native/blob/main/SOUNDNESS.md",
+    "https://github.com/pq-code-package/mlkem-native",
+    "https://github.com/pq-code-package/mldsa-native",
+    "https://github.com/awslabs/s2n-bignum",
+    "https://galois.com/articles/what-works-and-doesnt-selling-formal-methods",
+    "https://www.anthropic.com/research/formal-verification",
+    "https://deepmind.google/blog/introducing-alphaproof-code/",
+    "https://hwbusters.com/news/google-deepminds-alphaproof-code-verifies-signals-encryption-all-the-way-down-to-arm-machine-code/",
+    "https://security.apple.com/blog/formal-verification-corecrypto",
+    "https://pqshield.com/",
+    "https://quantumcomputingreport.com/pqshield-launches-ultra-compact-pqc-implementation-for-embedded-systems/amp/",
+    "https://unite.ai/and-truth-raises-70m-seed-to-build-universal-verification-machine-for-code",
+    "https://siliconangle.com/2026/03/12/verifiable-ai-startup-axiom-raises-200m-prove-ai-generated-code-safe/",
+    "https://www.certora.com/pricing",
+    "https://www.webull.com/news/15820564799696896",
+    "https://www.mordorintelligence.com/industry-reports/post-quantum-cryptography-market",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2512/08/news045.html",
+    "https://monoist.itmedia.co.jp/mn/articles/2611/13/news045.html",
+    "https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation",
+    "https://csrc.nist.gov/csrc/media/Projects/cryptographic-module-validation-program/documents/fips%20140%2D3/FIPS%20140%2D3%20IG.pdf",
+    "https://eprint.iacr.org/2026/192",
+    "https://arxiv.org/html/2510.20514v2",
+    "https://cryspen.com/"
+  ]
+}

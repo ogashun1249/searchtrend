@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.all.json",
+  "exclude": ["src/**/tests/**", "src/v3/benchmarks/**"]
+}

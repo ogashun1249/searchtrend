@@ -1,0 +1,152 @@
+### tsc 7.0.2 --checkers 1 (all)
+Files:              577
+Lines:           216052
+Identifiers:     281086
+Symbols:        1762757
+Types:           600706
+Instantiations: 1812762
+Memory used:    863855K
+Memory allocs:  5957047
+Config time:     0.001s
+Parse time:      0.187s
+Bind time:       0.078s
+Check time:      6.201s
+Emit time:       0.001s
+Total time:      6.478s
+	Command being timed: "../../../ts-7.0.2/node_modules/.bin/tsc -p tsconfig.all.json --checkers 1 --extendedDiagnostics --pretty false"
+	User time (seconds): 12.18
+	System time (seconds): 0.75
+	Percent of CPU this job got: 175%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 991816
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 142636
+	Voluntary context switches: 4544
+	Involuntary context switches: 385
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+### tsc 7.0.2 --checkers 4 (all)
+Files:               577
+Lines:            216052
+Identifiers:      281086
+Symbols:         2399956
+Types:            896309
+Instantiations:  2577717
+Memory used:    1177122K
+Memory allocs:   8294521
+Config time:      0.001s
+Parse time:       0.170s
+Bind time:        0.090s
+Check time:       3.800s
+Emit time:        0.001s
+Total time:       4.069s
+	Command being timed: "../../../ts-7.0.2/node_modules/.bin/tsc -p tsconfig.all.json --checkers 4 --extendedDiagnostics --pretty false"
+	User time (seconds): 16.31
+	System time (seconds): 1.76
+	Percent of CPU this job got: 345%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1483424
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 253427
+	Voluntary context switches: 5597
+	Involuntary context switches: 1121
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+### tsc 7.1.2 --checkers 1 (all)
+Files:              577
+Lines:           216916
+Identifiers:     282819
+Symbols:         836712
+Types:           594330
+Instantiations: 1789155
+Memory used:    411535K
+Memory allocs:  4443834
+Config time:     0.001s
+Parse time:      0.108s
+Bind time:       0.039s
+Check time:      2.928s
+Emit time:       0.000s
+Total time:      3.080s
+	Command being timed: "../../../ts-7.1.2/node_modules/.bin/tsc -p tsconfig.all.json --checkers 1 --extendedDiagnostics --pretty false"
+	User time (seconds): 5.41
+	System time (seconds): 0.32
+	Percent of CPU this job got: 165%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.46
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 518292
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 48331
+	Voluntary context switches: 3777
+	Involuntary context switches: 200
+	Swaps: 0
+	File system inputs: 256
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+### tsc 7.1.2 --checkers 4 (all)
+Files:              577
+Lines:           216916
+Identifiers:     282819
+Symbols:        1099546
+Types:           902779
+Instantiations: 2597138
+Memory used:    542981K
+Memory allocs:  6178184
+Config time:     0.001s
+Parse time:      0.092s
+Bind time:       0.038s
+Check time:      1.698s
+Emit time:       0.000s
+Total time:      1.835s
+	Command being timed: "../../../ts-7.1.2/node_modules/.bin/tsc -p tsconfig.all.json --checkers 4 --extendedDiagnostics --pretty false"
+	User time (seconds): 7.24
+	System time (seconds): 0.60
+	Percent of CPU this job got: 341%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 703404
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 78058
+	Voluntary context switches: 4246
+	Involuntary context switches: 285
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
