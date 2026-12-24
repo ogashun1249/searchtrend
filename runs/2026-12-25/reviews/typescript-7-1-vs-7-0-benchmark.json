@@ -1,0 +1,17 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 5, "originality": 5, "safety": 5, "usefulness": 4, "beginner_friendly": 4, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "まとめ「npx -p typescript@7.1.2 tsc --noEmit --extendedDiagnostics」",
+      "problem": "--extendedDiagnostics が何をするオプションかの説明が記事のどこにも無く、初心者は出力のどこを見て比べるか分からない。",
+      "fix": "「--extendedDiagnostics は時間やメモリの内訳を表示する指定で、Total time の行を比べます」と短く足す。",
+      "evidence": "log.md「time -v と --extendedDiagnostics」の Total time / Memory used の行"
+    }
+  ],
+  "checked_urls": [
+    "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+    "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
+  ]
+}

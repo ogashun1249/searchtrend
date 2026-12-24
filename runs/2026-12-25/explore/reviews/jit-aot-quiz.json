@@ -1,0 +1,86 @@
+{
+ "verdict": "pass",
+ "scores": {
+  "correctness": 5,
+  "works": 5,
+  "usability": 4,
+  "usefulness": 4,
+  "honesty": 5,
+  "fun": 4
+ },
+ "recomputed": [
+  {
+   "input": "1問目",
+   "expected": "実行中に分析し、よく実行される所を、得が手間を上回る時に変換（https://developer.mozilla.org/en-US/docs/Glossary/Just_In_Time_Compilation）",
+   "shown": "動かしながら調べ、よく実行される所を選ぶ",
+   "ok": true
+  },
+  {
+   "input": "2問目",
+   "expected": "見込みを実行時に確かめ、外れたら最適化前の状態に対応づけてインタープリター用に値を戻す（https://v8.dev/blog/maglev の Deoptimization）",
+   "shown": "その機械語での実行をやめ、最適化していない実行に戻る",
+   "ok": true
+  },
+  {
+   "input": "3問目",
+   "expected": "全コードがビルド時に分かり、実行時に新しいコードを読み込まない前提（https://www.graalvm.org/latest/reference-manual/native-image/metadata/Compatibility/）。.NET も動的読み込み不可（https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/）",
+   "shown": "変換する時点で、使うコードが全部分かっている前提だから",
+   "ok": true
+  },
+  {
+   "input": "4問目",
+   "expected": "プロファイル（出来事の回数の記録）がない AOT は JIT と同じ質の機械語を作りにくい（https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/PGO/）",
+   "shown": "分岐や関数が、実際に何回使われたかの記録",
+   "ok": true
+  },
+  {
+   "input": "5問目",
+   "expected": "文字列のコードは LLInt が動かし、後ろに JIT はない。定数から計算できる文字列は例外（https://bun.com/bun-aot-how）",
+   "shown": "動くが、JIT で機械語にはならない",
+   "ok": true
+  },
+  {
+   "input": "5問目の時間",
+   "expected": "検証ログ10節 hot2.js: JIT 91〜93ms、AOT 204〜264ms。比は 204/93=2.19 から 264/91=2.90",
+   "shown": "204〜264ms / 91〜93ms / 2倍以上",
+   "ok": true
+  },
+  {
+   "input": "全5問×全4択の20通り（答えた後に4つとも押し直す）",
+   "expected": "正解の番号だけが「正解」、結果の枠は1つ、点は増えない",
+   "shown": "20通りとも一致",
+   "ok": true
+  },
+  {
+   "input": "正解数を 0、1、3、5 にして最後まで進む",
+   "expected": "5問中 0/1/3/5 問正解",
+   "shown": "同じ。やり直すと 1/5 問目、正解 0 に戻る",
+   "ok": true
+  }
+ ],
+ "issues": [
+  {
+   "severity": "should",
+   "where": "quiz.html の根拠リンク",
+   "problem": "リンクは同じタブで開く。答えの途中で押すと、戻った時に最初からになることがある（点は保存していない）",
+   "fix": "新しいタブで開き、その旨を添える（target=_blank と rel=noopener）",
+   "evidence": "quiz.html のリンク生成部に target の指定がないことをコードで確認。戻る操作そのものは試していない"
+  },
+  {
+   "severity": "should",
+   "where": "quiz.html の T.intro",
+   "problem": "用語の説明が5問とも問題の上に残り、390px 幅では6行を占める。「JIT は動かしながら」は1問目の手がかりにもなる",
+   "fix": "1問目だけに出すか、折りたたむ",
+   "evidence": "390px 幅の5問目と結果画面の画像でも同じ説明が表示された"
+  }
+ ],
+ "checked_urls": [
+  "https://developer.mozilla.org/en-US/docs/Glossary/Just_In_Time_Compilation",
+  "https://v8.dev/blog/maglev",
+  "https://www.graalvm.org/latest/reference-manual/native-image/metadata/Compatibility/",
+  "https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/",
+  "https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/PGO/",
+  "https://bun.com/bun-aot-how",
+  "https://www.interviewcake.com/concept/just-in-time-vs-ahead-of-time"
+ ]
+}

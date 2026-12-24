@@ -197,6 +197,7 @@ main.wrap { flex: 1; padding: 32px 20px 72px; }
 table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
 th { background: var(--bg-soft); font-weight: 700; white-space: nowrap; }
+td:first-child { min-width: 6em; }   /* 狭い画面で1列目が1文字ずつ折り返さないようにする */
 table.deps { border: 2px solid var(--practice); }
 table.deps td:first-child, table.deps th:first-child { width: 34%; }
 table.deps th { background: var(--practice-bg); }

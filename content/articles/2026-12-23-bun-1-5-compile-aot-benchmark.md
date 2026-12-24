@@ -41,6 +41,8 @@ Node.js やこれまでの Bun は {{JIT|Just-in-Time の略。プログラム�
 
 引き換えに、変換の時点で中身が決まらないコードは苦手です。
 
+この違いは[JITとAOTの違いを5問で確かめる](/explore/jit-aot-quiz)クイズで試せます。
+
 ## 実践：Express の API を bun compile で変換して測る
 
 ### 環境と依存関係

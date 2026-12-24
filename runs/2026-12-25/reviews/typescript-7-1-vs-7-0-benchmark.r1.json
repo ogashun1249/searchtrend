@@ -1,0 +1,65 @@
+{
+  "verdict": "revise",
+  "scores": {
+    "accuracy": 3,
+    "verification": 4,
+    "sources": 3,
+    "originality": 5,
+    "safety": 5,
+    "usefulness": 4,
+    "beginner_friendly": 4,
+    "human_voice": 4
+  },
+  "issues": [
+    {
+      "severity": "must",
+      "where": "解説「7.1 は、そこに入った最初の大きな改善にあたります。」",
+      "problem": "公式ブログの原文に、7.1 を Go 版の『最初の大きな改善』とする記述は無い。原文にあるのは、前回のリリースで 7 が 6 の約10倍の性能だと述べたことと、7.1 が多数の最適化でメモリの負担を減らしビルドを速くしたこと。順位づけは出典の無い主張になっている。",
+      "fix": "例:「7.1 には、メモリの負担を減らし、ビルドを速くするための最適化が多数入りました。」に置き換える。順番に触れるなら「7.0（2026年7月）の次の版」という事実だけにする。",
+      "evidence": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/ の Optimizations 節: \"TypeScript 7.1 brings a ton of new optimizations to reduce memory pressure and speed up builds\""
+    },
+    {
+      "severity": "must",
+      "where": "解説「7 系は…tsc コマンドを Go で作り直した系統です」、活かし方の末尾「検査役を Go で置き換えました」、sources、参考リンク",
+      "problem": "内容は正しいが、挙げた出典4件のうち公式ブログ 7.1 の記事は Go への移植を説明していない（API 節で Go のランタイムに触れるだけ）。重要な主張に出典が無い。",
+      "fix": "7.0 の公式発表 https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ を sources と参考リンクに足し、解説の該当文からリンクする。",
+      "evidence": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ : \"a native port of TypeScript built in Go\""
+    },
+    {
+      "severity": "must",
+      "where": "図 how-it-works.svg の「人数を変えると（7.1.2・4コア・テスト込み・5回の中央値）」",
+      "problem": "「調べた型」594,330 と 902,779 は --extendedDiagnostics を各1回動かした値。見出しのせいで5回の中央値に見える。",
+      "fix": "「時間とメモリは5回の中央値、型の数は1回の値」と書き分ける。",
+      "evidence": "log.md「time -v と --extendedDiagnostics（各1回、要点）」"
+    },
+    {
+      "severity": "should",
+      "where": "技術のしくみ「メモリが増えるのはこのため、というのが筆者の見立てです」",
+      "problem": "7.0 の公式発表に、係どうしが共通の作業を重複して行うことがあり、人数を増やすとメモリも増えやすいという説明がある。見立てだけにせず出典で支えられる。",
+      "fix": "「公式は、係どうしで同じ作業が重なることがあり、増やすとメモリも増えやすいと説明しています」とリンク付きで書き、手元の型の数をその裏づけとして添える。",
+      "evidence": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ : \"may end up duplicating some common work\" / \"will typically come at the cost of increased memory usage\""
+    },
+    {
+      "severity": "should",
+      "where": "活かし方の末尾「7.1 では、版を上げるだけで待ち時間とメモリをさらに減らせます」",
+      "problem": "どのプロジェクトでも、直す所なしで効果が出るように読める。公式は DOM の型の変更と条件型の検査の強化で、新しいエラーが出ることがあるとしている。",
+      "fix": "「zod と公式の5プロジェクトでは減りました」と範囲を示し、新しい型エラーが出る場合があることを1文足す。",
+      "evidence": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/ の Notable Behavioral Changes 節"
+    },
+    {
+      "severity": "should",
+      "where": "手順 5",
+      "problem": "取得と展開の2操作が1ステップに入っている。",
+      "fix": "npm pack と tar を別のステップに分ける。分けた場合は「手順 6 だけ」「手順 11 と合わせて」の番号も直す。",
+      "evidence": "審査基準7（1ステップ1操作）"
+    }
+  ],
+  "checked_urls": [
+    "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+    "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+    "https://www.npmjs.com/package/typescript",
+    "https://registry.npmjs.org/typescript",
+    "https://registry.npmjs.org/zod",
+    "https://registry.npmjs.org/@vue%2fcontent-mapper"
+  ]
+}

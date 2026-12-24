@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-25",
+  "has_gsc": false,
+  "gsc_range": null,
+  "articles": [
+    {
+      "slug": "kubernetes-1-38-dra-partitionable-devices",
+      "path": "content/articles/2026-12-21-kubernetes-1-38-dra-partitionable-devices.md",
+      "title": "Kubernetes 1.38 DRAのGPU分割 実GPUなしで割り当てを実測",
+      "keyword": "Kubernetes 1.38 DRA",
+      "description": "Kubernetes 1.38 DRAで正式版になったGPU分割を、公式バイナリと偽GPUで実測。40GiのGPUに3つ割り当てた時点で残りはPending、旧挙動では100Gi分を過剰に割り当てました。",
+      "score": 2,
+      "cooling_down": false,
+      "last_seo_edit": "",
+      "links_out": [],
+      "links_in": [],
+      "link_candidates": [],
+      "issues": [
+        "ほかの記事から内部リンクが張られていない（孤立）"
+      ],
+      "gsc": null,
+      "past_effects": []
+    },
+    {
+      "slug": "nextjs-16-5-go-support",
+      "path": "content/articles/2026-12-14-nextjs-16-5-go-support.md",
+      "title": "Next.js 16.5のGoサポートを試した：route.goと性能の実測",
+      "keyword": "Next.js 16.5 Go",
+      "description": "Next.js 16.5のGo Route Handlerを手元のLinuxで動かした記録です。route.goの書き方、ビルド時間、TypeScript版との速度差、Goが無い環境のビルド失敗と回避方法をまとめました。",
+      "score": 0,
+      "cooling_down": true,
+      "last_seo_edit": "2026-12-23",
+      "links_out": [
+        "bun-1-5-compile-aot-benchmark",
+        "web-install-api-navigator-install"
+      ],
+      "links_in": [
+        "web-install-api-navigator-install",
+        "bun-1-5-compile-aot-benchmark"
+      ],
+      "link_candidates": [
+        "typescript-7-1-vs-7-0-benchmark"
+      ],
+      "issues": [],
+      "gsc": null,
+      "past_effects": []
+    },
+    {
+      "slug": "web-install-api-navigator-install",
+      "path": "content/articles/2026-12-15-web-install-api-navigator-install.md",
+      "title": "Web Install APIを試す 使える条件とエラーを実測",
+      "keyword": "Web Install API",
+      "description": "Chrome/Edge 158 で既定有効になった Web Install API を Chromium 158 で動かし、使える条件、エラーの種類、beforeinstallprompt との違いを実測で確かめました。",
+      "score": 0,
+      "cooling_down": true,
+      "last_seo_edit": "2026-12-19",
+      "links_out": [
+        "nextjs-16-5-go-support"
+      ],
+      "links_in": [
+        "nextjs-16-5-go-support"
+      ],
+      "link_candidates": [],
+      "issues": [],
+      "gsc": null,
+      "past_effects": []
+    },
+    {
+      "slug": "deterministic-torrent-infohash-open-weight-models",
+      "path": "content/articles/2026-12-16-deterministic-torrent-infohash-open-weight-models.md",
+      "title": "torrent infohashを決定的にする仕様 値がずれる理由を実測",
+      "keyword": "torrent infohash 決定的",
+      "description": "torrent の infohash を決定的にする仕様を検証し、pirateface 0.3.2、torf、libtorrent でずれる4つの原因を実測しました。libtorrent は3点を合わせると pirateface と一致します。",
+      "score": 0,
+      "cooling_down": true,
+      "last_seo_edit": "2026-12-19",
+      "links_out": [
+        "git-3-sha256-default-migration"
+      ],
+      "links_in": [
+        "git-3-sha256-default-migration"
+      ],
+      "link_candidates": [],
+      "issues": [
+        "description が 122 文字（目安 80〜120）"
+      ],
+      "gsc": null,
+      "past_effects": []
+    },
+    {
+      "slug": "git-3-sha256-default-migration",
+      "path": "content/articles/2026-12-19-git-3-sha256-default-migration.md",
+      "title": "Git 3.0のSHA-256既定化を先取り 2.43で互換性と容量を実測",
+      "keyword": "Git SHA-256",
+      "description": "Git 3.0で新規リポジトリの既定がSHA-256になる予定です。Git SHA-256のリポジトリをgit 2.43で作り、IDの長さ、SHA-1側とのfetch/pushの失敗、容量の増え方を実測しました。",
+      "score": 0,
+      "cooling_down": true,
+      "last_seo_edit": "2026-12-23",
+      "links_out": [
+        "deterministic-torrent-infohash-open-weight-models"
+      ],
+      "links_in": [
+        "deterministic-torrent-infohash-open-weight-models"
+      ],
+      "link_candidates": [
+        "bun-1-5-compile-aot-benchmark",
+        "typescript-7-1-vs-7-0-benchmark"
+      ],
+      "issues": [
+        "本文の内部リンクが 1 本。候補: ['bun-1-5-compile-aot-benchmark', 'typescript-7-1-vs-7-0-benchmark']"
+      ],
+      "gsc": null,
+      "past_effects": []
+    },
+    {
+      "slug": "bun-1-5-compile-aot-benchmark",
+      "path": "content/articles/2026-12-23-bun-1-5-compile-aot-benchmark.md",
+      "title": "Bun 1.5の実測 bun compileでExpressの起動が約1/4",
+      "keyword": "Bun 1.5",
+      "description": "Bun 1.5のbun compileで同じExpressのAPIを動かすと、起動はNode.jsの約1/4、最大メモリは約半分でした。公式値との比較、Honoで遅くなった例、動かないコードも載せます。",
+      "score": 0,
+      "cooling_down": true,
+      "last_seo_edit": "",
+      "links_out": [
+        "nextjs-16-5-go-support"
+      ],
+      "links_in": [
+        "nextjs-16-5-go-support",
+        "typescript-7-1-vs-7-0-benchmark"
+      ],
+      "link_candidates": [
+        "typescript-7-1-vs-7-0-benchmark",
+        "git-3-sha256-default-migration"
+      ],
+      "issues": [
+        "本文の内部リンクが 1 本。候補: ['typescript-7-1-vs-7-0-benchmark', 'git-3-sha256-default-migration']"
+      ],
+      "gsc": null,
+      "past_effects": []
+    },
+    {
+      "slug": "typescript-7-1-vs-7-0-benchmark",
+      "path": "content/articles/2026-12-25-typescript-7-1-vs-7-0-benchmark.md",
+      "title": "TypeScript 7.1の速度を実測 7.0の約2倍でメモリは約半分",
+      "keyword": "TypeScript 7.1 速度",
+      "description": "TypeScript 7.1の速度を7.0と比べると、zodの型検査は1.77〜2.60倍速く、最大メモリは38〜55%減りました。checkersを1・2・4に変えた結果と、終了コードの違いも載せます。",
+      "score": 0,
+      "cooling_down": true,
+      "last_seo_edit": "",
+      "links_out": [
+        "bun-1-5-compile-aot-benchmark"
+      ],
+      "links_in": [],
+      "link_candidates": [
+        "nextjs-16-5-go-support",
+        "git-3-sha256-default-migration"
+      ],
+      "issues": [
+        "ほかの記事から内部リンクが張られていない（孤立）",
+        "本文の内部リンクが 1 本。候補: ['nextjs-16-5-go-support', 'git-3-sha256-default-migration']"
+      ],
+      "gsc": null,
+      "past_effects": []
+    }
+  ]
+}

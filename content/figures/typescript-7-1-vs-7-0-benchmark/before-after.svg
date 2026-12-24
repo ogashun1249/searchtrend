@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" fill="#14181f">
+<title>7.0.2 と 7.1.2 の時間とメモリの比較</title>
+<desc>型検査の時間は 7.0.2 の checkers 1 が6.14秒、4 が4.27秒、7.1.2 の 1 が3.13秒、4 が1.81秒。最大メモリは順に1023、1470、517、688MiB。checkers 4 どうしでは2.36倍速く、メモリは53.2%減。</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
+<text x="172" y="28" font-size="17" font-weight="700">型検査の時間（秒）</text>
+<text x="498" y="28" font-size="17" font-weight="700">最大メモリ（MiB）</text>
+<text x="172" y="50" font-size="14">短いほど速い</text>
+<text x="498" y="50" font-size="14">短いほど少ない</text>
+<line x1="172" y1="62" x2="172" y2="290" stroke="#14181f" stroke-width="1.5"/>
+<text x="172" y="310" font-size="14" text-anchor="middle">0</text>
+<line x1="244" y1="62" x2="244" y2="290" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="244" y="310" font-size="14" text-anchor="middle">2</text>
+<line x1="316" y1="62" x2="316" y2="290" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="316" y="310" font-size="14" text-anchor="middle">4</text>
+<line x1="388" y1="62" x2="388" y2="290" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="388" y="310" font-size="14" text-anchor="middle">6</text>
+<line x1="498.0" y1="62" x2="498.0" y2="290" stroke="#14181f" stroke-width="1.5"/>
+<text x="498.0" y="310" font-size="14" text-anchor="middle">0</text>
+<line x1="568.0" y1="62" x2="568.0" y2="290" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="568.0" y="310" font-size="14" text-anchor="middle">500</text>
+<line x1="638.0" y1="62" x2="638.0" y2="290" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="638.0" y="310" font-size="14" text-anchor="middle">1000</text>
+<line x1="708.0" y1="62" x2="708.0" y2="290" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="708.0" y="310" font-size="14" text-anchor="middle">1500</text>
+<text x="158" y="98" font-size="15" text-anchor="end">checkers 1</text>
+<rect x="172" y="72" width="221.0" height="38" fill="#0b57d0"/>
+<rect x="396.0" y="78" width="62" height="26" fill="#ffffff"/>
+<text x="401.0" y="97" font-size="16" font-weight="700">6.14秒</text>
+<rect x="498" y="72" width="143.2" height="38" fill="#0b57d0"/>
+<rect x="644.2" y="78" width="74" height="26" fill="#ffffff"/>
+<text x="649.2" y="97" font-size="16" font-weight="700">1023MiB</text>
+<text x="158" y="148" font-size="15" text-anchor="end">checkers 4</text>
+<rect x="172" y="122" width="153.7" height="38" fill="#0b57d0"/>
+<rect x="328.7" y="128" width="62" height="26" fill="#ffffff"/>
+<text x="333.7" y="147" font-size="16" font-weight="700">4.27秒</text>
+<rect x="498" y="122" width="205.8" height="38" fill="#0b57d0"/>
+<rect x="706.8" y="128" width="74" height="26" fill="#ffffff"/>
+<text x="711.8" y="147" font-size="16" font-weight="700">1470MiB</text>
+<text x="158" y="216" font-size="15" text-anchor="end">checkers 1</text>
+<rect x="172" y="190" width="112.7" height="38" fill="#0f7b4f"/>
+<rect x="287.7" y="196" width="62" height="26" fill="#ffffff"/>
+<text x="292.7" y="215" font-size="16" font-weight="700">3.13秒</text>
+<rect x="498" y="190" width="72.4" height="38" fill="#0f7b4f"/>
+<rect x="573.4" y="196" width="74" height="26" fill="#ffffff"/>
+<text x="578.4" y="215" font-size="16" font-weight="700">517MiB</text>
+<text x="158" y="266" font-size="15" text-anchor="end">checkers 4</text>
+<rect x="172" y="240" width="65.2" height="38" fill="#0f7b4f"/>
+<rect x="240.2" y="246" width="62" height="26" fill="#ffffff"/>
+<text x="245.2" y="265" font-size="16" font-weight="700">1.81秒</text>
+<rect x="498" y="240" width="96.3" height="38" fill="#0f7b4f"/>
+<rect x="597.3" y="246" width="74" height="26" fill="#ffffff"/>
+<text x="602.3" y="265" font-size="16" font-weight="700">688MiB</text>
+<rect x="10" y="72" width="6" height="88" fill="#0b57d0"/>
+<text x="24" y="122" font-size="18" font-weight="700" fill="#0b57d0">7.0.2</text>
+<rect x="10" y="190" width="6" height="88" fill="#0f7b4f"/>
+<text x="24" y="240" font-size="18" font-weight="700" fill="#0f7b4f">7.1.2</text>
+<rect x="166" y="184" width="186" height="50" rx="6" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="14" y="342" width="370" height="76" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<polyline points="368,342 368,209 354,209" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="28" y="370" font-size="16" font-weight="700">ここが新しい</text>
+<text x="28" y="398" font-size="16">7.1.2 の1人が、7.0.2 の4人より速い</text>
+<rect x="400" y="326" width="386" height="108" rx="8" fill="#ECF0F5" stroke="#14181f" stroke-width="2"/>
+<text x="414" y="351" font-size="15" font-weight="700">checkers 4 どうしで 7.0.2 → 7.1.2</text>
+<text x="414" y="386" font-size="24" font-weight="700" fill="#0f7b4f">2.36倍速い</text>
+<text x="414" y="414" font-size="15">4.27秒 → 1.81秒</text>
+<text x="586" y="386" font-size="24" font-weight="700" fill="#0f7b4f">メモリ 53.2% 減</text>
+<text x="586" y="414" font-size="15">1470 → 688MiB</text>
+<text x="14" y="456" font-size="14">zod 4.6.7 のテスト込み、4コア、5回の中央値。checkers は型を調べる係の人数</text>
+</svg>

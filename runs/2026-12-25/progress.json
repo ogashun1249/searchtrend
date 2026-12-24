@@ -15,23 +15,23 @@
       "note": "success"
     },
     "draft": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "claims_table=yes"
     },
     "review": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "2回目で pass"
     },
     "seo": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "内部リンク2本"
     },
     "build": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "scout": {
@@ -67,19 +67,19 @@
       "note": "quiz: jit-aot-quiz"
     },
     "explore_make": {
-      "status": "in_progress",
+      "status": "done",
       "note": ""
     },
     "explore_review": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "1回目で pass、should 2件"
     },
     "explore_build": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "explore_publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "meeting_brief": {
@@ -118,7 +118,11 @@
         "note": ""
       },
       "draft": {
-        "status": "in_progress",
+        "status": "done",
+        "note": ""
+      },
+      "review": {
+        "status": "done",
         "note": ""
       }
     }
@@ -252,7 +256,112 @@
       "stage": "explore_make",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-24T23:33:51+00:00",
+      "stage": "explore_make",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:33:51+00:00",
+      "stage": "explore_review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:35:13+00:00",
+      "stage": "explore_review",
+      "status": "done",
+      "note": "1回目で pass、should 2件"
+    },
+    {
+      "at": "2026-12-24T23:35:13+00:00",
+      "stage": "draft",
+      "status": "done",
+      "note": "claims_table=yes"
+    },
+    {
+      "at": "2026-12-24T23:35:14+00:00",
+      "topic": "typescript-7-1-vs-7-0-benchmark",
+      "stage": "draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:35:14+00:00",
+      "stage": "review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:35:14+00:00",
+      "topic": "typescript-7-1-vs-7-0-benchmark",
+      "stage": "review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:38:56+00:00",
+      "topic": "typescript-7-1-vs-7-0-benchmark",
+      "stage": "review",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:38:56+00:00",
+      "stage": "review",
+      "status": "done",
+      "note": "2回目で pass"
+    },
+    {
+      "at": "2026-12-24T23:38:56+00:00",
+      "stage": "seo",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:39:53+00:00",
+      "stage": "seo",
+      "status": "done",
+      "note": "内部リンク2本"
+    },
+    {
+      "at": "2026-12-24T23:39:53+00:00",
+      "stage": "build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:39:53+00:00",
+      "stage": "explore_build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:42:55+00:00",
+      "stage": "build",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:42:55+00:00",
+      "stage": "explore_build",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:42:55+00:00",
+      "stage": "publish",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:42:55+00:00",
+      "stage": "explore_publish",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-24T23:29:41+00:00"
+  "updated_at": "2026-12-24T23:42:55+00:00"
 }

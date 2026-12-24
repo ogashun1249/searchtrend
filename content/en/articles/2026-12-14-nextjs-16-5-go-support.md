@@ -14,7 +14,7 @@ sources:
   - https://nextjs.org/docs/app/api-reference/file-conventions/route-go
   - https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html
 verify_dir: runs/2026-W51/verify/nextjs-16-5-go-support
-source_sha: 078bb64ef1a6
+source_sha: cf5c500b45b2
 ---
 
 > **Key points**
@@ -274,6 +274,7 @@ We did not try {{deploying|Putting a finished app on a public server so people c
 - Wait for the stable release before production. Start by adding one `route.go` locally and running it with `next dev`.
 - For a new web feature, [Trying the Web Install API: navigator.install conditions and errors](/articles/web-install-api-navigator-install) checks Chromium 158's `navigator.install()` by hand in the same way.
 - To go faster while staying in JavaScript or TypeScript, [Bun 1.5 measured: bun compile cuts Express startup to about 1/4](/articles/bun-1-5-compile-aot-benchmark) measures the startup time and memory of an Express API on our machine.
+- Go is also used in the rebuild of TypeScript's `tsc` command; [TypeScript 7.1 speed: about 2x faster than 7.0 with half the memory](/articles/typescript-7-1-vs-7-0-benchmark) measures how fast its type checking is.
 
 ## References
 

@@ -14,7 +14,7 @@ sources:
   - https://bun.com/docs/compiler/troubleshooting
   - https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html
 verify_dir: runs/2026-12-23/verify/bun-1-5-compile-aot-benchmark
-source_sha: 1d939d7b9df6
+source_sha: 205013f845fc
 ---
 
 > **Key points**
@@ -41,6 +41,8 @@ Node.js and earlier Bun use a {{JIT|Short for Just-in-Time. Frequently used part
 ![Startup work and time to first response compared for Node.js, the Bun JIT and bun compile](fig:before-after)
 
 The trade-off is that it handles code poorly when the contents are not known at compile time.
+
+You can test yourself on this difference with the quiz [JIT vs AOT quiz: 5 questions](/explore/jit-aot-quiz).
 
 ## Hands-on: compile an Express API with bun compile and measure it
 

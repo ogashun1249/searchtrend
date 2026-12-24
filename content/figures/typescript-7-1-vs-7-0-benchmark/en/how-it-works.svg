@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" fill="#14181f">
+<title>How tsc checks types</title>
+<desc>tsc 7.1.2 reads zod's src and tsconfig.all.json, four checkers check types at the same time, and it returns a list of errors and an exit code. With one checker it took 3.13 s and 517 MiB, with four 1.81 s and 688 MiB.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
+<rect x="214" y="12" width="352" height="62" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="228" y="37" font-size="16" font-weight="700">Key point (4 cores)</text>
+<text x="228" y="61" font-size="15">More checkers: faster, but more memory</text>
+<text x="14" y="130" font-size="16" font-weight="700" fill="#0b57d0">Input</text>
+<rect x="14" y="142" width="164" height="84" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="26" y="168" font-size="16" font-weight="700">zod's src</text>
+<text x="26" y="191" font-size="15">.ts files</text>
+<text x="26" y="212" font-size="14">(with tests)</text>
+<rect x="14" y="240" width="164" height="62" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="20" y="266" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">tsconfig.all.json</text>
+<text x="20" y="289" font-size="15">Check settings</text>
+<rect x="206" y="88" width="372" height="278" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="222" y="118" font-size="18" font-weight="700" fill="#0f7b4f" font-family="ui-monospace, Menlo, monospace">tsc 7.1.2</text>
+<rect x="228" y="182" width="104" height="80" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="280" y="217" font-size="16" font-weight="700" text-anchor="middle">Read</text>
+<text x="280" y="241" font-size="16" font-weight="700" text-anchor="middle">files</text>
+<polyline points="178,184 190,184 190,271 178,271" fill="none" stroke="#14181f" stroke-width="2"/>
+<polyline points="190,222 226,222" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="332,222 358,222" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="360" y="96" width="202" height="222" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="440,73 452,97 464,73" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="461" y="121" font-size="15" font-weight="700" text-anchor="middle">Checked in parallel</text>
+<rect x="376" y="132" width="170" height="36" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="461" y="156" font-size="16" font-weight="700" text-anchor="middle">checker 1</text>
+<rect x="376" y="177" width="170" height="36" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="461" y="201" font-size="16" font-weight="700" text-anchor="middle">checker 2</text>
+<rect x="376" y="222" width="170" height="36" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="461" y="246" font-size="16" font-weight="700" text-anchor="middle">checker 3</text>
+<rect x="376" y="267" width="170" height="36" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="461" y="291" font-size="16" font-weight="700" text-anchor="middle">checker 4</text>
+<text x="392" y="348" font-size="15" text-anchor="middle"><tspan font-weight="700" font-family="ui-monospace, Menlo, monospace">--checkers</tspan> sets the count (default 4)</text>
+<polyline points="578,222 606,222" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="610" y="102" font-size="16" font-weight="700" fill="#c2410c">Output</text>
+<rect x="610" y="114" width="176" height="60" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="622" y="139" font-size="16" font-weight="700">Error list</text>
+<text x="622" y="162" font-size="14">Where type errors are</text>
+<rect x="610" y="188" width="176" height="102" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="622" y="213" font-size="16" font-weight="700">Exit code</text>
+<text x="622" y="236" font-size="15">0 = no errors</text>
+<text x="622" y="258" font-size="15">2 = errors found</text>
+<text x="622" y="280" font-size="14">(with --noEmit)</text>
+<rect x="610" y="308" width="176" height="58" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<polyline points="686,309 698,292 710,309" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="622" y="332" font-size="14" font-weight="700">In 7.0.2,</text>
+<text x="622" y="354" font-size="14">errors gave 1</text>
+<text x="14" y="400" font-size="16" font-weight="700">Changing the number of checkers (7.1.2, 4 cores, with tests)</text>
+<rect x="14" y="412" width="772" height="50" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<rect x="88" y="427" width="20" height="20" rx="4" fill="#0f7b4f"/>
+<text x="28" y="444" font-size="18" font-weight="700">One</text>
+<text x="222" y="444" font-size="15">Time</text>
+<text x="262" y="445" font-size="22" font-weight="700">3.13 s</text>
+<text x="390" y="444" font-size="15">Peak mem.</text>
+<text x="474" y="445" font-size="22" font-weight="700">517MiB</text>
+<text x="606" y="444" font-size="15">Types</text>
+<text x="676" y="444" font-size="18" font-weight="700">594,330</text>
+<rect x="14" y="472" width="772" height="50" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<rect x="88" y="487" width="20" height="20" rx="4" fill="#0f7b4f"/>
+<rect x="116" y="487" width="20" height="20" rx="4" fill="#0f7b4f"/>
+<rect x="144" y="487" width="20" height="20" rx="4" fill="#0f7b4f"/>
+<rect x="172" y="487" width="20" height="20" rx="4" fill="#0f7b4f"/>
+<text x="28" y="504" font-size="18" font-weight="700">Four</text>
+<text x="222" y="504" font-size="15">Time</text>
+<text x="262" y="505" font-size="22" font-weight="700">1.81 s</text>
+<text x="390" y="504" font-size="15">Peak mem.</text>
+<text x="474" y="505" font-size="22" font-weight="700">688MiB</text>
+<text x="606" y="504" font-size="15">Types</text>
+<text x="676" y="504" font-size="18" font-weight="700">902,779</text>
+<text x="14" y="546" font-size="14">Time and memory: median of 5 runs. Type count: a single run</text>
+</svg>

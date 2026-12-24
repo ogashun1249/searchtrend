@@ -1,0 +1,203 @@
+<details id="jaq-terms" hidden>
+  <summary id="jaq-terms-label"></summary>
+  <p class="w-note" id="jaq-intro"></p>
+</details>
+<p class="w-note" id="jaq-progress"></p>
+<div id="jaq-play">
+  <p id="jaq-question" tabindex="-1"></p>
+  <div id="jaq-choices" role="group" aria-labelledby="jaq-question"></div>
+</div>
+<div id="jaq-live" aria-live="polite"></div>
+<button type="button" id="jaq-next" hidden></button>
+<noscript><p class="w-note">このクイズは JavaScript で動きます。5問の問いと正解、理由は下の「答えと解説」で読めます。</p></noscript>
+<script>
+(() => {
+  "use strict";
+  // ここから下の T と QUESTIONS だけを訳せば英語版になる。answer は choices の番号（0 から）
+  const T = {
+    introLabel: "用語の説明（ヒントあり）",
+    intro: "機械語は、CPU が直接読んで実行できる命令です。インタープリターは、プログラム全体を先に機械語へ変換せず、読み取りながら動かすソフトです。JIT は動かしながら、AOT は動かす前に、コードを機械語へ変換します。",
+    progress: (n, total, score) => `${n} / ${total} 問目（ここまでの正解 ${score}）`,
+    finished: "全問終了",
+    ok: "正解",
+    ng: "不正解",
+    markOk: "【正解】",
+    markNg: "【あなたの答え・不正解】",
+    answerIs: (text) => `正解は「${text}」です。`,
+    source: "根拠（新しいタブで開きます）: ",
+    next: "次の問題へ",
+    toResult: "結果を見る",
+    retry: "もう一度はじめから",
+    score: (n, total) => `${total} 問中 ${n} 問正解`,
+    allRight: "全問正解です。根拠の原文は、下の参考リンクから読めます。",
+    review: "間違えた問題の理由は、下の「答えと解説」で読み返せます。",
+    row: (n, right, topic) => `${n}問目 ${right ? "正解" : "不正解"}: ${topic}`
+  };
+  const QUESTIONS = [
+    {
+      topic: "JIT が変換する場所の選び方",
+      question: "JIT コンパイラーは普通、どこを機械語に変換するかをどうやって決める？",
+      choices: [
+        "ファイルの先頭から順番に、全部を変換する",
+        "行数の多い関数から先に選ぶ",
+        "動かしながら調べ、よく実行される所を選ぶ",
+        "プログラムが終わった後に、まとめて選ぶ"
+      ],
+      answer: 2,
+      reason: "何度も実行される所（ホットスポット）は、変換の手間をかけても元が取りやすいからです。速くなる分が手間を上回る時に変換します。",
+      links: [["MDN: Just-In-Time Compilation", "https://developer.mozilla.org/en-US/docs/Glossary/Just_In_Time_Compilation"]]
+    },
+    {
+      topic: "見込みが外れた時の動き",
+      question: "Chrome の JavaScript エンジン V8 は、「この値はいつも同じ形」のような見込みを使って速い機械語を作る。その見込みが外れたら？",
+      choices: [
+        "その機械語での実行をやめ、最適化していない実行に戻る",
+        "見込みに合わせて、値のほうを書き換える",
+        "プログラム全体をエラーで止める",
+        "間違った結果のまま、最後まで動かす"
+      ],
+      answer: 0,
+      reason: "この戻る動きを「脱最適化（deoptimization）」と呼びます。戻る道があるので、V8 は見込みを使って速い機械語を作れます。",
+      links: [["V8: Maglev", "https://v8.dev/blog/maglev"]]
+    },
+    {
+      topic: "事前の変換と、後から読み込むコード",
+      question: "Java の GraalVM Native Image は、動かす前にプログラムを機械語へ変換する。実行中に新しいコードを読み込む使い方と相性が悪いのはなぜ？",
+      choices: [
+        "機械語のファイルは、メモリに読み込めないから",
+        "変換する時点で、使うコードが全部分かっている前提だから",
+        "実行中は、ファイルを一切開けないから",
+        "Java には、後からコードを読み込む機能がないから"
+      ],
+      answer: 1,
+      reason: "この前提は closed-world assumption（閉じた世界の仮定）と呼ばれます。.NET の Native AOT も、実行中の動的な読み込みができないことを制限に挙げています。",
+      links: [
+        ["GraalVM: 互換性ガイド", "https://www.graalvm.org/latest/reference-manual/native-image/metadata/Compatibility/"],
+        ["Microsoft: Native AOT", "https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/"]
+      ]
+    },
+    {
+      topic: "AOT に足りない情報",
+      question: "GraalVM の文書は、AOT は追加の情報がないと JIT と同じ質の機械語を作りにくいと説明している。足りない情報とは？",
+      choices: [
+        "関数や変数に付けた名前",
+        "ソースコードの文法の規則",
+        "ソースコードの行数",
+        "分岐や関数が、実際に何回使われたかの記録"
+      ],
+      answer: 3,
+      reason: "JIT は動かしながら記録を取れますが、AOT は動かす前に変換します。先に試し運転をして取った記録を AOT に渡す方法が、PGO（プロファイルに基づく最適化）です。",
+      links: [["GraalVM: PGO", "https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/PGO/"]]
+    },
+    {
+      topic: "Bun 1.5 で、実行中に作るコード",
+      question: "JavaScript を事前に機械語へ変換する Bun 1.5 の bun compile（実験的な機能）。実行時に決まる文字列から new Function で作った関数は、どうなる？",
+      choices: [
+        "必ずエラーになり、動かない",
+        "動くが、JIT で機械語にはならない",
+        "実行中に JIT が働き、機械語になる",
+        "何も起きず、無視される"
+      ],
+      answer: 1,
+      reason: "できたファイルに JIT は入っておらず、インタープリターが動かします。手元の計算ループでは 204〜264ms で、JIT のある通常の Bun（91〜93ms）の2倍以上かかりました。",
+      links: [
+        ["Bun: AOT のしくみ", "https://bun.com/bun-aot-how"],
+        ["実測した記事", "/articles/bun-1-5-compile-aot-benchmark"]
+      ]
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
+  const total = QUESTIONS.length;
+  let index = 0;
+  let results = [];
+  const score = () => results.filter(Boolean).length;
+  const showProgress = () => { $("jaq-progress").textContent = T.progress(index + 1, total, score()); };
+
+  const choose = (picked) => {
+    if (results.length > index) return; // 答えた後の押し直しは数えない
+    const q = QUESTIONS[index];
+    const right = picked === q.answer;
+    results.push(right);
+    Array.from($("jaq-choices").children).forEach((b, i) => {
+      b.setAttribute("aria-disabled", "true");
+      if (i === q.answer) {
+        b.classList.add("w-ok");
+        b.textContent = T.markOk + q.choices[i];
+      } else if (i === picked) {
+        b.classList.add("w-ng");
+        b.textContent = T.markNg + q.choices[i];
+      }
+    });
+    const box = make("div", "", "w-result");
+    box.appendChild(make("strong", right ? T.ok : T.ng, "w-value"));
+    if (!right) box.appendChild(make("p", T.answerIs(q.choices[q.answer])));
+    box.appendChild(make("p", q.reason));
+    const cite = make("p", T.source, "w-note");
+    q.links.forEach(([label, url], i) => {
+      if (i) cite.appendChild(document.createTextNode(" / "));
+      const a = make("a", label);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      cite.appendChild(a);
+    });
+    box.appendChild(cite);
+    $("jaq-live").appendChild(box);
+    showProgress();
+    $("jaq-next").textContent = index + 1 < total ? T.next : T.toResult;
+    $("jaq-next").hidden = false;
+  };
+
+  const showQuestion = (focus) => {
+    const q = QUESTIONS[index];
+    clear($("jaq-live"));
+    clear($("jaq-choices"));
+    $("jaq-play").hidden = false;
+    $("jaq-next").hidden = true;
+    showProgress();
+    clear($("jaq-question"));
+    $("jaq-question").appendChild(make("strong", q.question));
+    q.choices.forEach((text, i) => {
+      const b = make("button", text, "w-choice");
+      b.type = "button";
+      b.addEventListener("click", () => choose(i));
+      $("jaq-choices").appendChild(b);
+    });
+    if (focus) $("jaq-question").focus();
+  };
+
+  const showResult = () => {
+    $("jaq-play").hidden = true;
+    clear($("jaq-live"));
+    $("jaq-progress").textContent = T.finished;
+    const box = make("div", "", "w-result");
+    box.appendChild(make("strong", T.score(score(), total), "w-value"));
+    const list = make("ul");
+    results.forEach((right, i) => { list.appendChild(make("li", T.row(i + 1, right, QUESTIONS[i].topic))); });
+    box.appendChild(list);
+    box.appendChild(make("p", score() === total ? T.allRight : T.review));
+    $("jaq-live").appendChild(box);
+    $("jaq-next").textContent = T.retry;
+  };
+
+  $("jaq-next").addEventListener("click", () => {
+    if (index + 1 < total) { index += 1; showQuestion(true); return; }
+    if (!$("jaq-play").hidden) { showResult(); return; }
+    index = 0;
+    results = [];
+    showQuestion(true);
+  });
+  $("jaq-terms-label").textContent = T.introLabel;
+  $("jaq-intro").textContent = T.intro;
+  $("jaq-terms").hidden = false;
+  showQuestion(false);
+})();
+</script>

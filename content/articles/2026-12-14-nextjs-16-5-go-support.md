@@ -273,6 +273,7 @@ Vercel への{{デプロイ|作ったアプリを公開用のサーバーに置�
 - 本番は正式版を待ち、まず手元に `route.go` を 1 つ置いて `next dev` で動かします。
 - Web 側の新機能では、[Web Install APIを試す 使える条件とエラーを実測](/articles/web-install-api-navigator-install)で、Chromium 158 の `navigator.install()` を同じように手元で確かめています。
 - JavaScript や TypeScript のまま速くする方法としては、[Bun 1.5の実測 bun compileでExpressの起動が約1/4](/articles/bun-1-5-compile-aot-benchmark)で、Express の API の起動時間とメモリを手元で測っています。
+- Go は TypeScript の `tsc` コマンドの作り直しにも使われていて、[TypeScript 7.1の速度を実測 7.0の約2倍でメモリは約半分](/articles/typescript-7-1-vs-7-0-benchmark)で型検査の速さを測っています。
 
 ## 参考リンク
 
