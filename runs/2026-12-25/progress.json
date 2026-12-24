@@ -31,7 +31,7 @@
       "note": ""
     },
     "publish": {
-      "status": "in_progress",
+      "status": "done",
       "note": ""
     },
     "scout": {
@@ -79,11 +79,11 @@
       "note": ""
     },
     "explore_publish": {
-      "status": "in_progress",
+      "status": "done",
       "note": ""
     },
     "meeting_brief": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "meeting_propose": {
@@ -122,6 +122,10 @@
         "note": ""
       },
       "review": {
+        "status": "done",
+        "note": ""
+      },
+      "publish": {
         "status": "done",
         "note": ""
       }
@@ -361,7 +365,32 @@
       "stage": "explore_publish",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-24T23:47:00+00:00",
+      "stage": "publish",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:47:00+00:00",
+      "stage": "explore_publish",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:47:00+00:00",
+      "topic": "typescript-7-1-vs-7-0-benchmark",
+      "stage": "publish",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-24T23:47:00+00:00",
+      "stage": "meeting_brief",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-24T23:42:55+00:00"
+  "updated_at": "2026-12-24T23:47:00+00:00"
 }
