@@ -75,6 +75,24 @@
         "business": "○",
         "easy_to_adopt": "○ 既存のNMR装置の出力を使う"
       }
+    },
+    {
+      "id": "smartphone-single-image-3d-inspection",
+      "slug_idea": "smartphone-single-image-part-inspection",
+      "research_title": "Deep learning enables 3D manufacturing inspection from a single image",
+      "org": "University of Illinois Urbana-Champaign, Grainger College of Engineering",
+      "published": "2026-11-20",
+      "primary_url": "https://www.eurekalert.org/news-releases/1155969",
+      "why": "先の4件が no-go になったための追加。スマホ1枚の写真で寸法を測る新しさがあり、中小の工場が顧客になりうる。0.1mm の条件を論文で確かめることが前提",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-25/ideas/scout/papers.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 成形・加工の抜き取り検査",
+        "easy_to_try": "△ コードの公開は未確認",
+        "business": "○",
+        "easy_to_adopt": "○ スマホだけ"
+      }
     }
   ],
   "agenda_used": [],
@@ -87,7 +105,6 @@
     "wearable-pinch-stiffness-sensor: 多人数の検証前",
     "acorn-jasmonate-seed-priming: 市場が小さく農薬登録が要る可能性",
     "auv-subsea-power-cable-survey: 国内初の調査だが海外に商用事業者があり、埋設深さの推定は見通しの段階",
-    "smartphone-single-image-3d-inspection: 0.1mm の測定条件を論文で確認できていない。次点",
     "active-learning-early-stop-labeling: 著者の所属が不明",
     "cellulose-nanocrystal-direct-from-biomass: 独中の研究で溶媒回収の費用が不明",
     "chip-opo-stabilized-laser: 欧州の研究で製造設備が必要",

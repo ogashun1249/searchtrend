@@ -1,0 +1,130 @@
+{
+  "week": "2026-12-25",
+  "topics": [
+    {
+      "slug": "typescript-7-1-vs-7-0-benchmark",
+      "title_idea": "TypeScript 7.1 は 7.0 からどれだけ速く・軽くなったか。zod のソースで checkers を変えて実測",
+      "why_trending": "2026-12-17 に正式版。Microsoft 公式発表、gihyo（beta）、alphasignal などが報道。世界中の JS/TS 開発が使う型検査の、Go 版になって最初の大型改善",
+      "impact": {
+        "score": 4,
+        "why": "世界中の Web 開発で使われる言語のコンパイラの大型アップデート"
+      },
+      "buzz": {
+        "score": 3,
+        "ja": [
+          "gihyo（7.1 beta）: https://gihyo.jp/article/2026/10/_typescript-7.1-beta",
+          "@IT（7.0 のメモリ）: https://atmarkit.itmedia.co.jp/ait/articles/2607/17/news055.html"
+        ],
+        "global": [
+          "https://alphasignal.ai/news/microsoft-s-typescript-7-1-cuts-type-checking-time-in-half-and-adds-framework",
+          "https://tech-insider.org/typescript-7-1-rc-source-phase-imports-content-mappers-2-2x-faster/"
+        ],
+        "well_known_product": true
+      },
+      "value": {
+        "innovation": "○",
+        "applications": "○ CI の型検査、エディター、Vue/Svelte の型検査の一本化",
+        "easy_to_try": "○ npm だけ",
+        "business": "△ CI の分数課金の削減",
+        "easy_to_adopt": "○ 版を上げるだけ"
+      },
+      "evidence": [
+        {
+          "source": "official",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
+        }
+      ],
+      "verify_plan": "【実行して確かめる部分】(1) typescript@7.0.2 と 7.1.2 を別ディレクトリに入れ、版を記録。(2) npm pack zod@4.6.7 の package/src（.ts 456 ファイルの想定、数え直す）を対象に、自作の最小 tsconfig（全文を REPORT に載せる）で、テストを含める/除くの2条件。(3) /usr/bin/time -v の時間と最大 RSS を --checkers 1・2・4 で各5回、中央値と幅。版の順番は交互にし、測る前に loadavg を記録する。(4) 副次: @vue/content-mapper（alpha）は15分以内に動かなければ外す。計測の全体は40分以内を目安にする。詳しくは runs/2026-12-21/meeting/proposals_v2.json の p1.how。両方の版で型検査が最後まで通らなければ failed。【確かめない部分】公式表と同じアプリのリポジトリ（GitHub が取得できない）、エディターの応答。",
+      "official_claims": [
+        {
+          "metric": "型検査の時間（7.0→7.1）",
+          "value": "公式表で 1.2〜2.2倍（2.2倍は mui-docs の 19.1s→8.77s だけ）",
+          "source_url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+          "conditions": "公式の測定条件: 4 checker threads・--noEmit、公式が選んだアプリのリポジトリ（手元とは対象が違う）。値と条件は verifier が原文で確かめ直す"
+        },
+        {
+          "metric": "メモリ（7.0→7.1）",
+          "value": "公式表で -27〜-49%",
+          "source_url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+          "conditions": "公式の測定条件: 4 checker threads・--noEmit、公式が選んだアプリのリポジトリ（手元とは対象が違う）。値と条件は verifier が原文で確かめ直す"
+        }
+      ],
+      "search_keywords": [
+        "TypeScript 7.1",
+        "TypeScript 7.1 速度",
+        "tsc checkers",
+        "TypeScript 7.1 7.0 違い"
+      ],
+      "competition": {
+        "ja_hands_on_articles": 1,
+        "urls": [
+          "https://lilting.ch/articles/typescript-7-native-benchmark",
+          "https://zenn.dev/ubie_dev/articles/typescript7-tsgo-whatsnew"
+        ],
+        "gaps": "見つかった実測は 7.0 系と 5.x/6 の比較。7.0→7.1 の差とスレッド数を変えた時のメモリは、今回の検索では見つからない",
+        "our_angle": "7.0.2→7.1.2 の差だけを、--checkers 1/2/4 で時間とメモリの両方で測り、公式表の幅と並べる"
+      },
+      "affiliate_angle": "TypeScript の関連書籍",
+      "apply_angle": "CI の小さなランナーで --checkers をいくつにするかの決め方と、型検査が重いプロジェクトでの上げどき"
+    }
+  ],
+  "agenda_used": [
+    {
+      "id": "d-20261221-1",
+      "used": true,
+      "note": "今回の題材"
+    },
+    {
+      "id": "d-20261221-2",
+      "used": false,
+      "note": "d-20261221-1 と同じ回には出さない決まり。runner_up に残す"
+    },
+    {
+      "id": "d-20261219-2",
+      "used": false,
+      "note": "全体を手元で動かせる題材なので型は当てはまらない"
+    },
+    {
+      "id": "d-20261221-3",
+      "used": true,
+      "note": "official_claims 2件"
+    },
+    {
+      "id": "d-20261223-3",
+      "used": false,
+      "note": "12-27 以降の題材"
+    }
+  ],
+  "runner_up": [
+    {
+      "slug": "sev-snp-min-tcb-go-sev-guest",
+      "impact": 4,
+      "reason": "policy",
+      "note": "同じ回に2本出さない決まり。アジェンダの期限は 12-25 まで"
+    },
+    {
+      "slug": "rust-1-101-function-opt-level",
+      "impact": 4,
+      "reason": "other",
+      "note": "関数ごとの最適化の指定。12-24 公開。次回の有力候補"
+    },
+    {
+      "slug": "kubernetes-1-38-pod-pid-limits",
+      "impact": 4,
+      "reason": "env_blocked",
+      "note": "kubelet での強制が要り、12-21 に 1.38 の記事を出したばかり"
+    },
+    {
+      "slug": "anacron-backdoor",
+      "impact": 4,
+      "reason": "other",
+      "note": "調査が進行中で事実が固まっていない"
+    },
+    {
+      "slug": "chrome-157-html-in-canvas",
+      "impact": 4,
+      "reason": "policy",
+      "note": "d-20261223-3 で 12-27 以降に予定"
+    }
+  ]
+}
