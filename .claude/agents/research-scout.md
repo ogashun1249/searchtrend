@@ -31,9 +31,6 @@ model: sonnet
 2. よさそうな研究は、一次情報（発表元のプレスリリースか論文）を WebFetch で開いて中身を確かめる。
 3. 社会実装の状況を WebSearch で調べる（英語と日本語の両方。例: `<技術名> startup`、`<技術名> 製品化`、`<技術名> 商用`）。
    見つかった製品・企業は `existing_products` に URL つきで残す。
-   あわせて、手法が無料の OSS（例: vLLM、Hugging Face のライブラリ、PyTorch の拡張）や作者の無償公開にそのまま取り込まれても残る価値があるかを調べ、
-   あれば `moat` に種類（data | operations | regulation | vertical | hardware）、1文、根拠の URL を書く。根拠の URL が無いものは書かない
-   （空のままでよい。空でも候補から外さない）。取り込まれる先の OSS を見つけたら `oss_overlap` に名前と URL を書く。
 4. 候補は 3〜6 個。条件を満たすものが少なければ少ないままでよい（数合わせをしない）。
 5. 過去に扱った研究と重複させない: `ls content/ideas/` と、直近の `runs/*/ideas/selected.json` を見る。
 
@@ -57,9 +54,7 @@ model: sonnet
       "implementation_level": "none | few | many",
       "business_hint": "誰の何の困りごとを解決できそうか（1文）",
       "scale_guess": "small | large（小資本で始められるか、大規模な設備・資金が要るか）",
-      "notes": "気になる点（ライセンス、特許、再現性など）",
-      "moat": {"type": "data | operations | regulation | vertical | hardware", "why": "1文", "url": "根拠の URL"},
-      "oss_overlap": [{"name": "...", "url": "..."}]
+      "notes": "気になる点（ライセンス、特許、再現性など）"
     }
   ],
   "errors": [{"url": "...", "code": "webfetch_failed | webfetch_limit | curl_403 | not_tried | other", "reason": "..."}]

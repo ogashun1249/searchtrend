@@ -53,8 +53,6 @@ scout の候補を読み、`runs/<日付>/ideas/selected.json` を書く。
 選び方:
 1. 候補から、上の方針を満たすものを 2〜5 件選ぶ（公開の最大本数より少し多めに。analyze で no-go が出るため）。
    各候補に `value`（innovation / applications / easy_to_try / business / easy_to_adopt を ○△×）を付け、○ が多いものを優先する。
-   同じくらいなら、scout の `moat` に根拠の URL があるものを先にする。選んだ候補の `value` に `moat` を1行で写す（例: `"moat": "data: … https://…"`、無ければ書かない）。
-   moat を AI の研究を後回しにする理由にはしない（AI 分野を優先する上の方針はそのまま）。
 2. 過去と重複させない: `ls content/ideas/` と直近の `runs/*/ideas/selected.json` を見る。
 3. 選んだ時点で small と large が両方入るとよい（片方しかなければそれでよい）。
 4. 選んだらすぐ `git add runs/<日付>/ideas/selected.json && git commit -m "ideas(<日付>): select" && git push origin main` で
