@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-25",
+  "evaluations": [
+    {
+      "id": "d-20261219-2",
+      "result": "extend",
+      "evidence": "(1) 未達が1件: runs[12-25].runner_up に kubernetes-1-38-pod-pid-limits（impact 4、reason=env_blocked）がある（指標は0件、基準も1件）。ただし note は「12-21 に 1.38 の記事を出したばかり」も理由に挙げている。(2) 満たした: 12-21 の kubernetes-1-38-dra-partitionable-devices（kind=trial、en=true）が fact-checker pass、レビューのファイル数は3。この型を使えた回は1回だけで、効果を判定するには少ないので1回だけ延長する。次は 12-27・12-29・12-31 の runner_up で (1) を数え、延長はもうしない。",
+      "new_review_on": "2026-12-31"
+    },
+    {
+      "id": "d-20261219-3",
+      "result": "revert",
+      "evidence": "(1) 未達: 期間中に公開した事業アイデアは1本（12-21 の GARL。指標は2本以上）、公開0本の回は 12-23 と 12-25 の2回（指標は1回以下）。(2) 満たした: 選んだ研究の AI 分野は約8〜9件で、直近3回の約7〜8件から減っていない（数え方で1件ほど動く）。(3) 記録: 根拠の URL つきの moat がある研究は4件選ばれて go は0件、無い研究は9件で審査前の go は2件。0本の原因が moat だとは言えず、12-25 は d-20261223-5 も同時に入っていたが、指標をはっきり下回り、効いた証拠も無いので戻す。"
+    },
+    {
+      "id": "d-20261219-5",
+      "result": "extend",
+      "evidence": "(1) 満たした: stages.scout.note が3回とも決めた書式。(2) 1回外した: webfetch_limit は 12-21 が1、12-23 が13、12-25 が0（指標は毎回5未満）。(3) 満たした: 3グループ以上が全滅した回は0回。3回のうち1回だけの未達で、原因（一覧も WebFetch で読む手順）への対策 d-20261225-3 を今回承認し、その計測に errors の code が要るので、1回だけ延長して 12-29 に一緒に判定する。12-27 以降の数字は d-20261225-3 の効果も含む。",
+      "new_review_on": "2026-12-29"
+    },
+    {
+      "id": "d-20261221-1",
+      "result": "keep",
+      "evidence": "published に 2026-12-25 の typescript-7-1-vs-7-0-benchmark（kind=trial、tags に typescript、en=true）があり、runs[12-25].agenda_used に used=true。7.0.2 と 7.1.2 の /usr/bin/time -v の生の出力は、指標が指定した REPORT.md ではなく同じフォルダの timev.txt にあり、REPORT.md は集計の表。実出力があるという目的は満たすと判断した。提案の「.ts 456 ファイル」は誤りで、332 が正しかった（SUMMARY.md）。記事化が済んだので agenda から外す。"
+    },
+    {
+      "id": "d-20261221-2",
+      "result": "revert",
+      "evidence": "未達: published に該当する記事が無く、agenda_used は 12-23・12-25 とも used=false。理由は両方の runner_up に残っている（12-23 は Bun 1.5 を優先、12-25 は d-20261221-1 と同じ回に出さない決まり）。題名の「AMD-SB-3059（Mior・Skyfall）」も誤りで、SB-3059 は Mior だけの勧告。agenda から外し、直した d-20261225-4 で置き換える。リポジトリの変更は無いので git revert は不要。"
+    },
+    {
+      "id": "d-20261221-6",
+      "result": "extend",
+      "evidence": "書式の記載が無い: stages.build.note は 12-23・12-25 とも空（2回とも事業アイデアの公開は無く idea_build は対象外）。SUMMARY の「見た目確認ができない」は2回とも0回。両日の SUMMARY に html-builder が 390px の不具合を直した記録があり、確認が行われた形跡はあるが、結果が note に写されておらず判定できない。1回だけ延長し、オーケストレーターは条件どおり、html-builder が返した「html-builder: 1280/390 …」を build.note に写す。12-27 にも無ければ keep か revert を決める。",
+      "new_review_on": "2026-12-27"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d-20261225-1",
+      "proposal_id": "p1",
+      "type": "series",
+      "for": "explore",
+      "title": "新企画『エラー原因さがし』: よく見るエラー文1つについて、質問に答えると自分の原因が分かり、原因ごとの再現出力と、避けたい対処の理由を出典つきで見られるページ",
+      "verdict": "approve",
+      "reason": "critic の major 5点のうち、先行例（GitFixUm、CORS の2ツール）の漏れ、137 で起こす原因の不足、機会が0回の時の扱いは、ideator が直して would_accept_if を満たした。見る人が増える根拠が弱い点は ideator も認めており、累計の閲覧数は最近の需要の証拠ではない。ただし試験公開の条件（一次情報、今の仕組みで作れる、続けられる、増える理由が1つ以上）は満たすので採る。試験中が4つになり枠を取り合う点は事実だが上限の範囲内で、この企画が必ず使う枠を1回に抑えた反論を採った。",
+      "conditions": "1本目は 12-29（12-27 は incident-replay。ずれたら 12-31）。explore-maker は作る前に、同じエラー文を質問で絞る無料ページが無いことを確かめる。原因を2個以上手元で起こせなければ別の題材にする。提案の準備の結果は使わず、作る時に起こし直す。検索で上に出る、ほかに無い、とは書かない。閲覧数は累計と書く。12-31 までは、公開の間が空いた企画を先にする今の選び方を変えない。",
+      "metric": "2027-01-03 に brief.json と runs/ で: (1) published に kind=explore・series=error-finder・en=true が1本以上。(2) その回の explore/reviews のファイル数が2以下で、原因か手順の誤りの must が0件。(3) <slug>.checks.md に全部の原因の根拠があり、手元で起こした原因が2個以上。\n数え方: 12-29・12-31・01-01・01-03 のうち、この企画に充てた回だけを機会とする。incident-replay の遅れなど他の企画の都合で機会が0回なら、未達ではなく1回だけ延長。機会があって (1) を欠けば未達。(2)(3) だけ欠けば format を直して1回だけ延長。定番にするかは、別に2週間後の企画の評価で決める。",
+      "review_on": "2027-01-03",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261225-2",
+      "proposal_id": "p2",
+      "type": "process",
+      "for": "ideas",
+      "title": "事業アイデア0本への対策: scout が既存製品の『足りない点』を製品名と出典つきで探し、同点の時の加点にする（「競合と差別化」の × を減らす）",
+      "verdict": "approve",
+      "reason": "critic の major は、原因の見立て違い（× の中心は「競合と差別化」9件中7件）、指示に従ったかを数えるだけの指標、評価の混ざり、必須の枠がユーザーの優先方針より先に効くこと、出典の選び方。ideator は目的を × の削減に替え、製品名と足りない点のある出典だけを認め、同点時の加点に弱め、指標を business-analyst の採点に替え、出典の一覧を外したので、would_accept_if をすべて満たす。7件という数は承認者も analysis の checks で数えて一致した。2回続けて0本の主な理由に直接効き、go の基準は変えないので採る。",
+      "conditions": "actions の文だけを変え、business-analyst.md・idea-reviewer・go の基準は変えない。d-20261219-3 の revert を先に当てる。unmet_need が空でも候補から外さず、AI・Confidential Computing・基盤 OSS の優先を先にする。moat の取りやめも 12-27 に同時に効くので、評価ではそのことも書き、改善しても「効果が証明された」とは書かない。",
+      "metric": "2026-12-27・12-29・12-31 の3回の runs/<日付>/ideas/analysis/*.json の checks を合計して: (1) 主な指標: 「競合と差別化」が × の割合が50%以下（基準は 12-23・12-25 の9件中7件＝78%）。(2) 記録だけ: selected の value.unmet_need がある研究とない研究に分けた × の割合、published の kind=idea の本数。(3) 副作用: 3回とも ideas_selected に AI 分野の研究が1件以上あり、scout.note の webfetch_limit が毎回5以下。\n(1)(3) を満たせば keep。分析が合計6件未満か、unmet_need つきで選ばれた研究が0件なら、効果を判定できないので1回だけ延長。それ以外で (1) を満たさなければ revert。件数が少ないので、達成しても「効果が証明された」とは書かない。\n評価の時は、critic が unmet_need の URL を開き、製品名と足りない点が本当に書かれているかを確かめ、違うものは「ない」として数える。",
+      "review_on": "2026-12-31",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261225-3",
+      "proposal_id": "p3",
+      "type": "process",
+      "for": "ideas",
+      "title": "保留だった d-20261223-6 の再提案: scout は一覧ページを curl で先に読み、WebFetch の6回を一次情報の確認に使う",
+      "verdict": "approve",
+      "reason": "critic は minor だけで、NVIDIA research の404の直し漏れ、code を移せば合格する指標、Confidential Computing の入口の減少を挙げた。ideator は URL を直し、sites 37件を分母に見出しと日付が取れた数を数える指標に替え、検索語を足したので、would_accept_if を満たす。保留（d-20261223-6）の理由だった 12-25 の評価も今回済んだ。p2 と同じ scout の指示を変えるが、判定の数字は重ならないという反論を採る。",
+      "conditions": "actions のとおりに変える。403 や robots.txt を回避しない。curl で保存した一覧は読み終えたら消し、コミットしない（他サイトの文章をリポジトリに残さないため、承認者が文に足した）。d-20261219-5 の code の欄と note の書式は残す。",
+      "metric": "2026-12-27 と 12-29 の2回で、config/idea_sources.json の sites（37件）を分母に、runs/<日付>/ideas/scout/*.json を数える: (1) lists_read のうち sites にある URL で、latest が実行日から60日以内のものが毎回22件以上（2026-12-25 の試し読みは25件）。(2) 取れなかった sites は code を問わず数え、lists_read と errors を合わせて37件すべてに記録がある。(3) errors の webfetch_limit と not_tried の合計が毎回5件以下（12-21 は22件、12-23 は31件、12-25 は1件）。(4) 副作用: candidates が毎回14以上。\n(1)(3) を満たせば keep。どちらかを2回とも外せば revert。1回だけ外したら1回だけ延長。(2) が欠けた時は、記録のない sites を「取れなかった」として数える。",
+      "review_on": "2026-12-29",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261225-4",
+      "proposal_id": "p4",
+      "type": "topic",
+      "for": "articles",
+      "title": "Confidential Computing の初記事: AMD-SB-3059（Mior）の修正後の値を、機密 VM の受け入れ条件（最小 TCB）にどう入れるか（EPYC 7003・8004・9004 の手順に限る。実機なし、早く入れすぎた時の誤検知と防げない攻撃まで示す）",
+      "verdict": "approve",
+      "reason": "1回目の fatal（SB-3059 と Skyfall の取り違え）は解消したと critic が2回目で確かめた。2回目の major（go-sev-guest v0.15.0 が EPYC 9005 の TCB の並びに対応せず、正しい 0x8 でも落ちる、など）には ideator の反論の回が無いが、critic が「残りは承認の条件で足りる」とした3点をすべて条件に入れることで採る。9005 の手順は載せず、Skyfall の言い切りと「まず記録だけ」の勧め方を改める。公開済みの試してみたに security が0本で、技術面の停止理由も無い。",
+      "conditions": "proposals_v2.json の p4.how より、次を優先する。(1) 手順の対象は EPYC 7003（Milan）と 8004・9004（Genoa 系）だけ。v0.15.0 は SNP の値を常に 55:48 ビットから読むが、9005（Turin）は 31:24 ビットなので、SnpSpl に 0x8 を入れると修正済みの 9005 も落ちることを、AMD の仕様 56860（https://www.amd.com/content/dam/amd/en/documents/developer/56860.pdf ）の出典つきで書く。verifier が自分で確かめ、合成値で示すなら合成と明記する。(2) Skyfall は「判定できない」と言い切らず、「AMD が SB-3061 で TCB の値を示していないので、最小値を決められない」と書く。(3) 記録だけにする期間は、修正前のホストにも秘密情報を渡しうるという代償を書き、すぐ拒否を勧める Cloud Security Alliance の資料（https://labs.cloudsecurityalliance.org/research/csa-research-note-mior-skyfall-sev-snp-confidential-ai-20261/ ）と並べて示す。記録だけを一方的に勧めない。(4) 同じ論点を扱う英語の資料として CSA を挙げ、「ほかに無い」と書かない。(5) できれば SEV ファームウェアの日付（2026-08-12）と PI の目標（2026年12月）を分けて書く。Mitigation bit は確かめられなければ未確認と書くか触れない。正常系が1回も通らなければ failed にして記事にしない。(1) を守れなければ公開しない。",
+      "metric": "2026-12-31 に、(a) brief.json で: published に date>=2026-12-27・kind=trial・category=security・en=true で、tags に sev-snp か confidential computing を含む記事が1本あり、agenda_used に d-20261225-4 が used=true。(b) ファイルを開いて: その回の verify の REPORT.md か log.md に、検証の成功と最小 TCB で落ちた実際の出力がある。content/articles の原稿に AMD-SB-3061・arXiv 2605.12990・AMD 56860・CSA の資料への出典リンクと、9005 を手順の対象外にした説明がある。使われなければ未達とし、延長しない。",
+      "review_on": "2026-12-31",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261225-5",
+      "proposal_id": "p5",
+      "type": "topic",
+      "for": "articles",
+      "title": "Rust 1.101 の #[optimize] を WebAssembly と x86_64 で実測: サイズ重視の中で speed は速さを取り戻せるか、速度重視の中で size はどれだけ遅くするか",
+      "verdict": "approve",
+      "reason": "critic は minor だけで、差の出ない表で終わるおそれ、wasm の速さを測らない計画、話題性の根拠の不足、評価日に予備が無い点を挙げた。ideator は SIMD になる関数とならない関数を両方入れ、逆向き（速度重視の中の size）も測り、Node.js で wasm の速さを測れることを確かめ、評価日を延ばして would_accept_if を満たした。HN の175ポイントはリリース全体への反応で、属性だけの話題性は示せていないが、rustup だけで試せ、前後に別の種類の記事を挟むので採る。",
+      "conditions": "p4 と d-20261223-3 の後（12-31 を目安、使えなければ 2027-01-01 か 01-03）。提案の準備の数値は記事に使わず、verifier が測り直す。HN の数字は 1.101 全体への反応と書く。幅が重なる差は「差なし」と書き、結論は測った関数の範囲に限る。speed が効かない理由は公式文書かソースで確かめた時だけ書く。計測は30分以内。",
+      "metric": "2027-01-03 に brief.json で: published に date>=2026-12-27・kind=trial・en=true で tags に rust を含む記事が1本あり、agenda_used にこの決定が used=true。その回の verify に、x86_64 と wasm32 の両方で opt-level と属性の組ごとの実際の出力がある。審査のファイル数が2以下。\np4 か d-20261223-3 が後ろにずれて順番が回らなかった時は、未達ではなく「順番待ち」と記録し、1回だけ延長する。順番が来たのに見送った時は、runner_up の理由を見て未達と記録する。",
+      "review_on": "2027-01-03",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261225-6",
+      "proposal_id": "p6",
+      "type": "topic",
+      "for": "ideas",
+      "title": "困りごとから探す最初の題材: EU のサイバーレジリエンス法（CRA）に対応する中小の製造業。取引先ごとの確認と、脆弱性の影響判定を助ける研究を探す",
+      "verdict": "reject",
+      "reason": "critic の major（PwC・Certivo が同じ作業を既に提供、核になる新しい研究が無い、ほぼ必ず合格する指標）を ideator が認めて取り下げたので却下する。直近の新しい手法の研究と、既存サービスで足りない点の出典がそろえば、出し直してよい。",
+      "conditions": "",
+      "metric": "",
+      "review_on": "",
+      "needs_user": false,
+      "status": "closed"
+    }
+  ],
+  "actions": [
+    {
+      "decision_id": "d-20261219-3",
+      "kind": "revert",
+      "commit_to_revert": "677067adb52642836e4f3634af59451dd2eea08a05cd96c459efdf760c9650a3",
+      "note": "最初に当てる。その後の actions は、この revert の後に書いた順で当てられることを一時的な複製で確認済み"
+    },
+    {
+      "decision_id": "d-20261225-1",
+      "kind": "series_add",
+      "file": "config/series.json",
+      "series": {
+        "slug": "error-finder",
+        "name": "エラー原因さがし",
+        "name_en": "Error Finder",
+        "desc": "よく見るエラー文の原因と最初の一手を、質問に答えて絞り込むページ",
+        "desc_en": "Answer a few questions to find why you got that error and what to try first",
+        "format": "よく検索されるエラー文を1つ（widget 必須）。同じエラー文を質問で絞る無料のページが既にあれば選ばない。検索される根拠（質問サイトの閲覧数など）の URL を selected.json に書く。部品は2〜4個の質問で原因を3〜6個に絞り、結果に「原因」「確かめるコマンドと、当てはまる時の出力」「最初に試す手順」「避けたい対処とその理由」を出す。最初から例の答えで結果を出しておき、「分からない」の選択肢、最初からやり直すボタン、全部の原因を一度に読める表示を付ける。エラー文や個人の情報を入力させず、選ぶだけにする。原因は公式文書に書かれたものだけを載せ、うち2個以上は手元で起こして実際の出力を載せる（2個起こせない題材は選ばない）。起こせなかった原因は「公式文書の説明」と明記し、試したと書かない。データを消す・権限を広げる・検証を無効にするコマンドは最初の手順にせず、影響を書く。本文には、エラー文の意味のやさしい説明、確かめた OS と版と日付、再発を防ぐ方法を書く。原因と質問の答えの組は、出典か再現の出力と対にして <slug>.checks.md の表に残す。版ですぐ変わるエラーは選ばない。",
+        "widget": "required",
+        "status": "trial",
+        "since": "2026-12-25",
+        "review_on": "2027-01-08",
+        "decision_id": "d-20261225-1"
+      }
+    },
+    {
+      "decision_id": "d-20261225-2",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "   見つかった製品・企業は `existing_products` に URL つきで残す。",
+      "after": "   見つかった製品・企業は `existing_products` に URL つきで残す。\n   そのうち一番近い製品1〜2件について、足りない点が書かれた出典を探し、見つかれば `unmet_need` に製品名・足りない点・困っている人・URL・短い引用を書く。\n   認める出典は、利用者の声、第三者の調査、公的な文書、その製品の公式文書にある制限の記載だけ。研究者や競合の宣伝、一般的な困りごとの調査、自分の推測は書かない。\n   探すのは候補1件につき WebSearch 1回まで。引用は開いたページにある文だけにし、ページは curl で1回読む（断られたら書かない。WebFetch の回数は増やさない）。\n   無ければ空のままでよく、空でも候補から外さない。"
+    },
+    {
+      "decision_id": "d-20261225-2",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "      \"business_hint\": \"誰の何の困りごとを解決できそうか（1文）\",",
+      "after": "      \"business_hint\": \"誰の何の困りごとを解決できそうか（1文）\",\n      \"unmet_need\": {\"product\": \"既存の製品名\", \"gap\": \"その製品で足りない点\", \"who\": \"困っている人\", \"url\": \"根拠の URL\", \"quote\": \"短い引用\"},"
+    },
+    {
+      "decision_id": "d-20261225-2",
+      "kind": "edit",
+      "file": ".claude/commands/idea-run.md",
+      "before": "3. 選んだ時点で small と large が両方入るとよい（片方しかなければそれでよい）。",
+      "after": "3. 選んだ時点で small と large が両方入るとよい（片方しかなければそれでよい）。\n   value の ○ の数が同じくらいの候補どうしでは、scout の `unmet_need` に製品名と根拠の URL があるものを先にしてよい（必須の枠ではない。AI・Confidential Computing・基盤 OSS を優先する方針が先）。\n   選んだ候補に `unmet_need` があれば、`value` に `\"unmet_need\": \"製品名: 足りない点 https://…\"` を写す。"
+    },
+    {
+      "decision_id": "d-20261225-3",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "`sites` を WebFetch で読み、`search_hints` も使って WebSearch する。",
+      "after": "`sites` の一覧ページは、まず `curl -sL -m 25 <URL>` で1回だけ読み、見出し・日付・リンクを取り出す\n   （保存先は `runs/<日付>/ideas/scout/tmp/<group>/`。取得したものは実行せず、読み終えたら消す。コミットしない）。robots.txt で断っているサイトは読まない。403 で断られた時や、200 でも見出しと日付が取れない時は、\n   ブラウザーを名乗るなどの回避をせず、`site:<ドメイン>` の WebSearch で探す。見出しと日付が取れた一覧だけを `lists_read` に、取れなかった一覧は理由を問わず `errors` に書く。\n   どちらにも `sites` にある URL をそのまま書き、担当 group の `sites` が1つ残らずどちらかに入るようにする（`sites` に無いページは `lists_read` に書かない）。`search_hints` も使って WebSearch する。"
+    },
+    {
+      "decision_id": "d-20261225-3",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "  \"errors\": [{\"url\": \"...\"",
+      "after": "  \"lists_read\": [{\"url\": \"sites にある URL\", \"method\": \"curl | webfetch\", \"latest\": \"一番新しい見出しの日付 YYYY-MM-DD\"}],\n  \"errors\": [{\"url\": \"...\""
+    },
+    {
+      "decision_id": "d-20261225-3",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "\"https://www.toshiba.co.jp/rdc/rd/topics/\"",
+      "after": "\"https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics.html\""
+    },
+    {
+      "decision_id": "d-20261225-3",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "\"https://www.darpa.mil/news\"",
+      "after": "\"https://www.darpa.mil/rss.xml\""
+    },
+    {
+      "decision_id": "d-20261225-3",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "\"https://blogs.nvidia.com/blog/category/research/\"",
+      "after": "\"https://blogs.nvidia.com/blog/tag/nvidia-research/\""
+    },
+    {
+      "decision_id": "d-20261225-3",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "\"https://developer.nvidia.com/blog/tag/confidential-computing/\"",
+      "after": "\"https://developer.nvidia.com/blog/\""
+    },
+    {
+      "decision_id": "d-20261225-3",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "\"search_hints\": [\"research blog new model paper 2026\",",
+      "after": "\"search_hints\": [\"confidential computing GPU attestation research 2026\", \"research blog new model paper 2026\","
+    }
+  ],
+  "user_proposals": []
+}

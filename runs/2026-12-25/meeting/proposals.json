@@ -1,0 +1,128 @@
+{
+  "round": 1,
+  "proposals": [
+    {
+      "id": "p1",
+      "type": "series",
+      "for": "explore",
+      "title": "新企画『エラー原因さがし』: よく検索されるエラー文を1つ選び、2〜4個の質問に答えると、自分に当てはまる原因と最初に試す手順にたどり着くページ",
+      "why_now": "検索してまで来る人がいる題材で、読む気がない人も「今困っている」から来る。Stack Overflow の累計閲覧数（2026-12-24 に API で取得。最近の人気ではない）は、pip の externally-managed-environment が約229万（https://stackoverflow.com/questions/75608323/）、git の dubious ownership が約85万（https://stackoverflow.com/questions/72978485/）、終了コード137 は PyCharm の質問が約22万（https://stackoverflow.com/questions/43268156/）、Kubernetes の質問が約22万（https://stackoverflow.com/questions/59729917/）。\n広まっている対処が良くない例もある。Python の公式フォーラムには「externally-managed-environment への一番広まった助言は、システムに強制的に入れること」という題の投稿がある（2024-06-28、https://discuss.python.org/t/56900）。\n見る人の数はまだ取れない（brief.json の audience.available=false）ので、これは需要の間接的な根拠。",
+      "novelty": "個々のエラーの解説記事は日英とも多い（https://linuxize.com/post/fix-pip-externally-managed-environment/ 、https://itsfoss.com/externally-managed-environment 、https://zenn.dev/kail/articles/ef502d950e8268 ）。「解説が無い」とは言えない。\n差は3つ。(1) 質問で自分の場合だけに絞る。(2) 原因ごとに手元で起こした実際の出力を載せる。(3) 広まっているが危ない対処を、理由と出典つきで分けて示す。質問で絞る型のページは、日英1回ずつの検索では見つからなかった（網羅的ではない）。\n今の企画との違い: mini-tools は数字から答えを計算する。quiz は知識を試す。incident-replay は過去の障害を読む。これは読者の手元の問題を解く。",
+      "value": {
+        "innovation": "△ 技術そのものは新しくない。安全な直し方を広める役目",
+        "applications": "言語・OS・コンテナ・証明書など、題材の幅が広い",
+        "easy_to_try": "○ 開いて2〜4回選ぶだけ",
+        "business": "△ 社内のヘルプデスクや製品のサポートページに同じ作りを使える",
+        "easy_to_adopt": "○ チームの手順書やチャットに URL を貼れる"
+      },
+      "how": "1本目は 12-29（12-27 は incident-replay に決定済み。12-27 がずれたら次の回に送る）。\n最初の3本:\n1. pip の externally-managed-environment。質問の例: 入れたいのは道具かライブラリか、コンテナの中か。出典: https://packaging.python.org/en/latest/specifications/externally-managed-environments/ 、https://peps.python.org/pep-0668/ 、https://pipx.pypa.io/latest/ 。この環境の Python 3.12 で同じエラーが出ることを確認済み。\n2. git の「detected dubious ownership」。質問の例: 持ち主が違うのはなぜか（sudo、コンテナ、共有フォルダー）。出典: https://git-scm.com/docs/git-config （safe.directory）。持ち主を変えて再現済み。記事 /articles/git-3-sha256-default-migration とつながる。\n3. 終了コード137。質問の例: コンテナか、OOMKilled と出ているか。出典: https://man7.org/linux/man-pages/man7/signal.7.html 、https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/ 。kill -9 で137 になることは再現済み。Kubernetes の OOMKilled は手元で起こしていないので、公式文書の説明と明記する。\n続きの候補: EADDRINUSE（再現済み）、JavaScript heap out of memory（再現済み）、CORS（https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors ）、unable to get local issuer certificate、Permission denied (publickey)、git の non-fast-forward、No space left on device。\n古くなる対策: 確かめた版と日付を本文に書き、版で変わる答えは題材にしない。",
+      "series_def": {
+        "slug": "error-finder",
+        "name": "エラー原因さがし",
+        "name_en": "Error Finder",
+        "desc": "よく見るエラー文の原因と最初の一手を、質問に答えて絞り込むページ",
+        "desc_en": "Answer a few questions to find why you got that error and what to try first",
+        "format": "よく検索されるエラー文を1つ（widget 必須）。検索される根拠（質問サイトの閲覧数など）の URL を selected.json に書く。部品は2〜4個の質問で原因を3〜6個に絞り、結果に「原因」「確かめるコマンドと、当てはまる時の出力」「最初に試す手順」「避けたい対処とその理由」を出す。最初から例の答えで結果を出しておき、「分からない」の選択肢、最初からやり直すボタン、全部の原因を一度に読める表示を付ける。エラー文や個人の情報を入力させず、選ぶだけにする。原因は公式文書に書かれたものだけを載せ、できるだけ手元で起こして実際の出力を載せる。起こせなかった原因は「公式文書の説明」と明記し、試したと書かない。データを消す・権限を広げる・検証を無効にするコマンドは最初の手順にせず、影響を書く。本文には、エラー文の意味のやさしい説明、確かめた OS と版と日付、再発を防ぐ方法を書く。原因と質問の答えの組は、出典か再現の出力と対にして <slug>.checks.md の表に残す。版ですぐ変わるエラーは選ばない。",
+        "widget": "required"
+      },
+      "metric": "2026-12-31 に brief.json と runs/ で: (1) published に kind=explore・series=error-finder・en=true が1本以上。(2) その回の explore/reviews のファイル数が2以下で、原因か手順の誤りの must が0件。(3) <slug>.checks.md に全部の原因の根拠があり、手元で起こした原因が2個以上。(1) を欠けば未達。(2)(3) だけ欠けば format を直して1回だけ延長。定番にするかは、別に2週間後の企画の評価で決める。",
+      "review_on": "2026-12-31",
+      "status": "proposed"
+    },
+    {
+      "id": "p2",
+      "type": "process",
+      "for": "ideas",
+      "title": "事業アイデア0本への対策: scout が困りごとの出典（公募・調達・法令・業界調査）を先に拾い、それに答える研究を探す順を足す",
+      "why_now": "事業アイデアは 12-23 と 12-25 が続けて0本。2回で調べた9件のうち8件の no-go の理由に「既存のものでは足りない顧客を出典で示せない」という趣旨がある（runs/2026-12-23・2026-12-25 の ideas/analysis/*.json の reason。例外は ibm-proginf で、こちらも余地は「仮説の段階」）。\n12-25 は候補21件と多く、取得制限も0件だったので、候補の数だけが原因とは言いにくい。scout の JSON には需要の根拠を書く欄が無く、business_hint は推測の1文だけ。需要の有無は、analyst が調べ終わるまで分からない。\n12-25 の ideas/SUMMARY.md の申し送りも、困りごとの出典がある分野から研究を探す順を勧めている。",
+      "novelty": "社内の手順の改善で、外部との比較は対象外。評価日が来た d-20261219-3（moat）は「作った後にまねされないか」を見るもの。これは「お金を払う人がいるか」を見るもので、調べる点が違う。",
+      "value": {
+        "innovation": "社会の課題から逆に研究を結び付ける",
+        "applications": "防災、製品セキュリティ、インフラ点検など、公的な調査がある分野",
+        "easy_to_try": "該当なし",
+        "business": "○ 記事の「誰がなぜ払うか」が出典つきになる",
+        "easy_to_adopt": "○ 今の5グループのまま。エージェントも増えない"
+      },
+      "how": "go / no-go の基準、business-analyst、idea-reviewer は変えない。公開を増やすために基準を下げる案ではない。\nmoat の文には触れないので、d-20261219-3 が keep でも revert でも適用できる。\n読めるかの確認（2026-12-24、普通の curl）: IPA、JPCERT、CISA、ENISA、GAO の RSS、Linux Foundation は200で、日付も取れた。METI、中小企業庁、sbir.gov は403なので search_only にした。\n副作用: scout の作業が増える。分野がセキュリティに寄るおそれがあるので、GAO と国交省・中小企業庁の検索を入れた。\n\n【1】config/idea_sources.json\n変える前（1回だけ出る文）:   \"market_research_sources\": {\n変えた後:   \"demand_sources\": {\n    \"_comment\": \"困りごとの出典の探し先。research-scout が研究の一覧より先に読む。sites は curl で読む。search_only は 403 などで読めないので WebSearch だけで探す。\",\n    \"jp_public\": {\"sites\": [\"https://www.ipa.go.jp/pressrelease/index.html\", \"https://www.jpcert.or.jp/\"], \"search_only\": [\"site:mlit.go.jp 調査結果 対策が必要 2026\", \"site:chusho.meti.go.jp 調査 人手不足 課題 2026\"]},\n    \"jp_corporate\": {\"sites\": [], \"search_only\": [\"site:meti.go.jp 報告書 課題 中小企業 2026\", \"製造業 調査 課題 対応できていない 2026\"]},\n    \"us_public\": {\"sites\": [\"https://www.gao.gov/rss/reports.xml\", \"https://www.cisa.gov/news-events/cybersecurity-advisories\"], \"search_only\": [\"site:sbir.gov topic 2027\"]},\n    \"us_corporate\": {\"sites\": [\"https://www.enisa.europa.eu/publications\", \"https://www.linuxfoundation.org/research\"], \"search_only\": []},\n    \"papers\": {\"sites\": [], \"search_only\": [\"survey practitioners unmet need 2026 report\"]}\n  },\n  \"market_research_sources\": {\n\n【2】.claude/agents/research-scout.md\n変える前（1回だけ出る文）: 2. よさそうな研究は、一次情報（発表元のプレスリリースか論文）を WebFetch で開いて中身を確かめる。\n変えた後: 2. 研究の一覧を見る前に、`config/idea_sources.json` の `demand_sources` の担当 group から、解決されていない困りごとを最大3つ拾い、`needs` に書く\n   （誰が、何に困り、今の手段で何が足りないか。公募・調達・法令・業界調査の URL と短い引用をつける。出典の無い困りごとは書かない）。\n   sites は curl で1回だけ読み、断られたら WebSearch で探す。WebFetch の6回は増やさない。\n   そのうえで、困りごとに答える研究を最低1回は探す。研究の一覧から見つけた候補も、これまでどおり残す。見つからなければ無いままでよい。\n   よさそうな研究は、一次情報（発表元のプレスリリースか論文）を WebFetch で開いて中身を確かめる。\n   候補が答える困りごとに出典があれば `unmet_need` に書く。無ければ書かず、空でも候補から外さない。\n\n【3】.claude/agents/research-scout.md\n変える前（1回だけ出る文）:       \"business_hint\": \"誰の何の困りごとを解決できそうか（1文）\",\n変えた後:       \"business_hint\": \"誰の何の困りごとを解決できそうか（1文）\",\n      \"unmet_need\": {\"who\": \"困っている人\", \"gap\": \"今ある手段で足りない点\", \"url\": \"根拠の URL\", \"quote\": \"短い引用\"},\n\n【4】.claude/agents/research-scout.md\n変える前（1回だけ出る文）:   \"collected_at\": \"YYYY-MM-DD\",\n変えた後:   \"collected_at\": \"YYYY-MM-DD\",\n  \"needs\": [{\"who\": \"...\", \"problem\": \"...\", \"url\": \"...\", \"quote\": \"...\"}],\n\n【5】.claude/commands/idea-run.md\n変える前（1回だけ出る文）: 3. 選んだ時点で small と large が両方入るとよい（片方しかなければそれでよい）。\n変えた後: 3. 選んだ時点で small と large が両方入るとよい（片方しかなければそれでよい）。\n   scout の `unmet_need` に根拠の URL がある候補が、上の方針も満たすなら、最低1件は選ぶ。選んだら `value` に `\"unmet_need\": \"誰の何が足りないか https://…\"` を写す。\n   該当が無ければ選ばなくてよい（数合わせをしない）。AI の研究を後回しにする理由にはしない。idea_select の note に `need_first=<unmet_need つきで選んだ件数>` を書く。",
+      "metric": "2026-12-27・12-29・12-31 の3回で、brief.json から: (1) ideas_selected のうち value.unmet_need に URL があるものが、3回の合計で3件以上。(2) published の kind=idea・en=true・date>=2026-12-27 が1本以上（直近2回は0本）。(3) 副作用: 3回とも ideas_selected に AI 分野の研究が1件以上あり、stages.scout.note の webfetch_limit が毎回5未満。3つとも満たせば keep。(1) を満たして (2) が0本なら、1回だけ延長。(1) を満たさなければ revert。",
+      "review_on": "2026-12-31",
+      "status": "proposed"
+    },
+    {
+      "id": "p3",
+      "type": "process",
+      "for": "ideas",
+      "title": "保留だった d-20261223-6 の再提案: scout は一覧ページを curl で先に読み、WebFetch の6回を一次情報の確認に使う",
+      "why_now": "保留の理由は「12-25 の d-20261219-5 の評価と交ざる」ことだったので、今回から適用できる。\nscout の errors のうち webfetch_limit と not_tried の合計は、12-21 が22件、12-23 が31件、12-25 が1件。候補は14件、15件、21件。12-25 の ideas/SUMMARY.md は「先に curl を使えば取得制限に当たらなかった」と書いている。\nただし .claude/agents/research-scout.md は今も「sites を WebFetch で読み」のままで、次の回に同じ読み方をする保証がない。12-25 の1回だけの結果なので、効果が続くかは次の2回で確かめる。",
+      "novelty": "社内の手順の改善で、外部との比較は対象外。前の案との違いは、基準の数を 12-25 まで更新したことと、一時ファイルを group ごとに分けたこと（12-25 の申し送りにある /tmp/w.py の衝突への対策）。",
+      "value": {
+        "innovation": "公的機関や大学の研究を拾いやすくする",
+        "applications": "該当なし",
+        "easy_to_try": "該当なし",
+        "business": "比べる候補が増える",
+        "easy_to_adopt": "○ scout は既に Bash を使える"
+      },
+      "how": "d-20261219-5 は 12-23 に webfetch_limit=13 となり、指標（毎回5未満）を1回外している。これはその原因への対策なので、d-20261219-5 の code の欄は残してほしい（戻すと【2】の errors の行が変わり、適用できない）。\n差し替える URL は 2026-12-24 に再確認した。東芝と NVIDIA の古い URL は404。DARPA は200だが、前回見出しが取れなかった。新しい3つは200で、2026年10月以降の日付が取れた。NVIDIA の新しい一覧は Confidential Computing に限らない。\np2 と同じファイルを変えるが、変える文は重ならない（両方を順に当てて、各文が1回だけ出ることと、JSON として読めることを確認済み）。片方だけの承認でもよい。\n\n【1】.claude/agents/research-scout.md\n変える前（1回だけ出る文）: `sites` を WebFetch で読み、`search_hints` も使って WebSearch する。\n変えた後: `sites` の一覧ページは、まず `curl -sL -m 25 <URL>` で1回だけ読み、見出し・日付・リンクを取り出す\n   （保存先は `runs/<日付>/ideas/scout/tmp/<group>/`。取得したものは実行しない）。robots.txt で断っているサイトは読まない。403 で断られた時や、200 でも見出しが取れない時は、\n   ブラウザーを名乗るなどの回避をせず、`site:<ドメイン>` の WebSearch で探す。読めた一覧は `lists_read` に書く。`search_hints` も使って WebSearch する。\n\n【2】.claude/agents/research-scout.md\n変える前（1回だけ出る文）:   \"errors\": [{\"url\": \"...\"\n変えた後:   \"lists_read\": [{\"url\": \"...\", \"method\": \"curl | webfetch\", \"latest\": \"一番新しい見出しの日付 YYYY-MM-DD\"}],\n  \"errors\": [{\"url\": \"...\"\n\n【3】config/idea_sources.json\n変える前（1回だけ出る文）: \"https://www.toshiba.co.jp/rdc/rd/topics/\"\n変えた後: \"https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics.html\"\n\n【4】config/idea_sources.json\n変える前（1回だけ出る文）: \"https://www.darpa.mil/news\"\n変えた後: \"https://www.darpa.mil/rss.xml\"\n\n【5】config/idea_sources.json\n変える前（1回だけ出る文）: \"https://developer.nvidia.com/blog/tag/confidential-computing/\"\n変えた後: \"https://developer.nvidia.com/blog/\"",
+      "metric": "2026-12-27 と 12-29 の2回で: (1) runs/<日付>/ideas/scout/*.json の errors の webfetch_limit と not_tried の合計が毎回5件以下。(2) lists_read のうち latest が60日以内のものが、5グループの合計で毎回18件以上。(3) brief.json の stages.scout.note の candidates が毎回14以上。(1)(2) を満たせば keep。(1) を満たさなければ revert。(3) は副作用の確認。",
+      "review_on": "2026-12-29",
+      "status": "proposed"
+    },
+    {
+      "id": "p4",
+      "type": "topic",
+      "for": "articles",
+      "title": "Confidential Computing の初記事（d-20261221-2 の期限切れ分を更新）: AMD が示した修正後の値を最小 TCB にすると、古い機密 VM の証明書付きレポートは落ちるか。実機なしで試す",
+      "why_now": "新しい動きが出た。Linux 7.5 に、TPM・Intel TDX・AMD SEV-SNP・Arm CCA などを扱う Attestation Subsystem の最初の部分が取り込まれた（2026-12-21、https://phoronix.com/news/Linux-7.5-Attestation-Subsystem ）。攻撃 Mior・Skyfall への AMD の勧告（2026-11-10、https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3059.html ）も背景になる。\n前の決定は2回とも別の題材に譲り、12-25 で期限が切れる。公開済みの試してみた7本に category=security は0本（brief.json の published）。",
+      "novelty": "go-sev-guest の上流のテストは、フィールドを変えた時の挙動を既に試している。差は、勧告の値を読者のレポートに当てる手順と、その限界を1本にすること。日本語の1回の検索では同じ記事は見つからなかった（網羅的ではないので、本文で「ない」とは書かない）。",
+      "value": {
+        "innovation": "○ AI 推論を守る機密 VM の土台を手で確かめる",
+        "applications": "○ 機密 VM の受け入れ検査、監査の記録",
+        "easy_to_try": "○ Go だけ。SEV-SNP の実機もクラウドの契約も要らない",
+        "business": "○ 検証の代行・監査レポート",
+        "easy_to_adopt": "○ 既存の Go サービスに検査を1つ足す"
+      },
+      "how": "前回の弱点「正常系が未実行」は解消した。2026-12-24 にこの環境の Go 1.27.5 と go-sev-guest v0.15.0 で動かした結果:\n- 同梱の attestation.bin と VCEK を、証明書の取得を切って検証し、成功した（製品は Milan を指定）。\n- レポートの SNP の値は5。最小値を4と5にすると通り、6と0x1F にすると「REPORTED_TCB … is lower than the policy minimum TCB」で落ちた。0x1F は勧告にある EPYC 7003 の修正後の値。\nこの数字は準備の確認なので、記事には verifier が取り直したものだけを使う。\nverify_plan: runs/2026-12-21/meeting/proposals_v2.json の p2.how に次を足す。(1) 付属の check コマンドに生のレポートだけを渡すと「missing VCEK certificate」になる。証明書を渡す短い Go のコードを全文載せる。(2) 0x1F の行を主な結果にする。(3) 計測は無いので30分以内。\n書くこと: 同梱レポートは試験用の古い見本で、今のクラウドの状態を示さない。Mior はレポートを偽造できるので、この検査だけでは防げない。Linux 7.5 の新機能は動かしていない。\n優先順は 12-27。12-29 は d-20261223-3（HTML-in-Canvas）、12-31 は p5。影響がより大きい新しい動きがあれば、理由を残して入れ替えてよい。",
+      "metric": "brief.json で 2026-12-31 までに: published に date>=2026-12-27・kind=trial・category=security・en=true で、tags に sev-snp か confidential computing を含む記事が1本あり、agenda_used にこの決定が used=true。その回の verify の REPORT.md か log.md に、検証の成功と、最小 TCB で落ちた実際の出力の両方がある。使われなければ未達とし、3回目の延長はしない。",
+      "review_on": "2026-12-31",
+      "status": "proposed"
+    },
+    {
+      "id": "p5",
+      "type": "topic",
+      "for": "articles",
+      "title": "Rust 1.101 の #[optimize(size)] / #[optimize(speed)] を実測: 小さくしたいプログラムで「ここだけ速く」はどこまで効くか",
+      "why_now": "Rust 1.101.0 が 2026-12-24 に公開され、関数ごとに最適化の方針を選ぶ属性が安定版に入った（https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/ ）。公式は、結果は保証されないヒントだと書いている。12-25 の runner_up でも impact 4 の次の有力候補。",
+      "novelty": "既存の資料は、全体の opt-level で小さくする話が中心（https://rustwasm.github.io/book/reference/code-size.html ）と、属性の設計（https://rust-lang.github.io/rfcs/2412-optimize-attr.html ）。安定版 1.101 で属性ごとの実測を載せた記事は、1回の検索では見つからなかった（網羅的ではない）。\n切り口は公式の説明とのずれ。公式は speed を「全体がサイズ重視でも速さを優先する」と説明するが、下の試しでは速い版の命令に戻らなかった。",
+      "value": {
+        "innovation": "△ コンパイラの新しい調整の手段",
+        "applications": "○ WebAssembly、組み込み、配布サイズを減らしたい CLI",
+        "easy_to_try": "○ rustup だけ",
+        "business": "△ 配布サイズと処理時間の節約",
+        "easy_to_adopt": "○ 関数の前に1行足す"
+      },
+      "how": "この環境で 1.101.0 と wasm32-unknown-unknown を導入できることを確認済み。整数の二乗和の関数1つで、x86_64 の命令数を数えた（2026-12-24、準備の確認で記事には使わない）:\n- opt-level=3: 属性なし49、size 11、speed 49、none 16\n- opt-level=s と z: 属性なし11、size 11、speed 12、none 16。speed を付けても SIMD の命令は0のまま\nverify_plan: (1) 性格の違う関数を3つ以上用意する（配列の計算、分岐の多い処理、文字列の処理）。(2) opt-level 3・s・z と属性4通りで、命令数、.text の大きさ、実行時間（各10回の中央値と幅）を測る。(3) wasm32 では大きさだけを測る。(4) 計測は30分以内。\n書き方: speed が効かない理由は、公式の文書かソースで確かめられた時だけ書く。確かめられなければ「この関数では」と限定する。どの関数でも差が出なければ、その結果をそのまま書く。属性を1つも実行で確かめられなければ failed。\n12-31 の回が目安。",
+      "metric": "brief.json で 2026-12-31 に: published に date>=2026-12-27・kind=trial・en=true で tags に rust を含む記事が1本あり、agenda_used にこの決定が used=true。その回の verify に opt-level と属性の組ごとの実際の出力がある。審査のファイル数が2以下。見送った時は runner_up の理由を見て未達と記録する。",
+      "review_on": "2026-12-31",
+      "status": "proposed"
+    },
+    {
+      "id": "p6",
+      "type": "topic",
+      "for": "ideas",
+      "title": "困りごとから探す最初の題材: EU のサイバーレジリエンス法（CRA）に対応する中小の製造業。取引先ごとの確認と、脆弱性の影響判定を助ける研究を探す",
+      "why_now": "期限と困っている人が、出典で示せる。\n- 報告の義務は 2026-09-11 に始まり、全面適用は 2027-12-11（経産省の委託調査 https://www.meti.go.jp/meti_lib/report/2025FY/report_202605260705_0.pdf ）。\n- 悪用された脆弱性を知ってから24時間以内、詳細を72時間以内に報告する。日本の中小の部品メーカーには、人と資金の不足や、取引先ごとに違う要求が重なっている（マクニカの説明、2026-12-14、https://monoist.itmedia.co.jp/mn/articles/2612/14/news043.html ）。\n- ENISA の調査（194組織、2026年2〜3月）では、部品表（SBOM）を使うのは35%、脆弱性を非公式に扱うのが20.1%、資金の支援を求めるのが73.2%（https://www.enisa.europa.eu/sites/default/files/2026-06/SME%20CRA%20survey%20report.pdf ）。",
+      "novelty": "競合は多い。日本では monosec360（上の MONOist）、海外では ONEKEY（https://www.onekey.com/press-release/automate-daily-vulnerability-chaos-with-onekey ）や ArmorCode（https://www.armorcode.com/blog/cra-vulnerability-management-manufacturers ）、無料では Eclipse Foundation の中小向けキット（https://newsroom.eclipse.org/node/44033 ）と sbom-cve-check（https://bootlin.com/blog/tag/cra/ ）。\n残る余地の仮説は「部品メーカーが、取引先ごとに違う質問票に、製品ごとの判定の根拠つきで答える」作業。まだ出典で確かめていない。",
+      "value": {
+        "innovation": "○ 既知の脆弱性が自社製品で本当に悪用できるかを AI で判定する",
+        "applications": "○ 医療機器、産業機器、車載の部品",
+        "easy_to_try": "△ 参考の研究は GitHub 公開で、この環境からは取れない",
+        "business": "△ 義務と期限はある。支払う意思は未確認",
+        "easy_to_adopt": "○ 既存の SBOM の出力を受け取る形"
+      },
+      "how": "12-27 の scout（主に us_corporate、papers、jp_corporate）で、この困りごとに答える新しい手法の研究を優先して探す。\n出発点の参考: Purdue 大学と Red Hat の VEX-Bench（2026-09-07、https://arxiv.org/abs/2609.08040 ）。75件で、悪用できるかの2択は上位モデルの F1 が約80%、理由まで当てるのは70%を超えたのが1つだけ。\nこれは評価用の問題集で、新しい手法ではない。対象は Go・Python・Java で、組み込みの C は入っていない。そのため、これだけを根拠に選ばない。\nbusiness-analyst に必ず確かめさせること: (1) 部品メーカーが今、質問票への回答や影響判定にいくら払っているか。(2) monosec360 や無料のキットで足りない点。(3) 判定を誤った時の責任。\n(1) か (2) を出典で示せなければ no-go でよい。ENISA の調査は支払う意思を聞いていないので、支払いの根拠に使わない。\n合う研究が無ければ選ばず、agenda_used に理由を残す。",
+      "metric": "2026-12-29 に brief.json で: 12-27 か 12-29 の agenda_used に、この決定が理由つきで記録されている。used=true なら、その研究の analysis の .json に competitors が3件以上あり、「顧客の課題の強さ」の項目に出典の URL がある。go か no-go かは成否に含めない。2回とも記録が無ければ未達。",
+      "review_on": "2026-12-29",
+      "status": "proposed"
+    }
+  ]
+}

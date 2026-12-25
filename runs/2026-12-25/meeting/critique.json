@@ -1,0 +1,187 @@
+{
+  "round": 1,
+  "critiques": [
+    {
+      "proposal_id": "p1",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "新規性",
+          "problem": "「質問で絞る型のページは見つからなかった」は、調べる範囲が足りない。同じ型は少なくとも git と CORS に既にある。GitFixUm は、自分の状況を選ぶと次の質問へ進み、当てはまる手順だけを出す。CORS は続きの候補に入っているが、対話型の無料ツールが2つ見つかった。差として挙げた3点のうち (1) は、企画全体の新しさとしては使えない。pip・dubious ownership・137 の3題材に限れば、今回の日英の検索3回でも質問型は見つからなかった（解説記事は多数）。",
+          "evidence": "http://sethrobertson.github.io/GitFixUm/fixup.html （紹介: https://nedbatchelder.com/blog/201401/git_choose_your_own_adventure ）、https://flaviocopes.com/tools/cors-debugger/ 、https://dev.to/pimterry/will-it-cors-an-automatic-cors-explainer-2if0"
+        },
+        {
+          "aspect": "価値",
+          "problem": "見る人が増える理由が弱い。根拠は Stack Overflow の累計閲覧数だけで、最近の検索数ではない（提案も認めている）。閲覧数が多いことは、強い答えのページが既にあることも意味する。終了コード137 の英語検索は Komodor・Spacelift・Cast AI などの解説で埋まっており、エラー文で検索した人がこのサイトに来る道筋が書かれていない。閲覧数の数字は、API が429、ページもブロックされ、critic は確かめ直せなかった。",
+          "evidence": "https://komodor.com/learn/how-to-fix-oomkilled-exit-code-137/ 、https://spacelift.io/blog/oomkilled-exit-code-137 、https://cast.ai/blog/oomkilled-exit-code-137/ 、brief.json audience.available=false"
+        },
+        {
+          "aspect": "実行",
+          "problem": "3本目（137）は、一番知りたい Kubernetes の OOMKilled を手元で起こせず、kill -9 で同じ番号を出しただけ。差の (2)「原因ごとに手元で起こした実際の出力」がこの題材では成り立ちにくい。metric (3) は「手元で起こした原因が2個以上」なので、137 でどの2つを起こすのかが要る。pip は、この環境の python3.12 で同じエラーが出ることを critic も確認した（既定の python3 は 3.13 で、エラーは出ない）。",
+          "evidence": "proposals.json p1.how の3、/usr/lib/python3.12/EXTERNALLY-MANAGED"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "承認すると試験中の企画が4つになり、上限（max_trial=4）に達する。explore は1回0〜1本なので、mini-tools と quiz（各1本公開、評価日 2027-01-05）、incident-replay（0本、評価日 2027-01-06）と枠を取り合う。評価日までの回は 12-27・12-29・12-31・01-01・01-03・01-05 の最大6回で、各企画1〜2本ずつで定番か終了かを決めることになる。",
+          "evidence": "brief.json series.items、series.limits.max_trial、.claude/commands/explore-run.md の「1回の実行で作るのは1つ」"
+        },
+        {
+          "aspect": "指標",
+          "problem": "評価日 12-31 までに使える回は 12-29 と 12-31 の2回。アジェンダには「12-25 に quiz が出せなかった時は 12-29 を incident-replay」とあり、12-27 が失敗すれば error-finder は1回しか残らない。その場合に未達とするのか延長するのかが書かれていない。",
+          "evidence": "data/meeting/agenda.json d-20261223-1、proposals.json p1.metric"
+        }
+      ],
+      "would_accept_if": "GitFixUm と CORS の既存ツールを novelty に書き、差を「このエラー文について、原因ごとの再現出力と危ない対処を出典つきで分ける」に絞る。CORS は候補から外すか差を示す。137 で手元で起こす原因を2つ具体的に書く（できなければ3本目を EADDRINUSE など再現済みの題材に替える）。12-27 がずれた時の metric の扱いを決める。"
+    },
+    {
+      "proposal_id": "p2",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "0本の原因の見立てが、分析の採点と合わない。9件の「顧客の課題の強さ」は ○3・△5・×1 で、9件すべてに出典 URL がある。× が集中しているのは「競合と差別化」（9件中7件）と「技術の成熟度」（9件中4件）。困りごとの出典を先に拾っても、この2つの × は減らない。SLIC と NMR は課題の強さが ○ なのに、既存製品が強くて no-go になった。why_now の「8件」は reason の文としては正しいが、足りないのは「困りごとの出典」ではなく「既存品では足りない証拠」。",
+          "evidence": "runs/2026-12-23/ideas/analysis/*.json と runs/2026-12-25/ideas/analysis/*.json の checks、.claude/agents/business-analyst.md の「× が1つでもあれば原則 no-go」"
+        },
+        {
+          "aspect": "指標",
+          "problem": "(1) は、変えた後の指示に従ったかを数えるだけ。scout に unmet_need を書かせ、idea_select に最低1件選ばせるので、効果が無くても3件に届く。URL の中身が本当に「今の手段では足りない」と書いているかを確かめる工程が無い（business-analyst は変えない）ので、一般的な調査の URL を貼っても合格する。",
+          "evidence": "proposals.json p2.how【2】【5】と p2.metric (1)"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "評価が交ざる。12-27 から p3（scout の読み方）と p6（CRA の困りごとを直接渡す）も入り、p6 の題材が選ばれれば p2 の (1) を押し上げる。d-20261223-5 も 12-29 に同じ工程で評価する。公開が1本出ても、どの変更の効果か分からない。前回 p6 を保留にしたのと同じ理由が当てはまる。",
+          "evidence": "data/meeting/decisions.jsonl d-20261223-6 の reason、d-20261223-5 の metric、proposals.json p3・p6"
+        },
+        {
+          "aspect": "方針",
+          "problem": "「unmet_need がある候補を最低1件は選ぶ」は、ユーザーが決めた選び方（value の ○ が多いものを優先、AI・Confidential Computing・基盤 OSS を優先）より先に効く必須の枠になる。d-20261219-3 は「同点時の加点だけ」に直して承認された。今回はそれより強い。",
+          "evidence": "CLAUDE.md、.claude/commands/idea-run.md の選び方1、data/meeting/decisions.jsonl d-20261219-3 の reason"
+        },
+        {
+          "aspect": "実行",
+          "problem": "出典の選び方が「困りごと」とずれている。CISA の advisories と JPCERT のトップは個別の脆弱性の注意喚起の一覧で、誰が何に困っているかの調査ではない。us_corporate に欧州の ENISA と Linux Foundation、papers は検索1つだけ。sites 6つのうち5つ（IPA・JPCERT・CISA・ENISA・Linux Foundation）がセキュリティか OSS で、提案が心配する偏りを GAO と検索語だけで打ち消せる根拠が無い。変更の文は、対象ファイルに各1回だけ出ること、p3 と両方当てても JSON として読めることを critic も確認した。",
+          "evidence": "https://www.cisa.gov/news-events/cybersecurity-advisories 、https://www.jpcert.or.jp/ 、proposals.json p2.how【1】"
+        }
+      ],
+      "would_accept_if": "目的を「競合と差別化の × を減らす」に直し、unmet_need には既存の製品名とその足りない点が書かれた出典だけを認める。最低1件の必須枠を同点時の加点に弱める。metric に checks の「競合と差別化」が × の割合（基準 9件中7件）を入れる。p6 と同じ期間に評価しないか、p6 由来の件数を除いて数える。"
+    },
+    {
+      "proposal_id": "p3",
+      "severity": "minor",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "基準の数（22・31・1件、候補 14・15・21件）と、古い URL 2つの404は critic が数え直して一致した。新しい3つも200で、日付が取れた。ただし直し漏れがある。us_corporate の https://blogs.nvidia.com/blog/category/research/ も404で、12-25 の scout も記録しているのに、変更に入っていない。",
+          "evidence": "runs/2026-12-*/ideas/scout/*.json の errors、runs/2026-12-25/ideas/scout/us_corporate.json"
+        },
+        {
+          "aspect": "指標",
+          "problem": "(1) は webfetch_limit と not_tried だけを数えるので、読めない一覧が other や curl_403 に移れば合格する。12-25 は other 11件・curl_403 11件で、NEDO・ソニー・NIH・Stanford は403、NEC・阪大・DeepMind・旧東工大は200でも一覧が取れなかった。(2) の18件には根拠になる基準が無く、p2 の demand_sources を lists_read に書けば増やせる。",
+          "evidence": "runs/2026-12-25/ideas/scout/*.json の errors、proposals.json p3.metric"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "p2 と同じ回に同じ scout の指示を変える。候補数が動いた時に、curl 先読みの効果か、困りごとを拾う作業が増えた影響かを分けられない。",
+          "evidence": "proposals.json p2.how【2】、p3.metric (3)"
+        },
+        {
+          "aspect": "方針",
+          "problem": "NVIDIA の一覧を Confidential Computing のタグから全分野のブログに替えると、ユーザーが優先と決めた分野の専用の入口が1つ減る（confidentialcomputing.io は残る）。差し替えるなら search_hints に補う必要がある。",
+          "evidence": "config/idea_sources.json us_corporate、CLAUDE.md"
+        }
+      ],
+      "would_accept_if": "NVIDIA research の404も直す。lists_read は config の sites の URL だけと明記し、「sites のうち見出しと日付が取れた数」と、取れなかった数（code を問わない）を指標にする。Confidential Computing の検索語を search_hints に足す。"
+    },
+    {
+      "proposal_id": "p4",
+      "severity": "fatal",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "AMD-SB-3059 を「Mior・Skyfall への勧告」としているのは誤り。SB-3059 は Mior（CVE-2026-0462）の勧告で、Skyfall の VM 側の漏えい（CVE-2026-40671）は別の AMD-SB-3061、SMM 側は SB-7072。SB-3061 の対策はマイクロコードと PI の版で示され、SNP の TCB 値は載っていない。このまま書くと、読者は SNP=0x1F を確かめれば Skyfall も防げると誤解する。d-20261221-2 の題名も同じ誤りを含む。",
+          "evidence": "https://thehackernews.com/2026/11/new-mior-and-skyfall-attacks-let-rogue.html 、https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3059.html 、https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3061.html"
+        },
+        {
+          "aspect": "事実",
+          "problem": "限界の説明に、一番関係の深い研究が抜けている。同梱レポートの製品は提案の実行でも Milan で、その初代 Milan から署名鍵の元（root VCEK seed）をソフトだけで取り出し、任意のファームウェア版を名乗る有効なレポートを作れるという論文がある（2026-05）。最小 TCB の検査そのものがすり抜けられうるので、「Mior は防げない」だけでは足りない。Mior の実証は EPYC 9135（Zen 5）だけで、7003 は「影響の可能性」とされる点も書かれていない。",
+          "evidence": "https://arxiv.org/pdf/2605.12990 、https://thehackernews.com/2026/11/new-mior-and-skyfall-attacks-let-rogue.html"
+        },
+        {
+          "aspect": "価値",
+          "problem": "0x1F で落ちる結果は、SNP=5 の古い見本なので実行前から分かる。上流の check_test.go にも minimum_tcb の通る値と落ちる値の組がある。また SB-3059 のサーバー向け PI ファームウェアは配布の目標が 2026年12月で、今すぐ 0x1F を必須にすると、更新前の正規の VM もまとめて落ちうる。読者に要るのはこの運用上の注意だが、how に無い。",
+          "evidence": "go-sev-guest v0.15.0 tools/check/check_test.go の minimum_tcb（good と bad の値）、https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3059.html"
+        },
+        {
+          "aspect": "事実",
+          "problem": "Phoronix の記事は TDX・SEV-SNP・Arm CCA などへの対応を目標として挙げており、最初の部分でどれが動くかは書いていない。「扱う…最初の部分が取り込まれた」は、対応済みと読める。",
+          "evidence": "https://phoronix.com/news/Linux-7.5-Attestation-Subsystem"
+        },
+        {
+          "aspect": "実行",
+          "problem": "動かせることは確かめた。v0.15.0 はこの環境で取得でき、同梱レポートの SNP は5、Milan（EPYC 7003）の修正後の値が 0x1F である点も原文と合う。技術面での停止理由は無い。",
+          "evidence": "go-sev-guest v0.15.0 verify/testdata/attestation.bin を kds.DecomposeTCBVersion で分解した出力（SnpSpl:5 UcodeSpl:68 BlSpl:2）"
+        }
+      ],
+      "would_accept_if": "SB-3059 を Mior だけの勧告と直し、Skyfall は SB-3061 で SNP の値では判定できないと書く（扱わないなら題材から外す）。arXiv 2605.12990 と、Mior の実証が Zen 5 だけであること、PI の配布時期による誤検知を、本文に必ず書く項目として how に入れる。Linux 7.5 は「対応を目標とする」に直す。"
+    },
+    {
+      "proposal_id": "p5",
+      "severity": "minor",
+      "points": [
+        {
+          "aspect": "実行",
+          "problem": "再現できた。critic も 1.101.0 で似た二乗和の関数を試し、opt-level=3 では speed が53命令・SIMD あり、s と z では speed が12命令・SIMD 0だった。題名の「どこまで効くか」に対し、この種の関数では「効かない」が答えになる可能性が高い。元から SIMD にならない関数だけを足すと、差が出ない表で終わるおそれがある。",
+          "evidence": "critic の実行（rustc 1.101.0、x86_64、--emit asm）、proposals.json p5.how"
+        },
+        {
+          "aspect": "価値",
+          "problem": "応用先の先頭に WebAssembly を挙げながら、wasm32 では大きさだけを測り、速さを測らない計画になっている。「サイズ重視の中でここだけ速く」が一番効くはずの用途で、題名の問いに答えられない。",
+          "evidence": "proposals.json p5.value.applications と p5.how の verify_plan (3)"
+        },
+        {
+          "aspect": "価値",
+          "problem": "話題性の根拠が無い。HN や国内の反応の数字が無く、公式ブログ1本だけ。12-23 の Bun、12-25 の TypeScript に続く「処理系の実測」で、直近の試してみたが同じ型に偏る。",
+          "evidence": "brief.json published、runs/2026-12-25/topics.json runner_up の rust-1-101-function-opt-level（buzz の記載なし）、https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+        },
+        {
+          "aspect": "指標",
+          "problem": "予定の 12-31 は評価日と同じ日で、予備の回が無い。p4 が 12-27、d-20261223-3 が 12-29 なので、どれか1つがずれれば p5 は自動的に未達になる。題材の良し悪しではなく順番で未達が決まる。",
+          "evidence": "data/meeting/agenda.json d-20261223-3、proposals.json p4.how の優先順"
+        }
+      ],
+      "would_accept_if": "wasm でも速さを測る（Node.js で動かすなど）か、応用先から外す。opt-level=3 で SIMD になる関数とならない関数を両方入れる。話題性の根拠を1つ以上示す。評価日を 2027-01-01 以降の回まで延ばすか、ずれた時の扱いを書く。"
+    },
+    {
+      "proposal_id": "p6",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "新規性",
+          "problem": "残る余地とした「部品メーカーが、取引先ごとに違う質問票に根拠つきで答える」作業は、PwC コンサルティングが日本語の専用サービスとして既に出している。サプライヤー向けに、顧客ごとに異なる質問票への対応、標準回答集、SBOM と脆弱性対応記録の証跡の整理まで含む。提案の競合一覧に無い。買い手側では Certivo が、サプライヤーから証拠と SBOM を集めて確かめる作業を自動化している。",
+          "evidence": "https://www.pwc.com/jp/ja/services/digital-trust/cyber-security-consulting/cra-compliance-for-suppliers.html 、https://www.certivo.com/blog-details/how-certivo-automates-supplier-evidence-collection-for-eu-cyber-resilience-act-(cra)-compliance"
+        },
+        {
+          "aspect": "実行",
+          "problem": "核になる研究が無い。事業アイデアは直近の新しい研究が出発点なのに、挙げた VEX-Bench は提案自身が「新しい手法ではない」「これだけを根拠に選ばない」としている。対象の言語も Python・Java・Go で、部品メーカーの組み込み C とずれる。分野だけを渡して scout に探させる案で、見つかる見込みの根拠が無い。",
+          "evidence": "https://arxiv.org/abs/2609.08040 、.claude/commands/idea-run.md の編集方針"
+        },
+        {
+          "aspect": "指標",
+          "problem": "ほぼ必ず合格する。used=false でも理由があれば記録ありになる。used=true の条件も、直近9件の分析がすべて「顧客の課題の強さ」に出典 URL を持つので、区別にならない。go か no-go も含めないので、公開0本が続いても成功と判定される。",
+          "evidence": "runs/2026-12-23/ideas/analysis/*.json、runs/2026-12-25/ideas/analysis/*.json の checks と competitors、proposals.json p6.metric"
+        },
+        {
+          "aspect": "事実",
+          "problem": "ENISA の35%・20.1%・73.2%（194組織）は原文と一致した。ただし「最終製品の製造者」は39、「部品の製造者」は28で（複数選択）、一番多いのはソフトウェア開発の80。日本の中小の部品メーカーの困りごとの数字としては使えない。人と資金の不足と取引先ごとの要求は、対策を売るマクニカの説明で、第三者の調査ではない。経産省の PDF は critic の環境では403で確かめられなかった。",
+          "evidence": "https://www.enisa.europa.eu/sites/default/files/2026-06/SME%20CRA%20survey%20report.pdf の設問1.5、https://monoist.itmedia.co.jp/mn/articles/2612/14/news043.html"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "p2 と同じ期間に CRA の困りごとを直接渡すので、p2 の効果が測れなくなる。",
+          "evidence": "proposals.json p2.metric (1)"
+        }
+      ],
+      "would_accept_if": "PwC と Certivo を競合に入れたうえで、それでも足りない点を出典で示す。発表から120日以内の、新しい手法の研究を少なくとも1件、URL つきで挙げる。metric を、used=true かつ「競合と差別化」が × でないこと、などに変える。"
+    }
+  ]
+}

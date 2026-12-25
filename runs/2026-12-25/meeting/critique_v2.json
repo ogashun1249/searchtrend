@@ -1,0 +1,47 @@
+{
+  "round": 2,
+  "critiques": [
+    {
+      "proposal_id": "p4",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "実行",
+          "problem": "【新しく見つかった、最も重い点】go-sev-guest v0.15.0 は EPYC 9005（Turin）の TCB の並びに対応していない。AMD の仕様では SNP の値は Milan・Genoa が 55:48 ビット、Turin が 31:24 ビット。v0.15.0 は製品を見ずに常に 55:48 を SnpSpl として読む。how の「9005 は 0x8」をそのまま SnpSpl に入れると、修正済みの 9005 も落ちる（0x1F だけでなく、正しい 0x8 でも）。Mior が実証された唯一の世代が Zen 5 なので、題材の中心の製品で手順が誤った結果を出す。同梱レポートは Milan 用なので、予定の検証では気づけない。1回目では見落としていた。",
+          "evidence": "https://www.amd.com/content/dam/amd/en/documents/developer/56860.pdf の表3・表4（Rev. 1.58）。go-sev-guest v0.15.0 の kds/kds.go の DecomposeTCBVersion と TCBPartsLE、validate/validate.go 463行。仕様の表3どおりに SNP=0x8 を置いた合成値 0x7600000008030201 をこの環境で分解した出力: SnpSpl:0 Spl5:8、最小 SnpSpl=0x8 は pass=false（実機の Turin のレポートでは確かめていない）"
+        },
+        {
+          "aspect": "事実",
+          "problem": "Skyfall を「この検査では判定できない」と言い切るのは強すぎる。最小 TCB には MICROCODE の値もあり、go-sev-guest も UcodeSpl として比べる。Skyfall の対策はマイクロコードなので、確かに言えるのは「AMD が SB-3061 に対応する TCB の値を示していないので、何を最小値にすればよいか分からない」まで。",
+          "evidence": "https://www.amd.com/content/dam/amd/en/documents/developer/56860.pdf の表3・表4（MICROCODE 63:56）、https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3061.html （TCB の値の記載なし）、https://labs.cloudsecurityalliance.org/research/csa-research-note-mior-skyfall-sev-snp-confidential-ai-20261/ （同等の TCB 値は無く、提供元に聞くよう勧めている）"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "主題に替えた「勧告の値を運用の条件に移す判断」は、英語では Cloud Security Alliance の研究ノートが既に扱っている。製品ごとの値、混在環境で1つの値を使う誤り、PI の配布時期、SB-3061 に値が無いことまで載る。提案は日本語の検索1回だけを根拠にし、この資料に触れていない。残る差は、手元で動かした出力、Milan の偽造の論文、Turin の並びの注意。",
+          "evidence": "https://labs.cloudsecurityalliance.org/research/csa-research-note-mior-skyfall-sev-snp-confidential-ai-20261/"
+        },
+        {
+          "aspect": "価値",
+          "problem": "「まず記録だけ、更新後に拒否」の順は、同じ資料の勧め（検証側の条件をすぐ更新し、合わなければ拒否。記録だけで済ませない）と逆向き。編集部の提案と明記するだけでは足りない。記録だけの間は、修正前のホストにも秘密情報を渡しうるという代償を書かないと、読者の守りを弱める助言になる。",
+          "evidence": "https://labs.cloudsecurityalliance.org/research/csa-research-note-mior-skyfall-sev-snp-confidential-ai-20261/"
+        },
+        {
+          "aspect": "事実",
+          "problem": "勧告の表のうち2つが抜けている。(1) SEV ファームウェア自体は 2026-08-12 付けで、PI の 12月目標とは別。仕様には稼働中に入れ替える DOWNLOAD_FIRMWARE_EX もあるため、「OEM の BIOS が届くまで更新前」とは限らない。SEV ファームウェアだけで Mior の対策が足りるかは、勧告から確認できなかった。(2) 製品ごとの Mitigation bit（7003 は 8、8004・9004 は 6、8005・9005 は 12）。v0.15.0 には MinimumCurrentMitigationVector もあるが、how は触れていない。勧告の bit とレポートの欄の対応は未確認。値の一覧から EPYC 8005（0x8）も漏れている。",
+          "evidence": "https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3059.html 、https://www.amd.com/content/dam/amd/en/documents/developer/56860.pdf の 3.3 付近（DOWNLOAD_FIRMWARE_EX）、go-sev-guest v0.15.0 validate/validate.go 100〜106行・702〜719行"
+        },
+        {
+          "aspect": "指標",
+          "problem": "brief.json だけでは判定できない条件が2つある。published の項目に出典の欄は無く、REPORT.md・log.md の中身も入らない。記事の原稿と verify のファイルを開いて確かめると書く必要がある。",
+          "evidence": "brief.json の published[] のキー（kind, series, file, title, date, updated, scale, category, tags, keyword, url, en, has_apply_section）"
+        },
+        {
+          "aspect": "事実",
+          "problem": "1回目の fatal は解消した。SB-3059 は Mior だけ、Skyfall は SB-3061、製品別の値（7003=0x1F、8004・9004=0x1E、9005=0x8）、PI の目標 2026年12月、Mior の実証は EPYC 9135 の1台だけ、arXiv 2605.12990 の要旨、Linux 7.5 は対応が目標、のどれも原文と合う（各ページは WebFetch の保存版で確認）。",
+          "evidence": "https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3059.html 、https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3061.html 、https://thehackernews.com/2026/11/new-mior-and-skyfall-attacks-let-rogue.html 、https://arxiv.org/abs/2605.12990 、https://phoronix.com/news/Linux-7.5-Attestation-Subsystem"
+        }
+      ],
+      "would_accept_if": "1回目の fatal は直っており、残りは承認の条件（conditions）で足りる。必須: (1) 手順の対象を Milan・Genoa 系（7003・8004・9004）に限り、v0.15.0 の SnpSpl に 9005 の 0x8 を入れると修正済みでも落ちることを、AMD の仕様（56860）の出典つきで書く。合成値で示すなら合成と明記する。(2) Skyfall は「AMD が TCB の値を示していないので、最小値を決められない」と書く。(3) 記録だけにする期間の代償と、すぐ拒否を勧める CSA の資料を並べて示す。できれば: SEV ファームウェアの日付（2026-08-12）と PI の目標を分けて書く。指標は、記事の原稿と verify のファイルを開いて判定すると明記する。(1) を条件に入れないなら却下が妥当。"
+    }
+  ]
+}
