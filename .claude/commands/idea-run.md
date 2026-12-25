@@ -55,6 +55,8 @@ scout の候補を読み、`runs/<日付>/ideas/selected.json` を書く。
    各候補に `value`（innovation / applications / easy_to_try / business / easy_to_adopt を ○△×）を付け、○ が多いものを優先する。
 2. 過去と重複させない: `ls content/ideas/` と直近の `runs/*/ideas/selected.json` を見る。
 3. 選んだ時点で small と large が両方入るとよい（片方しかなければそれでよい）。
+   value の ○ の数が同じくらいの候補どうしでは、scout の `unmet_need` に製品名と根拠の URL があるものを先にしてよい（必須の枠ではない。AI・Confidential Computing・基盤 OSS を優先する方針が先）。
+   選んだ候補に `unmet_need` があれば、`value` に `"unmet_need": "製品名: 足りない点 https://…"` を写す。
 4. 選んだらすぐ `git add runs/<日付>/ideas/selected.json && git commit -m "ideas(<日付>): select" && git push origin main` で
    題材を確保する（並行して別の実行があっても重複しないように）。push できなければ note に書いて続ける。
 
