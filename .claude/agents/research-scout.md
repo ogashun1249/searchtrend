@@ -24,7 +24,10 @@ model: sonnet
 このように「研究で分かった新しい性質」が「既存の製品にない価値（速い・安い・できなかったことができる）」になるものを探す。
 
 ## 手順
-1. `config/idea_sources.json` の担当 group を読む。`sites` を WebFetch で読み、`search_hints` も使って WebSearch する。
+1. `config/idea_sources.json` の担当 group を読む。`sites` の一覧ページは、まず `curl -sL -m 25 <URL>` で1回だけ読み、見出し・日付・リンクを取り出す
+   （保存先は `runs/<日付>/ideas/scout/tmp/<group>/`。取得したものは実行せず、読み終えたら消す。コミットしない）。robots.txt で断っているサイトは読まない。403 で断られた時や、200 でも見出しと日付が取れない時は、
+   ブラウザーを名乗るなどの回避をせず、`site:<ドメイン>` の WebSearch で探す。見出しと日付が取れた一覧だけを `lists_read` に、取れなかった一覧は理由を問わず `errors` に書く。
+   どちらにも `sites` にある URL をそのまま書き、担当 group の `sites` が1つ残らずどちらかに入るようにする（`sites` に無いページは `lists_read` に書かない）。`search_hints` も使って WebSearch する。
    1サイトで読めなければ次へ進む（読めなかったサイトは errors に書く）。
    `search_only` のサイトは WebFetch で開かず、`site:<ドメイン>` の WebSearch で新しい発表を探し、候補にする時だけ一次情報の個別ページを WebFetch で開く。
    WebFetch は、sites を上から読む分と一次情報の確認分を合わせて6回以内に収める。
@@ -62,6 +65,7 @@ model: sonnet
       "notes": "気になる点（ライセンス、特許、再現性など）"
     }
   ],
+  "lists_read": [{"url": "sites にある URL", "method": "curl | webfetch", "latest": "一番新しい見出しの日付 YYYY-MM-DD"}],
   "errors": [{"url": "...", "code": "webfetch_failed | webfetch_limit | curl_403 | not_tried | other", "reason": "..."}]
 }
 ```

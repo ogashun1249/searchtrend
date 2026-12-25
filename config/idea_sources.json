@@ -24,7 +24,7 @@
         "https://group.ntt/jp/newsrelease/",
         "https://jpn.nec.com/press/",
         "https://www.hitachi.co.jp/New/cnews/",
-        "https://www.toshiba.co.jp/rdc/rd/topics/",
+        "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics.html",
         "https://www.sony.com/ja/SonyInfo/News/",
         "https://www.preferred.jp/ja/news/",
         "https://sakana.ai/"
@@ -36,7 +36,7 @@
       "label": "米国の公的機関・大学",
       "sites": [
         "https://www.nist.gov/news-events/news",
-        "https://www.darpa.mil/news",
+        "https://www.darpa.mil/rss.xml",
         "https://www.energy.gov/science/listings/science-highlights",
         "https://www.nsf.gov/news",
         "https://www.nih.gov/news-events/news-releases",
@@ -58,12 +58,12 @@
         "https://www.anthropic.com/research",
         "https://openai.com/research/",
         "https://research.ibm.com/blog",
-        "https://blogs.nvidia.com/blog/category/research/",
+        "https://blogs.nvidia.com/blog/tag/nvidia-research/",
         "https://www.amazon.science/blog",
         "https://confidentialcomputing.io/blog/",
-        "https://developer.nvidia.com/blog/tag/confidential-computing/"
+        "https://developer.nvidia.com/blog/"
       ],
-      "search_hints": ["research blog new model paper 2026", "lab announces new technique paper results 2026"]
+      "search_hints": ["confidential computing GPU attestation research 2026", "research blog new model paper 2026", "lab announces new technique paper results 2026"]
     },
     "papers": {
       "label": "査読付き論文・論文誌",
