@@ -1,0 +1,287 @@
+<p class="w-note" id="gir-intro"></p>
+<div id="gir-mode-box" hidden><button type="button" class="w-choice" id="gir-mode"></button></div>
+<div id="gir-one">
+  <p class="w-note" id="gir-progress"></p>
+  <p id="gir-title" tabindex="-1"></p>
+  <div id="gir-facts"></div>
+  <div id="gir-choices" role="group" aria-labelledby="gir-question">
+    <p id="gir-question"></p>
+    <div id="gir-buttons"></div>
+  </div>
+  <div id="gir-live" aria-live="polite"></div>
+  <div id="gir-nav" hidden><div class="w-row">
+    <button type="button" id="gir-back"></button>
+    <button type="button" id="gir-next"></button>
+    <button type="button" id="gir-reset"></button>
+  </div></div>
+</div>
+<div id="gir-all" hidden></div>
+<noscript><p class="w-note">This interactive page needs JavaScript. You can read a summary of what happened and why in the text below.</p></noscript>
+<script>
+(() => {
+  "use strict";
+  // Translating only REPORT, T and SCENES below gives a language version
+  // did in choices marks what the team did in that scene (or what they believed then). It is not a mark of the right answer
+  const REPORT = "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/";
+  const T = {
+    intro: "Follow GitLab.com's outage of January 31, 2017 through seven scenes based on the official report. There are no scores and no right answers. Times are in UTC, as in the report, and ± means \"about\" (Japan time is 9 hours ahead).",
+    showAll: "Read all scenes at once (shows what happens later)",
+    showOne: "Back to one scene at a time",
+    progress: (n, total) => `Scene ${n} / ${total}${n === total ? " (last)" : ""}`,
+    facts: "What was known at this point",
+    pickedMark: "[Your choice] ",
+    didMark: "[The team] ",
+    picked: "Where your choice appears in the report",
+    did: "What the team did",
+    later: "What was learned later",
+    source: "Relevant part of the report (opens in a new tab): ",
+    choicesAll: "Choices and where they appear in the report",
+    back: "Back",
+    next: "Next scene",
+    skip: "See what happened without choosing",
+    reset: "Start over",
+    sep: ": "
+  };
+  const SCENES = [
+    {
+      time: "January 31, ± 17:20 UTC",
+      title: "Loading a fresh copy of production into staging",
+      facts: [
+        "You are preparing to try, in the staging environment, a way of spreading database load across several servers.",
+        "A copy of production is loaded into staging automatically every day at 01:00 UTC. This time you want to test with a newer copy."
+      ],
+      did: "An engineer manually took a point-in-time copy (an LVM snapshot) of the production database and loaded it into staging.",
+      section: "Timeline", anchor: "timeline"
+    },
+    {
+      time: "January 31, ± 19:00 UTC",
+      title: "Database load rises",
+      facts: [
+        "Many users can no longer post comments on issues and merge requests.",
+        "Similar problems had occurred over the past week, but not this badly."
+      ],
+      question: "What do you suspect first as the cause of the load?",
+      choices: [
+        { text: "A surge in spam", did: true, where: "This was the team's view at the time. The report's root cause analysis also lists it as one of the two causes of the load increase." },
+        { text: "A deletion job running in the background", where: "Later investigation found that part of the load was this. The report's root cause analysis lists it as the other cause." }
+      ],
+      did: "They believed it was caused by spam. Bringing the load under control took several hours.",
+      later: "A job deleting an employee's account and related data was running in the background. After an abuse report, the account had been scheduled for deletion by mistake.",
+      section: "Timeline / Root cause analysis", anchor: "timeline"
+    },
+    {
+      time: "January 31, ± 23:00 UTC",
+      title: "Replication to the standby stops",
+      facts: [
+        "Replication to the standby (the spare for a production failure) fell behind, and change records (WAL) it had not yet received were removed from production. Archiving WAL to another location was not in use.",
+        "You are trying to empty the standby's data directory and copy everything again from production with a tool called pg_basebackup.",
+        "The tool sits silently. After several attempts it reported that production did not have enough replication connections. The limit (max_wal_senders) is 3."
+      ],
+      question: "What do you do next?",
+      choices: [
+        { text: "Raise the replication connection limit (max_wal_senders)", did: true, where: "This is the first thing the team did in this scene." },
+        { text: "Lower the overall connection limit (max_connections)", where: "This comes a little later in the same scene. After max_wal_senders was raised, PostgreSQL would not start, and this was done to fix that." },
+        { text: "Use strace to find out what the tool is waiting for", where: "This is done in the next scene, scene 4." }
+      ],
+      did: "They raised the limit from 3 to 32. PostgreSQL then refused to start, citing too many semaphores (an OS component that coordinates the order of processing). It started after max_connections, which had run at 8000 for almost a year, was lowered to 2000.",
+      section: "Timeline", anchor: "timeline"
+    },
+    {
+      time: "Time not recorded (between ± 23:00 and ± 23:30)",
+      title: "The recopy still does not start",
+      facts: [
+        "PostgreSQL is running with the changed settings.",
+        "Still, pg_basebackup does not start replicating right away. Even with verbose output enabled, it printed nothing useful."
+      ],
+      question: "What do you do next?",
+      choices: [
+        { text: "Use strace to find out what the tool is waiting for", did: true, where: "This is what the team did in this scene." },
+        { text: "Suspect files left from earlier attempts and empty the standby directory again", where: "This appears in the next scene, scene 5." },
+        { text: "Check the runbook and official docs to see if waiting silently is normal", where: "According to the report, neither the internal runbook nor the official documentation of the time stated it clearly. The report does not say whether the team checked the documents then. Improving the replication runbook is among the later countermeasures." }
+      ],
+      did: "They investigated with strace (a tool that shows what a program asks the OS to do). They could see it was waiting for something in a poll call, but not why.",
+      section: "Timeline", anchor: "timeline",
+      section2: "Improving recovery procedures", anchor2: "improving-recovery-procedures"
+    },
+    {
+      time: "January 31, ± 23:30 UTC",
+      title: "Emptying the standby directory again",
+      facts: [
+        "The thought arose that earlier attempts had created files in the standby directory and that these might be in the way.",
+        "In that case the tool would normally report an error. It has not, so you are not sure what is going on.",
+        "You are about to empty the standby directory and restart replication."
+      ],
+      question: "What do you do here?",
+      choices: [
+        { text: "Go ahead and empty the directory", did: true, where: "This is what the team did in this scene." },
+        { text: "Make the display show clearly which server the screen belongs to", where: "This appears in the later countermeasures: change the prompt (the text on the input line) on all servers so servers and environments are easy to tell apart." },
+        { text: "First take a fresh snapshot of the production database", where: "This does not appear in this scene. The later countermeasures include taking snapshots of the production database every hour." }
+      ],
+      did: "The data directory was removed. But it was run on production, not the standby. They noticed and stopped it within a second or two, but about 300 GB was already gone.",
+      later: "The tool's silence was normal behavior. pg_basebackup waits without output until production starts sending data. Another engineer who was not there explained this later.",
+      section: "Timeline", anchor: "timeline",
+      section2: "Improving recovery procedures", anchor2: "improving-recovery-procedures"
+    },
+    {
+      time: "Time not recorded (after the deletion)",
+      title: "Looking for a backup to restore from",
+      facts: [
+        "About 300 GB of production data is gone, and the standby was emptied for the recopy. Neither can restore it.",
+        "While asking for help on Slack, you are looking for backups.",
+        "The mechanisms in place were a daily pg_dump (an export of the contents), a daily snapshot for copying to staging, and Azure disk snapshots used on some servers. There is also the copy taken manually in scene 1."
+      ],
+      question: "Which backup do you restore from?",
+      choices: [
+        { text: "The daily pg_dump backup", where: "The team looked for it too, but the S3 storage was empty. A pg_dump of the wrong version was being used, and the export had been stopping with an error." },
+        { text: "Azure disk snapshots", where: "They were not enabled on the database servers. The report says the other backups were assumed to be enough." },
+        { text: "The snapshot taken manually about six hours earlier", did: true, where: "This is the backup used for recovery." }
+      ],
+      did: "They chose the snapshot from about six hours earlier. The other remaining one was nearly 24 hours old, so this one lost the least data.",
+      later: "The emails reporting pg_dump failures did not support DMARC, used to verify the sender, and were rejected by the receiving side. So nobody noticed the failures.",
+      section: "Broken recovery procedures / Recovering GitLab.com", anchor: "broken-recovery-procedures"
+    },
+    {
+      time: "February 1, 17:00 UTC and around 18:00 UTC",
+      title: "Restoring from staging to production",
+      facts: [
+        "The copy is in the staging environment, on low-cost slow disks, and read and write speed became the bottleneck.",
+        "When data is copied to staging, webhooks (settings that automatically notify external services of events) are removed. These have to be restored separately."
+      ],
+      did: "Copying to production took about 18 hours. The database without webhooks was back at 17:00, and restoring and checking webhooks finished around 18:00. What came back was the state as of January 31, 17:20 UTC.",
+      later: "What was lost were database changes made after 17:20. The report estimates that about 5,000 projects, 5,000 comments and 700 new users were affected. Git repositories and wikis were stored separately and were not lost.",
+      section: "Recovering GitLab.com / Data loss impact", anchor: "recovering-gitlabcom"
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
+  const total = SCENES.length;
+  const picks = SCENES.map(() => null); // null: not yet, -1: seen without choosing, 0 or more: chosen index
+  let index = 0;
+
+  const labelled = (label, text) => {
+    const p = make("p");
+    p.appendChild(make("strong", label));
+    p.appendChild(document.createElement("br"));
+    p.appendChild(document.createTextNode(text));
+    return p;
+  };
+  const addFacts = (box, scene) => {
+    const p = make("p");
+    p.appendChild(make("strong", T.facts));
+    box.appendChild(p);
+    const ul = make("ul");
+    scene.facts.forEach((f) => ul.appendChild(make("li", f)));
+    box.appendChild(ul);
+  };
+  const outcome = (scene, pick) => {
+    const box = make("div", "", "w-result");
+    if (pick >= 0 && scene.choices) box.appendChild(labelled(T.picked, scene.choices[pick].where));
+    box.appendChild(labelled(T.did, scene.did));
+    if (scene.later) box.appendChild(labelled(T.later, scene.later));
+    const cite = make("p", T.source, "w-note");
+    const addLink = (section, anchor) => {
+      const a = make("a", section);
+      a.href = REPORT + "#" + anchor;
+      a.target = "_blank";
+      a.rel = "noopener";
+      cite.appendChild(a);
+    };
+    addLink(scene.section, scene.anchor);
+    if (scene.section2) {
+      cite.appendChild(document.createTextNode(" / "));
+      addLink(scene.section2, scene.anchor2);
+    }
+    box.appendChild(cite);
+    return box;
+  };
+
+  const update = () => {
+    const scene = SCENES[index];
+    const pick = picks[index];
+    const open = !scene.choices || pick !== null;
+    Array.from($("gir-buttons").children).forEach((b, i) => {
+      const c = scene.choices[i];
+      b.textContent = (pick === i ? T.pickedMark : "") + (open && c.did ? T.didMark : "") + c.text;
+      b.setAttribute("aria-pressed", String(pick === i));
+    });
+    clear($("gir-live"));
+    if (open) $("gir-live").appendChild(outcome(scene, pick === null ? -1 : pick));
+    $("gir-back").hidden = index === 0;
+    $("gir-next").hidden = index === total - 1;
+    $("gir-next").textContent = open ? T.next : T.skip;
+  };
+  const show = (focus) => {
+    const scene = SCENES[index];
+    $("gir-progress").textContent = T.progress(index + 1, total);
+    clear($("gir-title"));
+    $("gir-title").appendChild(make("span", scene.time));
+    $("gir-title").appendChild(make("span", scene.title, "w-value"));
+    clear($("gir-facts"));
+    addFacts($("gir-facts"), scene);
+    clear($("gir-buttons"));
+    $("gir-choices").hidden = !scene.choices;
+    if (scene.choices) {
+      clear($("gir-question"));
+      $("gir-question").appendChild(make("strong", scene.question));
+      scene.choices.forEach((c, i) => {
+        const b = make("button", c.text, "w-choice");
+        b.type = "button";
+        b.addEventListener("click", () => { picks[index] = i; update(); });
+        $("gir-buttons").appendChild(b);
+      });
+    }
+    update();
+    if (focus) $("gir-title").focus();
+  };
+
+  const buildAll = () => {
+    SCENES.forEach((scene, n) => {
+      const box = $("gir-all");
+      box.appendChild(make("p", T.progress(n + 1, total) + T.sep + scene.time, "w-note"));
+      box.appendChild(make("span", scene.title, "w-value"));
+      addFacts(box, scene);
+      if (scene.choices) {
+        const p = make("p");
+        p.appendChild(make("strong", T.choicesAll));
+        box.appendChild(p);
+        const ul = make("ul");
+        scene.choices.forEach((c) => ul.appendChild(make("li", (c.did ? T.didMark : "") + c.text + T.sep + c.where)));
+        box.appendChild(ul);
+      }
+      box.appendChild(outcome(scene, -1));
+    });
+  };
+
+  $("gir-back").addEventListener("click", () => { if (index > 0) { index -= 1; show(true); } });
+  $("gir-next").addEventListener("click", () => {
+    if (SCENES[index].choices && picks[index] === null) {
+      picks[index] = -1;
+      update();
+      return;
+    }
+    if (index < total - 1) { index += 1; show(true); }
+  });
+  $("gir-reset").addEventListener("click", () => { picks.fill(null); index = 0; show(true); });
+  $("gir-mode").addEventListener("click", () => {
+    const all = $("gir-all").hidden;
+    $("gir-all").hidden = !all;
+    $("gir-one").hidden = all;
+    $("gir-mode").textContent = all ? T.showOne : T.showAll;
+  });
+  $("gir-intro").textContent = T.intro;
+  $("gir-back").textContent = T.back;
+  $("gir-reset").textContent = T.reset;
+  $("gir-mode").textContent = T.showAll;
+  $("gir-mode-box").hidden = false;
+  $("gir-nav").hidden = false;
+  buildAll();
+  show(false);
+})();
+</script>

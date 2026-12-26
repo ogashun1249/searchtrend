@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 26 800 474" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" font-size="15" fill="#14181f">
+<title>レポートが検査を通り、秘密情報が渡るまでの流れ</title>
+<desc>機密 VM のあるサーバーからレポートと証明書が検査プログラムに届き、verify で署名を確かめ、validate で自分で決めた最小 TCB と比べる。基準以上なら鍵や個人情報を渡し、基準未満なら拒否または記録する。</desc>
+<defs><marker id="hw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14181f"/></marker></defs>
+<rect x="16" y="46" width="184" height="242" rx="8" fill="#ECF0F5" stroke="#14181f" stroke-width="2"/>
+<text x="108" y="74" text-anchor="middle" font-size="17" font-weight="700">サーバー</text>
+<text x="108" y="96" text-anchor="middle">AMD EPYC</text>
+<rect x="32" y="116" width="152" height="68" rx="6" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="108" y="156" text-anchor="middle" font-size="17" font-weight="700">機密 VM</text>
+<rect x="32" y="204" width="152" height="68" rx="6" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="108" y="233" text-anchor="middle" font-size="16" font-weight="700">SEV</text>
+<text x="108" y="255" text-anchor="middle" font-size="16" font-weight="700">ファームウェア</text>
+<rect x="332" y="46" width="240" height="264" rx="8" fill="#ECF0F5" stroke="#14181f" stroke-width="2"/>
+<text x="452" y="74" text-anchor="middle" font-size="17" font-weight="700">検査プログラム</text>
+<text x="452" y="96" text-anchor="middle">go-sev-guest v0.15.0</text>
+<rect x="354" y="116" width="196" height="68" rx="6" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="452" y="144" text-anchor="middle" font-size="17" font-weight="700">1. verify</text>
+<text x="452" y="168" text-anchor="middle">署名と証明書を確かめる</text>
+<rect x="354" y="222" width="196" height="68" rx="6" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="452" y="250" text-anchor="middle" font-size="17" font-weight="700">2. validate</text>
+<text x="452" y="274" text-anchor="middle">最小 TCB と比べる</text>
+<rect x="354" y="340" width="196" height="106" rx="6" fill="#fff" stroke="#0b57d0" stroke-width="2"/>
+<text x="452" y="365" text-anchor="middle" font-size="16" font-weight="700">自分で決めた最小値</text>
+<text x="452" y="389" text-anchor="middle">7003 は <tspan font-weight="700">0x1F</tspan></text>
+<text x="452" y="411" text-anchor="middle">8004・9004 は <tspan font-weight="700">0x1E</tspan></text>
+<text x="452" y="434" text-anchor="middle" font-size="15">（AMD-SB-3059）</text>
+<g fill="none" stroke="#14181f" stroke-width="2">
+<path d="M200 150H352" marker-end="url(#hw-a)"/>
+<path d="M452 184V220" marker-end="url(#hw-a)"/>
+<path d="M452 340V292" marker-end="url(#hw-a)"/>
+<path d="M550 256H602V165H628" marker-end="url(#hw-a)"/>
+<path d="M602 256V305H628" marker-end="url(#hw-a)"/>
+</g>
+<text x="266" y="116" text-anchor="middle" font-weight="700">レポート</text>
+<text x="266" y="138" text-anchor="middle">SNP の値・署名</text>
+<text x="266" y="174" text-anchor="middle">＋ 証明書</text>
+<rect x="630" y="126" width="156" height="78" rx="6" fill="#fff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="708" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#0f7b4f">基準以上</text>
+<text x="708" y="184" text-anchor="middle">鍵や個人情報を渡す</text>
+<rect x="630" y="266" width="156" height="78" rx="6" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+<text x="708" y="296" text-anchor="middle" font-size="17" font-weight="700" fill="#c2410c">基準未満</text>
+<text x="708" y="324" text-anchor="middle">拒否、または記録</text>
+<rect x="343" y="212" width="218" height="244" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M22 340H286a6 6 0 0 1 6 6V376L341 388L292 400V430a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V346a6 6 0 0 1 6-6z" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="32" y="368" font-size="17" font-weight="700">ポイント</text>
+<text x="32" y="394">最小値を指定しないと、</text>
+<text x="32" y="418">古い値でもエラーなしで通る</text>
+<text x="16" y="484" font-size="15">この検査だけで、すべての攻撃を防げるわけではない。</text>
+</svg>

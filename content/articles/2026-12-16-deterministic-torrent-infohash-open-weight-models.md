@@ -247,6 +247,8 @@ libtorrent の設定を1つずつ pirateface に寄せると、こうなりま�
 - v1 だけのツールでは一致しないので、ハイブリッドを作れるライブラリを使います。
 - 次は手元のモデルフォルダで pack3.py を動かし、普段のツールの値が pirateface と一致するかを確かめます。seed は帯域とディスクを使うので、別に判断します。
 
+AI の推論に使う機密 VM を受け入れる前の検査は、[SEV-SNPの最小TCBをどの値にするか Mior対策を実機なしで検査](/articles/sev-snp-min-tcb-go-sev-guest)で扱っています。
+
 ## 参考リンク
 
 - [Packing Standard v1.1（pirateface_cli / docs/PACKING_SPEC.md）](https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md)

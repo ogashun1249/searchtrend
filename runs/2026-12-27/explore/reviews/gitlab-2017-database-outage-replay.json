@@ -1,0 +1,95 @@
+{
+ "verdict": "pass",
+ "scores": {
+  "correctness": 5,
+  "works": 5,
+  "usability": 4,
+  "usefulness": 4,
+  "honesty": 4,
+  "fun": 4
+ },
+ "recomputed": [
+  {
+   "input": "場面1",
+   "expected": "報告 Timeline: ±17:20 UTC に手動の LVM snapshot、通常は24時間ごと 01:00 UTC",
+   "shown": "±17:20 UTC、毎日 01:00 UTC、手作業の写し",
+   "ok": true
+  },
+  {
+   "input": "場面2 の選択肢2個",
+   "expected": "報告: 当初はスパムと推測。原因分析ではスパム増加と社員アカウント削除処理の2つ",
+   "shown": "同じ。選んだ選択肢ごとの説明も対応",
+   "ok": true
+  },
+  {
+   "input": "場面3 の選択肢3個",
+   "expected": "報告: max_wal_senders 3→32、semaphore で起動せず、max_connections 8000→2000 で起動",
+   "shown": "3→32、8000→2000",
+   "ok": true
+  },
+  {
+   "input": "場面4 の選択肢3個",
+   "expected": "報告: strace で poll 待ちと判明、理由は不明。手順書・公式文書に明記なし",
+   "shown": "同じ",
+   "ok": true
+  },
+  {
+   "input": "場面5 の選択肢3個",
+   "expected": "報告: ±23:30、本番で実行、1〜2秒で停止、約300GB。対策 #1094 と #1098",
+   "shown": "同じ",
+   "ok": true
+  },
+  {
+   "input": "場面6 の選択肢3個",
+   "expected": "報告: S3 は空(9.2 と 9.6 の違い)、Azure は DB サーバーで無効、約6時間前の LVM snapshot を使用、代案は約24時間分の損失",
+   "shown": "同じ",
+   "ok": true
+  },
+  {
+   "input": "場面7",
+   "expected": "報告: コピー約18時間、17:00 に webhook 以外、18:00 ごろ完了、17:20 時点へ。約5000/5000/700",
+   "shown": "同じ",
+   "ok": true
+  },
+  {
+   "input": "本文: 失われた範囲の終わり",
+   "expected": "報告冒頭は 00:00 UTC、Data loss impact は 23:30 UTC",
+   "shown": "2通りあると明記",
+   "ok": true
+  },
+  {
+   "input": "操作: 幅 320/390/1280、選択肢14個を Enter と Space で選択、戻る・最初から・選ばずに見る・全場面表示",
+   "expected": "エラー、外部通信、横はみ出しなし。戻っても選択が残り、最初からで消える",
+   "shown": "そのとおり(数値の入力欄はないため境目の値の試験は対象外)",
+   "ok": true
+  }
+ ],
+ "issues": [
+  {
+   "severity": "should",
+   "where": "replay.html 場面4、3つ目の選択肢の where",
+   "problem": "文書に明記がなかったことは書いてあるが、チームが当時それを確かめたかは報告にないことが読者に伝わらない(checks.md にだけ書いてある)。",
+   "fix": "「当時チームが文書を確かめたかどうかは、報告に書かれていません」を足す。",
+   "evidence": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/#timeline の ±23:30 の段落"
+  },
+  {
+   "severity": "should",
+   "where": "原稿「読む時の注意」の1つ目",
+   "problem": "「報告の記述だけから作りました」とあるが、場面4の3つ目と場面5の3つ目は、あとの対策を当時の行動の形に置き換えたもの。",
+   "fix": "「一部の選択肢は、あとの対策を当時の行動の形に言い換えたものです」と足す。",
+   "evidence": "checks.md の該当行「後の対策から作成」と https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/#improving-recovery-procedures"
+  },
+  {
+   "severity": "should",
+   "where": "replay.html 場面4・5 の出典リンク",
+   "problem": "表示は Timeline / Improving recovery procedures だが、リンク先は #timeline だけ。対策の選択肢の根拠へ直接行けない。",
+   "fix": "節ごとに別のリンクにする(#improving-recovery-procedures は報告に存在する)。",
+   "evidence": "取得した報告の HTML の見出し id と、部品の anchor の比較"
+  }
+ ],
+ "checked_urls": [
+  "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+  "https://www.infoq.com/jp/news/2017/03/gitlab-outage-postmortem",
+  "https://read.bytesizeddesign.com/p/how-gitlab-lost-300gb-of-production"
+ ]
+}

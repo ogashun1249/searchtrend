@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-27",
+  "selected": {
+    "series": "incident-replay",
+    "slug": "gitlab-2017-database-outage-replay",
+    "title_idea": "GitLab.com のデータベース障害（2017年）を、当時見えていた情報だけでたどる",
+    "question": "本番のデータはなぜ消えたのか。その時チームには何が見えていて、何を選んだのか",
+    "demand": [
+      "https://news.ycombinator.com/item?id=13537052",
+      "https://www.theregister.com/2017/02/01/gitlab_data_loss/",
+      "https://www.infoq.com/jp/news/2017/02/gitlab-crash-data-loss/"
+    ],
+    "existing": [
+      {
+        "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+        "gap": "公式報告。英語の長文で、初心者には用語が難しく、時点ごとに見えていたことを追いにくい"
+      },
+      {
+        "url": "https://www.infoq.com/jp/news/2017/03/gitlab-outage-postmortem",
+        "gap": "日本語の要約記事（本文は未読、検索結果で確認）。操作しながらたどる形ではない"
+      },
+      {
+        "url": "https://bytesizeddesign.substack.com/p/how-gitlab-lost-300gb-of-production",
+        "gap": "英語の解説（本文は未読、検索結果で確認）"
+      }
+    ],
+    "sources": [
+      "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/"
+    ],
+    "related_pages": [
+      "/explore/git-short-hash-length-calculator",
+      "/articles/git-3-sha256-default-migration"
+    ],
+    "outline": "runs/2026-12-23/meeting/proposals_v2.json の p1.how の1 と、config/series.json の incident-replay の format に従う。場面と選択肢は公式報告の記述からだけ作り、根拠を runs/2026-12-27/explore/drafts/gitlab-2017-database-outage-replay.checks.md に対で残す"
+  },
+  "agenda_used": [
+    {
+      "id": "d-20261223-1",
+      "used": true,
+      "note": "決定どおり 12-27 に作る"
+    },
+    {
+      "id": "d-20261225-1",
+      "used": false,
+      "note": "12-29 に予定"
+    },
+    {
+      "id": "d-20261223-4",
+      "used": false,
+      "note": "12-25 に公開済み"
+    }
+  ],
+  "runner_up": [
+    {
+      "series": "error-finder",
+      "title_idea": "pip の externally-managed-environment",
+      "note": "12-29 に予定"
+    }
+  ]
+}

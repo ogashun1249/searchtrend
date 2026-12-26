@@ -1,0 +1,50 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 4, "originality": 4, "safety": 4, "usefulness": 5, "beginner_friendly": 4, "human_voice": 4},
+  "issues": [
+    {
+      "severity": "should",
+      "where": "いつ最小値を入れるか「製品ごとの最小値と、満たさなければ拒否する設定を勧めています。記録だけを選ぶなら…」",
+      "problem": "拒否を勧めているという紹介は正しいが、CSA が「記録するだけでなく強制されているかを確かめる」とも明記している点が抜けている。直前の表で「記録だけ」を選択肢に出しているため、CSA がその選択肢に否定的であることが読者に伝わりにくい。「記録だけを選ぶなら」が CSA の助言の続きにも読める。",
+      "fix": "例:「CSA は、製品ごとの最小値と、満たさなければ拒否する設定を勧めています。検査は記録するだけでなく強制するよう求めており、記録だけの期間は CSA の勧めから外れます。それでも選ぶなら、期限と、その間に渡さない情報を先に決めます。」",
+      "evidence": "CSA 原文: \"configure verifiers to fail closed\"（直ちに行う対応）、\"are enforced and not merely logged\"（1〜3か月の対応）"
+    },
+    {
+      "severity": "should",
+      "where": "解説「利用者は VM の中から修正できません。」",
+      "problem": "内容は CSA の原文と合うが、その場に出典が無い。直前の文が The Hacker News の話なので、同じ出典に見える。The Hacker News にあるのは「事業者による導入に頼る」という趣旨だけ。",
+      "fix": "「CSA によると、利用者は VM の中から修正できません」とし、CSA の資料へリンクする。CSA の正式名と説明は初出のここへ移す。",
+      "evidence": "CSA 原文: \"Tenants cannot patch from inside the guest.\""
+    },
+    {
+      "severity": "should",
+      "where": "この検査で防げないもの「別の攻撃 Skyfall」",
+      "problem": "Skyfall で何が起きるかの説明が無く、初めて読む人は自分に関係があるか判断できない。",
+      "fix": "「VM のレジスターの中身が漏れる別の攻撃 Skyfall」のように一言足す。",
+      "evidence": "https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3061.html （SEV-SNP のゲストのレジスターの情報が漏れるおそれ）"
+    },
+    {
+      "severity": "should",
+      "where": "9005 を対象外にした理由",
+      "problem": "表では 8005 も対象外だが、理由の説明が 9005 だけになっている。",
+      "fix": "「8005 も勧告の PI が 9005 と同じ TurinPI なので、同じ並びとみて外した（未確認）」と一文足す。",
+      "evidence": "AMD-SB-3059: 8005 と 9005 はどちらも TurinPI_1.0.0.C、TCB[SNP]=0x8"
+    }
+  ],
+  "conditions_check": {
+    "decision": "d-20261225-4",
+    "1_scope_and_9005": "満たす（7003・8004・9004 に限定。56860 の出典つきで 55:48 と 31:24 の違いを説明し、合成値と明記）",
+    "2_skyfall_wording": "満たす（TCB の値が示されていないので最小値を決められない、と書いている）",
+    "3_log_only_cost_and_csa": "満たす（代償を表に書き、CSA の拒否の勧めと並べている。1件目の should で、より正確になる）",
+    "4_csa_as_same_topic": "満たす（「ほかに無い」という記述は無い）",
+    "5_dates": "満たす（SEV ファームウェア 2026-08-12 と PI の目標 2026年12月を分けている。Mitigation bit には触れていない）",
+    "normal_case": "満たす（log.md に verify: OK と、最小 0x06・0x1F で落ちた出力がある）"
+  },
+  "checked_urls": [
+    "https://labs.cloudsecurityalliance.org/research/csa-research-note-mior-skyfall-sev-snp-confidential-ai-20261/",
+    "https://thehackernews.com/2026/11/new-mior-and-skyfall-attacks-let-rogue.html",
+    "https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3059.html",
+    "https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3061.html",
+    "https://arxiv.org/abs/2605.12990"
+  ]
+}

@@ -13,7 +13,7 @@ sources:
   - https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md
   - https://pypi.org/project/pirateface/
 verify_dir: runs/2026-12-16/verify/deterministic-torrent-infohash-open-weight-models
-source_sha: bc56c860283b
+source_sha: de3aad354e38
 ---
 
 > **Key points**
@@ -247,6 +247,8 @@ One thing slowed us down. If you omit `paths`, `hybrid.build()` includes dotfile
 - If you align your own tool, follow the spec's table for piece size and dotfiles, and follow the reference implementation, not the example code, for pad numbering.
 - v1-only tools will never match, so use a library that can build hybrid torrents.
 - Next, run pack3.py on your own model folder and check whether your usual tool matches pirateface. Seeding uses bandwidth and disk, so decide that separately.
+
+The check to run before accepting a confidential VM for AI inference is covered in [SEV-SNP minimum TCB: checking the Mior fix values without hardware](/articles/sev-snp-min-tcb-go-sev-guest).
 
 ## References
 

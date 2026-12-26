@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 494" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif" font-size="15" fill="#14181f">
+<title>Where the SNP value sits, and where v0.15.0 reads</title>
+<desc>The 64-bit TCB value laid out by product. On EPYC 7003 and 9004 the SNP value is in bits 55-48, where v0.15.0 reads. On EPYC 9005 it is in bits 31-24, so v0.15.0 reads a reserved area as 0x00 and it fails even with a minimum of 0x8.</desc>
+<defs>
+<marker id="ba-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14181f"/></marker>
+<marker id="ba-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+</defs>
+<text x="40" y="28" font-size="16" font-weight="700" fill="#b91c1c">Where v0.15.0 reads SNP (bits 55-48)</text>
+<text x="760" y="28" text-anchor="end" font-size="15">TCB value (64 bits)</text>
+<text x="240" y="66" font-size="17" font-weight="700">EPYC 7003, 9004</text>
+<text x="396" y="66">SNP is where it reads</text>
+<g font-size="15" text-anchor="middle">
+<text x="85" y="98">63-56</text><text x="175" y="98">55-48</text><text x="400" y="98">47-16</text><text x="625" y="98">15-8</text><text x="715" y="98">7-0</text>
+<text x="85" y="238">63-56</text><text x="265" y="238">55-32</text><text x="445" y="238">31-24</text><text x="535" y="238">23-16</text><text x="625" y="238">15-8</text><text x="715" y="238">7-0</text>
+</g>
+<g stroke="#14181f" stroke-width="2" fill="#fff">
+<rect x="40" y="106" width="90" height="60"/><rect x="130" y="106" width="90" height="60" fill="#0f7b4f"/><rect x="220" y="106" width="360" height="60" fill="#ECF0F5"/><rect x="580" y="106" width="90" height="60"/><rect x="670" y="106" width="90" height="60"/>
+<rect x="40" y="246" width="90" height="60"/><rect x="130" y="246" width="270" height="60" fill="#ECF0F5"/><rect x="400" y="246" width="90" height="60" fill="#0f7b4f"/><rect x="490" y="246" width="90" height="60"/><rect x="580" y="246" width="90" height="60"/><rect x="670" y="246" width="90" height="60"/>
+</g>
+<g text-anchor="middle">
+<text x="85" y="131">Micro-</text><text x="85" y="152">code</text>
+<text x="175" y="142" font-size="18" font-weight="700" fill="#fff">SNP</text>
+<text x="400" y="141">Reserved</text><text x="625" y="141">TEE</text>
+<text x="715" y="131">Boot</text><text x="715" y="152">loader</text>
+<text x="85" y="271">Micro-</text><text x="85" y="292">code</text>
+<text x="265" y="281">Reserved</text>
+<text x="445" y="271" font-size="17" font-weight="700" fill="#fff">SNP</text><text x="445" y="293" font-size="16" font-weight="700" fill="#fff">= 0x8</text>
+<text x="535" y="281">TEE</text>
+<text x="625" y="271">Boot</text><text x="625" y="292">loader</text>
+<text x="715" y="281">FMC</text>
+</g>
+<text x="240" y="208" font-size="17" font-weight="700">EPYC 9005</text>
+<text x="340" y="208">It reads a reserved area</text>
+<rect x="123" y="40" width="104" height="280" rx="6" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M231 328H445" fill="none" stroke="#b91c1c" stroke-width="2" marker-start="url(#ba-r)" marker-end="url(#ba-r)"/>
+<path d="M175 320V354" stroke="#14181f" stroke-width="2" marker-end="url(#ba-a)"/>
+<rect x="40" y="356" width="270" height="76" rx="6" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+<text x="56" y="386">Value read: <tspan font-size="20" font-weight="700" fill="#c2410c">0x00</tspan></text>
+<text x="56" y="416" font-weight="700">→ Fails even with 0x8</text>
+<path d="M356 356H368L380 332L392 356H634a6 6 0 0 1 6 6V426a6 6 0 0 1-6 6H356a6 6 0 0 1-6-6V362a6 6 0 0 1 6-6z" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="366" y="386" font-size="17" font-weight="700">The mismatch</text>
+<text x="366" y="414">A patched 9005 fails too</text>
+<text x="40" y="460" font-size="15">Bit positions: AMD 56860 Rev. 1.58, Tables 3 and 4.</text>
+<text x="40" y="482" font-size="15">0x00 is a result from a synthetic value, not a real report.</text>
+</svg>

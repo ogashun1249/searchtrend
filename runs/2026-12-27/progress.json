@@ -11,27 +11,27 @@
       "note": "topic=sev-snp-min-tcb-go-sev-guest official_claims=0"
     },
     "verify": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "success=1"
     },
     "draft": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "claims_table=na"
     },
     "review": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "1回目で pass、should 4件を修正"
     },
     "seo": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "内部リンク2本。GSC なし"
     },
     "build": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0) explore=1"
     },
     "publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "scout": {
@@ -63,23 +63,23 @@
       "note": "公開なし。検討の記録だけを push"
     },
     "explore_select": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "incident-replay / gitlab-2017"
     },
     "explore_make": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "explore_review": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "1回目で pass、must 0、should 3"
     },
     "explore_build": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0) explore=1"
     },
     "explore_publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "meeting_brief": {
@@ -140,6 +140,20 @@
       "analyze": {
         "status": "skipped",
         "note": "no-go: 差別化"
+      }
+    },
+    "sev-snp-min-tcb-go-sev-guest": {
+      "verify": {
+        "status": "done",
+        "note": "success（同梱の見本の範囲）"
+      },
+      "draft": {
+        "status": "done",
+        "note": ""
+      },
+      "review": {
+        "status": "done",
+        "note": ""
       }
     }
   },
@@ -262,7 +276,130 @@
       "stage": "verify",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-26T23:25:38+00:00",
+      "topic": "sev-snp-min-tcb-go-sev-guest",
+      "stage": "verify",
+      "status": "done",
+      "note": "success（同梱の見本の範囲）"
+    },
+    {
+      "at": "2026-12-26T23:25:38+00:00",
+      "stage": "verify",
+      "status": "done",
+      "note": "success=1"
+    },
+    {
+      "at": "2026-12-26T23:25:38+00:00",
+      "stage": "draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-26T23:25:38+00:00",
+      "stage": "explore_select",
+      "status": "done",
+      "note": "incident-replay / gitlab-2017"
+    },
+    {
+      "at": "2026-12-26T23:25:38+00:00",
+      "stage": "explore_make",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-26T23:30:33+00:00",
+      "topic": "sev-snp-min-tcb-go-sev-guest",
+      "stage": "draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-26T23:30:33+00:00",
+      "stage": "draft",
+      "status": "done",
+      "note": "claims_table=na"
+    },
+    {
+      "at": "2026-12-26T23:30:33+00:00",
+      "stage": "review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-26T23:30:33+00:00",
+      "stage": "explore_make",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-26T23:30:33+00:00",
+      "stage": "explore_review",
+      "status": "done",
+      "note": "1回目で pass、must 0、should 3"
+    },
+    {
+      "at": "2026-12-26T23:32:50+00:00",
+      "topic": "sev-snp-min-tcb-go-sev-guest",
+      "stage": "review",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-26T23:32:50+00:00",
+      "stage": "review",
+      "status": "done",
+      "note": "1回目で pass、should 4件を修正"
+    },
+    {
+      "at": "2026-12-26T23:32:50+00:00",
+      "stage": "seo",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-26T23:33:52+00:00",
+      "stage": "seo",
+      "status": "done",
+      "note": "内部リンク2本。GSC なし"
+    },
+    {
+      "at": "2026-12-26T23:33:52+00:00",
+      "stage": "build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-26T23:33:52+00:00",
+      "stage": "explore_build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-26T23:36:50+00:00",
+      "stage": "build",
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0) explore=1"
+    },
+    {
+      "at": "2026-12-26T23:36:50+00:00",
+      "stage": "explore_build",
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0) explore=1"
+    },
+    {
+      "at": "2026-12-26T23:36:50+00:00",
+      "stage": "publish",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-26T23:36:50+00:00",
+      "stage": "explore_publish",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-26T23:22:18+00:00"
+  "updated_at": "2026-12-26T23:36:50+00:00"
 }

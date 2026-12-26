@@ -1,0 +1,287 @@
+<p class="w-note" id="gir-intro"></p>
+<div id="gir-mode-box" hidden><button type="button" class="w-choice" id="gir-mode"></button></div>
+<div id="gir-one">
+  <p class="w-note" id="gir-progress"></p>
+  <p id="gir-title" tabindex="-1"></p>
+  <div id="gir-facts"></div>
+  <div id="gir-choices" role="group" aria-labelledby="gir-question">
+    <p id="gir-question"></p>
+    <div id="gir-buttons"></div>
+  </div>
+  <div id="gir-live" aria-live="polite"></div>
+  <div id="gir-nav" hidden><div class="w-row">
+    <button type="button" id="gir-back"></button>
+    <button type="button" id="gir-next"></button>
+    <button type="button" id="gir-reset"></button>
+  </div></div>
+</div>
+<div id="gir-all" hidden></div>
+<noscript><p class="w-note">この体験ページは JavaScript で動きます。経過と理由の要約は、下の本文で読めます。</p></noscript>
+<script>
+(() => {
+  "use strict";
+  // ここから下の REPORT・T・SCENES だけを訳せば英語版になる
+  // choices の did は、その場面でチームが取った行動（または当時の見立て）。正解の印ではない
+  const REPORT = "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/";
+  const T = {
+    intro: "2017年1月31日の GitLab.com の障害を、公式報告をもとに7つの場面でたどります。点数も正解もありません。時刻は報告と同じ UTC で、± は「およそ」の意味です（日本時間は9時間進めた時刻）。",
+    showAll: "全場面を一度に読む（先の展開も出ます）",
+    showOne: "1場面ずつたどる表示に戻る",
+    progress: (n, total) => `場面 ${n} / ${total}${n === total ? "（最後）" : ""}`,
+    facts: "この時点で分かっていたこと",
+    pickedMark: "【あなたの選択】",
+    didMark: "【当時のチーム】",
+    picked: "選んだ行動は、報告のどこに出てくるか",
+    did: "当時のチームがしたこと",
+    later: "あとから分かったこと",
+    source: "報告の該当箇所（英語、新しいタブで開きます）: ",
+    choicesAll: "選択肢と、報告に出てくる所",
+    back: "戻る",
+    next: "次の場面へ",
+    skip: "選ばずに経過を見る",
+    reset: "最初から",
+    sep: ": "
+  };
+  const SCENES = [
+    {
+      time: "1月31日 ± 17:20 UTC",
+      title: "検証環境に、本番の新しい写しを入れる",
+      facts: [
+        "データベースの負荷を複数のサーバーに分ける方法を、検証環境で試す準備をしています。",
+        "検証環境には、毎日 01:00 UTC に本番の写しが自動で入ります。今回は、もっと新しい写しで試したいと考えています。"
+      ],
+      did: "担当者が、本番データベースのある瞬間の写し（LVM スナップショット）を手作業で取り、検証環境に入れました。",
+      section: "Timeline", anchor: "timeline"
+    },
+    {
+      time: "1月31日 ± 19:00 UTC",
+      title: "データベースの負荷が上がる",
+      facts: [
+        "多くの利用者が、課題やマージリクエストにコメントを書き込めなくなっています。",
+        "この1週間、似た問題は起きていました。ただ、ここまでひどくはありませんでした。"
+      ],
+      question: "負荷の原因として、まず何を疑いますか？",
+      choices: [
+        { text: "スパムが増えた", did: true, where: "当時のチームの見立てです。報告の原因分析でも、負荷が上がった2つの原因の1つに挙がっています。" },
+        { text: "裏で動いている削除の処理", where: "あとの調査で、負荷の一部はこれだったと分かりました。報告の原因分析で、もう1つの原因に挙がっています。" }
+      ],
+      did: "スパムによるものと見ていました。負荷を抑えるのに数時間かかりました。",
+      later: "社員のアカウントと関連データを消す処理が、裏で動いていました。迷惑行為の通報を受けて、誤って削除の予定に入っていたものです。",
+      section: "Timeline / Root cause analysis", anchor: "timeline"
+    },
+    {
+      time: "1月31日 ± 23:00 UTC",
+      title: "待機系への複製が止まる",
+      facts: [
+        "待機系（本番の故障に備えた予備）の複製が遅れ、まだ受け取っていない変更の記録（WAL）が本番から消えました。WAL を別の場所に保管する設定は使っていません。",
+        "待機系のデータの置き場を空にし、pg_basebackup という道具で本番から丸ごと写し直そうとしています。",
+        "道具は黙ったまま止まり、何度か試すと「本番側の複製用の接続数が足りない」という内容が出ました。上限（max_wal_senders）は 3 です。"
+      ],
+      question: "次に何をしますか？",
+      choices: [
+        { text: "複製用の接続数の上限（max_wal_senders）を増やす", did: true, where: "この場面で、チームが最初にした対処です。" },
+        { text: "全体の同時接続数の上限（max_connections）を減らす", where: "同じ場面の少しあとに出てきます。max_wal_senders を増やしたら PostgreSQL が起動しなくなり、その対処として行いました。" },
+        { text: "道具が何を待っているのか、strace で調べる", where: "次の場面4で行っています。" }
+      ],
+      did: "上限を 3 から 32 に増やしました。すると PostgreSQL が、セマフォ（処理の順番を調整する OS の部品）が多すぎるとして起動しません。1年近く 8000 で動いていた max_connections を 2000 に下げると、起動しました。",
+      section: "Timeline", anchor: "timeline"
+    },
+    {
+      time: "時刻の記載なし（± 23:00 と ± 23:30 の間）",
+      title: "写し直しが、まだ始まらない",
+      facts: [
+        "設定を変えた PostgreSQL は動いています。",
+        "それでも pg_basebackup はすぐに複製を始めません。詳しい表示を出す設定でも、手がかりになる出力はありませんでした。"
+      ],
+      question: "次に何をしますか？",
+      choices: [
+        { text: "道具が何を待っているのか、strace で調べる", did: true, where: "この場面でチームがしたことです。" },
+        { text: "前の試行で残ったファイルを疑い、待機系の置き場をもう一度空にする", where: "次の場面5に出てきます。" },
+        { text: "黙って待つのが普通の動きか、手順書と公式文書で確かめる", where: "報告によると、当時の社内の手順書にも公式文書にも、はっきり書かれていませんでした。当時チームが文書を確かめたかどうかは、報告に書かれていません。複製の手順書の改善が、あとの対策に入っています。" }
+      ],
+      did: "strace（プログラムが OS に何を頼んでいるかを見る道具）で調べました。poll という呼び出しで何かを待っている所までは見えましたが、理由は分かりませんでした。",
+      section: "Timeline", anchor: "timeline",
+      section2: "Improving recovery procedures", anchor2: "improving-recovery-procedures"
+    },
+    {
+      time: "1月31日 ± 23:30 UTC",
+      title: "待機系の置き場を、もう一度空にする",
+      facts: [
+        "前の試行で待機系の置き場にファイルができ、それが邪魔をしているのかもしれない、という見方が出ました。",
+        "そういう時、道具は普通ならエラーを出します。今回は出ておらず、何が起きているのか確信はありません。",
+        "待機系の置き場を空にして、複製をやり直そうとしています。"
+      ],
+      question: "ここで何をしますか？",
+      choices: [
+        { text: "置き場を空にする作業に進む", did: true, where: "この場面でチームがしたことです。" },
+        { text: "どのサーバーの画面なのか、見分けやすい表示にする", where: "あとの対策に出てきます。全サーバーのプロンプト（入力を待つ行の表示）を変え、サーバーと環境を見分けやすくするという項目です。" },
+        { text: "先に、本番データベースの新しいスナップショットを取る", where: "この場面には出てきません。あとの対策に、本番データベースのスナップショットを1時間ごとに取るという項目があります。" }
+      ],
+      did: "データの置き場を消しました。ところが、実行した先は待機系ではなく本番でした。1〜2秒で気づいて止めましたが、約 300GB が消えたあとでした。",
+      later: "道具が黙っていたのは普通の動きでした。pg_basebackup は、本番がデータを送り始めるまで何も出さずに待ちます。その場にいなかった別のエンジニアが、あとで明らかにしました。",
+      section: "Timeline", anchor: "timeline",
+      section2: "Improving recovery procedures", anchor2: "improving-recovery-procedures"
+    },
+    {
+      time: "時刻の記載なし（削除のあと）",
+      title: "戻せる控えを探す",
+      facts: [
+        "本番のデータは約 300GB が消え、待機系も写し直しのために空にしてあります。どちらからも戻せません。",
+        "Slack で助けを求めながら、バックアップを探しています。",
+        "用意していたしくみは、毎日の pg_dump（中身の書き出し）、検証環境へ写すための毎日のスナップショット、一部のサーバーで使う Azure のディスクの写しです。場面1で手作業で取った写しもあります。"
+      ],
+      question: "どの控えから戻しますか？",
+      choices: [
+        { text: "毎日の pg_dump のバックアップ", where: "チームも探しましたが、保管先の S3 は空でした。版の違う pg_dump を使っていて、書き出しがエラーで止まっていたためです。" },
+        { text: "Azure のディスクの写し", where: "データベースのサーバーでは有効になっていませんでした。ほかのバックアップで足りると考えていた、と報告にあります。" },
+        { text: "約6時間前に、手作業で取ったスナップショット", did: true, where: "復旧に使った控えです。" }
+      ],
+      did: "約6時間前のスナップショットを選びました。もう1つ残っていたのは24時間近く前のもので、失うデータを一番減らせるのがこちらでした。",
+      later: "pg_dump の失敗を知らせるメールは、送信元の確認に使う DMARC に対応しておらず、受け取り側に拒否されていました。そのため、失敗に気づけませんでした。",
+      section: "Broken recovery procedures / Recovering GitLab.com", anchor: "broken-recovery-procedures"
+    },
+    {
+      time: "2月1日 17:00 UTC と、18:00 UTC ごろ",
+      title: "検証環境から、本番へ戻す",
+      facts: [
+        "写しは検証環境にあります。費用を抑えた遅いディスクで、読み書きの速さが足かせになりました。",
+        "検証環境に写す時に、webhook（出来事を外部へ自動で知らせる設定）は消してあります。これは別に戻す必要があります。"
+      ],
+      did: "本番へのコピーに約18時間かかりました。17:00 に webhook を除くデータベースが戻り、18:00 ごろに webhook の復元と確認が終わりました。戻ったのは 1月31日 17:20 UTC 時点の状態です。",
+      later: "失われたのは、17:20 よりあとのデータベースの変更です。報告の見積もりでは、プロジェクト約5,000件、コメント約5,000件、新しい利用者約700人に影響しました。Git リポジトリと Wiki は別に保存していたため、消えていません。",
+      section: "Recovering GitLab.com / Data loss impact", anchor: "recovering-gitlabcom"
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
+  const total = SCENES.length;
+  const picks = SCENES.map(() => null); // null: まだ、-1: 選ばずに見た、0〜: 選んだ番号
+  let index = 0;
+
+  const labelled = (label, text) => {
+    const p = make("p");
+    p.appendChild(make("strong", label));
+    p.appendChild(document.createElement("br"));
+    p.appendChild(document.createTextNode(text));
+    return p;
+  };
+  const addFacts = (box, scene) => {
+    const p = make("p");
+    p.appendChild(make("strong", T.facts));
+    box.appendChild(p);
+    const ul = make("ul");
+    scene.facts.forEach((f) => ul.appendChild(make("li", f)));
+    box.appendChild(ul);
+  };
+  const outcome = (scene, pick) => {
+    const box = make("div", "", "w-result");
+    if (pick >= 0 && scene.choices) box.appendChild(labelled(T.picked, scene.choices[pick].where));
+    box.appendChild(labelled(T.did, scene.did));
+    if (scene.later) box.appendChild(labelled(T.later, scene.later));
+    const cite = make("p", T.source, "w-note");
+    const addLink = (section, anchor) => {
+      const a = make("a", section);
+      a.href = REPORT + "#" + anchor;
+      a.target = "_blank";
+      a.rel = "noopener";
+      cite.appendChild(a);
+    };
+    addLink(scene.section, scene.anchor);
+    if (scene.section2) {
+      cite.appendChild(document.createTextNode(" / "));
+      addLink(scene.section2, scene.anchor2);
+    }
+    box.appendChild(cite);
+    return box;
+  };
+
+  const update = () => {
+    const scene = SCENES[index];
+    const pick = picks[index];
+    const open = !scene.choices || pick !== null;
+    Array.from($("gir-buttons").children).forEach((b, i) => {
+      const c = scene.choices[i];
+      b.textContent = (pick === i ? T.pickedMark : "") + (open && c.did ? T.didMark : "") + c.text;
+      b.setAttribute("aria-pressed", String(pick === i));
+    });
+    clear($("gir-live"));
+    if (open) $("gir-live").appendChild(outcome(scene, pick === null ? -1 : pick));
+    $("gir-back").hidden = index === 0;
+    $("gir-next").hidden = index === total - 1;
+    $("gir-next").textContent = open ? T.next : T.skip;
+  };
+  const show = (focus) => {
+    const scene = SCENES[index];
+    $("gir-progress").textContent = T.progress(index + 1, total);
+    clear($("gir-title"));
+    $("gir-title").appendChild(make("span", scene.time));
+    $("gir-title").appendChild(make("span", scene.title, "w-value"));
+    clear($("gir-facts"));
+    addFacts($("gir-facts"), scene);
+    clear($("gir-buttons"));
+    $("gir-choices").hidden = !scene.choices;
+    if (scene.choices) {
+      clear($("gir-question"));
+      $("gir-question").appendChild(make("strong", scene.question));
+      scene.choices.forEach((c, i) => {
+        const b = make("button", c.text, "w-choice");
+        b.type = "button";
+        b.addEventListener("click", () => { picks[index] = i; update(); });
+        $("gir-buttons").appendChild(b);
+      });
+    }
+    update();
+    if (focus) $("gir-title").focus();
+  };
+
+  const buildAll = () => {
+    SCENES.forEach((scene, n) => {
+      const box = $("gir-all");
+      box.appendChild(make("p", T.progress(n + 1, total) + T.sep + scene.time, "w-note"));
+      box.appendChild(make("span", scene.title, "w-value"));
+      addFacts(box, scene);
+      if (scene.choices) {
+        const p = make("p");
+        p.appendChild(make("strong", T.choicesAll));
+        box.appendChild(p);
+        const ul = make("ul");
+        scene.choices.forEach((c) => ul.appendChild(make("li", (c.did ? T.didMark : "") + c.text + T.sep + c.where)));
+        box.appendChild(ul);
+      }
+      box.appendChild(outcome(scene, -1));
+    });
+  };
+
+  $("gir-back").addEventListener("click", () => { if (index > 0) { index -= 1; show(true); } });
+  $("gir-next").addEventListener("click", () => {
+    if (SCENES[index].choices && picks[index] === null) {
+      picks[index] = -1;
+      update();
+      return;
+    }
+    if (index < total - 1) { index += 1; show(true); }
+  });
+  $("gir-reset").addEventListener("click", () => { picks.fill(null); index = 0; show(true); });
+  $("gir-mode").addEventListener("click", () => {
+    const all = $("gir-all").hidden;
+    $("gir-all").hidden = !all;
+    $("gir-one").hidden = all;
+    $("gir-mode").textContent = all ? T.showOne : T.showAll;
+  });
+  $("gir-intro").textContent = T.intro;
+  $("gir-back").textContent = T.back;
+  $("gir-reset").textContent = T.reset;
+  $("gir-mode").textContent = T.showAll;
+  $("gir-mode-box").hidden = false;
+  $("gir-nav").hidden = false;
+  buildAll();
+  show(false);
+})();
+</script>
