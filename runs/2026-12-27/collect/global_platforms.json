@@ -1,0 +1,368 @@
+{
+ "group": "global_platforms",
+ "collected_at": "2026-12-26T23:15:26Z",
+ "items": [
+  {
+   "title": "backdoor in upstream anacron since Dec 2025",
+   "summary_ja": "Debian の anacron 2.3-46〜2.3-53 に root で任意のペイロードを実行できるバックドアがあると報告された。2.3-53.1 で除去され、Ubuntu 26.10 にも修正版が出た。LWN のコメントでは Debian Stable と Ubuntu 26.04 は該当しないとされる。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+    "https://lwn.net/Articles/1116500/",
+    "https://runtimewire.com/article/debian-ships-anacron-backdoor-fix-for-sid"
+   ],
+   "published": "2026-12-24",
+   "signals": "LWN が 12-25 に掲載。oss-security で 12-24〜26 に返信が多数続く。RuntimeWire も報道。前回(12-25)収集済みで、今回は修正配布が追加情報",
+   "impact": "Debian 系ディストリビューションのサプライチェーンに約1年混入していたバックドア。該当版の利用者は更新が必要",
+   "entities": [
+    "anacron 2.3-46..2.3-53",
+    "Debian",
+    "Ubuntu 26.10"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Ruby 4.1.0 Released",
+   "summary_ja": "Ruby 4.1.0 が公開された。JIT の ZJIT が本番利用可能になり、メモリ使用量の削減、OpenSSL と RubyGems の耐量子暗号対応、Ractor ごとの GC などが入った。",
+   "urls": [
+    "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+    "https://lwn.net/Articles/1116502/",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-25",
+   "signals": "公式発表、LWN、Phoronix の3媒体で掲載",
+   "impact": "主要プログラミング言語の年次リリース。Rails などを運用する開発者と企業に影響",
+   "entities": [
+    "Ruby 4.1.0",
+    "ZJIT",
+    "ML-KEM",
+    "ML-DSA"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Apache MINA SSHD: Pre-auth OOM, gssapi-with-mic authentication flaw and other CVEs (2.21.0 / 3.0.0-M8)",
+   "summary_ja": "Java の SSH ライブラリ Apache MINA SSHD に複数の CVE が公表された。認証前のメモリ枯渇や gssapi-with-mic の MIC 検査の回避を含み、2.21.0 または 3.0.0-M8 で修正された。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/26/10",
+    "https://www.openwall.com/lists/oss-security/2026/12/26/7"
+   ],
+   "published": "2026-12-26",
+   "signals": "oss-security に同日6件投稿（CVSS 8.1 と 7.5 を確認）",
+   "impact": "SSH サーバー機能を組み込んだ Java 製品全般に影響しうる",
+   "entities": [
+    "Apache MINA SSHD 2.21.0",
+    "CVE-2026-113878",
+    "CVE-2026-133125"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Apache Artemis: 17 CVEs fixed in 2.58.0",
+   "summary_ja": "メッセージブローカー Apache Artemis が17件の脆弱性を公表し、2.58.0 で修正した。認証前の DoS などを含み、旧 ActiveMQ Artemis の多くの版も影響を受ける。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/24/11"
+   ],
+   "published": "2026-12-24",
+   "signals": "oss-security に投稿",
+   "impact": "企業システムで使われるメッセージ基盤の一括修正",
+   "entities": [
+    "Apache Artemis 2.58.0",
+    "CVE-2026-93392"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "wolfSSL <= 5.9.4: client certificate authentication bypasses and out-of-bounds writes fixed without CVE; wolfCrypt FIPS 140-3 conformance",
+   "summary_ja": "研究者が、wolfSSL のクライアント証明書認証の回避や境界外書き込みが CVE なしで修正されていたと公表し、FIPS 140-3 不適合の可能性も指摘した。挙げられた修正は v5.9.6 に含まれる。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/25/3"
+   ],
+   "published": "2026-12-25",
+   "signals": "oss-security に投稿（反響の数値は未確認）",
+   "impact": "組み込み機器で広く使われる TLS ライブラリ。CVE が無いと利用者が更新の必要に気づきにくい",
+   "entities": [
+    "wolfSSL 5.9.6",
+    "wolfCrypt",
+    "FIPS 140-3"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "rsyslog: 4 security advisories published 2026-12-23",
+   "summary_ja": "rsyslog が4件のセキュリティ勧告を出した。その1つは、不正な形式のフレームを繰り返し送ると TCP 入力で他の送信元のログ受信が止まるもの。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/24/2"
+   ],
+   "published": "2026-12-23",
+   "signals": "oss-security に投稿。関連の TLS 証明書照合の勧告も同日投稿",
+   "impact": "多くの Linux サーバーのログ基盤に影響",
+   "entities": [
+    "rsyslog",
+    "GHSA-35qq-c6rv-vjmp"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Two Emacs arbitrary code execution vulnerabilities",
+   "summary_ja": "細工した SES ファイルを開くだけで任意コードが実行されるものを含む、Emacs の脆弱性2件が oss-security で議論されている。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/24/13"
+   ],
+   "published": null,
+   "signals": "oss-security で返信が続く（元投稿の日付は未確認）",
+   "impact": "広く使われるエディタのコード実行の問題",
+   "entities": [
+    "GNU Emacs",
+    "CVE-2026-155801"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux 7.5 Adapts To Intel TDX Modules Growing Too Large",
+   "summary_ja": "Intel TDX のモジュールが機能追加で大きくなり、従来の Linux の ABI では今後の版に対応できなくなるため、Linux 7.5 が新しい ABI に対応する。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-25",
+   "signals": "Phoronix のみ（RSS 要約に基づく）",
+   "impact": "Confidential Computing 対応クラウドのホストカーネルに関係する",
+   "entities": [
+    "Linux 7.5",
+    "Intel TDX"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AMD Enhanced SMT Protection For Guest VMs Now Present In Linux 7.5",
+   "summary_ja": "SEV-SNP の VM 向け Enhanced SMT Protection のゲスト側対応が Linux 7.5 に入った。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-25",
+   "signals": "Phoronix のみ（RSS 要約に基づく）",
+   "impact": "機密VMの SMT に対する保護がメインラインカーネルに入る",
+   "entities": [
+    "Linux 7.5",
+    "AMD SEV-SNP",
+    "ESMTP"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Mediated vGPU Driver For NVIDIA GSP-Based GPUs Rejected For The Linux Kernel",
+   "summary_ja": "NVIDIA の GSP 搭載 GPU 向け mediated vGPU ドライバの RFC が投稿され、Linux カーネルへの採用は拒否された。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-24",
+   "signals": "Phoronix のみ（RSS 見出しと要約に基づく）",
+   "impact": "GPU 仮想化の実装方針に関わる",
+   "entities": [
+    "VFIO",
+    "NVIDIA vGPU"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linux 7.5 Merges Driver Override Restrictions, Torvalds: \"I'm Just A Monkey On Crack\"",
+   "summary_ja": "Linux 7.5 で driver_override 機能がドライバごとの明示的な有効化（opt-in）になった。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-26",
+   "signals": "Phoronix のみ。Torvalds の発言を見出しに掲載",
+   "impact": "driver_override を使う仮想化やデバイス割り当ての運用に影響しうる",
+   "entities": [
+    "Linux 7.5",
+    "driver_override"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linux 7.5 merge window: crypto, many-core boot, RISC-V RVA23 detection, ARM CRC",
+   "summary_ja": "Linux 7.5 に、新しい Intel/AMD CPU 向けの暗号処理の高速化、多コア機の起動の最適化、RVA23 対応を確認しやすくする変更、ARM の CRC 最適化がマージされた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php",
+    "https://lwn.net/headlines/rss"
+   ],
+   "published": "2026-12-26",
+   "signals": "Phoronix の複数記事。LWN は 12-24 に merge window の記事（購読者限定）",
+   "impact": "次期カーネルとしてクラウドやサーバーに入る性能改善",
+   "entities": [
+    "Linux 7.5",
+    "RVA23",
+    "libcrypto"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linux 7.5 Hears A Lot Of Sound Driver Activity From AI/LLMs",
+   "summary_ja": "Phoronix によると、Linux 7.5 のサウンドサブシステムは AI/LLM の活動の影響で多くのコード変更が続いている。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-25",
+   "signals": "Phoronix のみ（RSS 要約に基づく）",
+   "impact": "基盤OSSの開発に AI が与える影響の一例",
+   "entities": [
+    "Linux 7.5",
+    "ALSA"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "LZ4 Faces A Deluge Of AI Changes: Big Performance Gains But Big Long-Term Concerns",
+   "summary_ja": "LZ4 1.12 が公開され、大きな性能改善が入った。変更の多くは AI が生成したもので、Phoronix は長期的な懸念があると伝えている。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-24",
+   "signals": "Phoronix のみ（RSS 要約に基づく）",
+   "impact": "カーネルやファイルシステムなどで広く使われる圧縮ライブラリ。性能は手元で比較できる",
+   "entities": [
+    "LZ4 1.12"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Distrobox 2.0 Released Following Rewrite In Go",
+   "summary_ja": "端末内で任意の Linux ディストリビューションを使える Distrobox が、Go で書き直した 2.0 を公開した。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-25",
+   "signals": "Phoronix のみ",
+   "impact": "開発者のコンテナ利用環境に影響",
+   "entities": [
+    "Distrobox 2.0",
+    "Go"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "SVT-AV2 v0.1 Tagged As First Official Release",
+   "summary_ja": "新しい動画形式 AV2 の CPU エンコーダ SVT-AV2 が、最初の正式版 v0.1 を公開した。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-25",
+   "signals": "Phoronix のみ",
+   "impact": "次世代の動画コーデックを手元で試せる",
+   "entities": [
+    "SVT-AV2 0.1",
+    "AV2"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Google's GFXSTREAM For Vulkan In VMs Removed For Mesa 27.0 To Focus On Venus",
+   "summary_ja": "Mesa 27.0 から VM 向け Vulkan 仮想化ドライバ GFXSTREAM が削除され、Venus に集中する。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-25",
+   "signals": "Phoronix のみ",
+   "impact": "VM 内の GPU 利用の実装が Venus に寄る",
+   "entities": [
+    "Mesa 27.0",
+    "GFXSTREAM",
+    "Venus"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AMD Explores Upstreaming HIPIFY Into LLVM",
+   "summary_ja": "AMD が、CUDA C++ を HIP C++ に変換する HIPIFY を LLVM 本体に取り込む RFC を検討している。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-24",
+   "signals": "Phoronix のみ",
+   "impact": "CUDA 資産の AMD GPU への移植手段に関わる（提案段階）",
+   "entities": [
+    "HIPIFY",
+    "LLVM",
+    "ROCm"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Rust 1.101.0",
+   "summary_ja": "Rust 1.101.0 が公開され、関数単位で最適化設定を変える注釈と SyncView 型が追加された。",
+   "urls": [
+    "https://lwn.net/Articles/1116414/",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-24",
+   "signals": "LWN と Phoronix が掲載。前回(12-25)収集済み",
+   "impact": "主要システム言語の定期安定版",
+   "entities": [
+    "Rust 1.101.0"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Kubernetes v1.38: Per-Pod PID Limits in Alpha",
+   "summary_ja": "Kubernetes v1.38 で Pod ごとの PID 上限を設定する機能がアルファになった。",
+   "urls": [
+    "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/"
+   ],
+   "published": "2026-12-23",
+   "signals": "公式ブログ。前回(12-25)収集済み",
+   "impact": "マルチテナントのクラスタ運用でのリソース隔離に関係",
+   "entities": [
+    "Kubernetes 1.38"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "When can you retire a signing algorithm?",
+   "summary_ja": "CNCF ブログが、SPIRE を使って署名アルゴリズムを入れ替えられるようにする（暗号アジリティ）手順を解説した。",
+   "urls": [
+    "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/"
+   ],
+   "published": "2026-12-25",
+   "signals": "CNCF ブログのみ",
+   "impact": "耐量子暗号などへの移行を控える運用者向け",
+   "entities": [
+    "SPIRE",
+    "SPIFFE"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "When OpenTelemetry context survives a message broker, and when it doesn’t",
+   "summary_ja": "CNCF ブログが、Kafka などのメッセージブローカーを挟むとトレースの文脈が引き継がれる場合と切れる場合を解説した。",
+   "urls": [
+    "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/"
+   ],
+   "published": "2026-12-25",
+   "signals": "CNCF ブログのみ",
+   "impact": "可観測性を運用する開発者向け",
+   "entities": [
+    "OpenTelemetry",
+    "Kafka"
+   ],
+   "hands_on_possible": true
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.phoronix.com/news/Linux-7.5-Intel-TDX",
+   "reason": "403（個別記事）。RSS (rss.php) の要約で代替"
+  },
+  {
+   "url": "https://docs.redhat.com/en/documentation/openshift_container_platform/",
+   "reason": "403。Red Hat の RSS で代替"
+  },
+  {
+   "url": "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/overview.html",
+   "reason": "403"
+  },
+  {
+   "url": "https://github.com/tc39/proposals",
+   "reason": "atom が403。段階変更は未確認"
+  }
+ ],
+ "notes": "対象は 2026-12-23 以降。Phoronix 由来の項目は本文未読で、出典は RSS の URL。同じく Kubernetes の項目は feed.xml で確認。Confidential Computing は CCC・NVIDIA・AMD のページに期間内の新着を確認できず、confidential-containers は v0.24.0 が最新（WebFetch の保存版は12月4日時点）。OpenStack、OpenShift、Linux Foundation、Chrome、web.dev、WebKit、Mozilla Hacks、MDN、W3C は取得できた範囲で 12-23 以降の新着なし。kernelnewbies は新しいリリースの項目に使わなかった（7.4 は 12-20 公開で期間外）。前回と重複する項目は signals に明記した。"
+}

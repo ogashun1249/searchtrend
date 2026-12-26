@@ -1,0 +1,129 @@
+{
+ "group": "jp_corporate",
+ "collected_at": "2026-12-26",
+ "candidates": [
+  {
+   "id": "ntt-wind-blade-mmwave-drone",
+   "research_title": "世界初、風力発電風車の無停止点検に向け、ブレード内部を調べる基礎技術を実証",
+   "org": "NTT（北拓、JIWと実証）",
+   "country": "JP",
+   "published": "2026-12-21",
+   "primary_url": "https://group.ntt/jp/newsrelease/2026/12/21/261221b.html",
+   "paper_url": "",
+   "what_is_new": "ドローンに載せたミリ波レーダで、稼働中の風車ブレードの表面反射と、材料を透過して後面で反射する電波を捉え、機械学習（SVM）で内部の水分滞留や導体の断線を判定する基礎技術。2026年3月に福島県いわき市の実風車で、約25mの距離から回転中のブレードの反射波を取得した。",
+   "evidence_of_usefulness": "回転模型を距離1～6mの地上レーダで測った実験で、再現率は水分の有無93%、導体を模したアルミ棒の有無85%（発表文の実験結果）。実風車では反射波の取得までで、検知精度は未測定。2028年度末に技術確立、2029年度末にサービス化を目標。",
+   "existing_products": [
+    {
+     "name": "Quali Drone / RWE（AQUADA-GO、稼働中ブレードのサーモグラフィ点検ドローン）",
+     "url": "https://dk.rwe.com/en/press-and-news/2026-01-15-first-autonomous-inspection-of-operational-offshore-wind-turbines-demonstrated/",
+     "note": "回転中の点検という点で最も近い。赤外線で表面の損傷と表面下の亀裂の可能性を検知する実証で、ミリ波による内部の水分・導体断線の判定ではない"
+    },
+    {
+     "name": "日立パワーソリューションズのブレードトータルサービス（ドローン点検）",
+     "url": "https://monoist.itmedia.co.jp/mn/articles/2202/14/news063.html",
+     "note": "ドローンで点検する国内サービス（記事は2022年）。内部を無停止で調べるものかは未確認"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "風力発電事業者や保守会社が、落雷などの後に風車を止める前に内部異常の疑いを絞り込み、停止による発電機会の損失を減らせる。",
+   "unmet_need": {},
+   "scale_guess": "small",
+   "notes": "実風車の精度が未検証で、事業化は早くても数年先。NTTの特許・ライセンス条件が不明。ドローン飛行の規制と風車近傍の安全確保が必要。"
+  },
+  {
+   "id": "toshiba-local5g-uplink-proxy",
+   "research_title": "既存の基地局に組み込むことで、ローカル5Gの上り通信遅延を低減するプロキシ技術を開発",
+   "org": "東芝（研究開発センター）、東京大学",
+   "country": "JP",
+   "published": "2026-12-11",
+   "primary_url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-02.html",
+   "paper_url": "",
+   "what_is_new": "基地局に追加するプロキシソフトが端末の周期的な送信タイミングを把握し、端末に代わって通信要求を事前に行う。FAPI/nFAPI対応の基地局が対象で、基地局の既存ソフトと端末は改変しない。",
+   "evidence_of_usefulness": "オープンソース5Gの評価環境で、上り遅延が10.8～20.8msから1.5～3.4msに低減（最大約7分の1）。IEEE GLOBECOM 2026で発表（一次情報の本文）。",
+   "existing_products": [
+    {
+     "name": "5G標準の configured grant などの事前割り当て方式",
+     "url": "https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/faster-6g-applications-with-better-ul-scheduling",
+     "note": "上り遅延を減らす別の方式（Ericssonの技術解説。検索結果で確認、本文は取得できず）。既存基地局に外付けするプロキシ製品は今回の検索では見つからなかった"
+    },
+    {
+     "name": "EE Timesの紹介記事",
+     "url": "https://eetimes.itmedia.co.jp/ee/articles/2612/15/news024.html",
+     "note": "同じ東大と東芝の技術の報道で、製品ではない"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "ローカル5Gでロボットや装置を無線制御したい工場が、機器を入れ替えずに上り遅延とばらつきを減らせる。",
+   "unmet_need": {},
+   "scale_guess": "small",
+   "notes": "評価はオープンソース環境のみで、商用基地局での実績と実用化時期は記載なし。商用基地局への組み込みにはベンダーの協力が必要と考えられる（推測）。周期的な通信が前提。特許条件は不明。"
+  },
+  {
+   "id": "nec-sonar-ai-seagrass-bluecarbon",
+   "research_title": "NEC、防衛関連技術をデュアルユース活用し海中の藻場計測を実施、Jブルークレジット認証を取得",
+   "org": "NEC",
+   "country": "JP",
+   "published": "2026-12-15",
+   "primary_url": "https://jpn.nec.com/press/202612/20261215_02.html",
+   "paper_url": "",
+   "what_is_new": "ソナーで取得した藻場の音響情報を独自のAIで解析し、ブルーカーボン・クレジット認証に必要な藻場面積を自動で算出する。発表は、潜水目視や空撮に比べ海面の照り返しや濁りの影響を受けにくいとしている。",
+   "evidence_of_usefulness": "青森県むつ市川内町の約42haの海域でアマモ場約38ha、CO2吸収量約182トンを算定し、Jブルークレジット認証を取得（約1,500万円相当はNECの試算）。精度と工数削減の数値は記載なし（一次情報の本文）。",
+   "existing_products": [
+    {
+     "name": "富士通の藻場ブルーカーボン定量化技術",
+     "url": "https://monoist.itmedia.co.jp/mn/spv/2512/16/news025.html",
+     "note": "藻場の定量化を高速化する技術の報道（2025年12月）。手法の詳細と提供状況は未確認"
+    },
+    {
+     "name": "水中ドローンによるブルーカーボンの地図化（日本・インドネシア）",
+     "url": "https://www.bloomberg.com/news/articles/2026-01-26/how-underwater-drones-help-map-blue-carbon-projects-from-japan-to-indonesia",
+     "note": "計測手段が水中ドローンの事例（検索結果の見出しで確認、本文は未読）"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "藻場を保全する漁協や自治体が、濁った海でも藻場面積を測ってクレジット認証を申請しやすくなる。",
+   "unmet_need": {},
+   "scale_guess": "small",
+   "notes": "研究というより自社技術の応用実証で、AIの新規性の詳細と精度は非公開。市場規模約600億円は環境省データを基にしたNECの試算。ソナー機材と調査船が必要で、独自AIは使えないため別途開発が要る。"
+  }
+ ],
+ "lists_read": [
+  {
+   "url": "https://group.ntt/jp/newsrelease/",
+   "method": "curl",
+   "latest": "2026-12-25"
+  },
+  {
+   "url": "https://www.hitachi.co.jp/New/cnews/",
+   "method": "curl",
+   "latest": "2026-12-11"
+  },
+  {
+   "url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics.html",
+   "method": "curl",
+   "latest": "2026-12-17"
+  },
+  {
+   "url": "https://www.preferred.jp/ja/news/",
+   "method": "curl",
+   "latest": "2026-12-21"
+  }
+ ],
+ "errors": [
+  {
+   "url": "https://jpn.nec.com/press/",
+   "code": "curl_403",
+   "reason": "一覧と robots.txt が403。WebSearch で代替し、候補の個別ページは WebFetch で確認"
+  },
+  {
+   "url": "https://www.sony.com/ja/SonyInfo/News/",
+   "code": "curl_403",
+   "reason": "一覧と robots.txt が403。WebSearch では対象の研究発表を見つけられなかった"
+  },
+  {
+   "url": "https://sakana.ai/",
+   "code": "other",
+   "reason": "200だがトップページから見出しと日付が取れない。WebSearch と公式 RSS（/feed.xml）も確認し、候補にする新手法の研究は無かった"
+  }
+ ]
+}

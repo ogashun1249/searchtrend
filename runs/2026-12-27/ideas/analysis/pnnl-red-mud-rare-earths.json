@@ -1,0 +1,212 @@
+{
+  "id": "pnnl-red-mud-rare-earths",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "新規に参入する事業としては no-go。論文と同じルイジアナの赤泥は ElementUSA が独占的に使えるとされ、論文を出した PNNL 自身が同社の実証計画に参加しているため、第三者が入る余地を出典で示せなかった。同じジャマイカ産の赤泥では、日本軽金属が2013〜14年にパイロットで抽出に成功したものの、市況の悪化で商業化に進まなかった。今回の成果もベンチ規模で、費用と採算の前提は公開情報から確認できず、商業設備は8.5億ドル級の投資になる。",
+  "evidence_tasks": [
+    {
+      "name": "鉱物の居場所に合わせた段階抽出のベンチ試験",
+      "input_output": "ジャマイカ産ボーキサイト由来の赤泥（ルイジアナの Atalco 精錬所）を入れ、炭酸塩を含む鉱物、酸化鉄、ペロブスカイトを順に狙って抽出し、希土類酸化物・酸化スカンジウムなどの純度と回収率を測る",
+      "compared": "要旨と発表文から分かるのは、3種類の鉱物を順に狙う一続きの工程であることだけ。使った試薬、試料の量、従来の一括浸出などとの比較条件は、本文を開けず未確認",
+      "quote": "we demonstrated a bench-scale extraction sequence that targets these reservoirs",
+      "fit": "unverified",
+      "gap": "論文本文を開けず条件を確かめられない。要旨の範囲でも、ベンチ規模の1種類の赤泥での結果で、連続運転や他産地の赤泥での事業とは異なる",
+      "source": "https://api.crossref.org/works/10.1126/science.aeh3926"
+    },
+    {
+      "name": "年100万トン処理の技術経済モデル",
+      "input_output": "年100万トンの赤泥を処理する商業規模の設備を仮定し、得られる重要鉱物の量を見積もる",
+      "compared": "発表文には比較条件、設備費、運転費、価格の前提が書かれておらず未確認",
+      "quote": "potentially offsetting more than 30% of current U.S. rare earth oxide imports",
+      "fit": "unverified",
+      "gap": "計算上の見積もりで、設備を動かした結果ではない。採算の値も公開情報では確認できない",
+      "source": "https://www.miragenews.com/bayer-process-prepares-red-mud-for-rare-earth-1800161/"
+    }
+  ],
+  "market": [
+    {
+      "figure": "米国の希土類化合物・金属の輸入額 1.65億ドル（2025年推計。2024年は1.68億ドル）",
+      "scope": "米国の輸入。論文のモデルが置き換えを想定する対象に最も近い公的統計",
+      "source": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
+    },
+    {
+      "figure": "希土類の世界鉱山生産 39万トン（2025年推計、酸化物換算）",
+      "scope": "世界全体、全元素",
+      "source": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
+    },
+    {
+      "figure": "酸化スカンジウムの世界消費 60トン、生産 約80トン、生産能力 90トン超（2025年推計）。価格は1kgあたり640ドル（純度99.99%）",
+      "scope": "世界全体、酸化スカンジウム",
+      "source": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-scandium.pdf"
+    },
+    {
+      "figure": "2030年に73.863億ドル、2024年は51.391億ドル、年平均成長率6.2%",
+      "scope": "世界の希土類金属市場（MarketsandMarkets）",
+      "source": "https://marketsandmarkets.com/PressReleases/rare-earth-metals.asp"
+    },
+    {
+      "figure": "2030年に62.8億ドル、2025〜2030年の年平均成長率8.6%",
+      "scope": "世界の希土類元素市場（Grand View Research）",
+      "source": "https://www.grandviewresearch.com/press-release/global-rare-earth-elements-market"
+    },
+    {
+      "figure": "2026年 208.02キロトンから2031年 273.30キロトン、年平均成長率5.61%",
+      "scope": "世界の希土類元素市場、金額ではなく数量（Mordor Intelligence）",
+      "source": "https://www.mordorintelligence.com/industry-reports/rare-earth-elements-market"
+    },
+    {
+      "figure": "ガリウム需要は2025年 約1,000トンから2030年 1,738トン",
+      "scope": "世界全体（S&P Global Energy の推計を報じた記事）",
+      "source": "https://greekcitytimes.com/2026/08/18/new-battlefield-for-gallium/"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "ElementUSA",
+      "url": "https://www.metaltechnews.com/story/2026/06/10/mining-tech/elementusa-adds-rare-earths-to-louisiana/2789.html",
+      "difference": "同じ州の同じ赤泥、約3,400万トンを独占的に使えるとされる。湿式と乾式を組み合わせて銑鉄も作る。PNNL の方法は鉱物ごとに順に取り出す点が違うが、PNNL は同社の実証計画の参加機関でもある"
+    },
+    {
+      "name": "FAST Metals",
+      "url": "https://www.metaltechnews.com/story/2026/08/05/mining-tech/fast-metals-extracts-value-from-red-mud/2863.html",
+      "difference": "先に鉄を除くモジュール式の湿式製錬。430万ドルを調達し、週1トンの試験の顧客を得た。PNNL の方法は炭酸塩鉱物から始めて重希土類の居場所まで狙う点が違うが、優劣を比べた公開データは確認できない"
+    },
+    {
+      "name": "ATALCO（Atlantic Alumina）",
+      "url": "https://www.kitco.com/news/off-the-wire/2026-08-31/us-alumina-producer-atalco-raises-another-350-million-gramercy",
+      "difference": "赤泥の発生元。2026年に計8億ドルを確保し、自社でガリウムのパイロット設備を建てた。原料を持つ側が自ら回収に動いている"
+    },
+    {
+      "name": "Metlen（ギリシャ）",
+      "url": "https://greekcitytimes.com/2026/08/18/new-battlefield-for-gallium/",
+      "difference": "アルミナ精錬に併設して年50トンのガリウムを作る計画。希土類を赤泥から取る PNNL の方法とは対象が違うが、欧州の精錬所への併設で先行する"
+    },
+    {
+      "name": "日本軽金属とジャマイカ・ボーキサイト研究所",
+      "url": "https://jis.gov.jm/jamaica-full-ownership-rare-earth-element-plant/",
+      "difference": "同じジャマイカ産の赤泥からの抽出をパイロットで実施し、特許2件を等分で持つ契約を結んだ。PNNL の新しさは、鉱物ごとの分布を調べて工程を設計した点にある"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "原料の独占利用権と、複数の金属の販売（公的資金で実証）",
+      "example": "ElementUSA",
+      "url": "https://www.opportunitylouisiana.gov/news/louisiana-secures-elementusas-850-million-investment-decision-advancing-u-s-critical-minerals-supply-chain"
+    },
+    {
+      "name": "廃棄物の持ち主から処理を引き受け、取り出した金属も売る",
+      "example": "FAST Metals と Metalox の週1トンの試験",
+      "url": "https://www.metaltechnews.com/story/2026/08/05/mining-tech/fast-metals-extracts-value-from-red-mud/2863.html"
+    },
+    {
+      "name": "精錬所への併設と長期の引き取り契約",
+      "example": "Metlen（将来の生産量の約25%について契約）",
+      "url": "https://greekcitytimes.com/2026/08/18/new-battlefield-for-gallium/"
+    }
+  ],
+  "delivery": [
+    "アルミナ精錬所に併設する専用プラント（精錬会社や重要鉱物の開発会社が運営し、合金・磁石・半導体材料の会社に売る）",
+    "精錬所や残渣の管理会社に向けた、赤泥の鉱物分析と抽出試験の受託（投資を決める前に、自社の赤泥に合う工程を調べる場面）",
+    "既存の回収会社への工程ライセンス（特許の有無が未確認のため、現時点では仮の案）"
+  ],
+  "stack": [
+    "鉱物分析: 放射光の高分解能X線回折、SEM-EDS、STEM",
+    "湿式製錬: 段階的な浸出、固液分離、溶媒抽出またはイオン交換、沈殿、焼成（論文で使った試薬と装置は未確認）",
+    "副産物の処理: 鉄粉・二酸化チタン・ガリウムの分離",
+    "残渣と廃液の処理: 中和、放射性核種と重金属の監視",
+    "設計: プロセスシミュレーションと技術経済モデル、ICP-MS による品質管理"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "米国は2025年に希土類の化合物・金属の見かけ消費の67%を純輸入に頼り、中国は2025年4月に一部元素の輸出管理を強めた。赤泥も世界で増え続けている。",
+      "source": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "ガリウムの需要は伸びる見込みだが、酸化スカンジウムの世界消費は60トンしかない。640ドル/kg を掛けると約3,800万ドル（当方の計算）で、供給が増えると値崩れしやすい。",
+      "source": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-scandium.pdf"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "既存企業があるからではなく、参入の余地を具体的に言えないため。論文と同じ原料は ElementUSA が独占的に使えるとされ、PNNL は同社の実証計画の参加機関。他の産地は論文が「材料ごとの検証の後」としており、使える根拠がまだない。",
+      "source": "https://www.energy.gov/node/4858594"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "△",
+      "why": "要旨にベンチ規模と明記。TRL は3〜4程度（当方の推定）。連続運転と試薬の再利用の実績は確認できない。",
+      "source": "https://api.crossref.org/works/10.1126/science.aeh3926"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "×",
+      "why": "ElementUSA の計画は8.5億ドル。実証設備の着工が2027年半ば、初生産が2028年第3四半期の目標で、2021年の計画発表から7年かかる。",
+      "source": "https://www.opportunitylouisiana.gov/news/louisiana-secures-elementusas-850-million-investment-decision-advancing-u-s-critical-minerals-supply-chain"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "赤泥にはウラン・トリウム・ラジウムが含まれ、アルカリ性も強い。EPA のページは、米国では赤泥の二次利用を現在承認していないと書く。許認可の確認が前提になる。",
+      "source": "https://www.epa.gov/node/81463"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "PNNL の特許や利用条件は確認できなかった。日本軽金属とジャマイカ側の特許2件など先行権利もある。ジャマイカ政府は、国外にある同国産の赤泥にも採掘ロイヤルティが及ぶとの見解を示し、法務長官に照会している。",
+      "source": "https://jis.gov.jm/renewed-drive-to-benefit-from-red-mud/"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "米国防兵站局が酸化スカンジウムの備蓄調達を発表するなど公的な買い手はいるが、対象はカナダの供給元。買い手ごとの純度の基準を満たす必要もある。",
+      "source": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-scandium.pdf"
+    },
+    {
+      "item": "収益性",
+      "grade": "×",
+      "why": "論文の採算の前提を確認できない。同じジャマイカ産の赤泥では、パイロットで抽出できた後、市況の変化で採算が合わないとされ止まった前例がある。",
+      "source": "https://past.jamaica-gleaner.com/article/news/20150422/rare-earth-not-dead-says-paulwell"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "価格の下落、原料の権利、残渣の処理が主なリスク。複数の金属の販売、最低価格つきの引き取り契約、原料の持ち主との共同事業で和らげられるが、新規の会社が単独でそろえるのは難しい。",
+      "source": "https://jis.gov.jm/jamaica-full-ownership-rare-earth-element-plant/"
+    }
+  ],
+  "sources": [
+    "https://doi.org/10.1126/science.aeh3926",
+    "https://api.crossref.org/works/10.1126/science.aeh3926",
+    "https://www.eurekalert.org/news-releases/1156740",
+    "https://www.miragenews.com/bayer-process-prepares-red-mud-for-rare-earth-1800161/",
+    "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
+    "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-scandium.pdf",
+    "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf",
+    "https://www.opportunitylouisiana.gov/news/louisiana-secures-elementusas-850-million-investment-decision-advancing-u-s-critical-minerals-supply-chain",
+    "https://www.energy.gov/node/4858594",
+    "https://www.metaltechnews.com/story/2026/06/10/mining-tech/elementusa-adds-rare-earths-to-louisiana/2789.html",
+    "https://www.metaltechnews.com/story/2026/08/05/mining-tech/fast-metals-extracts-value-from-red-mud/2863.html",
+    "https://techcrunch.com/2026/07/29/fast-metals-is-treating-waste-with-more-waste-to-extract-critical-minerals/",
+    "https://rareearthexchanges.com/news/elementusa-ambitious-critical-minerals-developer-will-the-group-execute-commercially-at-scale/",
+    "https://www.kitco.com/news/off-the-wire/2026-08-31/us-alumina-producer-atalco-raises-another-350-million-gramercy",
+    "https://greekcitytimes.com/2026/08/18/new-battlefield-for-gallium/",
+    "https://www.grandviewresearch.com/press-release/global-rare-earth-elements-market",
+    "https://marketsandmarkets.com/PressReleases/rare-earth-metals.asp",
+    "https://www.mordorintelligence.com/industry-reports/rare-earth-elements-market",
+    "https://jis.gov.jm/jamaica-full-ownership-rare-earth-element-plant/",
+    "https://jis.gov.jm/renewed-drive-to-benefit-from-red-mud/",
+    "https://past.jamaica-gleaner.com/article/news/20150422/rare-earth-not-dead-says-paulwell",
+    "https://www.jamaicaobserver.com/2013/10/23/a-rare-find/",
+    "https://www.epa.gov/node/81463",
+    "https://hal.univ-lorraine.fr/hal-03465544/document",
+    "https://www.preprints.org/manuscript/202611.2362",
+    "https://www.env.go.jp/press/101678.html",
+    "https://www.wpi.edu/offices/intellectual-property-innovation/catalog/cheap-novel-process-obtain-scandium-red-mud-high-selectivity",
+    "https://newswitch.jp/p/47654",
+    "https://alustory.international-aluminium.org/?p=376"
+  ]
+}

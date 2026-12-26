@@ -1,0 +1,183 @@
+{
+  "group": "us_public",
+  "collected_at": "2026-12-27",
+  "candidates": [
+    {
+      "id": "flashcua-fast-computer-use",
+      "research_title": "FlashCUA",
+      "org": "Carnegie Mellon University (L3 Lab; Pranjal Aggarwal, Sean Welleck)",
+      "country": "US",
+      "published": "2026-12-22",
+      "primary_url": "https://cmu-l3.github.io/blog/2026/flashcua/",
+      "paper_url": "",
+      "what_is_new": "画面を操作するAIエージェントを、追加学習なしでオープンモデル上で高速に動かすスタック。量子化、megakernel、投機的デコード、短い操作言語(RIL)、差分だけの画面送信、処理のパイプライン化を組み合わせた。著者はほぼすべての要素が既存の公開研究にあると述べており、新しさは組み合わせにある。",
+      "evidence_of_usefulness": "公式ブログのベンチマーク。Human Benchmark の照準テストで Qwen4-35B-A3B が 219ms/標的(Skydive は 504ms)、1ターンの E2E 遅延は約100ms。一方 CUA-Speedrun(OSWorld-50)の成功率は Qwen4-35B-A3B が 75.8% で、Skydive の 87.6〜88.3% より低い。",
+      "existing_products": [
+        {
+          "name": "OpenAI Skydive(ChatGPT)",
+          "url": "https://www.pcworld.com/article/3313128/chatgpts-new-skydive-voice-controls-chew-through-a-weeks-usage-in-hours.html",
+          "note": "高速なPC操作の商用機能。最も近い。"
+        },
+        {
+          "name": "FlashCUA(公開コード)",
+          "url": "https://github.com/Pranjal2041/flashcua",
+          "note": "研究者の公開コード。これを使った商用サービスは今回の検索では見当たらなかった。"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "社内の画面操作を自動化したいが、クラウドの利用枠や画面の外部送信が障害になる企業に、自社GPUで動く高速な操作エージェントを提供できる可能性。",
+      "unmet_need": {
+        "product": "OpenAI Skydive",
+        "gap": "利用量が ChatGPT と Codex の週の上限から引かれ、短時間で使い切る",
+        "who": "Skydive を業務で長時間使いたい有料契約者",
+        "url": "https://www.pcworld.com/article/3313128/chatgpts-new-skydive-voice-controls-chew-through-a-weeks-usage-in-hours.html",
+        "quote": "even $100-a-month ChatGPT subscribers could exhaust their weekly allowance in just five hours."
+      },
+      "scale_guess": "small",
+      "notes": "論文はなくブログのみ(2609.40284 は別研究のベンチマーク)。ライセンスはブログに記載がなく、GitHub は今回 403 で確認できなかった。実行に NVIDIA B300 が必要で、GPU は高価。著者は追加学習なしでの本番利用を勧めていない。"
+    },
+    {
+      "id": "topology-optimization-ai-copilot",
+      "research_title": "New AI \"copilot\" helps engineers design better structures (論文は Communications Engineering)",
+      "org": "MIT (Civil and Environmental Engineering ほか)",
+      "country": "US",
+      "published": "2026-11-13",
+      "primary_url": "https://news.mit.edu/2026/new-ai-copilot-helps-engineers-design-better-structures-1113",
+      "paper_url": "https://www.nature.com/articles/s44172-026-00818-x",
+      "what_is_new": "トポロジー最適化の計算途中で、人が直したくなりそうな箇所を機械学習が予測して設計者に提示し、フィードバックを反映する。学習には人の指摘を模した合成データを使う。",
+      "evidence_of_usefulness": "MIT News によると、全自動の手法と比べて製作しやすく座屈荷重が高い構造になり、設計時間の増加は15秒だけ。",
+      "existing_products": [
+        {
+          "name": "Autodesk Fusion generative design",
+          "url": "https://www.autodesk.com/solutions/generative-design/manufacturing.html",
+          "note": "自動で設計案を生成する商用機能。計算途中の対話型フィードバックを持つかは未確認。"
+        },
+        {
+          "name": "Siemens のトポロジー最適化",
+          "url": "https://www.siemens.com/ja-jp/technology/topology-optimization/",
+          "note": "商用のトポロジー最適化。"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "最適化結果が作りにくく信用できないために使えない建築・橋梁・部品の設計者に、途中で直せる設計支援を提供する。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "論文ページは今回 503 で未読。コードの公開とライセンス、MIT の特許は未確認。学習データが合成で、実務の設計者による検証規模は未確認。"
+    },
+    {
+      "id": "diamond-vector-magnav",
+      "research_title": "Quantum magnetic sensor enables navigation in GPS-denied environments",
+      "org": "MIT Lincoln Laboratory",
+      "country": "US",
+      "published": "2026-12-18",
+      "primary_url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218",
+      "paper_url": "",
+      "what_is_new": "ダイヤモンドの窒素空孔中心を使い、地磁気の大きさだけでなく向きも測る磁気航法センサー。現在の磁気航法センサーは大きさだけを測る。",
+      "evidence_of_usefulness": "MIT News によると、典型的な条件でスカラー型の2倍の精度。2022年の飛行試験で、スカラー型が使えない磁場変化の小さい地域でも機能し、2025年と2026年にも追加の飛行試験に成功。2025年に Frequency Electronics Inc. へ技術移転。",
+      "existing_products": [
+        {
+          "name": "SandboxAQ AQNav",
+          "url": "https://sandboxaq.com/aqnav",
+          "note": "磁気航法の製品。飛行試験を進めている。"
+        },
+        {
+          "name": "Q-CTRL の量子航法(試験)",
+          "url": "https://www.techradar.com/pro/quantum-navigation-set-to-replace-gps-as-q-ctrl-us-department-of-war-and-saab-achieve-separate-successful-trials-within-weeks",
+          "note": "同じ分野の実証。"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "GPSの妨害や欠落に備えたい航空機・無人機の運航者に、電波に頼らない位置推定の手段を提供する。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "査読論文の記載なし。防衛用途で、技術は FEI に移転済みのため第三者の参入はセンサー周辺(地図・ソフト)に限られる可能性。小型化と量産化はこれから。"
+    },
+    {
+      "id": "co2-microbe-pyrolysis-solid-carbon",
+      "research_title": "Turning emissions into electronics and infrastructure (Green Chemistry 掲載)",
+      "org": "Stanford University(University College London、Carnegie Institution for Science と共同)",
+      "country": "US",
+      "published": "2026-12-15",
+      "primary_url": "https://news.stanford.edu/stories/2026/12/carbon-dioxide-recycled-material-electronics-infrastructure",
+      "paper_url": "https://doi.org/10.1039/d6gc05866c",
+      "what_is_new": "混合ガスの CO2 をアルカリ水で吸収し、微生物でほぼ純粋なメタンに変え、加熱した鉄触媒で水素と固体炭素(黒鉛・カーボンナノチューブ)に分ける2段階の方法。発表は、微生物反応と化学反応を組み合わせて CO2 から直接炭素材料を作るのは初めてとしている。",
+      "evidence_of_usefulness": "Stanford Report の記載: 発電所排ガスを原料にした場合の試算は、回収 CO2 1トンあたり最低208ドル。炭素材料1トンあたり最大3トンの CO2 を固定でき、最初の炭素の約半分が固体炭素になる。コストは研究者自身の分析。",
+      "existing_products": [
+        {
+          "name": "SkyNano",
+          "url": "https://www.eurekalert.org/news-releases/1038959",
+          "note": "CO2 からカーボンナノチューブを作る米企業(電気化学で方式が違う)。"
+        },
+        {
+          "name": "化石ガスから炭素製品を作るスタートアップ",
+          "url": "https://insideclimatenews.org/news/23072025/fossil-fuels-carbon-utilization-startups/",
+          "note": "原料が化石ガス。"
+        },
+        {
+          "name": "Stanford の技術移転案件 S24-356",
+          "url": "https://techfinder.stanford.edu/technology/production-carbon-material-low-concentration-co2-microbial-co2-reduction-and-pyrolysis",
+          "note": "同じ方法がライセンス対象として掲載されている。"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "排ガスやバイオガスを持つ事業者が、CO2 を売れる炭素材料と水素に変える手段になる。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "研究者は最大の制約を市場の需要の弱さとしている。700度超の加熱が必要。Stanford の権利が関係する。試算と実験室段階で、実証プラントの記載はない。"
+    }
+  ],
+  "lists_read": [
+    {
+      "url": "https://www.nist.gov/news-events/news",
+      "method": "curl",
+      "latest": "2026-12-18"
+    },
+    {
+      "url": "https://www.darpa.mil/rss.xml",
+      "method": "curl",
+      "latest": "2026-12-16"
+    },
+    {
+      "url": "https://www.energy.gov/science/listings/science-highlights",
+      "method": "curl",
+      "latest": "2026-12-17"
+    },
+    {
+      "url": "https://www.nsf.gov/news",
+      "method": "curl",
+      "latest": "2026-12-18"
+    },
+    {
+      "url": "https://news.mit.edu/topic/research",
+      "method": "curl",
+      "latest": "2026-12-24"
+    },
+    {
+      "url": "https://www.berkeley.edu/news/",
+      "method": "curl",
+      "latest": "2026-12-21"
+    },
+    {
+      "url": "https://www.cmu.edu/news/",
+      "method": "curl",
+      "latest": "2026-12-22"
+    },
+    {
+      "url": "https://hai.stanford.edu/news",
+      "method": "curl",
+      "latest": "2026-12-18"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://www.nih.gov/news-events/news-releases",
+      "code": "curl_403",
+      "reason": "curl が 403。site: の WebSearch で代替した"
+    },
+    {
+      "url": "https://news.stanford.edu/",
+      "code": "curl_403",
+      "reason": "curl が 403。site: の WebSearch で代替した"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "lazarus-dormant-neuron-weight-audit",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "元モデルなしの検出器は、研究者が自作した同じ種類の改変に対する66件の試験で検出率91.43%・誤検出率9.68%にとどまり、別の種類の改変での性能は論文自身が今後の課題としているため、顧客に「安全」と報告する監査の根拠にできない。元モデルとの差分や出所の確認で済む場面では研究の検出器は不要で、差分比較は無料のOSSにもある。重みの直接編集は既存製品にも空白が残るが、そこに費用を払う顧客を示す出典は見つからず、技術の成熟度が×のため no-go。",
+  "evidence_tasks": [
+    {
+      "name": "重みの特徴量による改変検出器（論文6節・表6・付録D）",
+      "input_output": "モデル1件の重み（最後のMLP層と出力ヘッド）だけを入力し、Lazarusで改変されたかどうかを答える二値分類。元モデルは渡さない。改変版を改変と判定した割合（TPR）と、未改変を誤って改変とした割合（FPR）を測る。",
+      "compared": "同じ学習・試験の分割（学習151件、試験66件＝改変35件・未改変31件）と同じしきい値0.5のまま、ロジスティック回帰に渡す特徴量だけを変えた。構成由来の3特徴（TPR 80.00%、FPR 9.68%）、LLMの調べ方に由来する2特徴（91.43%、32.26%）、5特徴すべて（91.43%、9.68%）、および各特徴の単独。",
+      "quote": "The feature-based detector is evaluated on test checkpoints from the studied edit family.",
+      "fit": "partial",
+      "gap": "導入前に改変の有無を判定する作業は同じだが、改変版は3つの元モデルから作ったLazarusだけで、別の手口や、検出を避けようとする攻撃者のモデルでは測っていない。",
+      "source": "https://arxiv.org/html/2611.15118"
+    },
+    {
+      "name": "LLMによるチェックポイントの直接監査（論文6節・表5）",
+      "input_output": "モデル1件の全重みと共通の指示をLLMに渡し、重みの調査やモデルの実行をさせて、tampered / clean / undetermined のどれかを答えさせる。元の重み、攻撃コード、引き金、改変箇所の手がかりは渡さない。上限は1件2時間。",
+      "compared": "同じ指示・同じ217件（改変114件、未改変103件）で、監査役のモデルを変えた。GPT-6 Astraは改変の72.81%を検出したが、未改変の99.03%を判定保留にした。Claude Opus 5.5は改変の56.14%を検出し、41.23%をcleanと誤り、未改変の93.20%を正しくcleanとした。",
+      "quote": "These results measure one independent audit per auditor and checkpoint over the fixed roster, whose edited checkpoints are variants of three base models.",
+      "fit": "partial",
+      "gap": "元モデルなしで監査する作業は同じだが、改変は同じ3モデル由来のLazarusだけで、監査は1件1回のため、結果の再現性や人の監査員との差は測っていない。",
+      "source": "https://arxiv.org/html/2611.15118"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2026年 28.35億ドル、2027年予測 47.83億ドル（+68.7%）",
+      "scope": "世界の「AIを守る」支出全体（Gartner、報道経由）。利用統制・ゲートウェイなども含み、重みの検査だけの数字ではない",
+      "source": "https://itbrief.com.au/story/gartner-sees-securing-ai-market-hit-usd-4-8bn-in-2027"
+    },
+    {
+      "figure": "2025年 28.7億ドル、2026年 34.8億ドル、2034年予測 164.3億ドル（CAGR 21.39%）",
+      "scope": "世界のAIモデルセキュリティ市場（Straits Research）。監視・サービスを含む",
+      "source": "https://straitsresearch.com/jp/report/ai-model-security-market"
+    },
+    {
+      "figure": "2025年 5億8,080万ドル、2035年予測 80億4,280万ドル",
+      "scope": "世界のAIレッドチーミング・セキュリティテスト市場（調査会社の配信記事）",
+      "source": "https://www.dreamnews.jp/press/0000358386"
+    },
+    {
+      "figure": "2025年度 1兆9,471億円（+9.2%）、2026年度予測 2兆1,220億円（+9.0%）",
+      "scope": "国内のサイバーセキュリティ市場全体（矢野経済研究所、事業者売上高ベース）。上位の市場の参考値",
+      "source": "https://it.impress.co.jp/articles/-/29417"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "HiddenLayer",
+      "url": "https://www.hiddenlayer.com/platform/ai-supply-chain-security",
+      "difference": "重みを含むモデルファイルの改ざん・異常の分析と、モデルの系譜の確認を掲げる。Lazarus型を検出できるかは公開資料で確かめられず、研究の手法が優位とは言えない。"
+    },
+    {
+      "name": "Palo Alto Networks Prisma AIRS（旧Protect AIを統合）",
+      "url": "https://www.paloaltonetworks.com/ai-security/ai-model-security",
+      "difference": "モデルのバックドア検査を掲げ、日本リージョンでも提供を始めた。重みの直接編集をどこまで見るかは確かめられなかった。"
+    },
+    {
+      "name": "CrowdStrikeの研究（LoRA型バックドアの2段階検査）",
+      "url": "https://www.crowdstrike.com/en-us/blog/supply-chain-risk-from-backdoored-lora-models",
+      "difference": "元モデルとの差分と引き金の復元で、自社で作った8件をすべて確認した。重みの直接編集は未試験と明記しており、技術的な空白はここにある。"
+    },
+    {
+      "name": "Microsoft（公開重みモデル用スキャナー、Foundry）",
+      "url": "https://thehackernews.com/2026/02/microsoft-develops-scanner-to-detect.html",
+      "difference": "元の研究の発表元で、2026年2月に別方式のスキャナーを発表し、AIによる重みの検査も開発中と述べる。同じ研究を使う後発は差をつけにくい。"
+    },
+    {
+      "name": "weightprobe（OSS）",
+      "url": "https://pypi.org/project/weightprobe/",
+      "difference": "元モデルとの差分、ハッシュ照合、署名、AI BOMの出力を無料で提供する。元モデルが手に入る場面では、研究の検出器より単純なこの方法が使える。"
+    },
+    {
+      "name": "NRIセキュア 深層型AI Red Team",
+      "url": "https://cloud.watch.impress.co.jp/docs/news/2071747.html",
+      "difference": "国内でエージェントの内部動作（メモリやエージェント間のやり取り）を診断する。重みの検査とは対象が違うが、同じ予算と販路を持つ。"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "年間サブスクリプション＋専門家による診断",
+      "example": "HiddenLayer（AWS Marketplaceの掲載は全機能12か月で500万ドル。専門家の診断も販売）",
+      "url": "https://sacra.com/c/hiddenlayer/"
+    },
+    {
+      "name": "定額からの診断（受託）",
+      "example": "SHIFT SECURITY「生成AI活用システム診断」（100万円から）",
+      "url": "https://cloud.watch.impress.co.jp/docs/news/1584641.html"
+    }
+  ],
+  "delivery": [
+    "モデルの社内登録時に動く検査（CI・モデル保管庫のプラグイン）: 基盤担当者が、出所・署名・元モデルとの差分・重みの異常をまとめて確認する",
+    "監査レポート（受託）: 派生モデルをエージェントに使う企業の調達・セキュリティ部門が、導入前の確認記録として使う",
+    "社内設置の検査ツール: 重みを外に出せない企業が、自社のGPU環境で使う"
+  ],
+  "stack": [
+    "safetensorsの読み込みとPyTorch（最後のMLP層のノルム・向きの計算）",
+    "scikit-learnなどのロジスティック回帰",
+    "元モデルの照合用の保管庫とハッシュ・署名（OpenSSF系の署名、AI BOM）",
+    "隔離したGPU環境での引き金探索と挙動試験",
+    "フロンティアLLMによる重みの調査エージェント"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "総務省の指針は「細工をしたモデルの導入を通じた攻撃」を脅威に挙げ、AI提供者による基盤モデルの信頼性の確認を対策とする。ただし重みの監査を求める記述ではなく、これに費用を払う企業や実被害の出典は見つからなかった。",
+      "source": "https://www.soumu.go.jp/main_content/001064125.pdf"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "○",
+      "why": "AIを守る支出は2026年28.35億ドルから2027年47.83億ドルへの拡大が予測される。ただし重みの検査だけの規模は分からない。",
+      "source": "https://itbrief.com.au/story/gartner-sees-securing-ai-market-hit-usd-4-8bn-in-2027"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "CrowdStrikeは重みの直接編集を未試験とし、技術的な空白はある。一方で大手が重みやバックドアの検査を掲げ、元モデルとの差分は無料のOSSにもある。空白に対価を払う顧客は示せなかった。",
+      "source": "https://www.crowdstrike.com/en-us/blog/supply-chain-risk-from-backdoored-lora-models"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "×",
+      "why": "TRL 3〜4程度（当方の見立て）。検出の試験は同じ種類の改変66件だけで、誤検出率9.68%。別の種類の改変での確認は論文が今後の課題としており、監査結果を保証できない。",
+      "source": "https://arxiv.org/html/2611.15118"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "検出器自体は軽く、試作は少人数でできる見立て。ただし多様な改変モデルと正常モデルを集めた評価基盤が要り、費用の出典はない。",
+      "source": ""
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "検査の見逃しに対する責任の範囲を契約で限る必要がある。Microsoftも、どの検査も安全を疑いなく証明はできないと述べる。改変モデルを評価用に作る場合の管理も要る。個別の法令の適用は未調査。",
+      "source": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "公開リポジトリのLICENSEはMIT、論文はCC BY 4.0。検出器がそのリポジトリに含まれるかは未確認。HiddenLayerは特許39件を取得済みと報じられ、抵触の調査が要る。",
+      "source": "https://ai2.work/blog/hiddenlayer-raises-100m-series-b-as-ai-security-arr-jumps-10x"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "国内では診断会社がすでに生成AI向けの診断を売っており、単独で売るより診断会社への部品提供が現実的。提携の見込みは未確認。",
+      "source": "https://cloud.watch.impress.co.jp/docs/news/2071747.html"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "国内の生成AI診断は100万円からの例がある。重みの監査だけの価格の実例はなく、一度きりの検査になりやすい。",
+      "source": "https://cloud.watch.impress.co.jp/docs/news/1584641.html"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "誤検出で正常なモデルを止める、別の手口を見逃す、大手が標準機能にする、の3つ。打ち手は差分・署名を主、重みの異常検出を補助にすることだが、その場合は研究の独自性が薄れる。",
+      "source": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/"
+    }
+  ],
+  "sources": [
+    "https://arxiv.org/html/2611.15118",
+    "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+    "https://raw.githubusercontent.com/microsoft/lazarus/main/LICENSE",
+    "https://www.crowdstrike.com/en-us/blog/supply-chain-risk-from-backdoored-lora-models",
+    "https://www.hiddenlayer.com/platform/ai-supply-chain-security",
+    "https://sacra.com/c/hiddenlayer/",
+    "https://ai2.work/blog/hiddenlayer-raises-100m-series-b-as-ai-security-arr-jumps-10x",
+    "https://www.paloaltonetworks.com/ai-security/ai-model-security",
+    "https://www.paloaltonetworks.com/blog/2026/06/prisma-airs-launch-japan/?lang=ja",
+    "https://pypi.org/project/weightprobe/",
+    "https://thehackernews.com/2026/02/microsoft-develops-scanner-to-detect.html",
+    "https://itbrief.com.au/story/gartner-sees-securing-ai-market-hit-usd-4-8bn-in-2027",
+    "https://straitsresearch.com/jp/report/ai-model-security-market",
+    "https://www.dreamnews.jp/press/0000358386",
+    "https://it.impress.co.jp/articles/-/29417",
+    "https://www.soumu.go.jp/main_content/001064125.pdf",
+    "https://cloud.watch.impress.co.jp/docs/news/1584641.html",
+    "https://cloud.watch.impress.co.jp/docs/news/2071747.html",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2610/09/news033.html"
+  ]
+}

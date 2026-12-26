@@ -1,0 +1,209 @@
+{
+ "group": "jp_public",
+ "collected_at": "2026-12-27",
+ "candidates": [
+  {
+   "id": "llm-jp-live-duplex-speech",
+   "research_title": "同時双方向音声対話モデル「LLM-jp-Live」の公開 ～日本語大規模言語モデルを起点とした学習により質問応答能力を大幅に向上～",
+   "org": "国立情報学研究所 LLM研究開発センター（LLM-jp 対話WG）",
+   "country": "JP",
+   "published": "2026-12-25",
+   "primary_url": "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+   "paper_url": "",
+   "what_is_new": "日本語LLM（LLM-jp-4 8B Instruct）の重みを固定し、LoRAと音声入出力モジュール、知識蒸留、段階的学習、強化学習で、聞きながら話す全二重の日本語音声対話モデルを作った。Apache2.0で公開。",
+   "evidence_of_usefulness": "人による対話型の主観評価で、既存の日本語全二重モデル（LLM-jp-Moshi-v1/v1.1、J-Moshi-ext、Haru-4B）より好まれる傾向。約1220億パラメータのHaru-122Bと総合評価で有意差なし（8B）。知識・読解系の音声入力ベンチマークで既存モデルを上回る（一次情報の本文と図1〜3。本文に点数の記載はなく図のみ）。モデル: https://huggingface.co/llm-jp/llm-jp-live-v1",
+   "existing_products": [
+    {
+     "name": "OpenAI Realtime API (gpt-realtime)",
+     "url": "https://openai.com/ja-JP/index/introducing-gpt-realtime/",
+     "note": "商用のクラウド型リアルタイム音声対話API。自社運用はできない形の提供"
+    },
+    {
+     "name": "LLM-jp-Moshi-v1",
+     "url": "https://www.nii.ac.jp/news/upload/nii_newsrelease_20260225.pdf",
+     "note": "同じ組織の前世代の公開モデル（2026年2月）"
+    },
+    {
+     "name": "Haru-4B / Haru-122B（higurashi株式会社）",
+     "url": "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+     "note": "一次情報が比較対象として挙げる多言語全二重モデル"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "コールセンターや店舗・自治体窓口で、自社の環境内で動く日本語の割り込み対応音声応対を作れる（小型なので運用費を抑えやすい可能性）。",
+   "unmet_need": {
+    "product": "OpenAI Realtime API (gpt-realtime)",
+    "gap": "相づち（hmm、ok等）を割り込みと扱って発話を止める、という開発者の声（英語の投稿。日本語での確認はしていない。2026-04投稿）",
+    "who": "音声エージェントを作る開発者とその利用者",
+    "url": "https://community.openai.com/t/realtime-api-interrupts-too-aggressively-on-filler-words-hmm-ok-etc/1378522",
+    "quote": "the Realtime API seems to treat these as actual interruptions."
+   },
+   "scale_guess": "small",
+   "notes": "音声対話AI全体は商用サービスが多い。差は日本語・自社運用・公開ライセンス。LLM-jp-Liveを使った製品は公開直後で見つからなかった。LLM-jp-Liveが相づちの問題を解くという直接の比較はない。学習データ（ReazonSpeech、Zoom対話等）の利用条件は要確認。研究会発表の評価値と公開モデルの評価値は一部異なる。"
+  },
+  {
+   "id": "path-tracing-event-camera-sim",
+   "research_title": "Path-Tracing-Based Event Camera Simulation via Event-Adaptive Time Refinement（イベントカメラの物理シミュレーション）",
+   "org": "千葉大学・早稲田大学・一橋大学（JST共同発表）",
+   "country": "JP",
+   "published": "2026-09-30",
+   "primary_url": "https://www.jst.go.jp/pr/announce/20260930/index.html",
+   "paper_url": "https://doi.org/10.1109/TVCG.2026.3726999",
+   "what_is_new": "フレーム画像を介さず、パストレーシングで任意の画素・時刻の明るさを計算し、二分法と統計的仮説検定でイベント発生時刻を絞り込むイベントカメラのシミュレータ。",
+   "evidence_of_usefulness": "フレーム画像ベースの既存シミュレータより高品質なイベントデータを生成。仮説検定による打ち切りとGPU向け最適化で、二分法のみの場合より計算時間を約3分の1に短縮（共同発表PDF https://www.jst.go.jp/pr/announce/20260930/pdf/20260930.pdf の研究成果のポイント、図1）。実機データとの定量比較や下流AIの精度向上の数値は発表に記載なし。",
+   "existing_products": [
+    {
+     "name": "v2e（ETH系の公開ツール）",
+     "url": "https://github.com/SensorsINI/v2e",
+     "note": "通常の動画からイベント列を合成する公開ツール。3Dシーンからの物理計算ではない"
+    },
+    {
+     "name": "EsaacSim（NVIDIA Isaac Sim向けアドオン、論文）",
+     "url": "https://arxiv.org/pdf/2608.08522v1",
+     "note": "ロボット用シミュレータ上のイベントカメラ模擬"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "イベントカメラを使う自動運転・ロボット・検査の開発者が、実機で撮れない条件の学習データを作るのに困っている点を、合成データの生成で解決する。",
+   "unmet_need": {
+    "product": "v2e",
+    "gap": "細かい時間分解能を求めると、映像1秒の変換に何分もかかる",
+    "who": "イベントカメラの学習データを作る開発者",
+    "url": "https://github.com/SensorsINI/v2e",
+    "quote": "expect many minutes of computing per second of source video"
+   },
+   "scale_guess": "small",
+   "notes": "新手法もパストレーシングなので計算は重く、v2eより速いという比較はない。コード公開の有無は確認できていない。市場（イベントカメラ利用者）はまだ小さい可能性。"
+  },
+  {
+   "id": "aist-3d-recognition-weakness-test",
+   "research_title": "3D認識AIの識別能力と弱点を見極める検証方法を開発",
+   "org": "産業技術総合研究所 人工知能研究センター",
+   "country": "JP",
+   "published": "2026-12-01",
+   "primary_url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261201_2/pr20261201_2.html",
+   "paper_url": "https://kohsukeide.github.io/projects/what-scores-miss/",
+   "what_is_new": "3D点群認識AIを、学習方法・入力データの欠け方・評価指標の3観点で調べ、認識精度の数値だけでは分からない弱点を見つける検証手順を示した。NeurIPS 2026 Evaluations & Datasets トラックのSpotlight。",
+   "evidence_of_usefulness": "点を50%残しても、まとまった領域が欠けると精度79.0%（無作為に間引くと85.9%、20%まで間引いても82.3%）。予測順序を崩して学習しても精度は90.4%が90.5%で変わらない。室内認識では第2候補を使うと77.8%が92.0%（正解情報を使う分析であり改善手法ではない）。一次情報の本文。",
+   "existing_products": [
+    {
+     "name": "Voxel51（FiftyOne）",
+     "url": "https://voxel51.com/glossary/physical-ai-model-evaluation",
+     "note": "フィジカルAIのモデル評価を扱う企業。今回の3観点の検査を提供するかは未確認"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "ロボットや自動運転の開発企業が、導入前に3D認識AIがどんな遮蔽・欠けで失敗するか分からない問題を、第三者の検査サービスや評価ツールで解決する。",
+   "unmet_need": {},
+   "scale_guess": "small",
+   "notes": "対象は主に物体形状のデータセットで、屋外や実機環境は今後の課題。手法は公開されれば模倣されやすい。論文ページのURLはリリース内リンクで、中身は未確認。"
+  },
+  {
+   "id": "nict-top-emission-duv-led",
+   "research_title": "世界初、高効率なトップエミッション型深紫外LEDの開発に成功",
+   "org": "情報通信研究機構（NICT）未来ICT研究所",
+   "country": "JP",
+   "published": "2026-10-22",
+   "primary_url": "https://www.nict.go.jp/press/2026/10/22-1.html",
+   "paper_url": "",
+   "what_is_new": "同心円のマイクロリング電極とHfO2のナノ光取出し構造で、深紫外光をチップ上面から取り出す。現行品が使うフリップチップ接合の工程が不要になる。ACS Photonics掲載。",
+   "evidence_of_usefulness": "発光波長275nmで電力変換効率6.5%、外部量子効率7.5%、電気効率85%。同じエピウェハで作ったフリップチップ型より電力変換効率が約35%高い（一次情報の本文と補足図4〜6）。量産や寿命の実証は本文の抜粋範囲では示されていない。",
+   "existing_products": [
+    {
+     "name": "UV-C LED単チップ製品（ams OSRAM、日亜化学など）",
+     "url": "https://ledinside.com/node/view/35948",
+     "note": "100mW以上の製品がある。いずれも今回のトップエミッション型かは記載なし"
+    },
+    {
+     "name": "NICTと旭化成の高出力深紫外LEDモジュール",
+     "url": "https://dempa-digital.com/?p=636622",
+     "note": "同じ研究所の別構造の実装例"
+    }
+   ],
+   "implementation_level": "none",
+   "business_hint": "水・空気・表面の殺菌装置メーカーが困っているLEDの価格と効率を、製造工程の少ないチップで下げる。",
+   "unmet_need": {
+    "product": "既存のUVC LED（市場全般）",
+    "gap": "ウォールプラグ効率が低く、熱対策の負担がある",
+    "who": "高稼働の殺菌装置を作る・使う事業者",
+    "url": "https://www.mordorintelligence.com/ja/industry-reports/uvc-led-market",
+    "quote": "ウォールプラグ効率は一般的に3〜6%の範囲にあり、可視LEDより1桁低く"
+   },
+   "scale_guess": "large",
+   "notes": "今回の6.5%は第三者調査の一般的な範囲（3〜6%）をわずかに上回る程度で、最高水準の市販品との比較ではない。NICTの特許ライセンス前提。チップ製造設備が要る。「none」はこの構造の製品が検索で見つからなかったという意味。"
+  },
+  {
+   "id": "aist-downward-vapor-powder-coating",
+   "research_title": "高速金属膜コーティングで粉体に新たな機能を（デポダウン式蒸着源）",
+   "org": "産業技術総合研究所・DOWAホールディングス",
+   "country": "JP",
+   "published": "2026-11-18",
+   "primary_url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261118/pr20261118.html",
+   "paper_url": "",
+   "what_is_new": "溶けた金属を保持したまま金属蒸気を下向きに噴き出すドーム状るつぼの蒸着源を作り、かくはん中の粉体に金属膜を付ける。",
+   "evidence_of_usefulness": "アルミナ粉体への亜鉛被覆で付着速度14.8g/h（スパッタ法は補正値0.15g/h）、消費電力量当たりの効率は少なくとも100倍。平均膜厚20.6nm（一次情報の本文と表1）。比較は2インチターゲットの小型スパッタ装置で、条件の補正を含む。2026-11-25の粉体工学会で発表予定と記載。",
+   "existing_products": [
+    {
+     "name": "フルヤ金属 粉体スパッタリング",
+     "url": "https://www.furuyametals.co.jp/english/products/powder-sputtering/",
+     "note": "粉体への金属膜形成の商用技術。方式はスパッタ"
+    }
+   ],
+   "implementation_level": "none",
+   "business_hint": "磁性材料・電池・電子部品の材料メーカーが困っている粉体の金属被覆の遅さとコストを、高速な蒸着で下げる。",
+   "unmet_need": {
+    "product": "フルヤ金属 粉体スパッタリング",
+    "gap": "スパッタは真空蒸着などより成膜速度が低いとされる（同社ページは緻密で均一という利点も併記）",
+    "who": "粉体被覆を量産したい材料メーカー",
+    "url": "https://www.furuyametals.co.jp/english/products/powder-sputtering/",
+    "quote": "sputtering is often regarded as having a lower deposition rate than processes such as vacuum evaporation"
+   },
+   "scale_guess": "large",
+   "notes": "実証は亜鉛とアルミナのみ。膜の均一性や緻密さの比較、蒸気になりにくい金属は課題。DOWAとの共同成果で権利の扱いを要確認。査読論文は未確認。"
+  }
+ ],
+ "lists_read": [
+  {
+   "url": "https://www.riken.jp/press/",
+   "method": "curl",
+   "latest": "2026-12-23"
+  },
+  {
+   "url": "https://www.nii.ac.jp/news/release/",
+   "method": "curl",
+   "latest": "2026-12-25"
+  },
+  {
+   "url": "https://www.nict.go.jp/press/",
+   "method": "curl",
+   "latest": "2026-12-17"
+  },
+  {
+   "url": "https://www.u-tokyo.ac.jp/focus/ja/press/",
+   "method": "curl",
+   "latest": "2026-12-25"
+  },
+  {
+   "url": "https://www.kyoto-u.ac.jp/ja/research-news",
+   "method": "curl",
+   "latest": "2026-12-25"
+  }
+ ],
+ "errors": [
+  {
+   "url": "https://www.nedo.go.jp/news/press/",
+   "code": "curl_403",
+   "reason": "403。site: の WebSearch でも新しい研究発表の個別ページは得られなかった"
+  },
+  {
+   "url": "https://www.titech.ac.jp/news",
+   "code": "other",
+   "reason": "200 だが統合前の古い構成で最新の見出しと日付が取れない。WebSearch でも該当なし"
+  },
+  {
+   "url": "https://www.osaka-u.ac.jp/ja/news/topics",
+   "code": "other",
+   "reason": "200 だが取得した HTML に月の一覧のみで見出しと日付が取れない。WebSearch でも該当なし"
+  }
+ ]
+}

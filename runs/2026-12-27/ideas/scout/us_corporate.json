@@ -1,0 +1,171 @@
+{
+  "group": "us_corporate",
+  "collected_at": "2026-12-27",
+  "candidates": [
+    {
+      "id": "lazarus-dormant-neuron-weight-audit",
+      "research_title": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
+      "org": "Microsoft Research / Microsoft AI Red Team",
+      "country": "US",
+      "published": "2026-11-10",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+      "paper_url": "https://github.com/anadim/anadim.github.io/blob/master/papers/Lazarus.pdf",
+      "what_is_new": "学習をせず、10個未満の休眠ニューロンの重みを書き換えるだけで、特定の引き金でのみ悪意あるコマンドを出すバックドアを LLM エージェントに仕込める手法を示した。同じ重みの構造を手がかりに、元のモデルがなくても改変を検出できることも示した。",
+      "evidence_of_usefulness": "論文要旨: Nemotron-Terminal-8B で1.2万超のうち7ニューロンの編集により、引き金を含む試験軌跡の98.8%以上で攻撃が発動し、評価した通常入力では漏れは観測されなかった。Qwen3.6-27B と Gemma-4-31B-IT も同様に脆弱。参照モデルなしの検出器は改変チェックポイントの91.4%を検出、誤検出率9.7%（論文の要旨と検出の節）。",
+      "existing_products": [
+        {
+          "name": "HiddenLayer Model Scanning",
+          "url": "https://www.hiddenlayer.com/glossary/model-scanning",
+          "note": "マルウェア、脆弱性、バックドアなどを調べると説明する商用のモデル検査。この手法の改変を検出できるかは確認していない"
+        },
+        {
+          "name": "ModelScan (Protect AI)",
+          "url": "https://github.com/protectai/modelscan",
+          "note": "公開の検査ツール。README の題は直列化攻撃（モデルファイルへの悪意あるコード混入）への対策"
+        },
+        {
+          "name": "Microsoft Foundry",
+          "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+          "note": "公開重みモデルの出所確認と周辺ソフトの検査を実施。重みの検査は今後の検討と記載"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "公開重みモデルを社内のエージェントに使う企業に、導入前と更新後の重みの監査（改変ニューロンの検出、出所と署名の確認）を提供できる。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "モデルのファイル検査の市場には製品があるので、重みの改変に特化した差別化が必要。誤検出率9.7%は実運用では高め。検出の評価は同じ研究内のもので、攻撃者が検出を避ける適応攻撃への強さは要確認。ブログは、元の重みとの差分がないと確実な検出はできないとも述べる。論文は github.com/microsoft/lazarus を記載（中身とライセンスは未確認）。"
+    },
+    {
+      "id": "studentsim-ai-tutor-testbed",
+      "research_title": "StudentSim: Training LLM-based Student Simulators",
+      "org": "Microsoft Research / University of Illinois Urbana-Champaign",
+      "country": "US",
+      "published": "2026-10-12",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/simulating-student-learning-for-better-ai-tutoring/",
+      "paper_url": "https://arxiv.org/abs/2609.01591",
+      "what_is_new": "生徒一人ひとりの解答のしかたと、指導を受けた後の解答の変化をまねる LLM シミュレーターを作る方法。チェス、第二言語の英作文、数学にまたがる評価の手順 StudentSimEval も公開した。",
+      "evidence_of_usefulness": "ブログのチェスの結果: 行動の忠実度/指導への反応性が StudentSim 0.5150/0.9067、プロンプトで役を演じる GPT-5.4 は 0.2316/0.7186。StudentSim の報酬で学習したチューターは専門家評価の正確さ 90.5%（強化学習なし 75.7%、GPT-5.4 の報酬 71.6%）。英作文と数学は「先行手法を上回る」とだけ記載。",
+      "existing_products": [
+        {
+          "name": "Khanmigo (Khan Academy)",
+          "url": "https://blog.khanacademy.org/khanmigos-first-chapter-changed-how-i-think-about-ai-a-note-from-sal-khan/",
+          "note": "AIチューターの製品（顧客の側）。生徒シミュレーターを外部に提供する製品は、英語と日本語の検索では見つからなかった"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "AIチューターや学習アプリの開発者が、実際の生徒で試す前に、指導の良し悪しを模擬の生徒で繰り返し評価できるサービス。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "コードは https://github.com/microsoft/StudentSim （MIT ライセンス）。学習に使う公開学習者データの利用条件と、子どものデータの扱いは要確認。教室では未使用で、著者も学習効果の確認には人での試験が必要とする。"
+    },
+    {
+      "id": "canos-grid-congestion-gnn",
+      "research_title": "CANOS-PST: Fast, Data-driven Congestion Management using Phase-shifting Transformers / CANOS-Switch: Neural Switch Optimization in Power Grids",
+      "org": "Google DeepMind",
+      "country": "other",
+      "published": "2026-12-11",
+      "primary_url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "paper_url": "https://arxiv.org/abs/2612.08029",
+      "what_is_new": "交流の電力収支を構造上守るグラフニューラルネットで、移相変圧器の設定と変電所の開閉器の操作をミリ秒で提案し、送電線の混雑を減らす。2本の論文（CANOS-Switch は https://arxiv.org/abs/2612.11860 ）。",
+      "evidence_of_usefulness": "ブログ: 1000超の変電所と29台の移相変圧器を持つ合成系統で、過負荷の合計を31%削減し、従来の最適化と同等で2〜3桁速い。15個の開閉器の系統では21%削減（高速な近似解法10%、遅い高精度な最適化20%）。",
+      "existing_products": [
+        {
+          "name": "NewGrid のトポロジー最適化ソフト",
+          "url": "https://www.canarymedia.com/articles/transmission/new-software-can-find-more-room-for-clean-energy-on-transmission-grid",
+          "note": "ARPA-E の研究から出た米スタートアップ。開閉器の操作で潮流を変える最適化を提供。かなり近い"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "送電事業者が、混雑による出力抑制を減らすための操作案を、多数の状況についてすぐに得られる。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "合成系統での結果で、実系統では未検証（ブログも実運用前に専門家の評価と比較が必要とする）。コード公開の記載なし。顧客は送電事業者で、日本では系統データの入手と認証が壁。発表元の Google DeepMind は英国に本拠を置くため country は other。"
+    },
+    {
+      "id": "calliope-private-topic-discovery",
+      "research_title": "CALLIOPE: Private Insights into AI Use, Without Embeddings",
+      "org": "Google Research / Google Shopping",
+      "country": "US",
+      "published": "2026-12-22",
+      "primary_url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+      "paper_url": "https://arxiv.org/abs/2610.28797",
+      "what_is_new": "埋め込みベクトルのクラスタリングを使わず、LLM で要約、分類体系の提案、割り当てを再帰的に行って話題の階層を作る手法。キーワードの集計にノイズを加えて、差分プライバシーの保証をつけられる。",
+      "evidence_of_usefulness": "ブログ: Google Merchant Center の「AI insights」機能として、数百の小売カテゴリー、数百万の商用検索語に適用。論文要旨: 差分プライバシーありの条件、特に強い保護の領域で、埋め込みを使う既存手法より有用性が高い（要旨に具体的な数値はなし）。",
+      "existing_products": [
+        {
+          "name": "Google Merchant Center の AI insights",
+          "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+          "note": "Google 自身の実装。出店者向けで、他社が自社の文章に使う製品ではない"
+        },
+        {
+          "name": "Commune Voice",
+          "url": "https://webtan.impress.co.jp/n/2025/12/10/51837",
+          "note": "生成AIで顧客の声を分析する国内サービス。差分プライバシーの保証は確認していない"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "問い合わせやチャット履歴を持つ企業が、個人が特定されない形で、顧客が何を求めているかの話題一覧を得られる。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "LLM を全件に何度も呼ぶので費用がかさむ可能性（推測）。顧客の声の分析自体は製品が多く、差は差分プライバシーの保証に限られる。公式の実装コードの公開は確認していない。特許の有無は未確認。"
+    }
+  ],
+  "lists_read": [
+    {
+      "url": "https://research.google/blog/",
+      "method": "curl",
+      "latest": "2026-12-23"
+    },
+    {
+      "url": "https://deepmind.google/discover/blog/",
+      "method": "curl",
+      "latest": "2026-12-11"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/blog/",
+      "method": "curl",
+      "latest": "2026-12-14"
+    },
+    {
+      "url": "https://ai.meta.com/blog/",
+      "method": "curl",
+      "latest": "2026-07-27"
+    },
+    {
+      "url": "https://www.anthropic.com/research",
+      "method": "curl",
+      "latest": "2026-12-23"
+    },
+    {
+      "url": "https://openai.com/research/",
+      "method": "curl",
+      "latest": "2026-12-11"
+    },
+    {
+      "url": "https://research.ibm.com/blog",
+      "method": "curl",
+      "latest": "2026-12-17"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/tag/nvidia-research/",
+      "method": "curl",
+      "latest": "2026-11-09"
+    },
+    {
+      "url": "https://www.amazon.science/blog",
+      "method": "curl",
+      "latest": "2026-12-21"
+    },
+    {
+      "url": "https://confidentialcomputing.io/blog/",
+      "method": "curl",
+      "latest": "2026-12-15"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/",
+      "method": "curl",
+      "latest": "2026-12-18"
+    }
+  ],
+  "errors": []
+}

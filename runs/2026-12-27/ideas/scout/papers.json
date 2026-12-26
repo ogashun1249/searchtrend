@@ -1,0 +1,93 @@
+{
+ "group": "papers",
+ "collected_at": "2026-12-27",
+ "candidates": [
+  {
+   "id": "pnnl-red-mud-rare-earths",
+   "research_title": "Bayer process redistribution of rare earths in red mud unlocks selective mineral extraction",
+   "org": "Pacific Northwest National Laboratory (PNNL)",
+   "country": "US",
+   "published": "2026-12-24",
+   "primary_url": "https://doi.org/10.1126/science.aeh3926",
+   "paper_url": "https://doi.org/10.1126/science.aeh3926",
+   "what_is_new": "アルミ精錬（バイヤー法）が赤泥中の重要元素をどの鉱物に再分配するかを多スケールで解析した。それに基づき、炭酸塩鉱物、酸化鉄、チタンに富むペロブスカイトを順に狙う段階抽出を開発した。",
+   "evidence_of_usefulness": "純度96%超の希土類酸化物3系統、残渣中の希土類の70%超とスカンジウムの約68%（純度99%の酸化スカンジウム）を回収。年100万トン処理の技術経済モデルで米国の希土類酸化物輸入の30%超を置き換え得る（モデル上の値）。出典はPNNLの発表 https://www.eurekalert.org/news-releases/1156740",
+   "existing_products": [
+    {
+     "name": "ElementUSA",
+     "url": "https://www.metaltechnews.com/story/2026/06/10/mining-tech/elementusa-adds-rare-earths-to-louisiana/2789.html",
+     "note": "ルイジアナの赤泥からガリウム、スカンジウム、希土類の回収を目指す事業。同じ原料と目的で最も近い"
+    },
+    {
+     "name": "FAST Metals",
+     "url": "https://www.metaltechnews.com/story/2026/08/05/mining-tech/fast-metals-extracts-value-from-red-mud/2863.html",
+     "note": "赤泥などから鉄を除き金属を回収するモジュール式湿式製錬を開発する新興企業"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "赤泥の処分に困るアルミナ精錬会社と、希土類やスカンジウムを国内調達したい素材・防衛関連企業向けに、赤泥を原料とする回収工程を提供する。",
+   "unmet_need": {
+    "product": "ElementUSA の赤泥からの重要鉱物回収事業",
+    "gap": "商業規模での継続生産をまだ実証していない",
+    "who": "重要鉱物を国内調達したい需要家（需要家についての記述は推定）",
+    "url": "https://rareearthexchanges.com/news/elementusa-ambitious-critical-minerals-developer-will-the-group-execute-commercially-at-scale/",
+    "quote": "ElementUSA has not yet demonstrated sustained commercial-scale production."
+   },
+   "scale_guess": "large",
+   "notes": "一次情報の確認は、PNNLの発表を掲載した EurekAlert のページで行った（pnnl.gov 上の該当ページは検索で見つからず、Science の論文本文は未読）。原料はジャマイカ産ボーキサイト由来の赤泥（Atalco ルイジアナ精錬所）で、他産地での再現性は不明。30%超は実運転の結果ではない。特許とライセンスは未確認。"
+  },
+  {
+   "id": "riken-co2-supramolecular-plastic",
+   "research_title": "Supramolecular Plastics from Carbon Dioxide",
+   "org": "理化学研究所・東京大学",
+   "country": "JP",
+   "published": "2026-12-18",
+   "primary_url": "https://www.riken.jp/press/2026/20261218_1/",
+   "paper_url": "https://doi.org/10.1126/science.aeg3072",
+   "what_is_new": "CO2を原料に、常温・常圧・無触媒で数秒で固体の超分子プラスチックを合成する。原料分子の構造で硬さを作り分けられ、急な衝撃で硬くなる。原料を含ませた炭素繊維布をCO2にさらして固める複合材料の作り方も示した。",
+   "evidence_of_usefulness": "瞬間的な衝撃での貯蔵弾性率は緩やかな場合の約122倍。炭素繊維複合材料の耐貫通性能は元の布の4倍以上。水酸化カルシウム水溶液で処理して原料を回収し再合成できる。理研プレスリリース本文。",
+   "existing_products": [],
+   "implementation_level": "none",
+   "business_hint": "防護具や装備のメーカー向けに、CO2ガスで常温硬化し、使用後に原料を回収できる耐衝撃複合材を提供する。",
+   "unmet_need": {},
+   "scale_guess": "large",
+   "notes": "理研は実用化には耐湿性と長期耐久性の向上が必要としている。耐熱温度やリサイクル率の数値はプレスリリースにない。日本語と英語の検索で、この材料の製品は見つからなかった。特許は未確認。jp_public 担当と重複する可能性がある。"
+  },
+  {
+   "id": "mit-electrolyzer-degradation-aware-control",
+   "research_title": "Learning framework for degradation-aware dynamic control of water electrolyzers",
+   "org": "MIT",
+   "country": "US",
+   "published": "2026-12-22",
+   "primary_url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+   "paper_url": "https://www.nature.com/articles/s44286-026-00478-w",
+   "what_is_new": "劣化を含めて電圧の変化を予測する物理情報ニューラルネットを作り、それをシミュレーターにして強化学習で水電解装置の運転方針を決める。電力価格の変動に合わせ、15分ごとに電流密度と切り替えの速さを調整する。",
+   "evidence_of_usefulness": "アニオン交換膜型の水電解装置の200時間の比較実験で、従来のコスト基準の運転より平均セル電圧の上昇を約60%抑え、推定水素生産量は同程度。MIT News 本文。",
+   "existing_products": [
+    {
+     "name": "Siemens Hydrogen Performance Suite",
+     "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:e7f42184-bbef-4cf0-9a20-1c9d24bd9b79/251201-Siemens-HydrogenPerformanceSuite-Whitepaper-B-Final.pdf",
+     "note": "電力価格などに基づく運転計画の最適化と劣化の把握を掲げる。用途が最も近い"
+    },
+    {
+     "name": "cibusCell Cloud for Green Hydrogen Optimization",
+     "url": "https://www.sap.com/germany/products/data-cloud/partners/cibuscell-technology-gmbh-cibuscell-cloud-for-green-hydrogen-optimization.html",
+     "note": "水素製造の最適化クラウド（検索結果の題名で確認。本文は未読）"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "電力価格に合わせて出力を変える水素製造事業者向けに、装置の劣化と電気代を両方考えて運転を決める制御ソフトを提供する。",
+   "unmet_need": {},
+   "scale_guess": "small",
+   "notes": "試験はAEM型のみで、200時間は装置寿命に比べて短い。コード公開の記載はない。実機の運転データの入手と装置メーカーとの連携が必要になりそう（推定）。us_public 担当と重複する可能性がある。"
+  }
+ ],
+ "lists_read": [],
+ "errors": [
+  {
+   "url": "https://www.nature.com/nature/research-articles",
+   "code": "other",
+   "reason": "curl が 503 を返し、見出しと日付を取れなかった。回避はせず WebSearch で探した"
+  }
+ ]
+}

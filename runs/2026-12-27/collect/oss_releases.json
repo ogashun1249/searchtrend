@@ -1,0 +1,418 @@
+{
+  "group": "oss_releases",
+  "collected_at": "2026-12-26T23:30:00Z",
+  "items": [
+    {
+      "title": "Anacron was backdoored, what now",
+      "summary_ja": "Debianパッケージ由来のanacronのバックドア(2.3-46〜2.3-53)の続報。LWNとmjg59が解説し、Debian TestingとUbuntu 26.10に入っていたこと、ローカル権限昇格型とみられることが論じられている。前回収集の話題の続き。",
+      "urls": [
+        "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/",
+        "https://lwn.net/Articles/1116500/",
+        "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+      ],
+      "published": "2026-12-25",
+      "signals": "HN 原報 730pt/292コメント、mjg59記事 294pt/189コメント。LWNにも掲載",
+      "impact": "広く使われる定期実行ツールに約1年混入したサプライチェーン攻撃",
+      "entities": [
+        "anacron 2.3-46..2.3-53",
+        "Debian",
+        "Ubuntu 26.10"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Freenet 1.0",
+      "summary_ja": "サーバーを使わずにリアルタイムアプリを作れる分散型Web基盤Freenetが1.0を公開した。開発元はまだ実験的な面があるとしている。",
+      "urls": [
+        "https://freenet.org/about/news/freenet-1-0/"
+      ],
+      "published": "2026-12-25",
+      "signals": "HN 1372pt/540コメント",
+      "impact": "利用者数は不明。分散Webの新基盤としてHNで大きく話題",
+      "entities": [
+        "Freenet 1.0"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Proxmox VE CVE-2026-157312: Console Flaw Lets Container Users Run Commands as Root on the Host",
+      "summary_ja": "Proxmox VEのSPICEコンソール用spicetermに、コンテナのコンソール権限だけでホストのrootでコマンドを実行できる整数オーバーフローがあった。12-22にspiceterm 3.4.3などで修正され、StepSecurityがメモリ破壊の再現を公開した。",
+      "urls": [
+        "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root"
+      ],
+      "published": "2026-12-24",
+      "signals": "HN 127pt/49コメント",
+      "impact": "CVSS 3.1で9.9。Proxmox VEを使う企業や個人の仮想化基盤に影響",
+      "entities": [
+        "Proxmox VE",
+        "spiceterm 3.4.3",
+        "CVE-2026-157312"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Linux 7.5 Adapts To Intel TDX Modules Growing Too Large",
+      "summary_ja": "Linux 7.5は、肥大化したIntel TDXモジュール(従来ABIの上限超過、耐量子署名対応を含む)を読み込める新ABIに対応した。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-Intel-TDX"
+      ],
+      "published": "2026-12-25",
+      "signals": "Phoronixで報道",
+      "impact": "Confidential Computingの基盤。今後のXeon(Diamond Rapids)の機密VMに必要",
+      "entities": [
+        "Linux 7.5",
+        "Intel TDX"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "AMD Enhanced SMT Protection For Guest VMs Now Present In Linux 7.5",
+      "summary_ja": "SEV-SNPのゲストVMが、SMTの兄弟スレッドを信頼できない相手と共有しないよう要求できるEnhanced SMT Protectionのゲスト側対応がLinux 7.5に入った。性能コストがあるため既定では無効。",
+      "urls": [
+        "https://www.phoronix.com/news/AMD-Guest-ESMTP-Linux-7.5"
+      ],
+      "published": "2026-12-25",
+      "signals": "Phoronixで報道",
+      "impact": "機密VMのサイドチャネル対策。EPYC 9006系を使うクラウドに関係",
+      "entities": [
+        "Linux 7.5",
+        "SEV-SNP",
+        "ESMTP"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Linux 7.5 Merges Driver Override Restrictions",
+      "summary_ja": "Linux 7.5はsysfsのdriver_overrideを既定で無効にし、ドライバごとの明示的な許可制にした。起動パラメータallow_driver_overrideで従来動作に戻せる。AIによる無効なバグ報告の増加が背景とされる。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-Driver-Core"
+      ],
+      "published": "2026-12-26",
+      "signals": "Phoronixで報道(5コメント)。TorvaldsがAIで影響を確認した発言も紹介",
+      "impact": "VFIOやvDPAなどで手動bindする運用に影響しうる",
+      "entities": [
+        "Linux 7.5",
+        "driver_override",
+        "VFIO"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Linux 7.5 Hears A Lot Of Sound Driver Activity From AI/LLMs",
+      "summary_ja": "Linux 7.5のサウンド系マージは、AI/LLMを使った活動で変更量が多い状態が続き、新しいASoCドライバなどが追加された。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-Sound"
+      ],
+      "published": "2026-12-25",
+      "signals": "Phoronixで報道(15コメント)",
+      "impact": "AI支援の貢献がカーネル開発の量に影響している例",
+      "entities": [
+        "Linux 7.5",
+        "ASoC"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Linux 7.5 Crypto / x86 mm / Workqueue performance changes",
+      "summary_ja": "Linux 7.5に、AES-NI/AVX2/AVX-512でのAES-GCM高速化、SafeRET緩和が有効なZen 1〜4で効く不要チェックの削除、多コアVMの起動短縮(Microsoftの報告では640 vCPUでsmp_initが1005msから830ms)が入った。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-Crypto",
+        "https://www.phoronix.com/news/Linux-7.5-x86-mm",
+        "https://www.phoronix.com/news/Linux-7.5-Workqueue"
+      ],
+      "published": "2026-12-26",
+      "signals": "Phoronixで3本の記事",
+      "impact": "サーバーとクラウドの性能に波及",
+      "entities": [
+        "Linux 7.5",
+        "AES-GCM",
+        "SRSO",
+        "workqueue"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Mediated vGPU Driver For NVIDIA GSP-Based GPUs Rejected For The Linux Kernel",
+      "summary_ja": "GSP搭載NVIDIA GPU(Turing以降)を複数のKVMゲストで共有するmediated vGPUドライバのRFCは、カーネルへの採用を早々に否定された。",
+      "urls": [
+        "https://www.phoronix.com/news/Mediated-vGPU-Driver-No"
+      ],
+      "published": "2026-12-24",
+      "signals": "Phoronixで報道(12コメント)",
+      "impact": "GPU仮想化を求める利用者に関係",
+      "entities": [
+        "NVIDIA GSP",
+        "VFIO",
+        "vGPU"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Announcing Rust 1.101.0",
+      "summary_ja": "Rust 1.101.0が公開された。#[optimize(size/speed/none)]の安定化、Cargoのbuild.profile設定とtrim-paths、git依存の取得で既定でgit CLIを使う変更などが入った。",
+      "urls": [
+        "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+        "https://lwn.net/Articles/1116414/",
+        "https://www.phoronix.com/news/Rust-1.101"
+      ],
+      "published": "2026-12-24",
+      "signals": "HN 196pt/39コメント。LWN、Phoronixでも報道",
+      "impact": "Rustを使う開発者全般。git取得の挙動変更はCIに影響しうる",
+      "entities": [
+        "Rust 1.101.0",
+        "Cargo"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Ruby 4.1.0 Released",
+      "summary_ja": "Ruby 4.1.0が公開された。ZJITが本番利用可能になり、railsbenchのメモリはRuby 4.0比16%減、標準ライブラリの耐量子暗号対応、WindowsでのYJITと公式バイナリなどが加わった。",
+      "urls": [
+        "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+        "https://lwn.net/Articles/1116502/",
+        "https://www.phoronix.com/news/Ruby-4.1-Released"
+      ],
+      "published": "2026-12-25",
+      "signals": "HN 138pt、解説記事 281pt/146コメント。LWN、Phoronixでも報道",
+      "impact": "Ruby/Railsを使う世界中のWebサービスに関係する年次の大型版",
+      "entities": [
+        "Ruby 4.1.0",
+        "ZJIT",
+        "PQC"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "vLLM 0.36.0",
+      "summary_ja": "推論サーバーvLLMの0.36.0がPyPIで公開された。リリースノートは取得できず、変更内容は未確認。",
+      "urls": [
+        "https://pypi.org/project/vllm/0.36.0/",
+        "https://pypi.org/pypi/vllm/0.36.0/json"
+      ],
+      "published": "2026-12-25",
+      "signals": "他メディアでの言及は未確認",
+      "impact": "LLM推論基盤として広く使われる",
+      "entities": [
+        "vLLM 0.36.0"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Hy4.1 Flash",
+      "summary_ja": "TencentのHyチームがオープンウェイトのMoEモデルHy4.1 flash(総220B、1トークンあたり有効12B、画像入力、100万トークン文脈)を公開した。独自ライセンス。公開日はページに記載がない。",
+      "urls": [
+        "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+        "https://huggingface.co/tencent/Hy4.1-flash"
+      ],
+      "published": null,
+      "signals": "HN 189pt/60コメント(12-25投稿)",
+      "impact": "大手企業のオープンウェイトモデル",
+      "entities": [
+        "Hy4.1 flash",
+        "Tencent"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "GNU Coreutils 9.13",
+      "summary_ja": "GNU coreutils 9.13が公開された。cut -c(UTF-8)、wc -m、tee、catなどが高速化し、timeoutに-qが追加された。",
+      "urls": [
+        "https://lwn.net/Articles/1116407/",
+        "https://www.phoronix.com/news/GNU-Coreutils-9.13"
+      ],
+      "published": "2026-12-23",
+      "signals": "LWN、Phoronix(25コメント)",
+      "impact": "ほぼ全Linuxディストリビューションに入る基本ツール",
+      "entities": [
+        "coreutils 9.13"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "LZ4 1.12",
+      "summary_ja": "圧縮ライブラリLZ4 1.12が公開された。6週間で300超のコミットを取り込み、展開などが高速化した。開発側はAI生成の貢献の急増によるレビュー負荷は持続できないと述べている。",
+      "urls": [
+        "https://www.phoronix.com/news/LZ4-1.12-Released"
+      ],
+      "published": "2026-12-24",
+      "signals": "Phoronixで報道(18コメント)",
+      "impact": "カーネルやDBなど非常に広く使われる圧縮形式。AI時代のOSS保守の話題でもある",
+      "entities": [
+        "LZ4 1.12"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Mold 3.1 High Speed Linker Now Supports macOS & Windows",
+      "summary_ja": "RustでのリライトとなったMold 3系の3.1がmacOSとWindowsにベータ対応した。作者の計測ではChromiumのリンクがAppleのldの1.7倍、lld-linkの4〜5倍速い。",
+      "urls": [
+        "https://www.phoronix.com/news/Mold-3.1-Linker"
+      ],
+      "published": "2026-12-24",
+      "signals": "Phoronixで報道(11コメント)",
+      "impact": "大規模なネイティブビルドの時間短縮",
+      "entities": [
+        "mold 3.1"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Distrobox 2.0 Released Following Rewrite In Go",
+      "summary_ja": "コンテナで任意のLinuxディストリビューションを端末から使うDistroboxが、シェルスクリプトからGoに書き直した2.0を公開した。NVIDIAとROCmの統合も改善。",
+      "urls": [
+        "https://www.phoronix.com/news/Distrobox-2.0-Released"
+      ],
+      "published": "2026-12-25",
+      "signals": "Phoronixで報道(5コメント)",
+      "impact": "Linuxデスクトップと開発環境の利用者",
+      "entities": [
+        "Distrobox 2.0"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "SVT-AV2 v0.1 Tagged As First Official Release",
+      "summary_ja": "次世代動画コーデックAV2のCPUエンコーダSVT-AV2が最初の正式版0.1を公開した。",
+      "urls": [
+        "https://www.phoronix.com/news/SVT-AV2-0.1"
+      ],
+      "published": "2026-12-25",
+      "signals": "Phoronixで報道(5コメント)",
+      "impact": "AV2の実利用に向けた主要エンコーダ",
+      "entities": [
+        "SVT-AV2 0.1",
+        "AV2"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Google's GFXSTREAM For Vulkan In VMs Removed For Mesa 27.0 To Focus On Venus",
+      "summary_ja": "Mesa 27.0から、VM向けVulkan仮想化のGFXSTREAMが保守不足とVenusの存在を理由に削除された。",
+      "urls": [
+        "https://www.phoronix.com/news/Mesa-27.0-Drops-GFXSTREAM"
+      ],
+      "published": "2026-12-25",
+      "signals": "Phoronixで報道(18コメント)",
+      "impact": "VMのGPU仮想化の方式がVenusに寄る",
+      "entities": [
+        "Mesa 27.0",
+        "Venus"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "AMD Explores Upstreaming HIPIFY Into LLVM",
+      "summary_ja": "AMDがCUDA C++をHIP C++に変換するHIPIFYをLLVM本体に取り込むRFCを出した。採否は未定。",
+      "urls": [
+        "https://www.phoronix.com/news/AMD-HIPIFY-Upstream-LLVM-RFC"
+      ],
+      "published": "2026-12-24",
+      "signals": "Phoronixで報道",
+      "impact": "CUDA資産の移植性に関わる",
+      "entities": [
+        "LLVM",
+        "HIPIFY",
+        "ROCm"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Secret scanning adds Anthropic and Baseten detectors",
+      "summary_ja": "GitHubのシークレットスキャンがAnthropicのOAuthトークンとクライアントシークレット、BasetenのAPIキーなどを検出対象に追加し、AnthropicのOAuth関連は既定でプッシュ保護の対象になった。",
+      "urls": [
+        "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/"
+      ],
+      "published": "2026-12-26",
+      "signals": "GitHub Changelog",
+      "impact": "公開リポジトリは無料で適用され、多数の開発者に影響",
+      "entities": [
+        "GitHub Secret Scanning",
+        "Anthropic"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Automations cron trigger and more in Copilot for JetBrains",
+      "summary_ja": "JetBrains向けGitHub Copilotに、cronトリガーの自動実行(プレビュー)、MCP elicitation対応、インラインチャットの引き継ぎなどが追加された。",
+      "urls": [
+        "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+      ],
+      "published": "2026-12-24",
+      "signals": "GitHub Changelog",
+      "impact": "JetBrains IDEのCopilot利用者",
+      "entities": [
+        "GitHub Copilot",
+        "JetBrains",
+        "MCP"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Claude Code v2.1.358",
+      "summary_ja": "Claude Code 2.1.358が公開された。Windowsのautoモードで、削除対象が明示されないGit Bashのrmを確認・拒否せず検査するようになった。2.1.357は不具合修正。",
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases",
+        "https://registry.npmjs.org/@anthropic-ai/claude-code"
+      ],
+      "published": "2026-12-24",
+      "signals": "公式リリース。小規模な更新",
+      "impact": "コーディングエージェント利用者",
+      "entities": [
+        "Claude Code 2.1.358"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Vite 8.5.0-beta.0 / 8.4.6",
+      "summary_ja": "Vite 8.4.6と8.5.0-beta.0がnpmで公開された(12-24)。変更内容は未確認。",
+      "urls": [
+        "https://registry.npmjs.org/vite"
+      ],
+      "published": "2026-12-24",
+      "signals": "他の言及は未確認",
+      "impact": "フロントエンド開発で広く使われるビルドツール",
+      "entities": [
+        "Vite 8.4.6",
+        "Vite 8.5.0-beta.0"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "langchain-core 1.9.7",
+      "summary_ja": "langchain-core 1.9.7がPyPIで公開された。変更内容は未確認。",
+      "urls": [
+        "https://pypi.org/pypi/langchain-core/json"
+      ],
+      "published": "2026-12-26",
+      "signals": "他の言及は未確認",
+      "impact": "LLMアプリ開発で使われる基盤ライブラリ",
+      "entities": [
+        "langchain-core 1.9.7"
+      ],
+      "hands_on_possible": false
+    }
+  ],
+  "unreachable": [
+    {
+      "url": "https://api.github.com/ (対象32リポジトリ全件)",
+      "reason": "403"
+    },
+    {
+      "url": "https://github.com/<repo>/releases.atom",
+      "reason": "403"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "reason": "WebFetch client_error"
+    },
+    {
+      "url": "https://aws.amazon.com/new/",
+      "reason": "読み込み中表示のみで一覧なし。代わりに公式RSSを確認し、対象期間はリージョン追加とRDS更新の2件のみ(不採用)"
+    },
+    {
+      "url": "https://lwn.net/Articles/1115624/",
+      "reason": "403"
+    }
+  ],
+  "notes": "WebFetchのGitHub releasesページは古い保存版が返ることが多く(ollama, vllm, vite, langchain, MCP, lz4)、直近分の有無の確認には使えなかった。版の有無はnpm/PyPI/kernel.org/各公式ブログ/Phoronix/LWN/HN Algoliaで補った。そのためuv, ruff, ollama, transformers, containerd, cilium, envoy, docker compose, terraform, supabase, MCP, kubernetes等は網羅できていない。npm/PyPIでの確認ではnext, react, svelte, tailwindcss, bun, deno, uv, ruff, torch, transformersに対象期間の安定版はなかった(npmはcanary等を除外、PyPIはRSSで確認)。kernel.orgの安定版は前回収集済みの7.3.11/6.18.71が最新。signalsのHN値は取得時点。"
+}

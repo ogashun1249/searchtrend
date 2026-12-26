@@ -74,6 +74,24 @@
         "easy_to_adopt": "△ 精錬所への併設",
         "unmet_need": "ElementUSA の赤泥からの重要鉱物回収事業: 商業規模での継続生産をまだ実証していない https://rareearthexchanges.com/news/elementusa-ambitious-critical-minerals-developer-will-the-group-execute-commercially-at-scale/"
       }
+    },
+    {
+      "id": "calliope-private-topic-discovery",
+      "slug_idea": "private-topic-discovery",
+      "research_title": "CALLIOPE: Private Insights into AI Use, Without Embeddings",
+      "org": "Google Research / Google Shopping",
+      "published": "2026-12-22",
+      "primary_url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+      "why": "4件がすべて no-go だったため次点から追加（5件目）。Google の製品で大規模に使われていて成熟度が高く、差分プライバシーの保証という性質がある",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-27/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 問い合わせ・医療相談・社内チャットの分析",
+        "easy_to_try": "△ 公式実装の公開は未確認",
+        "business": "△",
+        "easy_to_adopt": "○ 既存の問い合わせ記録"
+      }
     }
   ],
   "agenda_used": [
@@ -94,7 +112,6 @@
     "riken-co2-supramolecular-plastic: 耐湿性と長期耐久性が課題と発表元が明記",
     "mit-electrolyzer-degradation-aware-control: 2026-12-23 に検討して no-go。新しい材料なし",
     "canos-grid-congestion-gnn: 合成系統だけの結果で、コード公開がなく既存企業も近い。large の次点",
-    "calliope-private-topic-discovery: 差が差分プライバシーの保証に限られ、公式実装の公開が未確認。small の次点",
     "flashcua-fast-computer-use: NVIDIA B300 が必要で、著者が本番利用を勧めていない。ライセンス未確認",
     "topology-optimization-ai-copilot: 論文本文が読めず、コード公開と実務者での検証が未確認",
     "diamond-vector-magnav: 技術移転済みで第三者の参入余地が小さい",

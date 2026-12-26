@@ -1,0 +1,195 @@
+{
+ "id": "llm-jp-live-duplex-speech",
+ "verdict": "no-go",
+ "scale": "small",
+ "reason": "日本語の全二重対話をApache 2.0で公開した研究の価値は高い。しかし公開元が試作段階とし、固有名詞と数字の聞き取りが特に苦手で、雑音環境も十分に確かめておらず、有力な用途の電話応対に必要な性能が示されていない。閉域提供はVerbex、業務指示つきの全二重はNTT、人物設定できる公開モデルはHaruがあり、このモデルを選ぶ顧客と理由を出典で確かめられなかったため no-go とする。",
+ "evidence_tasks": [
+  {
+   "name": "人による一対比較（Spoken Dialogue Arena）",
+   "input_output": "評価者が名前を伏せた2つのモデルと順にブラウザで1〜2分ずつ声で会話し、4項目の5段階評点と、どちらが良かったかの投票を答える。話題は自由（例を5つ表示）",
+   "compared": "会話の相手となるモデルそのもの。LLM-jp-Live-v1と、Haru 122B、Haru 4B、LLM-jp-Moshi v1.1-base、J-Moshi-ext、LLM-jp-Moshi v1の5つを1つずつ組にした（各30〜34票、計161票）。Haruには公開元の公式の人物設定を渡した。モデルごとに規模・学習データ・構成がまとめて違い、1つの要素だけを変えた比較ではない",
+   "quote": "話題は自由で，話題の例を 5 つ画面に出しています．",
+   "fit": "different",
+   "gap": "用途は決まった手順で用件を聞き取り完了させる電話応対だが、評価は自由な雑談の好みであり、用件の完了率も正確さも測っていない",
+   "source": "https://github.com/llm-jp/llm-jp-live-v1/blob/main/EVALUATION.md"
+  },
+  {
+   "name": "割り込みの評価（200件）",
+   "input_output": "モデルが話している途中に、ユーザ役の合成音声で口をはさみ、発話が止まるまでの時間、次に話し始めるまでの時間、返事が割り込みに合っているか（0〜5点、Gemma 4 31Bが採点）を測る",
+   "compared": "同じ種類の割り込み音声を渡すモデルを変えた。LLM-jp-Live-v1、LLM-jp-Moshi v1.1-base、J-Moshi-ext、LLM-jp-Moshi v1の4つ。条件に合わない件を除くため、測れた件数は95〜200件とモデルごとに違う。Haruと商用APIは比べていない",
+   "quote": "モデルが話している途中でユーザが口をはさんだとき，どれくらい速く反応し，割り込みの内容に合った返事ができるか",
+   "fit": "partial",
+   "gap": "言い直しへの対応は電話応対でも起きるが、評価は合成音声とモデル単体の計算時間によるもので、電話回線の音質、雑音、通信の遅れ、業務手順、相づちで止まらないことは測っていない",
+   "source": "https://github.com/llm-jp/llm-jp-live-v1/blob/main/EVALUATION.md"
+  }
+ ],
+ "market": [
+  {
+   "figure": "2024年度90億円、2029年度313億円の予測（2023〜2029年度の年平均成長率31.7%）",
+   "scope": "国内。コールセンターサービス事業者が提供するAIサービス（テキストと音声、運用業務を含む。事業者売上高ベース）",
+   "source": "https://www.yano.co.jp/press-release/show/press_id/4096"
+  },
+  {
+   "figure": "2025年82.3億ドル、2026年103.4億ドル、2030年254.7億ドルの予測",
+   "scope": "世界のボイスボット市場（スマートスピーカーなど幅広い需要を含む）",
+   "source": "https://www.gii.co.jp/report/tbrc2014243-voicebot-global-market-report.html"
+  },
+  {
+   "figure": "生成AIを何らかの業務で利用している割合86.4%（2025年度調査）",
+   "scope": "日本企業への調査。市場規模ではなく普及の指標",
+   "source": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121130.html"
+  }
+ ],
+ "competitors": [
+  {
+   "name": "Verbex",
+   "url": "https://prtimes.jp/main/html/rd/p/000000012.000172103.html",
+   "difference": "オンプレミス、閉域接続、ガバメントクラウド想定の構成に2026年6月に対応を発表。LLM-jp-Liveを使うと1モデルで全二重にできる点が違うが、業務接続と運用では劣る"
+  },
+  {
+   "name": "NTT（Full-duplex型音声対話AI）",
+   "url": "https://digitalpr.jp/r/146677",
+   "difference": "2026年10月発表。全二重に加え、指示文による業務手順の指定と外部システムの参照・更新ができる。コールセンターでの共同実験を計画中の段階。LLM-jp-Liveの違いは重みが公開され誰でも改変できること"
+  },
+  {
+   "name": "higurashi（Haru-4B / Haru-122B-A10B-Preview）",
+   "url": "https://huggingface.co/higurashi-ai/Haru-4B",
+   "difference": "同じApache 2.0の全二重モデル。人物設定と声を指定できる。LLM-jp-Liveは日本語の質問応答の点が高いが、声は選べず、一対比較では122B版に39%（11/28、有意差なし）"
+  },
+  {
+   "name": "Recho",
+   "url": "https://thebridge.jp/2026/03/recho-raises-series-a-funding-for-ai-voice-platform",
+   "difference": "金融などに導入例のある音声AI。調達総額は約7億円規模（2026年3月報道）。LLM-jp-Liveの違いは自社で持てる公開モデルであること"
+  },
+  {
+   "name": "OpenAI GPT-Realtime-2",
+   "url": "https://developers.openai.com/ja-JP/api/docs/models/gpt-realtime-2",
+   "difference": "クラウドのAPI。音声は100万トークンあたり入力32ドル、出力64ドル。相づちを割り込みと扱う不満があるが（https://community.openai.com/t/realtime-api-interrupts-too-aggressively-on-filler-words-hmm-ok-etc/1378522）、LLM-jp-Liveがこれを解決するという直接の比較はない"
+  },
+  {
+   "name": "exaBaseロープレ",
+   "url": "https://www.aspicjapan.org/asu/article/58003",
+   "difference": "研修用途の代替案での競合。人物像と場面をテキストで設定できる。利用料2,000〜3,000円/時間、初期費用300万円（掲載サイトの記載）。LLM-jp-Liveは公開実装に人物設定の口が見当たらない"
+  },
+  {
+   "name": "DeepAI 対話AIロープレ",
+   "url": "https://crystal-method.com/blog/ai-roleplay-call-center/",
+   "difference": "声で応対する研修サービス。国内クラウドで管理し、大手コールセンターに導入済みと説明。同上の理由で差を示せなかった"
+  }
+ ],
+ "business_models": [
+  {
+   "name": "時間課金＋初期費用",
+   "example": "exaBaseロープレ: 利用料2,000〜3,000円/時間、初期費用300万円",
+   "url": "https://www.aspicjapan.org/asu/article/58003"
+  },
+  {
+   "name": "APIの従量課金",
+   "example": "OpenAI GPT-Realtime-2: 音声100万トークンあたり入力32ドル、出力64ドル",
+   "url": "https://developers.openai.com/ja-JP/api/docs/models/gpt-realtime-2"
+  },
+  {
+   "name": "閉域環境への導入と運用支援",
+   "example": "Verbex: 顧客ごとに構成を設計して提供（価格は発表文に見当たらない）",
+   "url": "https://prtimes.jp/main/html/rd/p/000000012.000172103.html"
+  }
+ ],
+ "delivery": [
+  "閉域ネットワーク内のサーバに置く電話一次受け（自治体の代表電話、金融の問い合わせ窓口）。PBXとつなぎ、難しい用件は職員へ転送する",
+  "社内のWebアプリで行う電話応対の練習相手（コールセンターの新人研修）。ヘッドホンで話し、記録を管理者が見る",
+  "音声対話を組み込む開発者向けの、導入・追加学習・評価の受託"
+ ],
+ "stack": [
+  "LLM-jp-Live-v1（LLM-jp-4-8B-Instruct＋LoRA、Whisper large-v3エンコーダ、Moshi由来のDepth Transformer、Mimi）",
+  "メモリ24GB以上のNVIDIA GPU、Linux、Python 3.12",
+  "WebSocketの音声サーバとSIP/PBXゲートウェイ（追加開発）",
+  "業務手順の制御、外部参照、復唱確認、人への転送（追加開発）",
+  "Full-Duplex-Bench-JAと実際の電話音声による評価"
+ ],
+ "checks": [
+  {
+   "item": "顧客の課題の強さ",
+   "grade": "○",
+   "why": "コールセンター部門で生成AI活用サービスを導入済みが19.0%、導入予定が30.0%。人手不足による自動化の需要が続くとされる。閉域で使いたい組織があることも、提供側の発表にある（https://prtimes.jp/main/html/rd/p/000000012.000172103.html）",
+   "source": "https://www.yano.co.jp/press-release/show/press_id/4096"
+  },
+  {
+   "item": "市場規模と成長",
+   "grade": "○",
+   "why": "国内のコールセンターサービス事業者が提供するAIサービスは2024年度90億円、2029年度313億円の予測。ただし閉域・全二重だけの市場規模は見つからなかった",
+   "source": "https://www.yano.co.jp/press-release/show/press_id/4096"
+  },
+  {
+   "item": "競合と差別化",
+   "grade": "×",
+   "why": "閉域の日本語音声対話はVerbexが提供し、全二重と業務指示・外部参照の両立はNTTが開発済み、公開モデルで人物設定と声を選べるものはHaruがある。このモデルならではの理由で選ぶ顧客を、出典つきで示せなかった。既存のものがあること自体を理由にした×ではない",
+   "source": "https://digitalpr.jp/r/146677"
+  },
+  {
+   "item": "技術の成熟度",
+   "grade": "×",
+   "why": "公開元が試作段階と明記（TRL 4前後と筆者が推定）。固有名詞と数字の聞き取りが特に苦手、話し終えても答え始めないことがある、雑音・エコー環境の性能は十分に確かめていない。電話応対の中心作業に直接かかわる弱点",
+   "source": "https://huggingface.co/llm-jp/llm-jp-live-v1"
+  },
+  {
+   "item": "必要な資金と期間",
+   "grade": "△",
+   "why": "24GB以上のGPU 1台で試作はできるが、公開サーバは同時に1人。多回線化、業務手順、外部参照の追加学習が要り、金額と期間の根拠は得られなかった",
+   "source": "https://github.com/llm-jp/llm-jp-live-v1"
+  },
+  {
+   "item": "規制・法務",
+   "grade": "△",
+   "why": "通話には個人情報が含まれ、利用目的の範囲内かの確認が要る。自社環境で動かせば外部への提供は減らせるが、義務は残る",
+   "source": "https://www8.cao.go.jp/cstp/ai/ai_senryaku/3kai/kojinjouhou.pdf"
+  },
+  {
+   "item": "知財とライセンス",
+   "grade": "△",
+   "why": "重みとコードはApache 2.0。Moshi由来の部分はCC BY 4.0の表示が必要。学習に使ったReazonSpeechは著作権法30条の4の情報解析に目的を限るため、自社で追加学習に使う時は別に確認が要る",
+   "source": "https://huggingface.co/llm-jp/llm-jp-live-v1"
+  },
+  {
+   "item": "販売チャネル",
+   "grade": "△",
+   "why": "金融・自治体はPBX・CTIとの接続と既存ベンダーとの関係が前提。Rechoは日本郵政キャピタルやKDDI系ファンドから出資を受け、銀行の導入例を持つ。新規参入者は代理店か構築会社との協業が要る",
+   "source": "https://thebridge.jp/2026/03/recho-raises-series-a-funding-for-ai-voice-platform"
+  },
+  {
+   "item": "収益性",
+   "grade": "△",
+   "why": "公開実装は1台のGPUで同時1通話のため、回線数に比例してGPU費が増える。多重化した時の原価は出典がなく、粗利を示せない",
+   "source": "https://github.com/llm-jp/llm-jp-live-v1"
+  },
+  {
+   "item": "主なリスクと打ち手",
+   "grade": "△",
+   "why": "誤答、聞き間違い、無応答が主なリスク。打ち手は人への転送と復唱確認だが、公開実装に業務指示や外部参照の口は見当たらず、追加開発が前提になる",
+   "source": "https://github.com/llm-jp/llm-jp-live-v1/blob/main/llmjp_live/server.py"
+  }
+ ],
+ "sources": [
+  "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+  "https://huggingface.co/llm-jp/llm-jp-live-v1",
+  "https://github.com/llm-jp/llm-jp-live-v1",
+  "https://github.com/llm-jp/llm-jp-live-v1/blob/main/EVALUATION.md",
+  "https://github.com/llm-jp/llm-jp-live-v1/blob/main/llmjp_live/server.py",
+  "https://llm-jp.github.io/llm-jp-live-v1/",
+  "https://digitalpr.jp/r/146677",
+  "https://businessnetwork.jp/article/38059",
+  "https://prtimes.jp/main/html/rd/p/000000012.000172103.html",
+  "https://huggingface.co/higurashi-ai/Haru-4B",
+  "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview",
+  "https://thebridge.jp/2026/03/recho-raises-series-a-funding-for-ai-voice-platform",
+  "https://www.yano.co.jp/press-release/show/press_id/4096",
+  "https://it.impress.co.jp/articles/-/29401",
+  "https://www.gii.co.jp/report/tbrc2014243-voicebot-global-market-report.html",
+  "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121130.html",
+  "https://www.aspicjapan.org/asu/article/58003",
+  "https://crystal-method.com/blog/ai-roleplay-call-center/",
+  "https://developers.openai.com/ja-JP/api/docs/models/gpt-realtime-2",
+  "https://community.openai.com/t/realtime-api-interrupts-too-aggressively-on-filler-words-hmm-ok-etc/1378522",
+  "https://research.reazon.jp/projects/ReazonSpeech/",
+  "https://www8.cao.go.jp/cstp/ai/ai_senryaku/3kai/kojinjouhou.pdf"
+ ]
+}

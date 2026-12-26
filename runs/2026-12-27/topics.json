@@ -1,0 +1,126 @@
+{
+  "week": "2026-12-27",
+  "topics": [
+    {
+      "slug": "sev-snp-min-tcb-go-sev-guest",
+      "title_idea": "機密VMの証明書レポートを手元で検査する。Mior 対策の「最小TCB」はいつ、どの値にするか",
+      "why_trending": "AMD EPYC の SEV-SNP への攻撃 Mior（CVE-2026-0462）と AMD の勧告 AMD-SB-3059。修正ファームウェアの配布目標が 2026年12月。Linux 7.5 でも機密 VM の変更（SMT 保護、TDX、Attestation Subsystem）が続く",
+      "impact": {
+        "score": 4,
+        "why": "主要クラウドの機密 VM の土台。機密情報を渡してよいかを決める検査に関わる"
+      },
+      "buzz": {
+        "score": 3,
+        "ja": [],
+        "global": [
+          "The Hacker News https://thehackernews.com/2026/11/new-mior-and-skyfall-attacks-let-rogue.html",
+          "Phoronix https://phoronix.com/news/Linux-7.5-Attestation-Subsystem",
+          "CSA https://labs.cloudsecurityalliance.org/research/csa-research-note-mior-skyfall-sev-snp-confidential-ai-20261/"
+        ],
+        "well_known_product": true
+      },
+      "value": {
+        "innovation": "○ AI 推論を守る機密 VM の土台を手で確かめる",
+        "applications": "○ 機密 VM の受け入れ検査、監査の記録",
+        "easy_to_try": "○ Go だけ。SEV-SNP の実機もクラウド契約も要らない",
+        "business": "○ 検証の代行・監査レポート",
+        "easy_to_adopt": "○ 既存の Go サービスに検査を1つ足す"
+      },
+      "evidence": [
+        {
+          "source": "official",
+          "url": "https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3059.html"
+        },
+        {
+          "source": "global_platforms",
+          "url": "https://www.phoronix.com/"
+        }
+      ],
+      "verify_plan": "必読: runs/2026-12-25/meeting/proposals_v2.json の p4.how と、data/meeting/decisions.jsonl の d-20261225-4 の conditions（食い違えば conditions が優先。守れなければ公開しない）。\n【実行して確かめる部分】(1) 空ディレクトリで go mod init し github.com/google/go-sev-guest@v0.15.0 を取得（go.sum で照合）。(2) 同梱の verify/testdata/attestation.bin を abi で読み、reported_tcb を分解して出力する。(3) 証明書を渡し、証明書の取得を切り、製品 Milan を指定してオフラインで検証を成功させる短い Go コードを全文残す。(4) validate の最小 TCB の SNP 値を 4・5・6・0x1F にし、通る/落ちるの実出力を表にする（0x1F で落ちるのは古い見本なので当然で、発見として書かない）。(5) v0.15.0 が SNP の値を 55:48 ビットから読み、EPYC 9005（Turin）の 31:24 ビットに対応しないことをソースと AMD 56860 で確かめ、合成値で示すなら合成と明記する。\n【出典で確かめる部分】AMD-SB-3059（Mior だけ。製品ごとの修正後の値と配布目標、SEV ファームウェアの日付と PI の目標の区別）、AMD-SB-3061（Skyfall。TCB の値が示されていないので最小値を決められない、と書く）、arXiv 2605.12990、CSA の資料、AMD 56860。\n【確かめない部分】実機の SEV-SNP、クラウドの機密 VM の現在の値、Mior・Skyfall の攻撃そのもの（攻撃の再現はしない）、Linux 7.5 の新機能、9005 向けの手順、TDX・GPU・Trustee。\n30分以内。同梱データで正常系が1回も通らなければ failed。official_claims: 公式発表に手元で測れる性能・精度・容量の数値が無いので空。",
+      "official_claims": [],
+      "search_keywords": [
+        "SEV-SNP",
+        "最小 TCB",
+        "Mior 対策",
+        "go-sev-guest 使い方",
+        "Confidential Computing アテステーション"
+      ],
+      "competition": {
+        "ja_hands_on_articles": 0,
+        "urls": [
+          "https://labs.cloudsecurityalliance.org/research/csa-research-note-mior-skyfall-sev-snp-confidential-ai-20261/",
+          "https://www.amd.com/content/dam/amd/en/documents/developer/lss-snp-attestation.pdf"
+        ],
+        "gaps": "検索1回ずつの範囲では、日本語の実践記事は見つからなかった（網羅的ではないので本文で「ない」と書かない）。英語では CSA が同じ論点を扱うが、手元で動かすコードではない",
+        "our_angle": "実機なしで検証と最小 TCB の判定を動かし、製品ごとに値が違うこと、早く入れすぎた時の誤検知、この検査で防げない攻撃まで1本にする"
+      },
+      "affiliate_angle": "クラウド・セキュリティの関連書籍",
+      "apply_angle": "「変更点 / 効く製品・運用 / 手元で確かめた出力の有無」の3列の表。応用先は AI 推論を機密 VM で動かすサービスの受け入れ検査、鍵を渡す前の検査、監査記録。小さなプロダクトの種は、レポートを受け取り製品別の最小値と照合して記録する検査サービス。category は security、tags に sev-snp と confidential computing"
+    }
+  ],
+  "agenda_used": [
+    {
+      "id": "d-20261225-4",
+      "used": true,
+      "note": "採用。conditions を verify_plan に写した"
+    },
+    {
+      "id": "d-20261219-2",
+      "used": true,
+      "note": "verify_plan の分け方と3列の表を使う"
+    },
+    {
+      "id": "d-20261221-3",
+      "used": false,
+      "note": "手元で測れる公式の性能値が無いので official_claims は空"
+    },
+    {
+      "id": "d-20261223-3",
+      "used": false,
+      "note": "Confidential Computing を優先する決定に従い、12-29 の回に回す"
+    },
+    {
+      "id": "d-20261225-5",
+      "used": false,
+      "note": "順番は 12-31 を目安"
+    }
+  ],
+  "runner_up": [
+    {
+      "slug": "ruby-4-1-zjit-benchmark",
+      "impact": 4,
+      "reason": "policy",
+      "note": "Ruby 4.1.0（12-25、HN 281・138点）。ZJIT と YJIT の速度・メモリを手元で比べられる。次回以降の最有力"
+    },
+    {
+      "slug": "chrome-157-html-in-canvas",
+      "impact": 4,
+      "reason": "policy",
+      "note": "d-20261223-3。12-29 の回に予定"
+    },
+    {
+      "slug": "rust-1-101-function-opt-level",
+      "impact": 4,
+      "reason": "policy",
+      "note": "d-20261225-5。12-31 を目安に予定"
+    },
+    {
+      "slug": "neutrino-2-cpu",
+      "impact": 4,
+      "reason": "other",
+      "note": "26B を 4.8GB に量子化（HN 754点）。CPU での実測と重みの取得可否が未確認"
+    },
+    {
+      "slug": "mold-3-1-linker",
+      "impact": 3,
+      "reason": "low_buzz",
+      "note": "Phoronix の11コメントのみ"
+    },
+    {
+      "slug": "anacron-backdoor",
+      "impact": 4,
+      "reason": "other",
+      "note": "調査が続いていて事実が固まっていない"
+    }
+  ]
+}

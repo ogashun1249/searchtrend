@@ -1,0 +1,403 @@
+{
+ "group": "qiita",
+ "collected_at": "2026-12-26T23:30:00Z",
+ "items": [
+  {
+   "title": "さよならローカルCLI、Claude Projectsへようこそ",
+   "summary_ja": "Claude Codeの開発者がローカルCLIではなくClaude Projectsで作業しているという投稿を受け、刷新されたProjects（クラウド上で複数の作業を並行して進める形式）の概要と使用例がZennで相次いで紹介された。刷新自体の日付は記事によれば2026年9月17日。",
+   "urls": [
+    "https://zenn.dev/karamage/articles/0ef44d8437e7b7",
+    "https://zenn.dev/gemcook/articles/claude-projects-intro"
+   ],
+   "published": "2026-12-26",
+   "signals": "はてブ 88（karamage）/ Zennいいね 36・49、関連の振り返り記事（Qiita）もあり",
+   "impact": "Anthropicの製品機能。Pro以上のプランの利用者が対象（ベータ）で、開発の進め方に影響する",
+   "entities": [
+    "Claude Projects",
+    "Claude Code"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "エンジニアという仕事を緩やかに消滅させ、「暇と退屈」を再獲得していくための個人と組織の覚書",
+   "summary_ja": "AIエージェントでコーディングから人が外れつつある状況を踏まえ、個人と組織の働き方を論じたnoteの記事。",
+   "urls": [
+    "https://note.com/universax/n/n24a54bb0d268"
+   ],
+   "published": "2026-12-24",
+   "signals": "はてブ 334",
+   "impact": "日本の開発者コミュニティでの関心の高い論考（技術の新規発表ではない）",
+   "entities": [
+    "AIコーディングエージェント"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Meta Muse Gadgets｜ESP32やRaspberry PiでAIエージェント用デバイスを自作できるオープンソースSDK",
+   "summary_ja": "MetaのAIエージェントMuseと接続するデバイスを自作するためのSDKとファームウェア（ESP32向け・Linux向け）を紹介する記事。プロジェクトの公開は2026年10月で、今回はてブで注目された。",
+   "urls": [
+    "https://www.talpkeyboard.com/entry/meta-muse-gadgets-open-source-esp32-raspberry-pi-ai"
+   ],
+   "published": "2026-12-26",
+   "signals": "はてブ 126",
+   "impact": "Metaのエージェント向けハードウェア開発の公開SDK。実機とMuseのサービス接続が必要",
+   "entities": [
+    "Meta Muse",
+    "Muse Gadgets",
+    "ESP32",
+    "Raspberry Pi"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "なぜ「全部E2Eにする」という考えにこれほど心を躍らされているのか",
+   "summary_ja": "「単体テストは捨ててE2Eで」という最近の議論を受け、実際の使われ方をテストする観点からE2Eテスト重視を論じた記事。",
+   "urls": [
+    "https://zenn.dev/ubie_dev/articles/42b611fb439c4b"
+   ],
+   "published": "2026-12-25",
+   "signals": "Zennいいね 112 / ブックマーク 36",
+   "impact": "AIによる開発で変わるテスト戦略の議論（国内中心）",
+   "entities": [
+    "E2Eテスト"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "暗黙知をAIで言語化する",
+   "summary_ja": "AIエージェントがヒアリングして人の判断基準を引き出すAgent Skillを作り、日程調整を題材に実験した松尾研究所の記事。筆者自身を対象にした探索的な実験と明記されている。",
+   "urls": [
+    "https://zenn.dev/mkj/articles/2a126f37f30b4a"
+   ],
+   "published": "2026-12-24",
+   "signals": "Zennいいね 98 / ブックマーク 58",
+   "impact": "業務の自動化に向けた判断基準の抽出手法（国内の研究機関の記事）",
+   "entities": [
+    "Agent Skills"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "16GBのMacBook Air、19.5GBのAIが4.8GBで動く。毎秒102トークン、無料で使える",
+   "summary_ja": "Fermion Researchが26.4Bの推論モデルを4.8GBに圧縮した「Neutrino-2」を公開し、M5 MacBook Airで最大毎秒102.1トークンとしている。数値は開発元の測定で、第三者検証は見当たらないと記事は述べる。",
+   "urls": [
+    "https://gori.me/macbookair/174212"
+   ],
+   "published": "2026-12-26",
+   "signals": "はてブ 94 / 記事によるとHacker News 641ポイント・299コメント",
+   "impact": "手元のPCで動くローカルLLMの圧縮技術。個人・研究・小規模企業は無料とされる",
+   "entities": [
+    "Neutrino-2",
+    "Fermion Research",
+    "Inkling-2-Mini"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "AI 時代のソフトウェアエンジニアの生き方と学び方",
+   "summary_ja": "ナレッジワークCTOが、AI時代のエンジニアの働き方と学び方を述べた記事。",
+   "urls": [
+    "https://zenn.dev/knowledgework/articles/5ac6eb1e8ad4b2"
+   ],
+   "published": "2026-12-25",
+   "signals": "はてブ 100 / Zennいいね 48",
+   "impact": "国内のキャリア論（新しい技術発表ではない）",
+   "entities": [
+    "AI時代のキャリア"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AIの日本語は、単語より文の組み立てから直す。yomiyasu作者が語る推敲の設計",
+   "summary_ja": "AIが書いた日本語を推敲するエージェントスキル「yomiyasu」の作者が、SKILL.mdとPythonの検査スクリプトからなる設計を語るインタビュー。",
+   "urls": [
+    "https://findy-code.io/media/articles/chotto-wakaru-ainihongo"
+   ],
+   "published": null,
+   "signals": "はてブ 70（2026-12-25のエントリー）",
+   "impact": "生成AIの日本語品質を扱うツール。Claude CodeやCodexに入れて使える",
+   "entities": [
+    "yomiyasu",
+    "Agent Skills"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "コーディングエージェントとライブラリの進化",
+   "summary_ja": "コーディングエージェントが既存ライブラリを使わず直接実装しがちな事例を挙げ、共通技術資産が育ちにくくなる問題を論じた記事。",
+   "urls": [
+    "https://zenn.dev/sisiodos/articles/25b075a80f269f"
+   ],
+   "published": "2026-12-24",
+   "signals": "Zennいいね 25 / ブックマーク 9 / コメント 2",
+   "impact": "OSSエコシステムの将来に関わる論点",
+   "entities": [
+    "コーディングエージェント"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "社内でローカルLLMを構築して使ってみた話",
+   "summary_ja": "GENDAがAMD Ryzen AI Max+ 395搭載のミニPCにOllamaとOpen WebUIを構築し、社内公開した構成と使用感を紹介。gfx1151ではGPU推論の不具合がありVulkanに切り替えたとしている。",
+   "urls": [
+    "https://zenn.dev/genda_jp/articles/fbf3d38427d8cc"
+   ],
+   "published": "2026-12-24",
+   "signals": "Zennいいね 47 / ブックマーク 25",
+   "impact": "企業がクラウドに出さずにLLMを使う構成の実例",
+   "entities": [
+    "Ollama",
+    "Open WebUI",
+    "AMD Strix Halo",
+    "Qwen"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "デジタル庁デザインシステムを Claude に渡したら、色を名前で話せるようになった",
+   "summary_ja": "デジタル庁デザインシステム（v2.18.3）とそのデザイントークンをClaudeに渡し、色を名前で指示できるようにした実践記事。",
+   "urls": [
+    "https://zenn.dev/gixo/articles/ai-digital-design-system"
+   ],
+   "published": "2026-12-25",
+   "signals": "Zennいいね 41 / ブックマーク 24",
+   "impact": "公的デザインシステムをAIのUI生成に使う方法",
+   "entities": [
+    "デジタル庁デザインシステム",
+    "Claude"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "モンスト DB の Aurora 移行奮闘記",
+   "summary_ja": "MIXIがオンプレのMariaDBを4回に分けてAWS DMSでAuroraへ移行した記録。タイムアウト、分離レベル、id=0の採番などの本番で起きた問題と対処を公開。",
+   "urls": [
+    "https://zenn.dev/mixi/articles/3f3206091ff47f"
+   ],
+   "published": "2026-12-25",
+   "signals": "Zennいいね 46 / ブックマーク 14",
+   "impact": "大規模サービスのDB移行の実例",
+   "entities": [
+    "Amazon Aurora",
+    "AWS DMS",
+    "MariaDB"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Tenstorrent p150a向け・超高速推論エンジン「RapidTT」公開のご案内",
+   "summary_ja": "DrednautsがTenstorrent p150a向けのLLM推論エンジンRapidTTをApache-2.0で公開した。",
+   "urls": [
+    "https://drednauts.com/news/rapidtt.html"
+   ],
+   "published": "2026-12-26",
+   "signals": "はてブ 25",
+   "impact": "GPU以外の安価なアクセラレータでのローカル推論の選択肢。実行には専用ハードが必要",
+   "entities": [
+    "RapidTT",
+    "Tenstorrent p150a"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Claude レビューで「指摘なし」の 93% に、実際には指摘があった話",
+   "summary_ja": "Claude Codeの/code-reviewは、v2.1.348以降は条件により軽微な指摘と既存バグを既定で隠すため、「指摘なし」を終了条件にした自動ループで見落としが起きたと報告。--include-nits / --include-pre-existingで表示できる。",
+   "urls": [
+    "https://zenn.dev/beyond/articles/0e6cf192db31a0"
+   ],
+   "published": "2026-12-27",
+   "signals": "Zennいいね 1（公開直後）",
+   "impact": "Claude Codeで自動レビューを回す開発者全般に関わる既定動作。公式ドキュメントと更新履歴で確認できる",
+   "entities": [
+    "Claude Code v2.1.348",
+    "/code-review",
+    "Claude Opus 5.5"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "2026年脆弱性報告の大幅増をデータで分析する",
+   "summary_ja": "Tomcat公式の脆弱性情報から2005年以降の全CVE 265件を集計し、2026年は87件と急増した一方、公開までの中央値は54日（2024年）から33日に縮んだと分析。",
+   "urls": [
+    "https://qiita.com/tamura__246/items/b92c85e282d87f4a1392"
+   ],
+   "published": "2026-12-26",
+   "signals": "Qiita ストック 8 / いいね 6、人気記事フィード掲載",
+   "impact": "AIによる脆弱性発見の増加という世界的な傾向を公開データで確かめられる",
+   "entities": [
+    "Apache Tomcat",
+    "CVE"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "さくらのAI Engineで学ぶナレッジグラフとオントロジー",
+   "summary_ja": "ベクトル検索型RAGの弱点と、ナレッジグラフ・オントロジーによる対策を解説しハンズオンを示した記事。",
+   "urls": [
+    "https://zenn.dev/sakura_internet/articles/40f1f3884c0d59"
+   ],
+   "published": "2026-12-26",
+   "signals": "はてブ 34 / Zennいいね 11",
+   "impact": "RAGの改善手法の国内向け解説",
+   "entities": [
+    "さくらのAI Engine",
+    "ナレッジグラフ",
+    "RAG"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "ダークファクトリーを作るためのメンタルモデルと実装例",
+   "summary_ja": "人の手を介さず開発を回す「ダークファクトリー」の考え方と、Claudeを使った自作の実装例を紹介。",
+   "urls": [
+    "https://zenn.dev/ito/articles/a1631a5b666a67"
+   ],
+   "published": "2026-12-26",
+   "signals": "Zennいいね 38 / ブックマーク 7",
+   "impact": "自律型開発エージェント運用の潮流（ソフトウェアファクトリー）",
+   "entities": [
+    "Claude Code",
+    "belph"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "CI/CD をコツコツ改善したら、半分の時間になった",
+   "summary_ja": "MyVisionがCI/CDの改善を積み重ね、CIを4割、デプロイを6割短縮した内容を紹介。",
+   "urls": [
+    "https://zenn.dev/my_vision/articles/2026-ci-improvement"
+   ],
+   "published": "2026-12-25",
+   "signals": "Zennいいね 31",
+   "impact": "AIでPRが増える開発でのCI高速化の実例",
+   "entities": [
+    "GitHub Actions",
+    "CI/CD"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AIどうしのレビューで不具合はどこまで減るか：ブラウザゲーム7条件の比較で17件→2件",
+   "summary_ja": "Claudeが作ったゲームを別のAIにレビューさせる7条件を比較し、2段レビューの版は残る不具合が17件から2件になったと報告。各条件1回の結果と明記。",
+   "urls": [
+    "https://zenn.dev/localai_lab/articles/ai-review-chain-browser-game"
+   ],
+   "published": "2026-12-27",
+   "signals": "Zennいいね 0（公開直後）",
+   "impact": "AIレビュー多段化の効果の小規模な実測",
+   "entities": [
+    "Claude",
+    "Codex",
+    "Antigravity"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "CBOMはPQC移行に使えるのか？ 暗号を仕込んだコードで確かめた",
+   "summary_ja": "cdxgenとCBOMkitで自作コードと公開OSSを調べ、CBOMは入口として使えるが耐量子暗号への置き換え対象の見落としがあると検証。",
+   "urls": [
+    "https://zenn.dev/ponpokoponsan/articles/6147dbdde39bee"
+   ],
+   "published": "2026-12-26",
+   "signals": "Zennいいね 0",
+   "impact": "耐量子暗号移行（PQC）は世界的な標準対応課題で、OSSだけで再現できる",
+   "entities": [
+    "CBOM",
+    "cdxgen 12.9.3",
+    "CBOMkit 3.0.0-beta.3",
+    "PQC"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "ChatGPTとClaudeからつながるカスタムMCPの認証を自前で作った。CIMD対応と、許可したのに接続できなかった話",
+   "summary_ja": "ChatGPTとClaudeから接続するMCPサーバーのOAuth認可（CIMD対応を含む）を自作した手順と、接続に失敗した原因を解説。仕様はMCP 2026-07-28版を参照。",
+   "urls": [
+    "https://zenn.dev/numekudi/articles/mcp-oauth-chatgpt-claude"
+   ],
+   "published": "2026-12-26",
+   "signals": "Zennいいね 0",
+   "impact": "MCPの認可は対応クライアントの利用者と開発者に広く関わる",
+   "entities": [
+    "MCP 2026-07-28",
+    "OAuth",
+    "CIMD",
+    "Hono"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "CloudNativePG で Just Use Postgres する",
+   "summary_ja": "CloudNativePG上の1つのPostgreSQL 18クラスタに複数の拡張機能を載せ、JSON・全文検索・ベクトル・時系列などを試した記事。",
+   "urls": [
+    "https://zenn.dev/nnaka2992/articles/just-use-postgres-on-cnpg"
+   ],
+   "published": "2026-12-26",
+   "signals": "Zennいいね 3",
+   "impact": "CNCFのCloudNativePGとPostgreSQLという基盤OSSの活用例",
+   "entities": [
+    "CloudNativePG",
+    "PostgreSQL 18",
+    "pgvector",
+    "TimescaleDB"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "ハニーポット作ってどう攻撃されるか見てみた",
+   "summary_ja": "Cloudflare WorkersとD1で作ったハニーポットに、78日で292,596件のリクエストが来て、初回は公開から209秒後だったという実測。",
+   "urls": [
+    "https://qiita.com/krystasis/items/a901cef1963933f92143"
+   ],
+   "published": "2026-12-25",
+   "signals": "Qiita いいね 6 / ストック 4、人気記事フィード掲載",
+   "impact": "個人開発サイトが受ける自動攻撃の実態。Workersの無料プランで再現できる",
+   "entities": [
+    "Cloudflare Workers",
+    "D1"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "GitHub Copilot Evals 入門：自作の Agent Skills を VS Code でテストする",
+   "summary_ja": "パブリックプレビューのCopilot Evalsで自作Skillを評価し、VS Codeで3回中2回スキルが呼ばれなかった結果などを紹介。",
+   "urls": [
+    "https://qiita.com/shahin0809/items/662f4ddafac261257a78"
+   ],
+   "published": "2026-12-24",
+   "signals": "Qiita ストック 20 / いいね 22",
+   "impact": "Agent Skillsの品質を繰り返しテストする公式手段（対象はCopilot契約者）",
+   "entities": [
+    "GitHub Copilot Evals",
+    "VS Code",
+    "Vally"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "設計の重要性、むしろ高まっていませんか？",
+   "summary_ja": "エージェント開発の時代こそ、分離・検証できる設計という古典的な技法が重要だと論じた記事。",
+   "urls": [
+    "https://qiita.com/IshitaTakeshi/items/a40f5fc35e5761c85942"
+   ],
+   "published": "2026-12-24",
+   "signals": "Qiita いいね 41 / ストック 27",
+   "impact": "国内のエージェント開発の議論",
+   "entities": [
+    "AIコーディングエージェント"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://github.com/GoogleCloudPlatform/knowledge-compiler",
+   "reason": "403（このセッションではGitHubの対象外リポジトリ）。はてブ59だが未確認のため項目に入れていない"
+  },
+  {
+   "url": "https://github.com/openai/openai-live-esp32",
+   "reason": "403（同上）。はてブ31だが未確認のため項目に入れていない"
+  }
+ ],
+ "notes": "指定の6URLはcurlで取得（WebFetch未使用）。QiitaのAPIはクエリをURLエンコードして取得し、stocks:>30は日付で絞れないため created>=2026-12-23 stocks:>5 の検索を追加。対象は2026-12-24以降の公開分で、前回(12-25)に収集した話題は除外。はてブ・いいね数は取得時点の値。findyの記事は公開日を確認できず published=null。gitHubリポジトリのURLはsummary内で紹介されていても未確認のものはurlsに入れていない。"
+}

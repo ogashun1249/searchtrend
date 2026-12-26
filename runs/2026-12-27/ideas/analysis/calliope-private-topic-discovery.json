@@ -1,0 +1,180 @@
+{
+  "id": "calliope-private-topic-discovery",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "強みは差分プライバシーの保証をつけた条件での比較に限られ、保証のない手法 Clio との人手比較では、銀行の問い合わせデータで有意に負け、残る2データでも有意差がなかった。個人情報への懸念には既存製品がマスキングや自社環境への導入で応えており、数学的な保証に払う顧客を出典で示せなかったため、「競合と差別化」が×で no-go。",
+  "evidence_tasks": [
+    {
+      "name": "人による2手法の見比べ（論文 図1）",
+      "input_output": "同じ文書群を2つの手法で分類した結果から、話題の説明と文書の要約を少数ずつ人に見せ、どちらが適切かを答えてもらう。",
+      "compared": "同じデータと同じLLM（gemini-3.5-flash）で、分類の手法（CALLIOPE、Urania、保証のないClio）とプライバシーの強さεを変えた。ε=10のCALLIOPEは、Banking77でClioに31%対55%で有意に負け、CLINC-OOS（40%対39%）とMassive（45%対34%）では有意差なし。Uraniaにはε=10の3データで有意に勝ち、ε=1では3データとも有意差なし。同じε表記でも、Uraniaの合計予算は2倍。",
+      "quote": "Bold values indicate statistically significant preference",
+      "fit": "partial",
+      "gap": "銀行の問い合わせ文は用途に近いが英語の短文で、日本語の長い相談記録や、担当者の判断が良くなるかは測っていない。",
+      "source": "https://arxiv.org/html/2610.28797"
+    },
+    {
+      "name": "話題の説明から正しい話題を当てる試験（Guess-Cluster）",
+      "input_output": "同じ話題の文書5件の要約と複数の話題の説明をLLMに渡し、どの話題の文書かを当てさせる。",
+      "compared": "6つの公開データで、CALLIOPE、Urania、Clioの分類結果を入れ替えた。εは0.1、1、10、話題の数や階層の深さも変え、各条件10回ずつ実行した。結果はグラフだけで、数値は読み取っていない。",
+      "quote": "Calliope gives much better results for the “Guess-Cluster” metric",
+      "fit": "partial",
+      "gap": "説明の分かりやすさを測る点は同じだが、判定はLLMで、実際の相談記録ではなく公開データを使っている。",
+      "source": "https://arxiv.org/html/2610.28797"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2024年度 90億円（前年度比150.0%）、2029年度予測 313億円（2023〜2029年度の年平均成長率31.7%）",
+      "scope": "国内のコールセンターサービス事業者が提供する AI サービス。チャットボットなど人と対話する AI が中心で、顧客の声の分析だけの数字ではない（矢野経済研究所）",
+      "source": "https://www.yano.co.jp/press-release/show/press_id/4096"
+    },
+    {
+      "figure": "2026年 188.1億ドル、2031年予測 511.7億ドル（年平均成長率22.16%）",
+      "scope": "世界のテキスト分析市場（Mordor Intelligence）",
+      "source": "https://www.mordorintelligence.com/industry-reports/text-analytics-market"
+    },
+    {
+      "figure": "2025年 116億ドル、2034年予測 385億ドル（2026〜2034年の年平均成長率13.83%）",
+      "scope": "世界のテキスト分析市場（IMARC）",
+      "source": "https://www.giiresearch.com/report/imarc2056324-text-analytics-market-report-by-deployment-model.html"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Commune Voice",
+      "url": "https://it-trend.jp/voc/26501",
+      "difference": "公開する集計に数学的な保証がつく点が違う。ただし保証をつけると文書ごとの割り当ては公開できない。"
+    },
+    {
+      "name": "YOSHINA（レトリバ）",
+      "url": "https://kigyolog.com/tool.php?id=2309",
+      "difference": "話題の階層を自動で作り、差分プライバシーをつけられる。YOSHINA側の保証の記載は、確認した紹介記事では見当たらなかった。"
+    },
+    {
+      "name": "Nebuly",
+      "url": "https://www.nebuly.com/pricing",
+      "difference": "Nebulyは個人情報の除去と自社環境への導入で対応する。違いは集計への数学的な保証に限られる。"
+    },
+    {
+      "name": "OpenClio（OSS、MIT）",
+      "url": "https://github.com/Phylliida/OpenClio",
+      "difference": "Clioを再現した無料の実装で、形式的な保証はない。元のClioは人手比較でCALLIOPEと互角以上だった。"
+    },
+    {
+      "name": "Google Provably Private Insights",
+      "url": "https://research.google/blog/toward-provably-private-insights-into-ai-use/",
+      "difference": "利用者単位の差分プライバシーで話題を集計する。CALLIOPEは話題の階層を自動で作る点が違う。"
+    },
+    {
+      "name": "Acompany",
+      "url": "https://thebridge.jp/2026/04/acompany-raises-960-million-yen-venture-debt",
+      "difference": "秘密計算で処理中のデータを守る。CALLIOPEは公開する分類と集計を守る点が違う。"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "月額のSaaS",
+      "example": "YOSHINA（月額5万円の試用、20万円からの常時利用）",
+      "url": "https://kigyolog.com/tool.php?id=2309"
+    },
+    {
+      "name": "自社環境への導入型",
+      "example": "Nebuly（管理サービス、または顧客のクラウド・社内設備）",
+      "url": "https://www.nebuly.com/pricing"
+    }
+  ],
+  "delivery": [
+    "顧客の環境内で動く導入型ソフト。相談窓口を持つ組織が、相談の傾向を公開する年次報告を作る時に使う",
+    "AI チャットの提供会社向けの API。利用者の話題の傾向を、取引先に渡す前に保証つきの集計に変える",
+    "集計レポートの受託。複数企業の問い合わせの傾向を、業界団体がまとめて公開する時に使う"
+  ],
+  "stack": [
+    "要約・分類案の作成・割り当てを行う LLM（論文は gemini-3.5-flash。機密データなら自社環境で動くオープンウェイトのモデル）",
+    "差分プライバシーつきのキーワード選択と、プライバシー予算の管理",
+    "大量のデータを安く分類するための軽い分類器",
+    "個人情報の検知とマスキング、アクセス権限と監査記録",
+    "人単位で保証するための、匿名の利用者 ID と1人あたりの件数制限"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "個人情報への懸念で活用に踏み出せない企業があると、提供元は説明する。ただし、数学的な保証まで求める顧客は確かめられなかった。",
+      "source": "https://it-trend.jp/voc/26501"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "周辺の市場は伸びる予測だが、保証つきの話題分析だけの市場規模は見つからなかった。",
+      "source": "https://www.yano.co.jp/press-release/show/press_id/4096 https://www.mordorintelligence.com/industry-reports/text-analytics-market"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "既存品があるからではなく、既存品で足りない顧客を示せないため。分析の質では、保証のない Clio に銀行の問い合わせデータで有意に負けた。残る差は保証だけで、それに払う顧客が見つからない。",
+      "source": "https://arxiv.org/html/2610.28797 https://www.nebuly.com/pricing"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "△",
+      "why": "Google 社内では本番稼働しており TRL 9 相当。他社が日本語の相談記録で使う形は TRL 4 前後（どちらも筆者の目安）。人単位の保証と継続的な更新は今後の課題。",
+      "source": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/ https://arxiv.org/html/2610.28797"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "○",
+      "why": "論文の例では LLM の費用は100万件超で約175ドル。専用設備は要らない。開発の人件費と期間は見積もっていない。",
+      "source": "https://arxiv.org/html/2610.28797"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "2026年7月に成立した改正個人情報保護法は、公表や書面の合意などを条件に、統計作成等を目的とする第三者提供を本人の同意なしで認める。対象者が少なく個人を推知できる統計は対象外。細かい基準はこれから決まり、差分プライバシーを求める定めは確認できなかった。",
+      "source": "https://www.pwc.com/jp/ja/knowledge/column/awareness-cyber-security/ai-special-provisions-statistics.html"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "公式コードは見当たらず、自前で実装する必要がある。Google の特許の有無は確かめられていない。",
+      "source": "https://arxiv.org/html/2610.28797"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "顧客の声の分析ツールやコールセンター事業者への組み込みが考えられる。保証を条件に選ぶ調達の例は見つからなかった。",
+      "source": ""
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "顧客の声の分析には月15万〜20万円からの価格帯がある。保証による上乗せが通るかは分からない。",
+      "source": "https://kigyolog.com/tool.php?id=2309"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "件数の少ない重要な声が消えることと、保証が文書単位にとどまること。先に1社の過去データで、残る話題と消える話題を担当者に見てもらう。",
+      "source": "https://arxiv.org/html/2610.28797"
+    }
+  ],
+  "sources": [
+    "https://arxiv.org/html/2610.28797",
+    "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+    "https://arxiv.org/html/2610.28797v1/sbs-human-evals.svg",
+    "https://www.yano.co.jp/press-release/show/press_id/4096",
+    "https://www.mordorintelligence.com/industry-reports/text-analytics-market",
+    "https://www.giiresearch.com/report/imarc2056324-text-analytics-market-report-by-deployment-model.html",
+    "https://it-trend.jp/voc/26501",
+    "https://kigyolog.com/tool.php?id=2309",
+    "https://www.nebuly.com/pricing",
+    "https://www.nebuly.com/blog/nebuly-raises-21m-series-a",
+    "https://github.com/Phylliida/OpenClio",
+    "https://research.google/blog/toward-provably-private-insights-into-ai-use/",
+    "https://thebridge.jp/2026/04/acompany-raises-960-million-yen-venture-debt",
+    "https://arxiv.org/abs/2603.09781",
+    "https://petsymposium.org/popets/2023/popets-2023-0045.php",
+    "https://www.pwc.com/jp/ja/knowledge/column/awareness-cyber-security/ai-special-provisions-statistics.html",
+    "https://www.ppc.go.jp/files/pdf/260826_gaiyou.pdf"
+  ]
+}
