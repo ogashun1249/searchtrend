@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-27",
+  "selected": [
+    {
+      "id": "llm-jp-live-duplex-speech",
+      "slug_idea": "japanese-duplex-voice-agent",
+      "research_title": "同時双方向音声対話モデル「LLM-jp-Live」の公開 ～日本語大規模言語モデルを起点とした学習により質問応答能力を大幅に向上～",
+      "org": "国立情報学研究所 LLM研究開発センター（LLM-jp 対話WG）",
+      "published": "2026-12-25",
+      "primary_url": "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+      "why": "公的研究機関の新モデル。Apache 2.0 で公開され、自社環境で動く日本語の全二重対話という、クラウド専用の商用APIに無い形を作れる。公開直後で製品はまだ無い",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-27/ideas/scout/jp_public.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 電話応対・窓口・介護・語学",
+        "easy_to_try": "○ 公開モデル",
+        "business": "○",
+        "easy_to_adopt": "○ 既存の電話・問い合わせ基盤",
+        "unmet_need": "OpenAI Realtime API (gpt-realtime): 相づち（hmm、ok等）を割り込みと扱って発話を止める、という開発者の声（英語の投稿。日本語での確認はしていない。2026-04投稿） https://community.openai.com/t/realtime-api-interrupts-too-aggressively-on-filler-words-hmm-ok-etc/1378522"
+      }
+    },
+    {
+      "id": "studentsim-ai-tutor-testbed",
+      "slug_idea": "ai-tutor-student-simulator",
+      "research_title": "StudentSim: Training LLM-based Student Simulators",
+      "org": "Microsoft Research / University of Illinois Urbana-Champaign",
+      "published": "2026-10-12",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/simulating-student-learning-for-better-ai-tutoring/",
+      "why": "指導への反応までまねる生徒シミュレーターという新しい性質。コードは MIT ライセンス。外部提供の製品が検索で見つからない",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-27/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 研修・語学・接客訓練の評価",
+        "easy_to_try": "○ コード公開",
+        "business": "△ 顧客の数は要確認",
+        "easy_to_adopt": "○ 学習アプリの開発工程"
+      }
+    },
+    {
+      "id": "lazarus-dormant-neuron-weight-audit",
+      "slug_idea": "open-weight-model-audit",
+      "research_title": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
+      "org": "Microsoft Research / Microsoft AI Red Team",
+      "published": "2026-11-10",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+      "why": "公開重みモデルの改変という新しい危険と、元モデルなしの検出を同時に示した。公開重みを使う企業すべてに関わる",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-27/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ モデル配布・社内エージェント・調達検査",
+        "easy_to_try": "○ 論文がコードの公開先を記載（中身は未確認）",
+        "business": "△ 誤検出率9.7%",
+        "easy_to_adopt": "○ モデル導入前の検査工程"
+      }
+    },
+    {
+      "id": "pnnl-red-mud-rare-earths",
+      "slug_idea": "red-mud-rare-earth-recovery",
+      "research_title": "Bayer process redistribution of rare earths in red mud unlocks selective mineral extraction",
+      "org": "Pacific Northwest National Laboratory (PNNL)",
+      "published": "2026-12-24",
+      "primary_url": "https://doi.org/10.1126/science.aeh3926",
+      "why": "公的研究所が Science に発表。廃棄物の赤泥から希土類を段階抽出し、技術経済モデルまである。large の候補",
+      "scale_guess": "large",
+      "scout_file": "runs/2026-12-27/ideas/scout/papers.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 磁石・合金・電子部品の原料",
+        "easy_to_try": "×",
+        "business": "○ 技術経済モデルあり",
+        "easy_to_adopt": "△ 精錬所への併設",
+        "unmet_need": "ElementUSA の赤泥からの重要鉱物回収事業: 商業規模での継続生産をまだ実証していない https://rareearthexchanges.com/news/elementusa-ambitious-critical-minerals-developer-will-the-group-execute-commercially-at-scale/"
+      }
+    }
+  ],
+  "agenda_used": [
+    {
+      "id": "(for: ideas)",
+      "used": false,
+      "note": "期限内の事業アイデア向けの項目なし。unmet_need の加点（2026-12-25 の会議で導入）は使用した"
+    }
+  ],
+  "rejected": [
+    "ntt-wind-blade-mmwave-drone: 実風車での検知精度が未測定、事業化は2029年度以降",
+    "toshiba-local5g-uplink-proxy: 前回も見送り。商用基地局での実績なし",
+    "nec-sonar-ai-seagrass-bluecarbon: 自社技術の応用実証で、AIの新規性と精度が非公開",
+    "path-tracing-event-camera-sim: 下流AIの精度向上の数値がなく、利用者の市場が小さい",
+    "aist-3d-recognition-weakness-test: 検査の手順だけで模倣されやすく、実機環境は今後の課題",
+    "nict-top-emission-duv-led: 市販品の効率をわずかに上回る程度で、量産と寿命が未実証",
+    "aist-downward-vapor-powder-coating: 亜鉛とアルミナだけの実証で、膜質の比較がない",
+    "riken-co2-supramolecular-plastic: 耐湿性と長期耐久性が課題と発表元が明記",
+    "mit-electrolyzer-degradation-aware-control: 2026-12-23 に検討して no-go。新しい材料なし",
+    "canos-grid-congestion-gnn: 合成系統だけの結果で、コード公開がなく既存企業も近い。large の次点",
+    "calliope-private-topic-discovery: 差が差分プライバシーの保証に限られ、公式実装の公開が未確認。small の次点",
+    "flashcua-fast-computer-use: NVIDIA B300 が必要で、著者が本番利用を勧めていない。ライセンス未確認",
+    "topology-optimization-ai-copilot: 論文本文が読めず、コード公開と実務者での検証が未確認",
+    "diamond-vector-magnav: 技術移転済みで第三者の参入余地が小さい",
+    "co2-microbe-pyrolysis-solid-carbon: 実験室段階で、市場の需要の弱さを研究者自身が制約に挙げる"
+  ]
+}
