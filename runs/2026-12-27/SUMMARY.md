@@ -26,6 +26,6 @@
 ## 申し送り
 - check_article.py の文字数はリンクの URL も数えるため、上限近くの記事に内部リンクを足せない（seo-editor の提案: URL を数えない。scripts/ の変更なのでユーザーの判断が要る）
 - kubernetes-1-38-dra-partitionable-devices はリンク元が無いまま
-- 検証の補助コード（verify/ の controls/ と layout-synthetic/）は publisher の決まりでコミットの対象外。REPORT.md には名前だけが残る
+- 検証の補助コード（verify/ の controls/ と layout-synthetic/）は publisher の許可一覧に無く、後から別にコミットした。許可一覧に足すとよい
 - GitHub の API と releases は全件 403。リリース情報は公式ブログと Phoronix などで補った
 - reddit は RSS が取れず、ダイジェストと HN で代替
