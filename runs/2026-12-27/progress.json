@@ -87,27 +87,27 @@
       "note": ""
     },
     "meeting_propose": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "6件"
     },
     "meeting_critique": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "fatal 0 major 4 minor 2"
     },
     "meeting_rebut": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "revised=6"
     },
     "meeting_decide": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "承認4 保留2"
     },
     "meeting_apply": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "1 commit"
     },
     "meeting_publish": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     }
   },
@@ -440,7 +440,61 @@
       "stage": "meeting_propose",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-26T23:50:50+00:00",
+      "stage": "meeting_propose",
+      "status": "done",
+      "note": "6件"
+    },
+    {
+      "at": "2026-12-26T23:50:50+00:00",
+      "stage": "meeting_critique",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-27T00:11:26+00:00",
+      "stage": "meeting_critique",
+      "status": "done",
+      "note": "fatal 0 major 4 minor 2"
+    },
+    {
+      "at": "2026-12-27T00:11:26+00:00",
+      "stage": "meeting_rebut",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-27T00:11:26+00:00",
+      "stage": "meeting_decide",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-27T00:14:31+00:00",
+      "stage": "meeting_rebut",
+      "status": "done",
+      "note": "revised=6"
+    },
+    {
+      "at": "2026-12-27T00:14:31+00:00",
+      "stage": "meeting_decide",
+      "status": "done",
+      "note": "承認4 保留2"
+    },
+    {
+      "at": "2026-12-27T00:14:31+00:00",
+      "stage": "meeting_apply",
+      "status": "done",
+      "note": "1 commit"
+    },
+    {
+      "at": "2026-12-27T00:14:31+00:00",
+      "stage": "meeting_publish",
+      "status": "done",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-26T23:38:20+00:00"
+  "updated_at": "2026-12-27T00:14:31+00:00"
 }

@@ -1,0 +1,192 @@
+{
+  "round": 1,
+  "critiques": [
+    {
+      "proposal_id": "p1",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "価値",
+          "problem": "記事の答えを「N 秒より短い処理は…、長い処理は…」の表1つにすると、読者は自分の処理に当てはまらない N を持ち帰る。逆転の時点は処理ごとに大きく違う。提案の下見の liquid では ZJIT が YJIT に並ぶのは約0.8〜0.9秒（1,000回目）だが、Shopify の配信アプリでは ZJIT の暖機だけで35〜45分、YJIT は5〜10分。測るものは同じではないが、秒の線を一般化できないことは分かる。",
+          "evidence": "proposals.json p1.how の下見、https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/ の Warmup"
+        },
+        {
+          "aspect": "事実",
+          "problem": "Rails の測り方が公式の勧め方と違う。Ruby 4.1.0 の発表は、Rails では config.yjit = false にして initializer で RubyVM::ZJIT.enable を呼び、起動時だけのコードのコンパイルを減らすよう勧めている。計画は --yjit・--zjit の引数だけなので、暖機を主題にする記事で ZJIT に不利な条件を測る。「起動時の引数を1つ替えるだけ」も Rails には当てはまらない。",
+          "evidence": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/ の ZJIT gets faster"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "先行例が novelty に無い。日本語のスライド（2026-10-30 の LT）が Ruby 4.0 で JIT なし・YJIT・ZJIT を同じ Mac で比べ、暖機の推移（1,000回×120バッチ）と安定後の時間を載せている。4.1 でも累積時間の逆転でもないので題材は残るが、「暖機を手元で測る」だけでは新しくない。4.1 の実測記事は、日英2回の検索では出てこなかった（網羅的ではない）。",
+          "evidence": "https://speakerdeck.com/nao_072/20261030-lt"
+        },
+        {
+          "aspect": "実行",
+          "problem": "30分の枠に対して測るものが多い。4種類の処理×3設定×10回以上に、最大メモリと Ruby 4.0.0 + YJIT（別のビルド）が加わる。計測が約50分かかった前例がある。ビルドの時間が30分に入るかも書かれていない。",
+          "evidence": "brief.json runs[12-23].handover.articles（計測が約50分）、p1.how の (2)〜(5)"
+        },
+        {
+          "aspect": "指標",
+          "problem": "verify の生の出力は brief.json に入らないので、runs/ を開かないと判定できない。01-01 の Rust と 01-03 の評価日の間に予備の回も無い。順番待ちの延長は書いてある。",
+          "evidence": "proposals.json p1.metric、scripts/meeting_brief.py の runs()"
+        }
+      ],
+      "would_accept_if": "(1) 答えを処理ごとの逆転点（回数と秒）で示し、1つの N に一般化しない。(2) Rails は公式の勧める RubyVM::ZJIT.enable の形でも測るか、Rails を外す。(3) 先行のスライドを novelty に入れ、違い（4.1、累積時間の逆転）を書く。(4) 30分に収まるよう処理か設定を絞り、ビルドを含むかを書く。"
+    },
+    {
+      "proposal_id": "p2",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "出力の「最長」が最長になっていない。下見の2並列は計算が100〜150msなのに、25回のうち2回が195msと200msで、計算の最長を約3割超えた。外れを本文に載せても、道具の画面が「最長 150ms」と出せば、使う人は上限として受け取る。審査の基準1（正しさ）と5（限界の明記）で差し戻されるおそれがある。",
+          "evidence": "proposals.json p2.how の下見（2並列）、.claude/agents/explore-reviewer.md の基準1・5。計算規則は手元で作り直し、100〜150ms と 50〜125ms になることを確かめた"
+        },
+        {
+          "aspect": "価値",
+          "problem": "1リクエストだけが動く前提では、why_now の「平均は低いのに遅い」サービスの多くを説明しきれない。同じコンテナに別のリクエストが重なると、同じ周期の割り当てを分け合い、待ちは計算より長くなる。前提は本文に書く計画だが、結果の横に無ければ、実際より短い数字を信じさせる。",
+          "evidence": "https://docs.kernel.org/scheduler/sched-bwc.html（割り当てはグループ全体で共有）、p2.how の「1リクエストだけが動く前提」"
+        },
+        {
+          "aspect": "実行",
+          "problem": "測れるのは cgroup v1 だけ（この環境の /sys/fs/cgroup は v1 の構成）。提案が挙げた実習は、今の kind・EKS・GKE のノードは v2 だと書く。cpu.stat の時間の欄は v1 が throttled_time（ナノ秒）、v2 が throttled_usec で名前も単位も違う。見方を v1 だけで書くと、多くの読者の画面と合わない。",
+          "evidence": "https://labs.iximiuz.com/courses/kubelings-dbd840c8/module-02/incident-cpu-throttling、https://docs.kernel.org/scheduler/sched-bwc.html の Statistics"
+        },
+        {
+          "aspect": "指標",
+          "problem": "「監査が explore からのリンクを数えるか未確認」は、コードを見れば分かる。seo_audit.py は content/articles だけを読むので、このページからリンクしても「孤立」は消えない。why_now の「入口を作れる」は読者には正しいが、監査の数字では成果が見えない。",
+          "evidence": "scripts/seo_audit.py の記事の読み込み（content/articles の glob）と inbound の集計"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "応答時間を数字で返す道具は、日英3回の検索でも見つからなかった（網羅的ではない）。ただし「200ms の仕事を 5ms/100ms で割ると約4秒」という同じ計算は、提案が挙げた実習に既に載っている。差は、並列数と開始位置を入れて計算し、実測と並べる点に限られる。",
+          "evidence": "https://labs.iximiuz.com/courses/kubelings-dbd840c8/module-02/incident-cpu-throttling"
+        }
+      ],
+      "would_accept_if": "(1)「最長」を「この計算での目安」などに改め、実測が超えた例を結果のすぐ横に出す。(2) 重なるリクエストは計算に入らず、実際はもっと遅くなりうることも結果の横に書く。(3) cpu.stat は v1 と v2 の両方の欄名と単位を出典つきで書く。(4) 孤立の記録を指標から外すか、監査では消えないと書く。"
+    },
+    {
+      "proposal_id": "p3",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "価値",
+          "problem": "explore-run の題材の条件「多くの人が検索する・話題にしている IT の疑問（根拠の URL を書く）」を満たしていない。提案自身が「広く検索される疑問だという根拠は取れていない」「人が増える根拠としては弱い」と書く。このまま承認すると、selected.json の demand が空になるか、弱い URL で埋まる。",
+          "evidence": "proposals.json p3.novelty、.claude/commands/explore-run.md の explore_select"
+        },
+        {
+          "aspect": "事実",
+          "problem": "5問目の正解が、挙げた AMD の勧告では裏づけられない。AMD-SB-3059 は製品ごとの TCB の値を載せるだけで、受け入れ側が最小値を決めて断るべきだとは書いておらず、Mior の名も出てこない。残る根拠は自サイトの記事で、一次情報ではない。",
+          "evidence": "https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3059.html、content/articles/2026-12-27-sev-snp-min-tcb-go-sev-guest.md"
+        },
+        {
+          "aspect": "企画",
+          "problem": "5問目は特定の攻撃と修正の配布時期に頼る。勧告は、BIOS 側の修正（PI）を2026年12月の予定、組み込み向けを2027年2月の予定としている。quiz の format の「年月ですぐ変わる答えは避ける」に近い。前回のクイズでも、版に頼る5問目が古くなると申し送られている。",
+          "evidence": "AMD-SB-3059 の表、config/series.json の quiz の format、brief.json runs[12-25].handover.explore"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "日英2回の検索では、同じ題材のクイズは見つからなかった（網羅的ではない）。1〜4問目の出典は開いて確かめ、正解と合っていた（CCC の白書、カーネル文書のサービス妨害の除外、RFC 9334 の Verifier の定義と10.2節）。",
+          "evidence": "https://docs.kernel.org/security/snp-tdx-threat-model.html、https://www.rfc-editor.org/rfc/rfc9334.html"
+        }
+      ],
+      "would_accept_if": "(1) この疑問が検索・話題にされている根拠の URL を1件以上示す。無ければ、記事への入口を作る目的だと明記し、explore-run の条件とどう両立させるかを書く。(2) 5問目を、一次情報に正解が書かれている問題に替えるか、最小の版を受け入れ側が決めると書いた一次情報を示す。"
+    },
+    {
+      "proposal_id": "p4",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "副作用",
+          "problem": "適用すると、評価待ちの d-20261225-2 を自動で戻せなくなる。変更【2】は、その決定が足した unmet_need の行のすぐ後に行を足す。複製したリポジトリで4か所の変更を当てて 12d7b5b を git revert すると、.claude/commands/idea-run.md で衝突した（変更前なら戻せる）。meeting.md では衝突した revert は中止して failed になる。12-27 は × が5件中4件で、12-31 に戻す判定が出る可能性は十分ある。e5a230c（d-20261225-3）の revert は衝突しなかった。",
+          "evidence": "/tmp での再現（git revert 12d7b5be… で CONFLICT: .claude/commands/idea-run.md）、.claude/commands/meeting.md の meeting_apply、decisions.jsonl の d-20261225-2"
+        },
+        {
+          "aspect": "指標",
+          "problem": "判定に届きにくい。分析まで進んだ demand 由来の研究が3件未満なら延長だが、機会は3回で、優先してよいのは1回1件。毎回1件が分析まで進んでようやく3件になる。その3件でも、50%以下は「× が1件以下」で、1件の違いで結果が逆になる。× の割合は brief.json に入らず（あるのは analysis_verdicts だけ）、runs/ の analysis を数える必要がある。",
+          "evidence": "proposals.json p4.metric と【2】、brief.json runs[].analysis_verdicts"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "最初の題材の空きとして挙げた「影響範囲の特定」は、すでに製品が売りにしている。Vorlon の AI Agent Flight Recorder（2026-03-25 の報道）は、エージェントの全操作を記録し、影響範囲（blast radius）をその場で計算すると説明する。提案が挙げた Okta と Microsoft に加えてこれがあり、1件目が「競合と差別化」で × になるおそれが強い。",
+          "evidence": "https://www.helpnetsecurity.com/2026/03/25/vorlon-ai-agent-flight-recorder/"
+        },
+        {
+          "aspect": "実行",
+          "problem": "入口の一つが薄い。デジタル庁の一覧は受付を終えた案件のページで、直近120日の案件は2件（10-29 のオンライン決済、10-08 のデジタル地方創生モデル仕様書）だけ。その前は 7-21。研究で解く困りごとを毎回1〜2個選べる量ではなく、実質 NEDO と DARPA に頼る。3つの入口が curl で200を返すことは確かめた。",
+          "evidence": "https://www.digital.go.jp/procurement/closed-request-for-information（最終更新 2026-11-26）"
+        },
+        {
+          "aspect": "価値",
+          "problem": "NEDO の懸賞に応募できるのは、日本の法令で設立され、国内に開発拠点を持つ法人（例外つき）。個人や英語版の読者は、賞金を事業の入口にできない。発注側が払うのは賞金で、製品の購入ではない（提案も弱点として認めている）。引用と金額・締切は原文と合っていた。",
+          "evidence": "https://www.nedo.go.jp/content/800077924.pdf の 5.2.1 と 8.3"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "idea-run.md の流れ図「research-scout を5並列」と本文「1つのメッセージで5つ同時に」が残り、足す文の「合わせて6つ」と食い違う。research-scout.md の手順1「担当 group の sites」と「WebFetch は6回以内」も demand には当てはまらず、例外は手順5の中にしかない。",
+          "evidence": "idea-run.md の「全体の流れ」と「1. scout」、research-scout.md の手順1"
+        },
+        {
+          "aspect": "事実",
+          "problem": "基準の「14件中11件」は checks を数え直して一致した（12-23 が4件中3、12-25 が5件中4、12-27 が5件中4）。変更前の4文は、どれも対象ファイルに1回だけある。",
+          "evidence": "runs/2026-12-23・12-25・12-27/ideas/analysis/*.json"
+        }
+      ],
+      "would_accept_if": "(1) 12d7b5b を git revert しても衝突しない位置に変更【2】を置き、確かめた結果を書く（または d-20261225-2 の評価が済んでから適用する）。(2) 3回で判定できる件数と線にするか、件数が足りない時の扱いを記録だけにする。(3)「影響範囲の特定」を空きの例にするなら、Vorlon などで足りない点を出典で示す。(4)「5つ」と手順1の食い違いを直す。"
+    },
+    {
+      "proposal_id": "p5",
+      "severity": "minor",
+      "points": [
+        {
+          "aspect": "方針",
+          "problem": "scripts/ の変更なのでユーザーの判断が要り、needs_user の扱いは正しい。上限の値は同じでも、見える文章は試してみたで197〜703文字、事業アイデアで1,099〜1,446文字増やせるので、検査は実質緩む。そのことをユーザーへの説明に書くべき。件数と文字数は数え直して一致した（端数の1文字を除く）。",
+          "evidence": "scripts/check_article.py の MAX_CHARS と IDEA_MAX_CHARS、公開済み11本での再計算"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "直すのは check() の1行だけで、「ITを楽しむ」を見る check_explore() は別の行で数えるため、URL を数えたまま残る（公開済み3本で118〜811文字）。for は both、value は「全記事」だが、explore には効かない。",
+          "evidence": "scripts/check_article.py の check_explore()（plain = TERM_RE.sub(..., prose)）"
+        },
+        {
+          "aspect": "価値",
+          "problem": "Kubernetes の記事の孤立は直らない。5,101文字で戻したのは、この記事から外へ出すリンクで、孤立の原因は入ってくるリンクが無いこと。監査の link_candidates も空。提案は孤立が直るとは書いていないが、ユーザーが取り違えないよう明記したほうがよい。",
+          "evidence": "runs/2026-12-27/seo/changes.md の「変更しなかった候補」、brief.json seo.audit"
+        },
+        {
+          "aspect": "指標",
+          "problem": "seo/changes.md は自由記述で brief.json にも入らないため、「0件」は機械的に判定できない。",
+          "evidence": "scripts/meeting_brief.py の seo()"
+        }
+      ],
+      "would_accept_if": "ユーザーへの説明に、見える文章の上限が実質どれだけ増えるか、explore は対象外か同じ行を足すか、孤立は解消しないことを書く。"
+    },
+    {
+      "proposal_id": "p6",
+      "severity": "minor",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "手順はスクリプトと合っていた（GSC_CREDENTIALS_JSON、読み取りだけの権限、既定の sc-domain:qwer.date、search_console_site での上書き）。取得は daily-run.md に組み込み済みで、コードの変更は要らない。同じ手順は README.md にも既にある。",
+          "evidence": "scripts/fetch_search_console.py、.claude/commands/daily-run.md の145行目、README.md の Search Console の説明"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "鍵を環境変数に置くと、外部のページを読むエージェントも含め、同じ実行の全工程から読める。権限は閲覧だけだが、ユーザーが決める前に知るべきことなので書くべき。数値は brief.json の audience.top_pages に検索語つきで入り、meeting の commit に含まれる。gsc.json だけが .gitignore の対象。",
+          "evidence": "scripts/meeting_brief.py の audience()、.gitignore、.claude/commands/meeting.md の meeting_publish"
+        },
+        {
+          "aspect": "指標",
+          "problem": "audience.available は、その実行で gsc.json が作られた時だけ true になる。gsc.json はコミットされないので、daily-run と meeting が別の環境で動くと、鍵を渡しても false になりうる。false の原因が「未設定」か「取得の失敗」かを、この指標では区別できない。",
+          "evidence": "scripts/meeting_brief.py の audience()、.gitignore の runs/*/seo/gsc.json"
+        },
+        {
+          "aspect": "価値",
+          "problem": "取得は3日前までの28日分。企画の1本目は 12-23〜12-27 の公開なので、01-05 に見られるのは公開後1〜2週間弱。続けるか終えるかを決めるには少ない。最初の回を記録だけにする案は妥当。",
+          "evidence": "scripts/fetch_search_console.py の end と start、brief.json published"
+        }
+      ],
+      "would_accept_if": "ユーザーへの説明に、鍵が全工程から読めること、検索語がコミットに残ることを書き、取得の失敗と未設定を見分ける方法（実行の出力を note に残すなど）を添える。"
+    }
+  ]
+}

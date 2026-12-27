@@ -1,6 +1,6 @@
 {
   "_comment": "自己改善の会議（/meeting）で承認された、次の実行で優先して検討する題材と型。approver が更新し、/idea-run と /daily-run の select が読む。expires を過ぎた項目は使わない。",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "items": [
     {
       "id": "d-20261219-2",
@@ -10,27 +10,6 @@
       "expires": "2026-12-31"
     },
     {
-      "id": "d-20261221-3",
-      "for": "articles",
-      "kind": "format",
-      "expires": "2026-12-27",
-      "text": "型『公式の数字を手元で再現する』: 公式発表に性能・精度・容量の数値があり手元（4コア15GiB、GPU なし）で同じ指標を測れる題材では、topics.json に official_claims を書き、記事の結果の表に「公式値（出典）」「手元値・条件の違い」の列を足す（d-20261219-2 の3列表を使う記事ではその表に足し、表は1つ）。測れない題材は official_claims を空にし、選ばない理由にはしない。select の note に official_claims=<件数>、draft の note に claims_table=<yes|no|na> を書く。"
-    },
-    {
-      "id": "d-20261223-4",
-      "for": "explore",
-      "kind": "topic",
-      "expires": "2026-12-27",
-      "text": "12-25 の explore-run は企画 quiz の1本目として『プログラムはいつ機械語になる？ JIT と AOT の5問』を作る。5問の骨子と出典は runs/2026-12-23/meeting/proposals_v2.json の p4.how を使い、4問は版に左右されない基本、Bun 1.5 は1問だけ（版と「実験的な機能」を問題文に書く）にする。正解は原文で確かめ直し、/articles/bun-1-5-compile-aot-benchmark へリンクする。"
-    },
-    {
-      "id": "d-20261223-1",
-      "for": "explore",
-      "kind": "topic",
-      "expires": "2026-12-29",
-      "text": "新企画 incident-replay（障害タイムトラベル）の1本目として、GitLab.com の 2017-01-31 のデータベース障害を 12-27 の explore-run で作る（12-25 には使わない。12-25 に quiz が出せなかった時は 12-27 を quiz、12-29 をこれにする）。場面の骨子は runs/2026-12-23/meeting/proposals_v2.json の p1.how の1を使い、場面と選択肢は公式報告（https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/）の記述からだけ作って、根拠を <slug>.checks.md に対で残す。"
-    },
-    {
       "id": "d-20261223-3",
       "for": "articles",
       "kind": "topic",
@@ -38,18 +17,11 @@
       "text": "12-27 以降の回で（12-25 には使わない）、ページに既にある要素を画像として保存する方法を Chrome 157 の HTML-in-Canvas・html2canvas 1.4.1・snapDOM 3.11.0 で比べる試してみた記事を検討する。verify_plan は runs/2026-12-23/meeting/proposals_v2.json の p3.how を使い、時間は全方式で「要素がある状態から PNG ができるまで」にそろえ、canvas に入れる手間と親の CSS が外れる例を主題にする。impact 4 以上でもっと新しい動きがあれば、agenda_used に理由を残して見送ってよい。"
     },
     {
-      "id": "d-20261225-4",
-      "for": "articles",
-      "kind": "topic",
-      "expires": "2026-12-31",
-      "text": "12-27 の回で優先して、Confidential Computing の初記事として、AMD-SB-3059（Mior だけの勧告）の修正後の SNP の値を機密 VM の最小 TCB にどう入れるかを、go-sev-guest v0.15.0 の同梱レポートで試す記事を検討する（category は security）。verify_plan は runs/2026-12-25/meeting/proposals_v2.json の p4.how を使うが、data/meeting/decisions.jsonl の d-20261225-4 の conditions を必ず優先して verify_plan に写す: 手順は EPYC 7003・8004・9004 に限る（v0.15.0 に 9005 の 0x8 を入れると修正済みでも落ちる）、Skyfall は AMD が TCB の値を示していないので最小値を決められないと書く、記録だけにする期間の代償と、すぐ拒否を勧める CSA の資料を並べる。"
-    },
-    {
       "id": "d-20261225-5",
       "for": "articles",
       "kind": "topic",
       "expires": "2027-01-03",
-      "text": "d-20261225-4 と d-20261223-3 の後（12-31 を目安、使えなければ 2027-01-01 か 01-03）に、Rust 1.101 の #[optimize] を x86_64 と wasm32（Node.js で実行）で実測し、「全体を s にして speed を足す」と「全体を 3 にして size を足す」のどちらがよいかを測った関数の範囲で答える記事を検討する。verify_plan は runs/2026-12-25/meeting/proposals_v2.json の p5.how を使い、提案の準備の数値は使わず測り直す。順番が来たのに見送る時は runner_up に理由を残す。"
+      "text": "d-20261223-3（HTML-in-Canvas）と d-20261227-1（Ruby 4.1）の後（2027-01-01 を目安、使えなければ 01-03）に、Rust 1.101 の #[optimize] を x86_64 と wasm32（Node.js で実行）で実測し、「全体を s にして speed を足す」と「全体を 3 にして size を足す」のどちらがよいかを測った関数の範囲で答える記事を検討する。verify_plan は runs/2026-12-25/meeting/proposals_v2.json の p5.how を使い、提案の準備の数値は使わず測り直す。順番が来たのに見送る時は runner_up に理由を残す。"
     },
     {
       "id": "d-20261225-1",
@@ -57,6 +29,27 @@
       "kind": "topic",
       "expires": "2027-01-03",
       "text": "新企画 error-finder（エラー原因さがし）の1本目として、pip の externally-managed-environment を 12-29 の explore-run で作る（12-27 は incident-replay。それがずれたら 12-31）。出典と題材は runs/2026-12-25/meeting/proposals_v2.json の p1.how の1を使い、python3.12 で再現する（既定の python3 は 3.13 でエラーが出ない）。原因を2個以上手元で起こせなければ、同じ p1.how の2（git の dubious ownership）に替える。"
+    },
+    {
+      "id": "d-20261227-1",
+      "for": "articles",
+      "kind": "topic",
+      "expires": "2027-01-05",
+      "text": "d-20261223-3（HTML-in-Canvas、12-29）の次の回（12-31 を目安、ずれたら 2027-01-01。予備は 01-03 と 01-05）に、Ruby 4.1.0 の JIT なし・YJIT・ZJIT で累積時間が何回目・何秒で入れ替わるかを処理ごとに測る記事を優先して検討する（category は devtools、tags に ruby・zjit・yjit）。verify_plan は runs/2026-12-27/meeting/proposals_v2.json の p1.how を使い、data/meeting/decisions.jsonl の d-20261227-1 の conditions を写す（1つの秒数に一般化しない、Rails は測らず紹介だけ）。見送る時は runner_up に理由を残す。"
+    },
+    {
+      "id": "d-20261227-2",
+      "for": "explore",
+      "kind": "topic",
+      "expires": "2027-01-03",
+      "text": "error-finder（d-20261225-1、12-29）の次の回（12-31 を目安、ずれたら 2027-01-01 か 01-03）に、mini-tools の2本目としてコンテナの CPU 上限・並列数・仕事量から応答時間の目安を出す道具を作る（slug 案 container-cpu-limit-latency-calculator）。runs/2026-12-27/meeting/proposals_v2.json の p2.how と decisions.jsonl の d-20261227-2 の conditions に従い、『最長』などと書かず、計算を超えた実測と、同時に処理するともっと遅くなることを結果のすぐ横に常に出す。"
+    },
+    {
+      "id": "d-20261227-3",
+      "for": "explore",
+      "kind": "topic",
+      "expires": "2027-01-05",
+      "text": "d-20261227-2 の次の回（2027-01-01 を目安、ずれたら 01-03 か 01-05。01-01 より前には使わない）に、quiz の2本目として Confidential Computing の5問（守れるもの・守れないもの）を作る（slug 案 confidential-computing-quiz）。5問の骨子と出典、selected.json の demand に入れる URL は runs/2026-12-27/meeting/proposals_v2.json の p3 を使い、正解は原文で確かめ直す。/articles/sev-snp-min-tcb-go-sev-guest へリンクする。"
     }
   ]
 }

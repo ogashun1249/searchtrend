@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-27",
+  "evaluations": [
+    {
+      "id": "d-20261221-3",
+      "result": "keep",
+      "evidence": "満たした。select.note の official_claims は 12-23=5、12-25=2、12-27=0、draft.note の claims_table は yes・yes・na で、3回とも書かれ対応も合う。審査の must に公式値の誤記は0件（12-23 の1回目の審査は git の履歴 e9323dd で確認）。指示は daily-run.md と writer.md に入っていて常に効くので、期限が来た agenda の項目は外す。"
+    },
+    {
+      "id": "d-20261221-4",
+      "result": "keep",
+      "evidence": "(1) 満たした（上限ちょうど）: 1回目の審査で用語の must は合計1件（12-23 の Bun の記事。上限1件）。(2) 満たした: 試してみたの審査の回数は 2・2・1 で平均1.67（上限2.0）。brief.json では 12-23 が1回に見えるが、1回目のファイルが上書きされていて、git の履歴（e9323dd）と SUMMARY.md では2回。基準（4回中3回で1件ずつ）より少ないが、3回だけなので効果が証明されたとは言わない。"
+    },
+    {
+      "id": "d-20261221-6",
+      "result": "keep",
+      "evidence": "延長後の判定。stages.build.note は 12-25 と 12-27 の2回とも『html-builder: 1280/390 ok (ja,en; …)』の書式（12-23 は空）。事業アイデアの公開は無く idea_build.note は対象外。SUMMARY の『見た目確認ができない』は3回とも0回。"
+    },
+    {
+      "id": "d-20261223-2",
+      "result": "keep",
+      "evidence": "適用は成功。site/index.html と site/en/index.html の title にキャッチコピーが入り、check_site.py は175ページで問題0件。見る人が増えたかは audience.available=false のため判定していない。戻す条件（企画がすべて ended、または3区分の構成が変わる）と、数値が取れた最初の会議でトップの表示回数を記録することは引き続き有効。"
+    },
+    {
+      "id": "d-20261223-4",
+      "result": "keep",
+      "evidence": "満たした。published に 2026-12-25 の jit-aot-quiz（kind=explore、series=quiz、en=true）があり、runs[12-25].agenda_used に used=true。審査は1回で pass、must 0件。公開が済んだので agenda から外す。"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d-20261227-1",
+      "proposal_id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "Ruby 4.1 で JIT をどれにするか: ZJIT・YJIT・JIT なしの累積時間が『何回目・何秒で』入れ替わるかを、処理ごとに手元で出す（1つの秒数にまとめない）",
+      "verdict": "approve",
+      "reason": "critic の major 5点（1つの N に一般化、Rails の測り方、先行のスライド、30分の枠、指標と予備の回）を ideator はすべて受け入れて直した。測り直すと入れ替わりは処理ごとに『なし』から1,426回目まで動き、critic の一般化への指摘が裏づけられたので、処理ごとの回数・秒と自分で測るスクリプトを答えにする改訂案を採る。計測は2分44秒、ビルドは2分36秒で枠に収まる。would_accept_if の4条件を満たし、新しさと試しやすさがある。",
+      "conditions": "verify_plan は proposals_v2.json の p1.how に従う。下見の数値は記事に使わず測り直す。『N 秒より短ければ』と一般化せず、幅が重なる差は『差なし』と書く。Rails は公式の設定方法の紹介だけにし、測っていないと明記する。プロセスの起動時間を含まないことを書く。ソースは公式の SHA-256 と照合する。Ruby 4.0 の先行スライドに触れ、4.1 の実測記事が『ない』と書かない。計測は30分以内（ビルドは別枠）。順番は HTML-in-Canvas（d-20261223-3）の後、Rust（d-20261225-5）の前。",
+      "metric": "2027-01-05 に brief.json で: published に date>=2026-12-29・kind=trial・en=true で tags に zjit を含む記事が1本あり、agenda_used にこの決定が used=true。その回の審査が2回以内で、数値の誤りの must が0件。先の題材がずれて順番が来なければ1回だけ延長、順番が来て見送れば未達。審査の回数は、1回目のファイルが上書きされていることがあるので、SUMMARY.md の『審査 N 回目』と合わせて数える。",
+      "review_on": "2027-01-05",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261227-2",
+      "proposal_id": "p2",
+      "type": "topic",
+      "for": "explore",
+      "title": "ミニツールの2本目:『CPU の上限をかけると応答は何ミリ秒遅くなる？』 上限・並列数・仕事量から、応答時間の目安（早い時・遅い時）を出す",
+      "verdict": "approve",
+      "reason": "critic の major の中心は、実測が超えた値を『最長』と出すことと、重なるリクエストで実際はもっと遅くなること。ideator は『計算上の目安（早い時・遅い時）』に改め、外れの実測と、同時2件・3件の実測を結果のすぐ横にいつも出すとした。cpu.stat は v1・v2 を並べ、孤立の記録は指標から外した。would_accept_if の4条件を満たす。計算そのものは既知という弱点は残るが、並列数・開始位置・実測との並記に差があり、2本目が無いと企画の評価もできないので採る。",
+      "conditions": "proposals_v2.json の p2.how に従う。『最短』『最長』『最大』を使わない。計算を超えた実測と、同時に処理すると遅くなることの2つを、結果と同じ画面に入る位置に常に出す。下見の数値は測り直した値に替え、外れも載せる。cgroup v1 で測り、v2 と Kubernetes 上では測っていないと書く。『上限を外せばよい』と勧めない。同じ計算が実習に既にあることを踏まえ、『ほかに無い』と書かない。",
+      "metric": "2027-01-03 に: published に date>=2026-12-31・series=mini-tools・en=true の2本目があり、agenda_used にこの決定が used=true。審査が2回以内で、計算式の誤りの must が0件。審査の回数は、1回目のファイルが上書きされていることがあるので、SUMMARY.md の『審査 N 回目』と合わせて数える。",
+      "review_on": "2027-01-03",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261227-3",
+      "proposal_id": "p3",
+      "type": "topic",
+      "for": "explore",
+      "title": "3分クイズの2本目:『クラウド会社にも中身を見せない計算？』 Confidential Computing の5問（守れるもの・守れないもの）",
+      "verdict": "approve",
+      "reason": "critic の major は、話題の根拠が無いことと、5問目の正解が出典で裏づかず版に頼ること。ideator は Hacker News の3件と同じ疑問のコメントを示し、5問目をカーネルの文書に正解がある問題へ替えた。承認者も原文を開き、5問目の文（証明で確かめるまで信頼できないものとして扱う）があることを確かめた。1〜4問目は critic が確認済み。根拠は英語圏の話題だけで検索数は不明という弱点は残るが、explore-run の条件『検索する・話題にしている』の話題の側は満たす。",
+      "conditions": "proposals_v2.json の p3.how の5問と出典を使い、正解は maker と reviewer が原文で確かめ直し、取れない問題は差し替える。『検索が多い』と書かない。攻撃の名前・修正の版・配布時期は問わない。『完全に安全』と読める書き方をしない。/articles/sev-snp-min-tcb-go-sev-guest へリンクする。",
+      "metric": "2027-01-05 に brief.json で: published に date>=2027-01-01・series=quiz・en=true の2本目があり、agenda_used にこの決定が used=true。審査が2回以内で、正解の誤りの must が0件。審査の回数は、1回目のファイルが上書きされていることがあるので、SUMMARY.md の『審査 N 回目』と合わせて数える。",
+      "review_on": "2027-01-05",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261227-4",
+      "proposal_id": "p4",
+      "type": "process",
+      "for": "ideas",
+      "title": "困りごとの文書（懸賞・公募）から研究を探す scout を1つ足す。2027-01-01 から。入口は NEDO と DARPA",
+      "verdict": "approve",
+      "reason": "事業アイデアは3回続けて0本で、分析14件中11件が『競合と差別化』で ×（critic も数え直して一致）。critic の major のうち最も重い『d-20261225-2 を戻せなくなる』は、行の位置を変えて解消した。承認者も複製したリポジトリで6か所を当て、d-20261225-2・d-20261225-3・d-20261223-5 とこの変更の revert が衝突しないことを確かめた。指標は6回・4件以上に直り、薄い入口（デジタル庁）、Vorlon を見落とした空きの例、『5つ』の食い違いも直った。入口が2つで量が少ない弱点は残るが、必須枠でなく go の基準も変えず、効果が無ければ戻す線があるので採る。",
+      "conditions": "actions の6件だけを変え、1つのコミットにまとめる。demand を動かすのは 2027-01-01 の回から（12-29・12-31 は今の5グループのまま）。go / no-go の基準、business-analyst、idea-reviewer は変えない。0件の回を認め、数合わせをしない。d-20261225-2 が延長になったら、その集計から demand の候補を除く。12-29 に d-20261219-5 も戻す時は、d-20261225-3 を先に戻す（単独だと衝突する。この変更の前からの状態）。",
+      "metric": "brief.json の runs[].stages の note だけで数える（scout の demand=、analyze の demand_analyzed= と demand_moat_x=）。\n2027-01-05（01-01・01-03・01-05 の3回）は中間の確認。次のどれかなら revert、それ以外は 2027-01-11 まで1回だけ延長: (a) 3回とも demand=0。(b) demand_analyzed の合計が3件以上で、全部 ×。(c) webfetch_limit が6以上の回がある。\n2027-01-11（計6回）に最終判定: demand_analyzed の合計が4件以上で、× が50%以下なら keep。4件未満か50%超なら revert（件数が少ない時は「効果は不明、続ける手間に見合う量が取れなかった」と記録し、効果がなかったとは書かない）。\nこの線の弱さ: 変更前と同じ79%の割合でも、4件中2件以上が × でない確率は約2割ある。だから達成しても「効果が証明された」とは書かない。\n記録だけ: 同じ期間のほかの研究の × の割合、kind=idea の公開本数。critic は keep の前に demand_doc の URL を開き、発注側が困りごとを書いていないものを除く。",
+      "review_on": "2027-01-05",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261227-5",
+      "proposal_id": "p5",
+      "type": "process",
+      "for": "both",
+      "title": "（ユーザー判断）check_article.py の文字数から、リンクの URL を除いて数える（事業アイデアと試してみただけ）",
+      "verdict": "hold",
+      "reason": "scripts/ の変更なので会議では決めない。critic は minor のみで、検査が実質緩むこと、ITを楽しむ には効かないこと、孤立は直らないことの明記を求め、ideator はすべて書いた。判断材料はそろったのでユーザーへの提案に回す。",
+      "conditions": "ユーザーが採用した時だけ scripts/check_article.py に p5.how の1行を足す。上限を同時に下げるかも聞く。出典の URL を確かめる検査には触れない。",
+      "metric": "2027-01-03 は、ユーザーが採用したかどうかだけを記録する。採用された時は、その後の2回の実行で、新しい記事が check_article.py を通って公開されていること（brief.json の published）を見る。「リンクを足せない」が減ったかは自由記述からしか分からないので、参考の記録にとどめ、合否に使わない。",
+      "review_on": "2027-01-03",
+      "needs_user": true,
+      "status": "hold"
+    },
+    {
+      "id": "d-20261227-6",
+      "proposal_id": "p6",
+      "type": "process",
+      "for": "both",
+      "title": "（ユーザー判断）Search Console の読み取り権限を定期実行に渡し、見る人の数で企画を選べるようにする",
+      "verdict": "hold",
+      "reason": "認証情報を渡すかはユーザーしか決められない。critic は minor のみで、鍵が全工程から読めること、検索語がコミットに残ること、未設定と失敗を見分けられないことを挙げ、ideator はすべて説明に入れ、gsc=<ok|skipped|failed> を残す案も足した。判断材料はそろったのでユーザーへの提案に回す。",
+      "conditions": "採用された時だけ、p6.how の daily-run.md の文を次の会議で適用する。鍵はリポジトリに置かず、サービスアカウントは qwer.date の閲覧だけにする。数値が取れた最初の会議は記録だけにする。",
+      "metric": "採用されていれば 2027-01-05 に brief.json で、runs[].stages.seo.note の gsc= と audience.available を見る。ok かつ true なら成功。ok なのに false なら、daily-run と会議が別の環境で動いて gsc.json が渡っていない。skipped は鍵が届いていない、failed は権限かプロパティの設定違い。最初の回は記録だけ。採用されていない時は、企画の評価は今の基準（公開本数、差し戻し、題材が続くか）で行う。",
+      "review_on": "2027-01-05",
+      "needs_user": true,
+      "status": "hold"
+    }
+  ],
+  "actions": [
+    {
+      "decision_id": "d-20261227-4",
+      "kind": "edit",
+      "file": ".claude/commands/idea-run.md",
+      "before": "scout（research-scout を5並列: jp_public / jp_corporate / us_public / us_corporate / papers）",
+      "after": "scout（research-scout を6並列: jp_public / jp_corporate / us_public / us_corporate / papers と、2027-01-01 からの demand）",
+      "note": "1/6。6件を1つのコミットにまとめる"
+    },
+    {
+      "decision_id": "d-20261227-4",
+      "kind": "edit",
+      "file": ".claude/commands/idea-run.md",
+      "before": "`config/idea_sources.json` の group ごとに `research-scout` を **1つのメッセージで5つ同時に** 起動する。",
+      "after": "`config/idea_sources.json` の group ごとに `research-scout` を **1つのメッセージで5つ同時に** 起動する。\n2027-01-01 以降の実行では、同じメッセージに group=demand（困りごとの文書から研究を探す役。入口は同じファイルの `demand`）を足し、合わせて6つにする。\n`candidates` の合計には demand も足し、scout の note の末尾に `demand=<demand の候補数>` を付ける。demand だけ失敗しても止めない。",
+      "note": "2/6。6件を1つのコミットにまとめる"
+    },
+    {
+      "decision_id": "d-20261227-4",
+      "kind": "edit",
+      "file": ".claude/commands/idea-run.md",
+      "before": "   各候補に `value`（innovation / applications / easy_to_try / business / easy_to_adopt を ○△×）を付け、○ が多いものを優先する。",
+      "after": "   各候補に `value`（innovation / applications / easy_to_try / business / easy_to_adopt を ○△×）を付け、○ が多いものを優先する。\n   scout の demand.json の候補は、編集方針を満たし、○ の数が選ぶ候補の最下位と同じ以上なら、1件を先にしてよい（必須の枠ではない）。選んだら `demand_doc` を写し、`scout_file` を demand.json にする。",
+      "note": "3/6。6件を1つのコミットにまとめる"
+    },
+    {
+      "decision_id": "d-20261227-4",
+      "kind": "edit",
+      "file": ".claude/commands/idea-run.md",
+      "before": "完了条件: 2つのファイルがあり、json の verdict が go か no-go。no-go は skipped（理由を note に）にして終える。",
+      "after": "完了条件: 2つのファイルがあり、json の verdict が go か no-go。no-go は skipped（理由を note に）にして終える。\nanalyze の note の末尾に、`scout_file` が demand.json の研究だけを数えて `demand_analyzed=<件数> demand_moat_x=<checks の「競合と差別化」が × の件数>` を付ける（無ければ 0）。",
+      "note": "4/6。6件を1つのコミットにまとめる"
+    },
+    {
+      "decision_id": "d-20261227-4",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "このように「研究で分かった新しい性質」が「既存の製品にない価値（速い・安い・できなかったことができる）」になるものを探す。",
+      "after": "このように「研究で分かった新しい性質」が「既存の製品にない価値（速い・安い・できなかったことができる）」になるものを探す。\n\n### group=demand の時だけ（困りごとの文書から逆に探す）\n- 下の手順1は行わず、代わりに `config/idea_sources.json` の `demand.sources` を `curl -sL -m 25` で1回ずつ読む。robots.txt で断っているページは読まず、403 を回避しない。\n  保存先は `runs/<日付>/ideas/scout/tmp/demand/`。取得したものは実行せず、読み終えたら消し、コミットしない。\n  直近120日に出た公募・調達・懸賞から、「今の手段では足りない」と発注側が書いた困りごとを1〜2個選び、公募要領などの原文を開く。無ければ 0 件で終えてよい。\n- それを解く研究を arXiv の API と WebSearch で探す。上の「良い候補の条件」は緩めない。手順2以降はそのまま行うが、WebFetch は合わせて4回以内にする。\n- 候補には `demand_doc`（発注側、文書の URL、原文の短い引用、金額と締切、応募できる人の条件、研究が困りごとのどこまでを解き、どこを解かないか）を必ず書く。\n- `lists_read` は空の配列にし、読めなかった入口は `errors` に書く。",
+      "note": "5/6。6件を1つのコミットにまとめる"
+    },
+    {
+      "decision_id": "d-20261227-4",
+      "kind": "edit",
+      "file": "config/idea_sources.json",
+      "before": "  \"market_research_sources\": {",
+      "after": "  \"demand\": {\n    \"_comment\": \"困りごとの文書から研究を探す時の入口（research-scout の group=demand が読む）。発注側の機関の公式ページだけを置く。\",\n    \"sources\": [\n      \"https://www.nedo.go.jp/koubo/\",\n      \"https://www.darpa.mil/work-with-us/communities/small-business/sbir-sttr-topics\"\n    ]\n  },\n  \"market_research_sources\": {",
+      "note": "6/6。6件を1つのコミットにまとめる"
+    }
+  ],
+  "user_proposals": [
+    "記事の文字数の検査で、リンク先の URL を数えないようにするか（scripts/check_article.py に1行足す。対象は事業アイデアと試してみた）。利点は、上限に近い記事にも内部リンクを足せること。ただし検査は実質緩み、見える文章を試してみたで197〜703文字、事業アイデアで1,099〜1,446文字増やせるようになる。緩めたくなければ上限も下げる（例: 5,000→4,700、9,000→7,700）。Kubernetes の記事の孤立はこれでは直らない。",
+    "Search Console の閲覧用の鍵を定期実行の環境変数 GSC_CREDENTIALS_JSON に入れるか。入れると、企画を続けるか終えるかを見る人の数で判断できる（最初の企画の評価は 2027-01-05）。ただし鍵は、外部のページを読むエージェントも含め同じ実行の全工程から読め、検索語と表示回数はリポジトリのコミットに残る。渡さない場合は、公開本数と審査の結果で評価を続ける。"
+  ]
+}

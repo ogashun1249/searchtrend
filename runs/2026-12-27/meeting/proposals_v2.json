@@ -1,0 +1,127 @@
+{
+  "round": 2,
+  "proposals": [
+    {
+      "id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "Ruby 4.1 で JIT をどれにするか: ZJIT・YJIT・JIT なしの累積時間が『何回目・何秒で』入れ替わるかを、処理ごとに手元で出す（1つの秒数にまとめない）",
+      "why_now": "Ruby 4.1.0 は 2026-12-25 に出て、ZJIT を本番で使える段階とし、YJIT の利用者に両方を試して速い方を残すよう勧めている（https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/ ）。Shopify の記事は、暖まった後はほぼ同じだが、暖まるまでは ZJIT がはっきり遅く、自社の配信アプリで ZJIT は35〜45分、YJIT は5〜10分かかったと書く（https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/ ）。つまり「自分の処理は、どちらを選ぶほど長く動くか」が利用者に残る問い。HN で281点（runs/2026-12-27/SUMMARY.md）。",
+      "novelty": "公式の数字は大きなベンチマークと配信アプリの平均で、毎日更新の比較表もある（https://speed.ruby-lang.org/ 、上の Shopify の記事）。日本語の先行例には、Ruby 4.0 で JIT なし・YJIT・ZJIT を同じ Mac で比べ、暖機の推移（1,000回×120バッチ）と安定後の時間を載せた LT のスライドがある（https://speakerdeck.com/nao_072/20261030-lt ）。だから「暖機を手元で測った」だけでは新しくない。\n違いは2つ。(1) 本番向けとされた 4.1.0 で測る。(2) 1回ごとの速さではなく、始めからの累積時間が入れ替わる回数と秒を処理ごとに出し、読者が自分の処理で同じ表を作れる短いスクリプトを付ける。4.1 の実測記事は、日本語で計3回の検索では出てこなかった（網羅的ではないので、本文に「ない」と書かない）。",
+      "value": {
+        "innovation": "○ 新しい JIT の弱点（暖機）を、選ぶ基準に変える",
+        "applications": "○ バッチ、CI、CLI、テンプレートの描画（Rails は測らず、公式の設定方法を紹介するだけ）",
+        "easy_to_try": "○ Rails 以外は起動時の引数を1つ替えるだけ。Rails は config.yjit = false と initializer の2か所",
+        "business": "△ デプロイの多いサービスの応答時間と台数の見直し",
+        "easy_to_adopt": "○ 付けるスクリプトの中身を自分の処理に替えて判断できる"
+      },
+      "how": "時期: 12-29 は HTML-in-Canvas（d-20261223-3）、12-31 をこれ、01-01 を Rust（d-20261225-5。01-01 か 01-03 も認められている）にする。予備は 01-03 と 01-05。\n下見のやり直し（2026-12-27、4コアのこの環境。記事には使わず、verifier が測り直す）: 公式の ruby-4.1.0.tar.gz のビルドは2分36秒。3処理×3設定×各10回（順番は入れ替え）の計測は2分44秒。各回の中央値の曲線で、累積時間が入れ替わった所は次のとおり（プロセスの起動時間は含まない）。\n| 処理 | JIT なし→ZJIT | YJIT→ZJIT | 最後までの累積（なし / YJIT / ZJIT の中央値） |\n| fib(20) を2,000回 | 1回目から | 入れ替わらない（ほぼ同じ） | 0.86 / 0.12 / 0.12秒 |\n| ブロックの多い処理を1,000回 | 1回目から | 13回目、0.01秒 | 4.36 / 0.66 / 0.45秒 |\n| liquid で200行の表を2,000回 | 18回目、0.05秒 | 1,426回目、1.3秒 | 4.81 / 1.90 / 1.83秒 |\nliquid の最後の累積は YJIT 1.68〜2.66秒、ZJIT 1.67〜2.89秒で幅が重なるので、「入れ替わった」とは言えず「差なし」と書くべき例になる。前回の3回だけの下見では約1,000回だった。逆転点は処理でも測るたびにも動くので、1つの秒数にはできない。\nverify_plan:\n【実行する】(1) ソースの SHA-256 を公式の値と照合してビルド（計測の30分とは別枠。目安3〜5分）。(2) 上の3処理×3設定（JIT なし・--yjit・--zjit）を順番を入れ替えて各10回。1回ごとの累積時間を記録する。(3) 処理ごとに、入れ替わる回数と秒を、10回それぞれで求めて中央値と幅を出す。最後まで入れ替わらなければ「なし」、幅が重なれば「差なし」。(4) 同じ実行の中で最大メモリを読む（追加の計測はしない）。計測は30分以内。\n【外したもの】Rails の最小アプリと、Ruby 4.0.0 + YJIT。\n【書くこと】Rails では、公式の発表が config.yjit = false にして initializer で RubyVM::ZJIT.enable を呼ぶよう勧めていること（起動時だけのコードをコンパイルしないため）。これは出典つきの紹介で、測っていないと明記する。プロセスの起動時間を含まないことも書く。\n【確かめない】Rails、本番のアプリ、Shopify の35〜45分、Ractor、Windows、耐量子暗号。\nofficial_claims は、同じ指標を測れるものだけにする（無ければ空）。\n記事の答えは「処理 / 入れ替わる回数と秒（幅）/ 選ぶなら」の表1つと、自分の処理で測るスクリプト。「N 秒より短ければ」という一般化はしない。Shopify の配信アプリでは暖機が分の単位だったことを、一般化できない例として並べる。category は devtools、tags に ruby・zjit・yjit。",
+      "metric": "2027-01-05 に brief.json で: published に date>=2026-12-29・kind=trial・en=true で tags に zjit を含む記事が1本あり、agenda_used にこの決定が used=true。その回の審査のファイル数（runs[].reviews のうち記事の分）が2以下で、数値の誤りの must が0件。先の題材がずれて順番が来なければ1回だけ延長、順番が来て見送れば未達。3設定の生の出力があるかは、公開前に fact-checker が見るので指標にしない。",
+      "review_on": "2027-01-05",
+      "status": "revised",
+      "response_to_critique": "5点とも受け入れて直した。\n- 価値（1つの N）: 指摘のとおり。測り直すと、YJIT→ZJIT の入れ替わりは fib で「なし」、ブロック処理で13回目（0.01秒）、liquid で1,426回目（1.3秒、ただし幅が重なる）だった。N の一般化をやめ、処理ごとの回数と秒、自分の処理で測るスクリプトを答えにした。\n- 事実（Rails）: 公式の発表を読み直し、指摘のとおりと確認した。Rails は測る対象から外し、公式の設定方法を「測っていない」と明記して紹介する。easy_to_try の言い方も直した。\n- 新規性: スライドを novelty に入れ、違いを 4.1 と累積時間の入れ替わりに絞った。\n- 実行: 4処理を3処理に、4.0.0 と別ビルドを外した。同じ条件の計測は2分44秒、ビルドは2分36秒で終わったので30分に収まる。\n- 指標: runs/ を開かないと見られない項目を外し、評価日を 01-05 にして予備を2回作った。"
+    },
+    {
+      "id": "p2",
+      "type": "topic",
+      "for": "explore",
+      "title": "ミニツールの2本目:『CPU の上限をかけると応答は何ミリ秒遅くなる？』 上限・並列数・仕事量から、応答時間の目安（早い時・遅い時）を出す",
+      "why_now": "mini-tools は1本だけで、評価日は 2027-01-05。「平均の CPU 使用率は低いのに遅い」は、Red Hat のサポート記事（https://access.redhat.com/node/6041381 、題名だけ確認。本文は会員向けの可能性）、IBM の解説（https://www.ibm.com/think/topics/kubernetes-cpu-throttling-identification ）、Grafana の公式文書（https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/kubernetes-monitoring/triage-your-infrastructure/cpu-throttling/ ）が取り上げている。検索数は分からない。\nまた /articles/kubernetes-1-38-dra-partitionable-devices は「つながる記事が無い」という理由で孤立したまま（12-25 と 12-27 の SUMMARY.md、12-27 の seo/changes.md）。Kubernetes のページができれば、読者の入口を1つ作れる。ただし監査（scripts/seo_audit.py）は content/articles からのリンクだけを数えるので、「孤立」の記録は消えない。",
+      "novelty": "Kubernetes の計算ツールは多いが、見つけた3つは Pod やノードの数・合計量の見積もりだった（https://devtoollab.com/tools/kubernetes-pod-calculator 、https://cloudcostkit.com/calculators/kubernetes-requests-limits-calculator/ 、https://8gwifi.org/k8s-resource-calculator.jsp ）。抑制のしくみは文章の解説と実習がある（https://labs.iximiuz.com/courses/kubelings-dbd840c8/module-02/incident-cpu-throttling 、https://mattthorne.github.io/blog/kubernetes-throttling-idle-pods ）。応答時間を数字で返す道具は、日英4回の検索では見つからなかった（網羅的ではない）。\n「200ms の仕事を小さい配分で割る」という計算そのものは、上の実習に既にある。差は、並列数と、周期のどこで始まるかを入れて計算し、実測と並べて出す点に限られる。前回の候補『requests の見積もり』は既存の道具と重なるので選ばない。",
+      "value": {
+        "innovation": "△ しくみは既知。見えにくい待ち時間を数字にする",
+        "applications": "○ Kubernetes、Docker、CI のコンテナ",
+        "easy_to_try": "○ 数字を4つ入れるだけ",
+        "business": "△ 応答の遅さの原因調べ、台数の見直し",
+        "easy_to_adopt": "○ 上限の設定値を変えるだけで試せる"
+      },
+      "how": "12-31 の explore-run で作る（12-29 は error-finder）。slug の案は container-cpu-limit-latency-calculator。\n入力4つ: CPU の上限（例 1）、並列に動くスレッド数（例 4。ノードの空きコア数を超えない前提）、1リクエストの CPU 仕事量（例 200ms）、周期（既定 100ms）。\n出力: 上限なしの時間、上限ありの「計算上の目安（早い時）」「計算上の目安（遅い時）」、待たされた時間、周期ごとの帯の図。2つに分けるのは、リクエストが周期のどこで始まるかで変わるため。「最短」「最長」「最大」という言葉は画面にも本文にも使わない。\n結果のすぐ横（部品の w-note。結果と同じ画面に入る位置）に、次の2つをいつも出す（文は案。数字は測り直した値に替える）:\n・「これは上限ではありません。手元の実測では、2並列の計算が100〜150ms のところ、25回中2回は195msと200msでした」\n・「同じコンテナで1件だけ処理している時の目安です。重なると配分を分け合うので、もっと遅くなります。手元では、1件なら200ms の仕事が、2件同時で315〜350ms、3件同時で467〜578ms でした」\n計算: 1周期に使える量 = 上限 × 周期。使い切ると次の周期まで止まる。この規則を開始位置をずらして進め、最小と最大を出す。出典はカーネルの文書（周期の既定値 100ms、使い切ると次の周期まで動けない、配分の単位 5ms。https://docs.kernel.org/scheduler/sched-bwc.html ）と Kubernetes の公式文書（CPU の上限は抑制で守られる。https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ ）。\n下見（2026-12-26、この環境の cgroup v1、上限1 CPU、仕事量200ms、各25回）:\n- 1並列: 計算 200ms、実測 200〜203ms\n- 2並列: 計算 100〜150ms、実測 101〜151ms が23回、195ms と200ms が1回ずつ\n- 4並列: 計算 50〜125ms、実測 51〜127ms\n計算はほぼ合うが、2並列で外れが2回あった。explore-maker が測り直し、外れも載せる。\n追加の下見（2026-12-27、同じ上限。1並列200msの仕事を同時に k 件、全部終わるまでの時間、各15回）: 1件 200〜201ms、2件 315〜350ms、3件 467〜578ms。\n書くこと: 配分の端数・ほかの処理・ごみ集めは計算に入れないこと、cgroup v1 で測ったこと、Kubernetes 上では測っていないこと。「上限を外せばよい」と勧めず、判断の材料を両方書く。\ncpu.stat の見方は v1 と v2 を並べた表にする。止められた回数はどちらも nr_throttled、周期の数はどちらも nr_periods。止められた時間は、v1 が throttled_time（ナノ秒。https://docs.kernel.org/scheduler/sched-bwc.html ）、v2 が throttled_usec（マイクロ秒。https://docs.kernel.org/admin-guide/cgroup-v2.html ）。v2 を先に置く（上の実習は、今の kind・EKS・GKE のノードは v2 だと書く）。手元の出力は v1 だけで、v2 は文書の説明だと明記する。\nリンク: 既存の Kubernetes の記事へ張る。逆向きのリンクは記事の本文が上限に近い（4,982文字）ので seo-editor が入れられる時だけにする。",
+      "metric": "2027-01-03 に: published に date>=2026-12-31・series=mini-tools・en=true の2本目があり、agenda_used にこの決定が used=true。審査のファイル数が2以下で、計算式の誤りの must が0件。「孤立」の記録は、このページでは消えない作りなので見ない。",
+      "review_on": "2027-01-03",
+      "status": "revised",
+      "response_to_critique": "5点とも受け入れて直した。\n- 事実（最長）: 「計算上の目安（早い時・遅い時）」に改め、実測が超えた例を結果のすぐ横に常に出す。\n- 価値（重なるリクエスト）: 測って確かめた。1件200msの仕事が、2件同時で315〜350ms、3件同時で467〜578msになった。計算に入らないことと、この実測を結果の横に置く。\n- 実行（v1 だけ）: 両方の欄名と単位をカーネルの文書で確かめ、並べた表にする。手元の出力は v1 だけと書く。\n- 指標: seo_audit.py が articles だけを読むことを受け入れ、孤立を指標から外し、why_now にも消えないと書いた。\n- 新規性: 同じ計算が実習にあると書き、差を並列数・開始位置・実測との並記に絞った。"
+    },
+    {
+      "id": "p3",
+      "type": "topic",
+      "for": "explore",
+      "title": "3分クイズの2本目:『クラウド会社にも中身を見せない計算？』 Confidential Computing の5問（守れるもの・守れないもの）",
+      "why_now": "quiz は1本だけで、評価日は 2027-01-05。12-27 に公開した SEV-SNP の記事は用語が難しく、前提を短く確かめる入口が無い。12-25 の explore/SUMMARY.md は、5問の骨子を会議で固めると1回で作れたので次もそうするとよい、と書いている。題材は公開済みの記事（攻撃 Mior と修正後の値）とつながる。\nこの疑問が話題になっている根拠（2026-12-27 に Hacker News の検索 API で確認）:\n- 「Rethinking the Linux cloud stack for confidential VMs」138点・48コメント（2025-08-23、https://news.ycombinator.com/item?id=44995234 ）。コメントに、間に別のものを挟まれていないとどう信じられるのか、という疑問（https://news.ycombinator.com/item?id=44997854 ）と、証明を自分の信じる機器で検証するという答え（https://news.ycombinator.com/item?id=44997966 ）がある。クイズの3〜5問目と同じ論点。\n- 「Fabricked」（SEV-SNP への攻撃）52点・29コメント（2026-05-17、https://news.ycombinator.com/item?id=48173708 ）。クラウド会社が更新を当てたか確かめられるのか、という質問がある（https://news.ycombinator.com/item?id=48174739 ）。\n- 「Battering RAM」139点・59コメント（2025-10-06、https://news.ycombinator.com/item?id=45488713 ）。",
+      "novelty": "日本語の説明は Red Hat（https://www.redhat.com/ja/topics/security/what-is-confidential-computing ）や NVIDIA（https://www.nvidia.com/ja-jp/glossary/confidential-computing/ ）にある。クイズは 2026-12-26 の検索1回では見つからなかった（網羅的ではない）。差は、守れることだけでなく、守る範囲の外と、確かめるまで信じてはいけないものを問い、標準とカーネルの文書を根拠にすること。\n弱点: 話題の根拠は英語の Hacker News で、日本語での検索数は分からない。",
+      "value": {
+        "innovation": "○ 使用中のデータを守る技術を、専門外の人に届ける",
+        "applications": "○ 医療・金融のデータ、AI の推論",
+        "easy_to_try": "○ 3分、登録なし",
+        "business": "△ 導入の検討で誤解を減らす",
+        "easy_to_adopt": "○ 社内の勉強会に URL を送れる"
+      },
+      "how": "2027-01-01 の explore-run で作る。slug の案は confidential-computing-quiz。4択5問。正解は maker と reviewer が原文で確かめ直し、根拠が取れない問題は差し替える。\n1. 新しく守れるのは、どの状態のデータか → 使用中（処理している最中）。出典: Confidential Computing Consortium の白書 https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC_outreach_whitepaper_updated_November_2022.pdf\n2. クラウド側は、機密 VM に CPU 時間を渡さず止められるか → 止められる。ホストによるサービス妨害は、守る範囲の外。出典: Linux カーネルの文書 https://docs.kernel.org/security/snp-tdx-threat-model.html\n3. 証明の内容を審査し、結果を出す役は → Verifier（検証者）。結果を受けて使うかを決める役は Relying Party。出典: RFC 9334 https://www.rfc-editor.org/rfc/rfc9334.html\n4. 古い証明の使い回しを見破る方法は → 毎回ちがう推測できない値（nonce）を送り、署名に含めさせる。出典: RFC 9334 の 10.2 節\n5. ホスト（クラウド側）が機密 VM に読み込ませる起動用のプログラムやカーネルは、いつから信じてよいか → 証明（attestation）で、改ざんがなく本物だと確かめた後。それまでは信頼できないものとして扱う。出典: Linux カーネルの文書（2問目と同じページ）の「All of this data should also be considered untrusted until its integrity and authenticity is established via attestation」。\nselected.json の demand には why_now の Hacker News の URL を入れ、「話題にされている」根拠として書く。検索が多いとは書かない。攻撃の名前、修正の版、配布の時期は問わない。Mior と最小値の話は、解説の後の関連記事として1文で紹介するだけにする。\n「完全に安全」と読める選択肢の書き方を避ける。/articles/sev-snp-min-tcb-go-sev-guest へリンクする。",
+      "metric": "2027-01-05 に brief.json で: published に date>=2027-01-01・series=quiz・en=true の2本目があり、agenda_used にこの決定が used=true。審査のファイル数が2以下で、正解の誤りの must が0件。",
+      "review_on": "2027-01-05",
+      "status": "revised",
+      "response_to_critique": "3つの問題点を受け入れて直した。\n- 価値（話題の根拠）: explore-run の条件は「検索する・話題にしている」で、話題の側の根拠を示した。Hacker News の3件（138点、52点、139点）と、クイズの論点と同じ疑問を書いたコメントの URL を why_now に足した。検索数の証拠ではないこと、英語の話題であることは弱点として残した。\n- 事実・企画（5問目）: 指摘のとおり AMD の勧告には正解が書かれていない。版と配布時期に頼る点も format に合わない。原文に正解が書かれている問題（カーネルの文書）に差し替えた。\n- 新規性: 1〜4問目の出典が正解と合うという確認を受け、変えていない。"
+    },
+    {
+      "id": "p4",
+      "type": "process",
+      "for": "ideas",
+      "title": "困りごとの文書（懸賞・公募）から研究を探す scout を1つ足す。2027-01-01 から。入口は NEDO と DARPA",
+      "why_now": "事業アイデアは 12-23・12-25・12-27 と3回続けて0本。3回の分析14件のうち「競合と差別化」が × なのは11件（4件中3、5件中4、5件中4。runs/<日付>/ideas/analysis/*.json の checks）。12-27 は scout の unmet_need を使う変更（d-20261225-2）の1回目だが、× は5件中4件で、理由の多くは「既存品で足りずに払う顧客を示せない」。12-25 と 12-27 の申し送りも、公募・調達から研究を探す順を試すよう求めている。\n今の5グループは研究の側だけを見ている。発注側が困りごとと金額を書いた文書は、この欠けた証拠に近い。\n具体例: NEDO は 2026-12-22 に懸賞の公募を始めた。テーマ B は AI エージェントの監視と統制。1位4,000万円、2位2,000万円、3位1,500万円、締切 2027-03-31（https://www.nedo.go.jp/koubo/IT2_100405.html ）。公募要領は、人の操作を前提にした従来の対策だけでは、エージェントが何の権限で何をしたかを十分に把握・制御できない可能性があり、原因と影響範囲の特定も難しくなる、と書く（https://www.nedo.go.jp/content/800077924.pdf の 5.2.1）。\nこの懸賞に応募できるのは、日本の法令で設立され、国内に開発拠点を持つ法人（例外つき。同じ要領）。個人や英語版の読者には、賞金は事業の入口にならない。使うのは「発注側が困っていると書いた」という証拠の部分だけ。",
+      "novelty": "社内の手順の変更。過去の案との違い:\n- d-20261225-6（EU のサイバーレジリエンス法。却下）は、核になる新しい研究が無かった。今回は同じ困りごとに合う研究が、手元の検索で複数見つかった（how の下見）。\n- 12-25 の p2 の最初の案（取り下げ）は、注意喚起の一覧など、困りごとではない出典を混ぜ、最低1件の必須枠を置いた。今回は発注側の文書だけにし、必須枠にしない。",
+      "value": {
+        "innovation": "○ 公的な課題と新しい研究を結ぶ",
+        "applications": "○ 安全保障から行政の業務まで、題材が広がる",
+        "easy_to_try": "該当なし",
+        "business": "△ 誰が何に困っているかを発注側の文書で示せる。ただし懸賞金は製品の購入ではない",
+        "easy_to_adopt": "○ 既存の scout を1つ増やすだけ"
+      },
+      "how": "適用は 2027-01-01 の回から。12-29 に d-20261225-3、12-31 に d-20261225-2 を評価するので、その前に混ぜない。d-20261225-2 が延長になったら、その集計から demand の候補を除く。go / no-go の基準、business-analyst、idea-reviewer は変えない。\n下見: 入口は curl で200。デジタル庁の一覧は直近120日の案件が2件だけなので外し、NEDO と DARPA の2つにした。DARPA の一覧には医療など、優先分野でない題材も多い。毎回見つかる量ではないので、0件の回があってよい。\nテーマ B に合う研究の例（要旨だけ確認。scout が独立に確かめ直す）:\n- AgentCap（Virginia Tech。https://arxiv.org/abs/2611.00729 ）: ツールの呼び出しごとに権限を確かめ、短時間だけ有効な許可を出す。要旨によると、試した全組み合わせで攻撃の成功率が下がった。\n- AGATE（華中科技大学。https://arxiv.org/abs/2609.30830 ）: 権限とデータの出どころを記録し、後から再現する。正常な作業11場面のうち6場面で拒否も出たと書く。日米の機関ではないので、比較用。\n弱点: この分野には Okta for AI Agents（https://www.okta.com/ja-jp/newsroom/articles/okta-for-ai-agents-update/ ）、Microsoft の Agent Control Specification（https://commandline.microsoft.com/agent-control-specification-runtime-governance/ ）、全操作を記録して影響範囲をその場で計算するとうたう Vorlon（https://www.helpnetsecurity.com/2026/03/25/vorlon-ai-agent-flight-recorder/ ）がある。「影響範囲の特定」は空いていると言えないので、空きの例から外した。NEDO のテーマ B は入口の一例で、最初の題材に決めない。scout が見つけた競合は existing_products に書かせ、business-analyst がいつもの基準で判定する。\n\n戻せるかの確認（2026-12-27、複製したリポジトリ）: 下の6か所を当てて1コミットにし、git revert を試した。12d7b5b だけ、e5a230c だけ、両方（どちらの順でも）、この変更だけ、両方の後にこの変更、のすべてで衝突なし。JSON も読めた。demand の節は手順1を参照しないので、e5a230c を戻しても指示が欠けない。\n変える前の文は、どれも対象ファイルにちょうど1回ある。6か所は1つのコミットにまとめる。\n\n【1】.claude/commands/idea-run.md: 流れ図の「5並列」\n変える前:\nscout（research-scout を5並列: jp_public / jp_corporate / us_public / us_corporate / papers）\n変えた後:\nscout（research-scout を6並列: jp_public / jp_corporate / us_public / us_corporate / papers と、2027-01-01 からの demand）\n\n【2】.claude/commands/idea-run.md: 起動の数と note\n変える前:\n`config/idea_sources.json` の group ごとに `research-scout` を **1つのメッセージで5つ同時に** 起動する。\n変えた後:\n`config/idea_sources.json` の group ごとに `research-scout` を **1つのメッセージで5つ同時に** 起動する。\n2027-01-01 以降の実行では、同じメッセージに group=demand（困りごとの文書から研究を探す役。入口は同じファイルの `demand`）を足し、合わせて6つにする。\n`candidates` の合計には demand も足し、scout の note の末尾に `demand=<demand の候補数>` を付ける。demand だけ失敗しても止めない。\n\n【3】.claude/commands/idea-run.md: 選び方（1 の後。12d7b5b が触れた 3 の行からは離す）\n変える前:\n   各候補に `value`（innovation / applications / easy_to_try / business / easy_to_adopt を ○△×）を付け、○ が多いものを優先する。\n変えた後:\n   各候補に `value`（innovation / applications / easy_to_try / business / easy_to_adopt を ○△×）を付け、○ が多いものを優先する。\n   scout の demand.json の候補は、編集方針を満たし、○ の数が選ぶ候補の最下位と同じ以上なら、1件を先にしてよい（必須の枠ではない）。選んだら `demand_doc` を写し、`scout_file` を demand.json にする。\n\n【4】.claude/commands/idea-run.md: analyze の note（指標を brief.json から読むため）\n変える前:\n完了条件: 2つのファイルがあり、json の verdict が go か no-go。no-go は skipped（理由を note に）にして終える。\n変えた後:\n完了条件: 2つのファイルがあり、json の verdict が go か no-go。no-go は skipped（理由を note に）にして終える。\nanalyze の note の末尾に、`scout_file` が demand.json の研究だけを数えて `demand_analyzed=<件数> demand_moat_x=<checks の「競合と差別化」が × の件数>` を付ける（無ければ 0）。\n\n【5】.claude/agents/research-scout.md: 手順の前に、demand の時だけの節を足す（手順1〜5は変えない）\n変える前:\nこのように「研究で分かった新しい性質」が「既存の製品にない価値（速い・安い・できなかったことができる）」になるものを探す。\n変えた後:\nこのように「研究で分かった新しい性質」が「既存の製品にない価値（速い・安い・できなかったことができる）」になるものを探す。\n\n### group=demand の時だけ（困りごとの文書から逆に探す）\n- 下の手順1は行わず、代わりに `config/idea_sources.json` の `demand.sources` を `curl -sL -m 25` で1回ずつ読む。robots.txt で断っているページは読まず、403 を回避しない。\n  保存先は `runs/<日付>/ideas/scout/tmp/demand/`。取得したものは実行せず、読み終えたら消し、コミットしない。\n  直近120日に出た公募・調達・懸賞から、「今の手段では足りない」と発注側が書いた困りごとを1〜2個選び、公募要領などの原文を開く。無ければ 0 件で終えてよい。\n- それを解く研究を arXiv の API と WebSearch で探す。上の「良い候補の条件」は緩めない。手順2以降はそのまま行うが、WebFetch は合わせて4回以内にする。\n- 候補には `demand_doc`（発注側、文書の URL、原文の短い引用、金額と締切、応募できる人の条件、研究が困りごとのどこまでを解き、どこを解かないか）を必ず書く。\n- `lists_read` は空の配列にし、読めなかった入口は `errors` に書く。\n\n【6】config/idea_sources.json: 入口\n変える前:\n  \"market_research_sources\": {\n変えた後:\n  \"demand\": {\n    \"_comment\": \"困りごとの文書から研究を探す時の入口（research-scout の group=demand が読む）。発注側の機関の公式ページだけを置く。\",\n    \"sources\": [\n      \"https://www.nedo.go.jp/koubo/\",\n      \"https://www.darpa.mil/work-with-us/communities/small-business/sbir-sttr-topics\"\n    ]\n  },\n  \"market_research_sources\": {",
+      "metric": "brief.json の runs[].stages の note だけで数える（scout の demand=、analyze の demand_analyzed= と demand_moat_x=）。\n2027-01-05（01-01・01-03・01-05 の3回）は中間の確認。次のどれかなら revert、それ以外は 2027-01-11 まで1回だけ延長: (a) 3回とも demand=0。(b) demand_analyzed の合計が3件以上で、全部 ×。(c) webfetch_limit が6以上の回がある。\n2027-01-11（計6回）に最終判定: demand_analyzed の合計が4件以上で、× が50%以下なら keep。4件未満か50%超なら revert（件数が少ない時は「効果は不明、続ける手間に見合う量が取れなかった」と記録し、効果がなかったとは書かない）。\nこの線の弱さ: 変更前と同じ79%の割合でも、4件中2件以上が × でない確率は約2割ある。だから達成しても「効果が証明された」とは書かない。\n記録だけ: 同じ期間のほかの研究の × の割合、kind=idea の公開本数。critic は keep の前に demand_doc の URL を開き、発注側が困りごとを書いていないものを除く。",
+      "review_on": "2027-01-05",
+      "status": "revised",
+      "response_to_critique": "7点のうち、数え直しで一致した1点を除く6点を受け入れて直した。\n- 副作用（戻せなくなる）: 選び方の行を 3 の後から 1 の後へ移し、scout の指示は「## 手順」の前の独立した節にした。複製したリポジトリで 12d7b5b と e5a230c を単独・両方の順で revert し、衝突しないことを確かめた。\n- 指標: 3回での keep をやめた。01-05 は明らかな失敗だけを戻す中間確認、判定は6回・4件以上で行い、偶然で達成する確率（約2割）も書いた。analyze の note に件数を書かせ、brief.json だけで読めるようにした。\n- 新規性（Vorlon）: 記事を開いて確認した。「影響範囲の特定」を空きの例から外し、NEDO を最初の題材とする書き方もやめた。\n- 実行（入口が薄い）: デジタル庁を外した。残りが2つで量が少ないことは弱点として書き、0件の回を認める。\n- 価値（応募資格）: why_now に書き、business を ○ から △ に下げた。demand_doc に応募の条件も書かせる。\n- 副作用（5つと6つの食い違い）: 流れ図、起動の文、手順1と WebFetch の回数の例外を、上の【1】【2】【5】でそろえた。"
+    },
+    {
+      "id": "p5",
+      "type": "process",
+      "for": "both",
+      "needs_user": true,
+      "title": "（ユーザー判断）check_article.py の文字数から、リンクの URL を除いて数える（事業アイデアと試してみただけ）",
+      "why_now": "リンクの URL まで本文の文字数に入るため、上限に近い記事に内部リンクを足せない。12-27 は Kubernetes の記事にリンクを足すと5,101文字になり、上限5,000を超えて戻した（runs/2026-12-27/seo/changes.md）。12-25 の SUMMARY.md にも同じ困りごとがある。\n公開済みの11本で数え直すと、URL は1本あたり試してみたで197〜703文字、事業アイデアで1,099〜1,446文字あった（2026-12-26 に手元で計算）。出典を多く付けた記事ほど、読む人に見える文章を削ることになっている。",
+      "novelty": "社内の検査の数え方の変更で、外部との比較は対象外。",
+      "value": {
+        "innovation": "該当なし",
+        "applications": "事業アイデアと試してみた（ITを楽しむ は対象外）",
+        "easy_to_try": "該当なし",
+        "business": "該当なし",
+        "easy_to_adopt": "○ 1行の追加"
+      },
+      "how": "scripts/check_article.py の `plain = TERM_RE.sub(lambda m: m.group(1), plain)` の次に1行足す:\n    plain = re.sub(r\"\\]\\((?:https?://|/)[^)\\s]*\\)\", \"]\", plain)  # リンク先の URL は数えない\n上限と下限の値は変えない。下限は URL の分だけ厳しくなるが、公開済みの記事は全部通る（最小は試してみた3,973文字で下限1,800、事業アイデア7,255文字で下限3,500）。出典の URL を確かめる検査には触れない。\nscripts/ の変更なので会議では適用せず、ユーザーに提案する。\nユーザーに伝えること:\n- 上限の数字は同じでも、検査は実質緩む。公開済みの記事で計算すると、見える文章を、試してみたは197〜703文字、事業アイデアは1,099〜1,446文字増やせるようになる。緩めたくなければ、上限を同じくらい下げる（例: 5,000→4,700、9,000→7,700）選択もある。\n- 「ITを楽しむ」は対象外。check_explore() は別の行で数えていて、公開済み3本は URL 込みで最大3,023文字、上限4,000に余裕があるので変えない。\n- Kubernetes の記事の「孤立」はこれでは直らない。孤立の原因は入ってくるリンクが無いことで、この変更で足しやすくなるのは記事から外へ出るリンク。",
+      "metric": "2027-01-03 は、ユーザーが採用したかどうかだけを記録する。採用された時は、その後の2回の実行で、新しい記事が check_article.py を通って公開されていること（brief.json の published）を見る。「リンクを足せない」が減ったかは自由記述からしか分からないので、参考の記録にとどめ、合否に使わない。",
+      "review_on": "2027-01-03",
+      "status": "revised",
+      "response_to_critique": "4点とも受け入れて直した。\n- 方針: 実質どれだけ緩むかを数字で書き、上限を同時に下げる選択も示した。\n- 副作用: 「ITを楽しむ」は対象外と明記し、理由（最大3,023文字で上限4,000に余裕）を書いた。\n- 価値: 孤立は直らないと書いた。\n- 指標: changes.md の「0件」を合否から外した。"
+    },
+    {
+      "id": "p6",
+      "type": "process",
+      "for": "both",
+      "needs_user": true,
+      "title": "（ユーザー判断）Search Console の読み取り権限を定期実行に渡し、見る人の数で企画を選べるようにする",
+      "why_now": "audience.available は false のまま。2027-01-05 に mini-tools と quiz、01-06 に incident-replay、01-08 に error-finder を続けるか終えるか決めるが、今は公開本数と審査の結果でしか判定できず、一番の目的（見る人が増えたか）を見られない。",
+      "novelty": "新しい仕組みは作らない。取得の scripts/fetch_search_console.py、集計の meeting_brief.py と seo_audit.py は既にあり、足りないのは認証情報だけ。 同じ設定手順は README.md にもある。この提案は、評価日が近いことと、決める前に知るべき点をまとめたもの。",
+      "value": {
+        "innovation": "該当なし",
+        "applications": "企画の評価、題名の改善、次の題材選び",
+        "easy_to_try": "該当なし",
+        "business": "○ 続ける企画を数字で選べる",
+        "easy_to_adopt": "○ scripts/ の変更なし（note に書く文を1つ足すだけ）"
+      },
+      "how": "ユーザーの作業（scripts/fetch_search_console.py の説明どおり）:\n1. Google Cloud でサービスアカウントを作り、Search Console の qwer.date のプロパティに、制限付きのユーザーとして追加する。\n2. JSON キーを、定期実行の環境変数 GSC_CREDENTIALS_JSON に入れる。リポジトリには置かない。\n3. プロパティは何も設定しなければ sc-domain:qwer.date（ドメイン全体）になる。別の形で登録しているなら、config/site.json に search_console_site を足す。\n公開から日が浅いので、数値が取れても小さい可能性がある。最初の会議は記録だけにし、判定には次の回から使う。\nユーザーが決める前に知っておくこと:\n- 鍵を環境変数に置くと、外部のページを読むエージェントも含め、同じ実行の全工程から読める。スクリプトが求める権限は読み取りだけだが、鍵が漏れれば検索の数値を見られる。サービスアカウントにはほかの権限を付けず、このプロパティだけに追加する。心配なら渡さない判断もある。\n- 検索語と表示回数の上位ページは brief.json に入り、会議のコミットに残る（gsc.json は .gitignore の対象）。リポジトリを読める人には見える。\n- 取れる数値は3日前までの28日分。2027-01-05 の時点で、企画の1本目は公開から1〜2週間弱しかたっていない。\n未設定と失敗の見分け方: スクリプトは、鍵が無ければ「skipped: …」、成功なら「wrote …: N pages」と出す。どちらも出ずにエラーで終われば失敗。鍵を渡した後、一度手で動かして確かめる。\n採用された時に会議で適用する文（.claude/commands/daily-run.md）\n変える前:\n   API がエラーを返したら note に書いて、数値なしで続ける。\n変えた後:\n   API がエラーを返したら note に書いて、数値なしで続ける。seo の note には必ず `gsc=<ok|skipped|failed>` を入れる（wrote と出たら ok、skipped と出たら skipped、それ以外は failed）。鍵やエラーの全文は書かない。",
+      "metric": "採用されていれば 2027-01-05 に brief.json で、runs[].stages.seo.note の gsc= と audience.available を見る。ok かつ true なら成功。ok なのに false なら、daily-run と会議が別の環境で動いて gsc.json が渡っていない。skipped は鍵が届いていない、failed は権限かプロパティの設定違い。最初の回は記録だけ。採用されていない時は、企画の評価は今の基準（公開本数、差し戻し、題材が続くか）で行う。",
+      "review_on": "2027-01-05",
+      "status": "revised",
+      "response_to_critique": "4点とも受け入れて直した。\n- 副作用: 鍵が全工程から読めること、検索語がコミットに残ることを書き、渡さない判断もあると示した。\n- 指標: note に gsc=<ok|skipped|failed> を残す文を足し、未設定・失敗・環境の違いを見分けられるようにした。\n- 価値: 01-05 に見られるのは公開後1〜2週間弱の数値と書き、最初の回は記録だけのままにした。\n- 事実: 手順が README.md にもあると書いた。"
+    }
+  ]
+}
