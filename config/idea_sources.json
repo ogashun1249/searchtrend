@@ -74,6 +74,13 @@
       "search_only": ["https://www.science.org/journal/science", "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40"]
     }
   },
+  "demand": {
+    "_comment": "困りごとの文書から研究を探す時の入口（research-scout の group=demand が読む）。発注側の機関の公式ページだけを置く。",
+    "sources": [
+      "https://www.nedo.go.jp/koubo/",
+      "https://www.darpa.mil/work-with-us/communities/small-business/sbir-sttr-topics"
+    ]
+  },
   "market_research_sources": {
     "_comment": "市場規模・実装例を調べる時に優先する出典。業界団体・官公庁の統計 > 調査会社 > スタートアップの資金調達ニュース の順に信頼する。",
     "government": ["経済産業省", "総務省 情報通信白書", "内閣府", "U.S. Census Bureau", "U.S. Bureau of Labor Statistics", "OECD"],

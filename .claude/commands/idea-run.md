@@ -10,7 +10,7 @@ argument-hint: "[公開する最大本数（省略時 3）]"
 ## 全体の流れ
 
 ```
-scout（research-scout を5並列: jp_public / jp_corporate / us_public / us_corporate / papers）
+scout（research-scout を6並列: jp_public / jp_corporate / us_public / us_corporate / papers と、2027-01-01 からの demand）
    └─> idea_select（あなた: 候補を統合して 2〜5 件を選ぶ）
          └─> 研究ごとに並列: analyze（business-analyst）─ no-go なら終わり
                                └─ go ─> idea_draft（idea-writer → diagram-maker）─> [check_article.py] ─> idea_review（idea-reviewer）─(差し戻し最大2回)
@@ -29,6 +29,8 @@ scout（research-scout を5並列: jp_public / jp_corporate / us_public / us_cor
 
 ## 1. scout
 `config/idea_sources.json` の group ごとに `research-scout` を **1つのメッセージで5つ同時に** 起動する。
+2027-01-01 以降の実行では、同じメッセージに group=demand（困りごとの文書から研究を探す役。入口は同じファイルの `demand`）を足し、合わせて6つにする。
+`candidates` の合計には demand も足し、scout の note の末尾に `demand=<demand の候補数>` を付ける。demand だけ失敗しても止めない。
 依頼文: 「group=<名前>、日付=<日付>、出力=runs/<日付>/ideas/scout/<group>.json」。
 揃ったら `python3 -m json.tool` で読めるか確かめる。3つ以上全滅したら failed にして止まる。
 scout の完了は `python3 scripts/run_state.py set scout done --note "candidates=<候補の合計> webfetch_limit=<errors の code が webfetch_limit の件数> webfetch_failed=<同 webfetch_failed の件数>"` の書式で記録する。
@@ -53,6 +55,7 @@ scout の候補を読み、`runs/<日付>/ideas/selected.json` を書く。
 選び方:
 1. 候補から、上の方針を満たすものを 2〜5 件選ぶ（公開の最大本数より少し多めに。analyze で no-go が出るため）。
    各候補に `value`（innovation / applications / easy_to_try / business / easy_to_adopt を ○△×）を付け、○ が多いものを優先する。
+   scout の demand.json の候補は、編集方針を満たし、○ の数が選ぶ候補の最下位と同じ以上なら、1件を先にしてよい（必須の枠ではない）。選んだら `demand_doc` を写し、`scout_file` を demand.json にする。
 2. 過去と重複させない: `ls content/ideas/` と直近の `runs/*/ideas/selected.json` を見る。
 3. 選んだ時点で small と large が両方入るとよい（片方しかなければそれでよい）。
    value の ○ の数が同じくらいの候補どうしでは、scout の `unmet_need` に製品名と根拠の URL があるものを先にしてよい（必須の枠ではない。AI・Confidential Computing・基盤 OSS を優先する方針が先）。
@@ -77,6 +80,7 @@ scout の候補を読み、`runs/<日付>/ideas/selected.json` を書く。
 ### 3a. analyze
 `business-analyst` に「id=<id>、日付=<日付>、材料 runs/<日付>/ideas/selected.json、出力 runs/<日付>/ideas/analysis/<id>.md と .json」と依頼する。
 完了条件: 2つのファイルがあり、json の verdict が go か no-go。no-go は skipped（理由を note に）にして終える。
+analyze の note の末尾に、`scout_file` が demand.json の研究だけを数えて `demand_analyzed=<件数> demand_moat_x=<checks の「競合と差別化」が × の件数>` を付ける（無ければ 0）。
 
 ### 3b. idea_draft
 go の研究だけ、`idea-writer` に「id=<id>、日付=<日付>、出力 runs/<日付>/ideas/drafts/<slug>.md」と依頼する。
