@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-29",
+  "selected": [
+    {
+      "id": "sakana-qd-rec-diverse-recommendation",
+      "slug_idea": "quality-diversity-candidate-discovery",
+      "research_title": "QD-Rec: Open-Ended Evolution of Recommendations via Quality-Diversity",
+      "org": "Sakana AI",
+      "published": "2026-10-20",
+      "primary_url": "https://sakana.ai/qd-rec/",
+      "why": "推薦を「候補＋選ぶ理由の仮説」の集合として進化させる新しい考え方。M&A・顧客探索・論文の3分野で評価済みで、コードは Apache 2.0 で公開",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-29/ideas/scout/jp_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 買収先・営業先・論文・採用の候補探し",
+        "easy_to_try": "○ 公開コードで試せる",
+        "business": "○",
+        "easy_to_adopt": "○ 既存の企業データベースの上に載せる",
+        "unmet_need": "Grata: 類似企業を探す機能がもっと賢くないと本当には役立たない（2023年2月の利用者レビュー。現在の版では改善されている可能性がある） https://www.capterra.com/p/193002/Product-Search/reviews/"
+      }
+    },
+    {
+      "id": "pdd-kit-proof-driven-development",
+      "slug_idea": "proof-driven-agent-code-assurance",
+      "research_title": "Formally verifying agent-written full-stack web apps with PDD Kit",
+      "org": "Microsoft Research（Catalyst Lab、RiSE）/ GitHub Next",
+      "published": "2026-11-05",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/",
+      "why": "AI が書いたコードの保証を行単位のレビューから証明に替える。世界的に影響の大きい AI 開発の分野で、製品はまだ少ない",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-29/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 認証・決済・権限の処理",
+        "easy_to_try": "○ 公開の道具がある",
+        "business": "△ 本家や &Truth との差が要る",
+        "easy_to_adopt": "○ 開発の CI に入る",
+        "unmet_need": "Kiro の property-based testing: 正しさの証拠は示すが証明ではなく、テストが通ってもバグが無いことは保証しない https://kiro.dev/docs/specs/correctness/"
+      }
+    },
+    {
+      "id": "ntt-doc-code-traceability-ai-ready",
+      "slug_idea": "doc-code-gap-audit-before-ai",
+      "research_title": "“人が読む”既存ソフトウェア資産を、“AIが読む”開発資産へ ～ドキュメントとコードの不整合や不十分なテストを自動で補完し、AI-Native開発への転換を加速～",
+      "org": "NTT（サービスイノベーション総合研究所）",
+      "published": "2026-10-23",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/10/23/261023a.html",
+      "why": "AI での改修の前に要る設計書とコードの突き合わせ。従来の RAG の27%に対し80%を検出。国内の保守の現場に買い手がいそう",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-29/ideas/scout/jp_corporate.json",
+      "value": {
+        "innovation": "△",
+        "applications": "○ 業務システムの保守・移行・監査",
+        "easy_to_try": "△ 手法の再現が要る",
+        "business": "○",
+        "easy_to_adopt": "○ 既存の設計書とリポジトリのまま使える"
+      }
+    },
+    {
+      "id": "sparse-supervision-distillation",
+      "slug_idea": "one-token-distillation-small-models",
+      "research_title": "Extremely Sparse Supervision Incentivizes Reasoning Ability",
+      "org": "Amazon（ASCS AI Lab）、Duke University ほか",
+      "published": "2026-12-21",
+      "primary_url": "https://www.amazon.science/blog/extremely-sparse-supervision-in-llm-post-training",
+      "why": "教師の評価を1出力1〜2トークンに減らしても推論力が伸びるという新しい性質。小さな GPU での蒸留に応用できる",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-29/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 業務向け小型モデル、端末内 AI",
+        "easy_to_try": "△ GPU が要る",
+        "business": "△ 業務データでの効果は未確認",
+        "easy_to_adopt": "○ 既存の蒸留の手順に入る"
+      }
+    },
+    {
+      "id": "xrcmos-3d-stacked-element-imaging",
+      "slug_idea": "desktop-element-imaging-xray-camera",
+      "research_title": "元素分布を映す3次元積層型X線CMOSセンサーを開発－厚いシリコン内の電荷を微小電極に導く画素構造を発明－",
+      "org": "理化学研究所 放射光科学研究センター（ソニーセミコンダクタソリューションズ、ソニーセミコンダクタマニュファクチャリングと連携）",
+      "published": "2026-12-28",
+      "primary_url": "https://www.riken.jp/press/2026/20261228_1/index.html",
+      "why": "厚いシリコンの電荷を微小電極に集める新しい画素構造。搭載検出器は SPring-8・APS・ESRF に導入済み。検査装置への展開は大規模投資が前提",
+      "scale_guess": "large",
+      "scout_file": "runs/2026-12-29/ideas/scout/jp_public.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 電子部品・電池・材料の元素検査",
+        "easy_to_try": "×",
+        "business": "△ 研究室・工場向けは見込みの段階",
+        "easy_to_adopt": "△"
+      }
+    }
+  ],
+  "agenda_used": [
+    {
+      "id": "(for: ideas)",
+      "used": false,
+      "note": "有効期限内に事業アイデア向けの項目は無い。demand の scout は 2027-01-01 から"
+    }
+  ],
+  "rejected": [
+    "masld-behavior-priority-bayesnet: 介入効果を示しておらず、健康表示と医療機器該当性、JMDC データ由来モデルの商用条件が不明",
+    "materials-extrapolation-decoupled-transfer: 計算データ上の評価だけで、手法が単純なため差別化が弱い",
+    "nr-sidelink-autonomous-relay-rsu: 車両2台の実証で、周波数制度に左右される",
+    "toshiba-realtime-blackbox-sbm: 数値は想定環境の無線評価だけ。large の次点",
+    "matmul-free-llm-neuromorphic: 中心の手法は2024〜2025年に公開済みで、研究用チップが前提",
+    "solar-photocatalytic-battery-leaching: 発表元の中心が日米以外で、反応が24時間と遅く実証設備がない",
+    "dynamic-short-convolutions: 一から学習する企業に限られ、既存モデルへの後付けは示されていない",
+    "underwater-silk-microneedle-fish-vaccine: 大量の魚への投与装置が未開発で、水産用医薬品の承認が要る",
+    "sewn-fabric-mold-optimized-concrete-beam: 日米では従来より16〜55%高く、破壊試験が未了",
+    "heat-stable-crispatus-vaginal-biotherapeutic: 研究チームが起業済みで、臨床試験が前提"
+  ]
+}
