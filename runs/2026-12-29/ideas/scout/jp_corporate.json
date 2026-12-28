@@ -1,0 +1,130 @@
+{
+  "group": "jp_corporate",
+  "collected_at": "2026-12-28",
+  "candidates": [
+    {
+      "id": "ntt-doc-code-traceability-ai-ready",
+      "research_title": "“人が読む”既存ソフトウェア資産を、“AIが読む”開発資産へ ～ドキュメントとコードの不整合や不十分なテストを自動で補完し、AI-Native開発への転換を加速～",
+      "org": "NTT（サービスイノベーション総合研究所）",
+      "country": "JP",
+      "published": "2026-10-23",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/10/23/261023a.html",
+      "paper_url": "",
+      "what_is_new": "仕様書・設計書・コードの対応関係を自動で構造化して不整合や記載漏れを検出・補完するトレーサビリティ解析技術と、ISO品質特性に基づくテスト観点空間から不足テストを生成する技術を確立した。文章と機能の関連に応じて分割粒度を動的に調整し、前工程の要点から後工程の情報を復元して粒度をそろえる。",
+      "evidence_of_usefulness": "予備実験（サンプルアプリ ATRS）で、設計書に埋め込んだ41件の誤りのうち提案手法は33件（80%）、従来手法のRAGは11件（27%）を検出。埋め込んだ6件のバグのうち4件（67%）を検出し、ほかに潜在バグを3件検出した（発表の「3. 実験の概要」）。",
+      "existing_products": [
+        {
+          "name": "クラスメソッド tensei",
+          "url": "https://dev.classmethod.jp/articles/introduce-tensei/",
+          "note": "レガシーのソースコードから設計書などを生成し現状分析するサービス。紹介記事は文書の生成が中心で、既存文書とコードの不整合検出は書かれていない（書かれていないだけで、できないとは確認していない）。"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "長年改修してきた業務システムを持つ企業や保守会社が、設計書とコードの食い違いと足りないテストを洗い出してから生成AIでの改修に進めるようにする。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "評価は小規模なサンプルアプリ（約32 KSLOC）の予備実験で、誤りは意図的に埋め込んだもの。実案件への適用はこれから。NTTの技術の外部提供条件・特許は未確認で、事業化は同様の手法を自作するかNTTと組むかの確認が要る。日英の検索は各1回で、競合の網羅はしていない。"
+    },
+    {
+      "id": "sakana-qd-rec-diverse-recommendation",
+      "research_title": "QD-Rec: Open-Ended Evolution of Recommendations via Quality-Diversity",
+      "org": "Sakana AI",
+      "country": "JP",
+      "published": "2026-10-20",
+      "primary_url": "https://sakana.ai/qd-rec/",
+      "paper_url": "https://arxiv.org/abs/2610.23470",
+      "what_is_new": "候補（企業・顧客・論文）と「選ぶ理由の仮説」の組を推薦の単位にし、バンディットで候補を選び、過去の良い仮説を親にLLMが新しい仮説を作る。新規か、最も似た既存の推薦より良いものだけを残し、切り口の異なる推薦を蓄積する。",
+      "evidence_of_usefulness": "M&A（約6,300社の米国企業）、顧客ターゲティング（架空の1万件）、論文推薦（約17,500本）などで、多くの設定で平均品質が最も高く、推薦の集合も大きかった。人の評価データを使う設定では多様性を考慮した再ランキング手法を上回った（arXiv 2610.23470 の要旨と序論、sakana.ai の解説記事）。",
+      "existing_products": [
+        {
+          "name": "Grata",
+          "url": "https://www.capterra.com/p/193002/Product-Search/reviews/",
+          "note": "M&Aの対象企業の探索に使う企業調査サービス。仮説を進化させて推薦する仕組みは確認していない。"
+        },
+        {
+          "name": "M&A EX「AIキャピタリスト」",
+          "url": "https://prtimes.jp/main/html/rd/p/000000002.000193788.html",
+          "note": "上場企業の中期経営計画・IR資料からM&A・資本提携の候補をAIが提示する。2026-11-06提供開始。"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "M&A担当や営業企画が、順位一覧ではなく理由の切り口が違う候補の束を比べて、買収先や売り込み先の見落としを減らせる。",
+      "unmet_need": {
+        "product": "Grata",
+        "gap": "類似企業を探す機能がもっと賢くないと本当には役立たない（2023年2月の利用者レビュー。現在の版では改善されている可能性がある）",
+        "who": "対象企業リストを作る利用者",
+        "url": "https://www.capterra.com/p/193002/Product-Search/reviews/",
+        "quote": "The similar companies feature needs to be much smarter to be truly useful."
+      },
+      "scale_guess": "small",
+      "notes": "コードは https://github.com/SakanaAI/QD-Rec で Apache 2.0。品質の評価は主にLLM審査（gpt-5.6-terra）で、実際の買収や営業の成果では検証していない。LLMのAPI費用がかかる。AIによる案件探索ツール自体は多く、差は「理由の多様さ」にある。"
+    },
+    {
+      "id": "toshiba-realtime-blackbox-sbm",
+      "research_title": "量子インスパイアードリアルタイムブラックボックス最適化技術",
+      "org": "東芝（総合研究所）",
+      "country": "JP",
+      "published": "2026-09-04",
+      "primary_url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2609-01.html",
+      "paper_url": "",
+      "what_is_new": "内部状態を直接観測できず、状態が時間とともに変わる対象に対して、多数の要素の組合せ行動を選び続けるブラックボックス最適化を拡張した。シミュレーテッド分岐マシン（SBM）の低遅延な組合せ最適化を使う。",
+      "evidence_of_usefulness": "移動する多数のユーザー向け基地局制御を想定した評価で、通信スループットが従来技術比で平均21%向上し、制御条件を1回平均38.5ミリ秒で更新した。2026-09-03付で Nature Communications に掲載（発表の「概要」）。",
+      "existing_products": [
+        {
+          "name": "東芝 SQBM+",
+          "url": "https://news.toshiba.com/press-releases/press-release-details/2023/Toshiba-Brings-SQBM-its-Quantum-Inspired-Optimization-Solution--to-AWS-Marketplace/default.aspx",
+          "note": "同社の量子インスパイアード最適化ソリューションで、クラウドで提供されている。今回のリアルタイム適応制御が製品に含まれるかは確認できていない。"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "広告配信や価格設定など、相手の状態が見えず変化し続ける多数の組合せ選択を、反応を見ながらミリ秒単位で調整したい事業者を助ける。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "評価は想定した環境によるもので、実サービスでの実証は発表に見当たらない。広告・価格は応用先の例で、数値があるのは無線の評価。SBM（SQBM+）の利用料と東芝の特許の確認が要る。論文の URL は未取得。"
+    }
+  ],
+  "lists_read": [
+    {
+      "url": "https://group.ntt/jp/newsrelease/",
+      "method": "curl",
+      "latest": "2026-12-25"
+    },
+    {
+      "url": "https://www.hitachi.co.jp/New/cnews/",
+      "method": "curl",
+      "latest": "2026-12-11"
+    },
+    {
+      "url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics.html",
+      "method": "curl",
+      "latest": "2026-12-17"
+    },
+    {
+      "url": "https://www.preferred.jp/ja/news/",
+      "method": "curl",
+      "latest": "2026-12-21"
+    },
+    {
+      "url": "https://sakana.ai/",
+      "method": "curl",
+      "latest": "2026-12-28"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://jpn.nec.com/press/",
+      "code": "curl_403",
+      "reason": "一覧と robots.txt が 403。回避せず site: の WebSearch で代替。個別ページも curl が 403 だったため、NECの研究は候補にしていない。"
+    },
+    {
+      "url": "https://www.sony.com/ja/SonyInfo/News/",
+      "code": "curl_403",
+      "reason": "一覧と robots.txt が 403。site: の WebSearch では対象の研究発表を見つけられなかった。"
+    },
+    {
+      "url": "https://rd.hitachi.co.jp/",
+      "code": "other",
+      "reason": "sites 外のページ。curl が 403 のため読んでいない。"
+    }
+  ]
+}

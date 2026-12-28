@@ -1,0 +1,196 @@
+{
+  "id": "sakana-qd-rec-diverse-recommendation",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "M&A の候補探しでは、改善幅が10点満点で0.16〜0.51点と小さく、点数も2.55〜3.04点にとどまる。採点はLLMだけで、人の専門家や実際の案件では確かめられていない。売りにしたい「切り口の多様さ」も、M&A では毎回ゼロから書く方法を4条件中2条件で上回っただけである。複数の買収理由を同時に試す使い方は米Grataがすでに打ち出しており、既存の製品では足りずに対価を払う顧客を出典で示せなかったため no-go とする。",
+  "evidence_tasks": [
+    {
+      "name": "M&A の買収候補探し（Walt Disney、JPMorgan Chase が買い手の想定）",
+      "input_output": "買い手企業の説明と、米国企業6,332社の説明・業種・財務を入力し、「候補企業＋買収する理由」の組の集合を作る。集合に残った理由の平均点（GPT-5.6 が0〜10点で採点）、埋め込みの離れ具合（多様性）、件数を測る。",
+      "compared": "3条件とも評価は1,000回で、集合の更新方法は同じ。Novelty は候補を無作為に選び、過去の例を渡さず理由を書かせる。Novelty+Evo は候補は無作為のまま、過去の理由3件を例として渡す。QD-Rec は例3件に加え、候補をバンディットで選ぶ。",
+      "quote": "QD-Rec gives the best mean Quality in most LLM-judged settings (Table 2), often significantly better than both ablations",
+      "fit": "partial",
+      "gap": "買収候補を理由つきで出す作業は同じだが、対象は米国企業、買い手は巨大企業2社で、採点はLLMだけ。日本企業、人の専門家の評価、面談や成約への効果は測っていない。",
+      "source": "https://arxiv.org/html/2610.23470"
+    },
+    {
+      "name": "Goodreads の本の推薦（人の評価を使った確認）",
+      "input_output": "読者の過去のレビューの要約と、その読者が評価済みの児童書を入力し、読者が付けた1〜5の星の平均が高く多様な本の集合を作る。",
+      "compared": "上の3条件に加え、評価を見ずに並べ替える relevance-MMR と DPP。QD系の3条件は最大1,000件の星を見られるが、MMR と DPP は見られない。",
+      "quote": "This Quality measure evaluates the book for the reader, not the generated memo: changing the memo cannot change the rating",
+      "fit": "different",
+      "gap": "星は本への評価で、生成した理由の良さは測っていない。企業の候補探しとも別の作業なので、判定の根拠に使わない。",
+      "source": "https://arxiv.org/html/2610.23470"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2025年の日本企業のM&A件数 5,115件（前年比8.8%増、過去最多。レコフデータの集計をDIGGLEが引用）",
+      "scope": "日本企業が関わるM&Aの件数（金額の市場規模ではない）",
+      "source": "https://diggle.jp/news/pressrelease/20260106/"
+    },
+    {
+      "figure": "令和7年度の第三者承継（M&A）の成約 2,265件（過去最多）",
+      "scope": "公的な事業承継・引継ぎ支援センターを通じた中小企業のM&A",
+      "source": "https://j-net21.smrj.go.jp/news/nskto6000001zltv.html"
+    },
+    {
+      "figure": "2025年 82億ドル、2033年 167億ドル（年平均9.3%）。うちアジア太平洋は2025年 18.4億ドル、年平均12.1%",
+      "scope": "世界のM&Aプラットフォーム（データルームなど案件の実行段階を含む。DataHorizzon Research）",
+      "source": "https://datahorizzonresearch.com/m-and-a-platform-market-74502"
+    },
+    {
+      "figure": "2024年 176億ドル、2032年 469億ドル（年平均13.1%）",
+      "scope": "世界のM&Aプラットフォーム（Verified Market Research）",
+      "source": "https://www.verifiedmarketresearch.com/product/ma-platforms-market/"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Grata（米、Datasite 傘下）",
+      "url": "https://grata.com/resources/agentic-ai-changing-buyer-list-building",
+      "difference": "売り手側の買い手リスト作りで、製品拡張・地域拡大・垂直統合など複数の理由をAIエージェントが同時に試すと説明している。QD-Rec に残る違いは、過去の理由を親にして書き直し、似たもの同士で競わせて残す手順。顧客に見える成果の差は確かめられていない。"
+    },
+    {
+      "name": "M&A EX「AIキャピタリスト」",
+      "url": "https://prtimes.jp/main/html/rd/p/000000002.000193788.html",
+      "difference": "上場企業3,884社の中期経営計画・IR資料から提携候補を出す。月額5万円から。スタートアップ側が相手を探す用途で、買い手側の戦略探索ではない。"
+    },
+    {
+      "name": "ハジメバ「M&AソーシングAI」",
+      "url": "https://prtimes.jp/main/html/rd/p/000000008.000163771.html",
+      "difference": "仲介会社から届く案件の取り込み、買収基準との照合、質問作成が中心。持ち込まれていない候補を理由つきで広げる機能は、読んだ発表には書かれていない。"
+    },
+    {
+      "name": "CommerceX M&A「DealPilot」",
+      "url": "https://prtimes.jp/main/html/rd/p/000000001.000195603.html",
+      "difference": "届いた案件の採点と進捗管理が中心で、2026年12月1日に提供を始めた。候補の仮説を広げる機能は、読んだ発表には書かれていない。"
+    },
+    {
+      "name": "スピーダ（Speeda AI Agent）",
+      "url": "https://markezine.jp/article/detail/52215",
+      "difference": "企業・業界データの上で情報収集と分析をするエージェント。データと顧客基盤で先行する。理由の多様さを探索する機能の有無は確認できていない。"
+    },
+    {
+      "name": "SalesNow",
+      "url": "https://salesnow.jp/",
+      "difference": "営業先探しに広げた場合の競合。1,600万件超の企業データとAIエージェントを持つ。QD-Rec の顧客実験は架空の個人が対象で、法人営業での優位は示されていない。"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "SaaS 月額＋人の支援",
+      "example": "M&A EX「AIキャピタリスト」（Standard 月額5万円、Growth 月額10万円、税別）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000002.000193788.html"
+    },
+    {
+      "name": "年間契約の企業データベース",
+      "example": "Grata（比較記事によれば、Capterra に基本プラン年約15,000ドルと掲載。第三者の掲載値で、現在の見積もりではない）",
+      "url": "https://www.inven.ai/articles/deal-sourcing-platform-comparison-inven-vs-grata"
+    },
+    {
+      "name": "業務代行＋AIエージェント",
+      "example": "ハジメバ（M&A推進室とM&AソーシングAIを並べて提供）",
+      "url": "https://hajimeba.co.jp/"
+    }
+  ],
+  "delivery": [
+    "事業会社の経営企画向けWebアプリ。自社の戦略を入れると、切り口ごとに分けた買収候補と理由、根拠資料へのリンクが出る",
+    "M&A助言会社向けの調査レポート。担当者が選別して顧客に渡す",
+    "既存の企業データベースやCRMに理由の候補を返すAPI"
+  ],
+  "stack": [
+    "QD-Rec の公開コード（Python、Apache 2.0）",
+    "OpenRouter 経由のLLM（理由の生成役と採点役を分ける）",
+    "埋め込み（text-embedding-3-small など）",
+    "EDINET の開示書類と、契約した未上場企業のデータ",
+    "根拠の文を元資料と照合する検査",
+    "PostgreSQL＋pgvector、Webアプリ"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "M&A業務に携わり課題があると答えた55名のうち、候補の選定・絞り込みを挙げたのは40.0%。ただし最多は人材不足の52.7%で、標本も小さい。「理由の切り口が足りない」という課題を直接示す調査は見つからなかった。",
+      "source": "https://diggle.jp/news/pressrelease/20260106/"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "国内のM&A件数は2025年に5,115件で過去最多。一方、候補探しのソフトだけの国内市場規模は見つからず、世界の数字は調査会社で2倍以上違う。",
+      "source": "https://diggle.jp/news/pressrelease/20260106/"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "複数の買収理由を同時に試すことはGrataが打ち出している。国内製品は届いた案件の処理が中心で空きはありそうだが、その空きに対価を払う顧客と、QD-Rec でなければならない理由を出典で示せなかった。",
+      "source": "https://grata.com/resources/agentic-ai-changing-buyer-list-building"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "△",
+      "why": "TRL 3〜4 相当（筆者の目安）。公開コードはあるが、評価はLLMの採点で、M&A の平均点は10点満点で2.55〜3.04点。入力にない事柄を書いた例も発表元が認めている。",
+      "source": "https://arxiv.org/html/2610.23470"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "○",
+      "why": "1回の探索のAPI費用は約13〜62ドルと論文が推定。数人で試作できる規模。未上場企業のデータの契約費は確認できていない。",
+      "source": "https://arxiv.org/html/2610.23470"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "有価証券の価値などの分析に基づく投資判断を、契約に基づき助言する事業は、投資助言業の登録が要る。上場株の取得を勧める形が該当するかは、専門家への確認が要る。",
+      "source": "https://lfb.mof.go.jp/kantou/kinyuu/toushijogen/annai.htm"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "コードは Apache 2.0、論文は CC BY 4.0。論文のM&Aデータは有料の LSEG Workspace で、同梱されていない。特許は調べきれていない。",
+      "source": "https://github.com/SakanaAI/QD-Rec"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "経営企画への直販か、M&A助言会社経由。国内の先行企業は仲介・業務代行の接点を持っており、新規参入者は接点作りから始める。",
+      "source": "https://hajimeba.co.jp/"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "国内の近い製品は月額5万〜10万円。候補探しは時々しか使わないため、継続課金には案件管理などの日常業務が要る（筆者の見立て）。",
+      "source": "https://prtimes.jp/main/html/rd/p/000000002.000193788.html"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "誤った事実を含む理由、売る意思のない企業ばかりの候補、既存製品による同じ手法の取り込みがリスク。元資料との照合と人の選別で誤りは減らせるが、取り込みを防ぐ手は見つからない。",
+      "source": "https://sakana.ai/qd-rec/"
+    }
+  ],
+  "sources": [
+    "https://sakana.ai/qd-rec/",
+    "https://arxiv.org/html/2610.23470",
+    "https://github.com/SakanaAI/QD-Rec",
+    "https://grata.com/resources/agentic-ai-changing-buyer-list-building",
+    "https://grata.com/resources/agentic-search-changing-m-a",
+    "https://prtimes.jp/main/html/rd/p/000000002.000193788.html",
+    "https://prtimes.jp/main/html/rd/p/000000008.000163771.html",
+    "https://hajimeba.co.jp/",
+    "https://prtimes.jp/main/html/rd/p/000000001.000195603.html",
+    "https://diggle.jp/news/pressrelease/20260106/",
+    "https://www.rieti.go.jp/jp/events/bbl/26061101_okada.pdf",
+    "https://j-net21.smrj.go.jp/news/nskto6000001zltv.html",
+    "https://www.verifiedmarketresearch.com/product/ma-platforms-market/",
+    "https://datahorizzonresearch.com/m-and-a-platform-market-74502",
+    "https://salesnow.jp/",
+    "https://www.inven.ai/articles/deal-sourcing-platform-comparison-inven-vs-grata",
+    "https://dealroom.net/blog/ai-deal-sourcing",
+    "https://www.capterra.com/p/193002/Product-Search/reviews/",
+    "https://markezine.jp/article/detail/52215",
+    "https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0030.html",
+    "https://lfb.mof.go.jp/kantou/kinyuu/toushijogen/annai.htm",
+    "https://blogs.itmedia.co.jp/serial/2026/08/aimageminideep_research.html"
+  ]
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 628" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>Motoiro system architecture</title>
+<desc>A detector head is added to the lab's X-ray source and sample stage, and an FPGA board reduces the image stream to photon records. An analysis PC makes element images and stores them in-house. Linking to quality control comes later.</desc>
+<defs><marker id="architecture-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker><marker id="architecture-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="architecture-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b57d0"/></marker><marker id="architecture-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f7b4f"/></marker></defs>
+<rect width="800" height="628" fill="#ffffff"/>
+<path d="M250,44 H784 V590 H500 V346 H250 Z" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="264" y="70" font-size="16" fill="#0f7b4f" font-weight="700">Scope provided by Motoiro</text>
+<text x="16" y="30" font-size="16" fill="#0b57d0" font-weight="700">What the lab already has</text>
+<rect x="16" y="44" width="210" height="302" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="28" y="70" font-size="15" fill="#14181f" font-weight="700">Shielding, interlock</text>
+<text x="28" y="90" font-size="14.5" fill="#14181f">Open door stops X-rays</text>
+<rect x="46" y="112" width="150" height="56" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="121" y="146" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">X-ray source</text>
+<path d="M121,170 V226" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-k)" stroke-dasharray="5 4"/>
+<text x="132" y="204" font-size="15" fill="#14181f">X-rays</text>
+<rect x="46" y="230" width="150" height="72" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<rect x="86" y="242" width="35" height="14" rx="0" fill="#c2410c" stroke="#14181f" stroke-width="1"/>
+<rect x="121" y="242" width="35" height="14" rx="0" fill="#0f7b4f" stroke="#14181f" stroke-width="1"/>
+<text x="121" y="286" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">Sample stage</text>
+<path d="M160,238 H238 V160 H258" fill="none" stroke="#0f7b4f" stroke-width="2" marker-end="url(#architecture-g)"/>
+<text x="206" y="328" font-size="14.5" fill="#0f7b4f" text-anchor="end">Fluorescent X-rays</text>
+<rect x="262" y="100" width="170" height="124" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="274" y="125" font-size="17" fill="#14181f" font-weight="700">Detector head</text>
+<text x="274" y="152" font-size="15" fill="#14181f">Sensor: IMX711</text>
+<text x="274" y="176" font-size="15" fill="#14181f">500 V-class power</text>
+<text x="274" y="200" font-size="15" fill="#14181f">Temperature control</text>
+<path d="M434,162 H594" fill="none" stroke="#14181f" stroke-width="3" marker-end="url(#architecture-k)"/>
+<text x="513" y="128" font-size="16" fill="#14181f" font-weight="700" text-anchor="middle">Image stream</text>
+<text x="513" y="150" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">Up to 26,100 frames/s</text>
+<text x="513" y="186" font-size="14.5" fill="#14181f" text-anchor="middle">2.88 Gbps × 48 lanes</text>
+<rect x="600" y="100" width="166" height="124" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="612" y="125" font-size="17" fill="#14181f" font-weight="700">Processing board</text>
+<text x="612" y="152" font-size="16" fill="#0f7b4f" font-weight="700">FPGA</text>
+<text x="612" y="176" font-size="15" fill="#14181f">Finds photons,</text>
+<text x="612" y="200" font-size="15" fill="#14181f">reduces data</text>
+<rect x="592" y="92" width="182" height="140" rx="6" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M528,280 H576 L598,232" fill="none" stroke="#14181f" stroke-width="2"/>
+<circle cx="598" cy="232" r="4" fill="#14181f" stroke="none"/>
+<rect x="264" y="254" width="264" height="58" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="276" y="277" font-size="16" fill="#14181f" font-weight="700">Key point</text>
+<text x="276" y="300" font-size="15" fill="#14181f">Reduce to photons near sensor</text>
+<path d="M684,234 V400" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-k)"/>
+<text x="674" y="318" font-size="15" fill="#14181f" font-weight="700" text-anchor="end">Photon records with</text>
+<text x="674" y="339" font-size="15" fill="#14181f" font-weight="700" text-anchor="end">position and energy</text>
+<rect x="520" y="404" width="246" height="166" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="532" y="430" font-size="17" fill="#14181f" font-weight="700">Analysis PC</text>
+<text x="532" y="458" font-size="15" fill="#14181f">Computes on GPU</text>
+<text x="532" y="484" font-size="15" fill="#0f7b4f" font-weight="700">Analysis software</text>
+<text x="532" y="510" font-size="15" fill="#14181f">• Element images</text>
+<text x="532" y="534" font-size="15" fill="#14181f">• Reports</text>
+<rect x="660" y="470" width="42" height="34" rx="0" fill="#c2410c" stroke="#14181f" stroke-width="1"/>
+<rect x="702" y="470" width="42" height="34" rx="0" fill="#0f7b4f" stroke="#14181f" stroke-width="1"/>
+<rect x="660" y="504" width="84" height="16" rx="0" fill="#0b57d0" stroke="#14181f" stroke-width="1"/>
+<path d="M518,440 H334" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-k)"/>
+<text x="16" y="384" font-size="16" fill="#0b57d0" font-weight="700">Customer's in-house</text>
+<rect x="56" y="396" width="274" height="100" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="70" y="422" font-size="17" fill="#14181f" font-weight="700">In-house storage</text>
+<text x="70" y="448" font-size="15" fill="#14181f">Photon records, conditions,</text>
+<text x="70" y="471" font-size="15" fill="#14181f">calibration data</text>
+<path d="M518,548 H334" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-k)" stroke-dasharray="6 5"/>
+<text x="418" y="538" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">Later stage</text>
+<rect x="56" y="520" width="274" height="54" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="193" y="553" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">Quality control system</text>
+<text x="16" y="612" font-size="16" fill="#14181f" font-weight="700">Nothing sent to an external cloud (first version)</text>
+<text x="784" y="612" font-size="14.5" fill="#14181f" text-anchor="end">Design proposal</text>
+</svg>

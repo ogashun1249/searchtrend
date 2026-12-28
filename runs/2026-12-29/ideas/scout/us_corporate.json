@@ -1,0 +1,148 @@
+{
+  "group": "us_corporate",
+  "collected_at": "2026-12-28",
+  "candidates": [
+    {
+      "id": "pdd-kit-proof-driven-development",
+      "research_title": "Formally verifying agent-written full-stack web apps with PDD Kit",
+      "org": "Microsoft Research（Catalyst Lab、RiSE）/ GitHub Next",
+      "country": "US",
+      "published": "2026-11-05",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/",
+      "paper_url": "",
+      "what_is_new": "AIエージェントが書くコードに対し、利用者の意図を平易な言葉の確認を通じて形式仕様にし、検証器（ブログの例は Rust と Verus）で全入力について証明し、証明できない部分はテストで確かめる手順をまとめた道具。結果は Proven / Tested / Trusted / Not applicable の4区分で示す。",
+      "evidence_of_usefulness": "ブログによると、約5,000行の Rust 製ウェブアプリ（Pet Store）のログイン処理を検証し、既存のバグを見つけた。開発者は生成コードを1行ずつ読まずに意図を確認した。信頼する前提は6個。実証は1アプリの一部で、従来比の数値は無い（ブログ本文）。プロジェクトページは研究プロトタイプと明記（https://www.microsoft.com/en-us/research/project/pdd-kit/）。",
+      "existing_products": [
+        {
+          "name": "Kiro（AWS）の spec correctness",
+          "url": "https://kiro.dev/docs/specs/correctness/",
+          "note": "仕様から性質ベースのテストを作る。公式文書は形式検証ではないと明記。"
+        },
+        {
+          "name": "&Truth",
+          "url": "https://unite.ai/and-truth-raises-70m-seed-to-build-universal-verification-machine-for-code",
+          "note": "2026-10-29 に表に出た企業（シード7000万ドル）。任意の言語のコードを Lean で証明する仕組みを作っている段階（Unite.AI の報道。一次情報ではない）。"
+        },
+        {
+          "name": "PDD Kit（研究プロトタイプ）",
+          "url": "https://github.com/githubnext/pdd-kit/blob/main/README.md",
+          "note": "公開されている本研究の道具。製品ではない。README は本調査では開いていない（リンクはプロジェクトページで確認）。"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "AIにコードを書かせる小さな開発会社が、ログイン・決済・権限など失敗が高くつく部分について、行単位のレビューの代わりに証明つきの保証を顧客に示せる（導入支援や受託検証）。",
+      "unmet_need": {
+        "product": "Kiro の property-based testing",
+        "gap": "正しさの証拠は示すが証明ではなく、テストが通ってもバグが無いことは保証しない",
+        "who": "AIが生成したコードに保証が必要な開発者（対象者の記述は本調査の解釈。出典は製品の公式文書の制限の記載）",
+        "url": "https://kiro.dev/docs/specs/correctness/",
+        "quote": "It is not formal verification, so passing tests raise confidence but do not guarantee the absence of bugs."
+      },
+      "scale_guess": "small",
+      "notes": "仕様が誤っていれば誤ったコードが証明される（ブログの FAQ）。GitHub リポジトリのライセンスは未確認。Microsoft と GitHub の成果なので、本家の製品への取り込みがあり得る（推測）。"
+    },
+    {
+      "id": "sparse-supervision-distillation",
+      "research_title": "Extremely Sparse Supervision Incentivizes Reasoning Ability",
+      "org": "Amazon（ASCS AI Lab）、Duke University ほか",
+      "country": "US",
+      "published": "2026-12-21",
+      "primary_url": "https://www.amazon.science/blog/extremely-sparse-supervision-in-llm-post-training",
+      "paper_url": "https://arxiv.org/abs/2609.04565",
+      "what_is_new": "推論モデルの on-policy 蒸留で、教師モデルの評価を1回の出力につき1〜2トークンだけ残して学習する方法。論文の要旨では全トークンの約0.05%で、多くの場合、全トークン学習と同等以上になった。論文の初版は arXiv に 2026-09-03、解説ブログは 2026-12-21。",
+      "evidence_of_usefulness": "Qwen3 の教師・生徒9通りすべてで、ランダムに選んだ1トークンだけでも推論力が向上。主実験（生徒 Qwen3-8B、教師 Qwen3-4B-Instruct-2507、AIME 2025）では、まばらな学習の生徒が全トークン学習の生徒と教師を上回った（ブログ）。コード推論、Llama、PPO でも確認（要旨）。出力層のロジット保持が [B,T,V] から [B,V] に縮む（論文の付録B.1）。",
+      "existing_products": [
+        {
+          "name": "Amazon Bedrock Model Distillation",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+          "note": "蒸留の管理サービス。教師の応答を使って生徒を追加学習する方式で、文書にこのトークン選択の手法の記載は見当たらない。"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "限られた GPU しか持たない企業向けに、小型の推論モデルを少ないメモリで蒸留する受託や学習ツールを提供する。",
+      "scale_guess": "small",
+      "notes": "メモリの削減量や学習費用の削減率はブログに数値が無い。実験は数学・コードが中心で、業務データでの効果は未確認。コード公開は未確認。「implementation_level: none」は検索でこの手法を使う製品が見つからなかったという意味。"
+    },
+    {
+      "id": "dynamic-short-convolutions",
+      "research_title": "Dynamic Short Convolutions Improve Transformers",
+      "org": "IBM Research（MIT-IBM の研究者を含む著者陣: Sieberling, Runwal, Panda, Kim）",
+      "country": "US",
+      "published": "2026-12-07",
+      "primary_url": "https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers",
+      "paper_url": "https://research.ibm.com/publications/dynamic-short-convolutions-improve-transformers",
+      "what_is_new": "入力に応じてフィルタが変わる短い畳み込みを、Transformer の追加の基本部品にする手法。専用の Triton カーネルを公開している。NeurIPS 2026 の論文。",
+      "evidence_of_usefulness": "150M〜2Bパラメータの言語モデル学習で、QKV に適用すると1.33倍、全線形層の後に適用すると1.60倍の計算効率（同じ損失に必要な学習 FLOPs が約25%・37%減）。学習スループットの低下は基準の約8%以内。H100 上でカーネルは torch.compile の最良基準より1.8〜3.9倍速い（IBM のブログ本文）。",
+      "existing_products": [
+        {
+          "name": "LFM2（Liquid AI）",
+          "url": "https://arxiv.org/abs/2511.23404",
+          "note": "ゲート付きの短い畳み込みを組み込んだ公開モデル群。近い考え方だが、本研究の動的フィルタそのものではない。"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "自社専用の小型言語モデルを一から学習する企業の学習計算費を下げる（学習受託や最適化済み実装の提供）。",
+      "scale_guess": "large",
+      "notes": "効果は事前学習からの話で、既存の学習済みモデルに後付けできるとは示されていない。検証は 2B（MoE は総7B）まで。コードは https://github.com/OliverSieberling/dynamic-conv1d （ブログ記載。本環境では開けず、ライセンス未確認）。"
+    }
+  ],
+  "lists_read": [
+    {
+      "url": "https://research.google/blog/",
+      "method": "curl",
+      "latest": "2026-12-23"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/blog/",
+      "method": "curl",
+      "latest": "2026-12-14"
+    },
+    {
+      "url": "https://ai.meta.com/blog/",
+      "method": "curl",
+      "latest": "2026-07-27"
+    },
+    {
+      "url": "https://www.anthropic.com/research",
+      "method": "curl",
+      "latest": "2026-12-23"
+    },
+    {
+      "url": "https://openai.com/research/",
+      "method": "curl",
+      "latest": "2026-12-11"
+    },
+    {
+      "url": "https://research.ibm.com/blog",
+      "method": "curl",
+      "latest": "2026-12-21"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/tag/nvidia-research/",
+      "method": "curl",
+      "latest": "2026-11-09"
+    },
+    {
+      "url": "https://www.amazon.science/blog",
+      "method": "curl",
+      "latest": "2026-12-28"
+    },
+    {
+      "url": "https://confidentialcomputing.io/blog/",
+      "method": "curl",
+      "latest": "2026-12-15"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/",
+      "method": "curl",
+      "latest": "2026-12-18"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://deepmind.google/discover/blog/",
+      "code": "other",
+      "reason": "200（https://deepmind.google/blog/ へ転送）で見出しは取れたが、日付が月まで（December 2026）しか無く、日まで特定できない"
+    }
+  ]
+}

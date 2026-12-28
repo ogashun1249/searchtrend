@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>ウラヅケのシステム構成</title>
+<desc>顧客のGitHubから対象の関数と必要な型・テストを顧客別の実行環境に渡し、証明つきの変更案と報告書を返す。証明の検査は顧客のGitHub Actionsで動き続ける。</desc>
+<defs><marker id="architecture-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#14181f"/></marker></defs>
+<rect width="800" height="600" fill="#ffffff"/>
+<rect x="16" y="16" width="220" height="496" rx="10" fill="#ECF0F5" stroke="#0b57d0" stroke-width="2" />
+<text x="30" y="42" font-size="16" font-weight="700" fill="#0b57d0" text-anchor="start">顧客の GitHub と端末</text>
+<rect x="376" y="16" width="210" height="346" rx="10" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2" />
+<text x="388" y="42" font-size="16" font-weight="700" fill="#0f7b4f" text-anchor="start">ウラヅケの</text>
+<text x="388" y="64" font-size="16" font-weight="700" fill="#0f7b4f" text-anchor="start">顧客別の実行環境</text>
+<rect x="656" y="16" width="134" height="234" rx="10" fill="#ECF0F5" stroke="#14181f" stroke-width="2" />
+<text x="668" y="42" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">外部のAI</text>
+<rect x="50" y="60" width="172" height="90" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="62" y="88" font-size="17" font-weight="700" fill="#14181f" text-anchor="start">リポジトリ</text>
+<text x="62" y="114" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">コードと変更の</text>
+<text x="62" y="135" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">履歴</text>
+<rect x="50" y="246" width="172" height="84" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="62" y="274" font-size="17" font-weight="700" fill="#14181f" text-anchor="start">技術責任者の端末</text>
+<text x="62" y="300" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">報告書を読む</text>
+<rect x="50" y="396" width="172" height="94" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="62" y="424" font-size="17" font-weight="700" fill="#14181f" text-anchor="start">GitHub Actions</text>
+<text x="62" y="450" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">証明を必須チェック</text>
+<text x="62" y="471" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">として実行</text>
+<rect x="42" y="388" width="188" height="110" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M50 130H30V440H40" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-a)"/>
+<text x="38" y="202" font-size="14" font-weight="400" fill="#14181f" text-anchor="start">変更のたびに検査</text>
+<rect x="390" y="80" width="182" height="64" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="402" y="106" font-size="17" font-weight="700" fill="#14181f" text-anchor="start">PDD Kit</text>
+<text x="402" y="130" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">版を固定</text>
+<path d="M481 144V160" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-a)"/>
+<rect x="390" y="162" width="182" height="104" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="402" y="188" font-size="17" font-weight="700" fill="#14181f" text-anchor="start">検証器</text>
+<text x="402" y="212" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">LemmaScript</text>
+<text x="402" y="233" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Verus</text>
+<text x="402" y="254" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Gobra</text>
+<rect x="390" y="284" width="182" height="64" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="402" y="310" font-size="17" font-weight="700" fill="#14181f" text-anchor="start">記録</text>
+<text x="402" y="334" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">規則・前提・承認者</text>
+<path d="M481 266V282" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-a)"/>
+<path d="M222 92H374" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-a)"/>
+<text x="306" y="63" font-size="14" font-weight="700" fill="#14181f" text-anchor="middle">対象の関数と</text>
+<text x="306" y="82" font-size="14" font-weight="700" fill="#14181f" text-anchor="middle">必要な型・テスト</text>
+<path d="M376 122H224" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-a)"/>
+<text x="306" y="142" font-size="14" font-weight="400" fill="#14181f" text-anchor="middle">規則と証明の</text>
+<text x="306" y="161" font-size="14" font-weight="400" fill="#14181f" text-anchor="middle">入った変更案</text>
+<text x="306" y="180" font-size="14" font-weight="400" fill="#14181f" text-anchor="middle">（プルリクエスト）</text>
+<path d="M376 268H224" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-a)"/>
+<text x="306" y="258" font-size="14" font-weight="700" fill="#14181f" text-anchor="middle">日本語の報告書</text>
+<rect x="376" y="404" width="210" height="86" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<circle cx="402" cy="430" r="9" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/><path d="M386 460V456Q386 443 402 443Q418 443 418 456V460Z" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="430" y="440" font-size="17" font-weight="700" fill="#14181f" text-anchor="start">ウラヅケの担当者</text>
+<text x="430" y="466" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">失敗の原因を見る</text>
+<path d="M376 424H358V312H224" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-a)"/>
+<text x="296" y="332" font-size="14" font-weight="400" fill="#14181f" text-anchor="middle">仕様の変更か</text>
+<text x="296" y="351" font-size="14" font-weight="400" fill="#14181f" text-anchor="middle">バグかを返す</text>
+<path d="M222 474H374" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-a)"/>
+<text x="299" y="464" font-size="14" font-weight="400" fill="#14181f" text-anchor="middle">証明の失敗を通知</text>
+<rect x="666" y="58" width="114" height="164" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2" />
+<text x="678" y="84" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">コーディング</text>
+<text x="678" y="105" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">エージェント</text>
+<text x="678" y="126" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">のモデル</text>
+<text x="678" y="160" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Claude Code</text>
+<text x="678" y="181" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Codex</text>
+<text x="678" y="202" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">など</text>
+<path d="M588 112H654" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#architecture-a)" marker-start="url(#architecture-a)"/>
+<text x="621" y="134" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">事前の</text>
+<text x="621" y="153" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">同意が</text>
+<text x="621" y="172" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">要る</text>
+<rect x="42" y="528" width="544" height="64" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2" />
+<path d="M124 528L136 499L148 528" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<text x="54" y="551" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">ポイント</text>
+<text x="54" y="573" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">証明の検査が顧客の CI に残り、変更のたびに動く</text>
+</svg>

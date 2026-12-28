@@ -1,0 +1,167 @@
+{
+  "group": "jp_public",
+  "collected_at": "2026-12-28",
+  "candidates": [
+    {
+      "id": "masld-behavior-priority-bayesnet",
+      "research_title": "Profile-specific Bayesian network prioritization of lifestyle behaviors associated with MASLD in 5.2 million adults（AIが示す、あなたのための脂肪肝対策シミュレーション）",
+      "org": "東京大学病院・東京大学大学院医学系研究科",
+      "country": "JP",
+      "published": "2026-12-24",
+      "primary_url": "https://www.h.u-tokyo.ac.jp/press/__icsFiles/afieldfile/2026/12/24/release_20261224.pdf",
+      "paper_url": "",
+      "what_is_new": "JMDC の健診データ 5,199,213 人を使い、特定健診の質問票に対応する6つの生活習慣と脂肪肝（MASLD）の関係をベイジアンネットワークにした。性別・年代・習慣の組み合わせごとに、ある習慣だけが健康的だったと仮定した場合の推定確率の変化を計算できる。npj Digital Medicine に 2026-12-21 掲載。",
+      "evidence_of_usefulness": "例として40歳男性は推定確率23.1%が早食いだけ健康的と仮定すると14.7%、同程度の23.7%の55歳女性は運動習慣を仮定しても20.9%で、効く習慣が人により異なる（リリース「研究の内容」）。約247万人の追跡解析で早食いは約1年後の新たなMASLDと関連（1.60倍）。無料ウェブツールを公開。一時点データのモデル推定で、介入効果は示していない。",
+      "existing_products": [
+        {
+          "name": "MASLD 生活習慣シミュレーション（研究グループの無料ウェブツール）",
+          "url": "https://liver-prediction.shinyapps.io/masld_behavior_app/",
+          "note": "研究そのもののデモ。事業サービスではない（URLはリリース記載。今回は開いていない）"
+        },
+        {
+          "name": "NEC 健診結果予測シミュレーション",
+          "url": "https://jpn.nec.com/nsi/sl/healthcheckup_sim/index.html",
+          "note": "健診データから将来の健診結果を予測する製品（検索結果で確認。ページは403で中身は未確認）"
+        },
+        {
+          "name": "日立 国保ヘルスアップソリューション",
+          "url": "https://www.hitachi.co.jp/Prod/comp/app/health_support/index.html",
+          "note": "健診・レセプトデータを使う保健事業支援。習慣の優先順位づけの有無は未確認"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "健保組合や特定保健指導の事業者が、対象者ごとに「まず見直す生活習慣」を1つに絞って示せるようにする。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "横断データのモデル推定で、習慣を変えれば下がるとは言えない（原文で明記）。健康に関する表示や医療機器該当性の確認が要る。学習データは JMDC 社のもので、モデルの商用利用条件は未確認。朝食欠食は推定が一貫せずツールから除外。"
+    },
+    {
+      "id": "xrcmos-3d-stacked-element-imaging",
+      "research_title": "元素分布を映す3次元積層型X線CMOSセンサーを開発－厚いシリコン内の電荷を微小電極に導く画素構造を発明－",
+      "org": "理化学研究所 放射光科学研究センター（ソニーセミコンダクタソリューションズ、ソニーセミコンダクタマニュファクチャリングと連携）",
+      "country": "JP",
+      "published": "2026-12-28",
+      "primary_url": "https://www.riken.jp/press/2026/20261228_1/index.html",
+      "paper_url": "",
+      "what_is_new": "厚さ650μmのシリコンで生じた電荷を直径0.2μmの電極に集める画素構造（SCC）を発明し、Cu-Cu接続の3次元積層と組み合わせて低ノイズ化した。IEDM 2026（2026-12-14）で発表。",
+      "evidence_of_usefulness": "8keVのX線に対しエネルギー分解能260eV、読み出し回路の入力容量18.6fF、毎秒26,100フレーム読み出しで初段回路の消費電力は1画素2.3μW。チタン・鉄・ニッケル・銅・金の5元素を画像で識別（リリース「研究手法と成果」）。このセンサーを搭載した検出器 CITIUS は SPring-8、NanoTerasu、APS、ESRF に導入されている（「今後の期待」）。",
+      "existing_products": [
+        {
+          "name": "X線検出器 CITIUS（理研）",
+          "url": "https://www.riken.jp/press/2026/20261228_1/index.html",
+          "note": "本センサー搭載。導入先は放射光施設で、研究室・工場向けは応用の見込み"
+        },
+        {
+          "name": "Sigray AttoMap 蛍光X線分析装置（キヤノンMJ取扱）",
+          "url": "https://canon.jp/biz/product/indtech/sigray/lineup/attomap/spec",
+          "note": "元素マッピングの市販装置。ステージ移動を伴う仕様で、2次元センサーで一度に撮る方式とは異なる"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "電子部品や材料の製造・品質保証の担当者が、試料を壊さず元素の分布を画像で確かめられるようにする。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "X線管を使う研究室・工場向け装置は「見込み」の段階。センサー製造は大規模投資が必要で、理研・ソニーの特許がある可能性（権利関係は未確認）。小さく始めるなら検出器を組み込む装置・解析ソフト側。"
+    },
+    {
+      "id": "materials-extrapolation-decoupled-transfer",
+      "research_title": "Achieving Robust Extrapolation in Materials Property Prediction via Decoupled Transfer Learning",
+      "org": "東京大学 生産技術研究所",
+      "country": "JP",
+      "published": "2026-11-25",
+      "primary_url": "https://www.iis.u-tokyo.ac.jp/ja/news/5203/",
+      "paper_url": "https://doi.org/10.1103/pbrg-x848",
+      "what_is_new": "事前学習したグラフニューラルネットワークの特徴抽出と物性予測を切り分ける転移学習を検証し、学習範囲外の物性値の予測（外挿）を改善した。公開済みの学習済みモデルと標準的な回帰手法だけで導入でき、新たな大規模学習は要らない。",
+      "evidence_of_usefulness": "2018年までのデータで学習し2021年までに追加された合金を予測する時間分割ベンチマークで、外挿領域のRMSEが従来の一括学習GNNの2.778 eV/atomに対し0.881 eV/atom（リリース「概要」）。計算データベース（Materials Project）上の評価で、実験での材料発見は示していない。",
+      "existing_products": [
+        {
+          "name": "MI-6 miHub",
+          "url": "https://monoist.itmedia.co.jp/mn/articles/2507/14/news011_2.html",
+          "note": "実験計画を支援するMIサービス。ベイズ最適化が基盤で、本手法の利用は確認できない"
+        },
+        {
+          "name": "日立 AI・インフォマティクスソリューション（材料開発）",
+          "url": "https://www.hitachi.co.jp/app/mi/",
+          "note": "材料の特性予測を含むMI支援。本手法の利用は確認できない"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "電池や合金の開発担当者が、手持ちの実績より高い性能の候補を選ぶ時の予測の外れを減らす。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "MIの製品・サービス自体は多い（few は本手法を使う製品が見つからないという意味）。手法が単純で真似されやすい。今後の展望はリチウム空気電池などへの適用で、実証はこれから。学習済みモデルのライセンス確認が必要。"
+    },
+    {
+      "id": "nr-sidelink-autonomous-relay-rsu",
+      "research_title": "5Gサイドリンクを基盤とした自律中継型V2X無線システムの開発・実証に成功",
+      "org": "京都大学大学院情報学研究科（原田博司研究室）",
+      "country": "JP",
+      "published": "2026-12-01",
+      "primary_url": "https://www.kyoto-u.ac.jp/sites/default/files/2026-12/web-2612-Harada-e743294906fe01878d14c420d87e999c.pdf",
+      "paper_url": "",
+      "what_is_new": "5Gサイドリンク（Mode 2）で、直接通信が受信できなかったと判断した時だけ路側機などが中継するプロトコルを、OpenAirInterface を使ったソフトウェア無線機に実装した。中継端末の探索や経路構築の手順が要らない。",
+      "evidence_of_usefulness": "実際の交差点で車両2台と建物3階の路側機を使い実証。中継なしでは伝送速度が最大値（0.54Mbit/s）の50〜100%で変動し、中継ありでは交差点の約80〜150m手前からほぼ最大速度を維持（PDF「研究成果」）。実験周波数は5.25GHz。",
+      "existing_products": [
+        {
+          "name": "Cohda Wireless の V2X 路側機・車載機",
+          "url": "https://autotechinsight.spglobal.com/news/5267652/cohda-develops-new-rsu-and-obu-to-enhance-v2x",
+          "note": "V2X路側機の市販例（検索結果で確認）。本研究の5G NRサイドリンク自律中継への対応は確認できない"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "工場・港湾・建設現場などで自動走行車両を運用する事業者の、見通しの悪い交差点で通信が途切れる困りごとを減らす。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "想定用途として原文にあるのは公道の協調型自動運転で、構内利用は当方の推測。車両2台の試験で、多数の端末がいる環境は今後の課題。NICT委託研究。公道利用は周波数制度（5.9GHz帯の検討中）に左右される。"
+    }
+  ],
+  "lists_read": [
+    {
+      "url": "https://www.riken.jp/press/",
+      "method": "curl",
+      "latest": "2026-12-28"
+    },
+    {
+      "url": "https://www.nii.ac.jp/news/release/",
+      "method": "curl",
+      "latest": "2026-12-25"
+    },
+    {
+      "url": "https://www.nict.go.jp/press/",
+      "method": "curl",
+      "latest": "2026-12-17"
+    },
+    {
+      "url": "https://www.u-tokyo.ac.jp/focus/ja/press/",
+      "method": "curl",
+      "latest": "2026-12-29"
+    },
+    {
+      "url": "https://www.kyoto-u.ac.jp/ja/research-news",
+      "method": "curl",
+      "latest": "2026-12-25"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://www.nedo.go.jp/news/press/",
+      "code": "curl_403",
+      "reason": "403。回避せず site: の WebSearch で代替（新しい候補は得られず）"
+    },
+    {
+      "url": "https://www.titech.ac.jp/news",
+      "code": "other",
+      "reason": "200 だが見出しと日付が取れない（旧東工大のページで、一覧はスクリプト描画）。WebSearch で代替"
+    },
+    {
+      "url": "https://www.osaka-u.ac.jp/ja/news/topics",
+      "code": "other",
+      "reason": "200 だが見出しと日付が取れない。WebSearch で代替"
+    },
+    {
+      "url": "https://jpn.nec.com/nsi/sl/healthcheckup_sim/index.html",
+      "code": "curl_403",
+      "reason": "既存製品の確認で403。検索結果の確認にとどめた"
+    }
+  ]
+}

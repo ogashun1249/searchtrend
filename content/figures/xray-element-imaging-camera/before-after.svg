@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 628" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>電荷を集める電極の違い</title>
+<desc>上は画素の広い範囲を覆う電極で集める従来の構造。下は画素の端の電荷も中央の直径0.2µmの電極へ導く今回の構造で、雑音のピークは電子20個分。</desc>
+<defs><marker id="before-after-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker><marker id="before-after-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="before-after-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b57d0"/></marker><marker id="before-after-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f7b4f"/></marker></defs>
+<rect width="800" height="628" fill="#ffffff"/>
+<text x="16" y="30" font-size="17" fill="#0b57d0" font-weight="700">従来の一般的なハイブリッド型</text>
+<rect x="30" y="70" width="420" height="120" rx="0" fill="#ECF0F5" stroke="#14181f" stroke-width="2"/>
+<path d="M170,70 V190" fill="none" stroke="#AEB8C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M310,70 V190" fill="none" stroke="#AEB8C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="30" y="210" width="420" height="34" rx="0" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="240" y="233" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">信号を読むチップ</text>
+<path d="M240,44 V67" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#before-after-k)"/>
+<text x="252" y="60" font-size="15" fill="#14181f">X線</text>
+<path d="M100,196 V210" fill="none" stroke="#14181f" stroke-width="3"/>
+<rect x="40" y="184" width="120" height="12" rx="0" fill="#14181f" stroke="#14181f" stroke-width="0"/>
+<circle cx="54" cy="108" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M54,116 V180" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="100" cy="108" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M100,116 V180" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="146" cy="108" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M146,116 V180" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<path d="M240,196 V210" fill="none" stroke="#14181f" stroke-width="3"/>
+<rect x="180" y="184" width="120" height="12" rx="0" fill="#14181f" stroke="#14181f" stroke-width="0"/>
+<circle cx="194" cy="108" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M194,116 V180" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="240" cy="108" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M240,116 V180" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="286" cy="108" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M286,116 V180" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<path d="M380,196 V210" fill="none" stroke="#14181f" stroke-width="3"/>
+<rect x="320" y="184" width="120" height="12" rx="0" fill="#14181f" stroke="#14181f" stroke-width="0"/>
+<circle cx="334" cy="108" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M334,116 V180" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="380" cy="108" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M380,116 V180" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="426" cy="108" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M426,116 V180" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<text x="470" y="86" font-size="16" fill="#14181f" font-weight="700">画素の広い範囲を覆う電極</text>
+<path d="M466,81 L436,186" fill="none" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="436" cy="188" r="3.5" fill="#14181f" stroke="none"/>
+<text x="470" y="122" font-size="16" fill="#14181f">↓</text>
+<text x="470" y="146" font-size="15" fill="#14181f">電気容量が大きい</text>
+<text x="470" y="172" font-size="16" fill="#14181f">↓</text>
+<text x="470" y="196" font-size="15" fill="#14181f" font-weight="700">雑音を下げにくい</text>
+<text x="470" y="232" font-size="14.5" fill="#0b57d0">青い点は、X線で生じた電荷</text>
+<path d="M16,262 H784" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="16" y="292" font-size="17" fill="#0f7b4f" font-weight="700">今回の画素構造（SCC）</text>
+<rect x="30" y="332" width="420" height="120" rx="0" fill="#ECF0F5" stroke="#14181f" stroke-width="2"/>
+<path d="M170,332 V452" fill="none" stroke="#AEB8C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M310,332 V452" fill="none" stroke="#AEB8C6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="30" y="472" width="420" height="34" rx="0" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="240" y="495" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">信号を読むチップ</text>
+<path d="M240,306 V329" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#before-after-k)"/>
+<text x="252" y="322" font-size="15" fill="#14181f">X線</text>
+<path d="M100,458 V472" fill="none" stroke="#14181f" stroke-width="3"/>
+<path d="M46,368 C50,414 74,432 91,442" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="46" cy="362" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M154,368 C150,414 126,432 109,442" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="154" cy="362" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M100,376 V438" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="100" cy="370" r="5" fill="#0b57d0" stroke="none"/>
+<circle cx="100" cy="452" r="5" fill="#14181f" stroke="none"/>
+<path d="M240,458 V472" fill="none" stroke="#14181f" stroke-width="3"/>
+<path d="M186,368 C190,414 214,432 231,442" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="186" cy="362" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M294,368 C290,414 266,432 249,442" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="294" cy="362" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M240,376 V438" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="240" cy="370" r="5" fill="#0b57d0" stroke="none"/>
+<circle cx="240" cy="452" r="5" fill="#14181f" stroke="none"/>
+<path d="M380,458 V472" fill="none" stroke="#14181f" stroke-width="3"/>
+<path d="M326,368 C330,414 354,432 371,442" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="326" cy="362" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M434,368 C430,414 406,432 389,442" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="434" cy="362" r="5" fill="#0b57d0" stroke="none"/>
+<path d="M380,376 V438" fill="none" stroke="#0b57d0" stroke-width="2" marker-end="url(#before-after-b)"/>
+<circle cx="380" cy="370" r="5" fill="#0b57d0" stroke="none"/>
+<circle cx="380" cy="452" r="5" fill="#14181f" stroke="none"/>
+<rect x="71" y="445" width="14" height="9" rx="0" fill="#6d28d9" stroke="#14181f" stroke-width="1"/>
+<rect x="115" y="445" width="14" height="9" rx="0" fill="#6d28d9" stroke="#14181f" stroke-width="1"/>
+<rect x="211" y="445" width="14" height="9" rx="0" fill="#6d28d9" stroke="#14181f" stroke-width="1"/>
+<rect x="255" y="445" width="14" height="9" rx="0" fill="#6d28d9" stroke="#14181f" stroke-width="1"/>
+<rect x="351" y="445" width="14" height="9" rx="0" fill="#6d28d9" stroke="#14181f" stroke-width="1"/>
+<rect x="395" y="445" width="14" height="9" rx="0" fill="#6d28d9" stroke="#14181f" stroke-width="1"/>
+<rect x="172" y="352" width="136" height="112" rx="6" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M470,322 L308,362" fill="none" stroke="#14181f" stroke-width="2"/>
+<circle cx="308" cy="362" r="4" fill="#14181f" stroke="none"/>
+<rect x="470" y="284" width="314" height="58" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="482" y="307" font-size="16" fill="#14181f" font-weight="700">ここが新しい</text>
+<text x="482" y="330" font-size="15" fill="#14181f">画素の端の電荷も中央の電極へ導く</text>
+<text x="470" y="384" font-size="16" fill="#14181f" font-weight="700">中央の電極 直径0.2µm</text>
+<text x="470" y="406" font-size="15" fill="#14181f">画素の一辺72.6µmの約360分の1</text>
+<path d="M464,379 L458,379 L385,450" fill="none" stroke="#14181f" stroke-width="1.5"/>
+<rect x="470" y="424" width="16" height="10" rx="0" fill="#6d28d9" stroke="#14181f" stroke-width="1"/>
+<text x="494" y="434" font-size="14.5" fill="#14181f">余計な電流（暗電流）を回収する電極</text>
+<path d="M470,490 H452" fill="none" stroke="#14181f" stroke-width="2"/>
+<circle cx="450" cy="490" r="4" fill="#14181f" stroke="none"/>
+<rect x="470" y="450" width="314" height="82" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="482" y="473" font-size="16" fill="#14181f" font-weight="700">ポイント：雑音を小さく</text>
+<text x="482" y="512" font-size="22" fill="#14181f" font-weight="700">電子20個分</text>
+<text x="604" y="506" font-size="14.5" fill="#14181f">雑音のピーク</text>
+<text x="604" y="524" font-size="14.5" fill="#14181f">（研究のセンサーの測定）</text>
+<rect x="16" y="550" width="768" height="40" rx="6" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="400" y="576" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">画素の構造の比較。撮影時間を比べた実験ではない。</text>
+<text x="16" y="614" font-size="14.5" fill="#14181f">電極の大きさは見やすく描いたもので、実際の比とは異なる。</text>
+</svg>

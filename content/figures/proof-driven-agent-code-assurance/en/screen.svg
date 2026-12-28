@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>Urazuke report screen on the scope of guarantees (example)</title>
+<desc>Five rules of an invoice approval system are labeled proved, tested, trusted as an assumption or out of scope, with two approvals and a CI notice.</desc>
+<defs><marker id="screen-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#14181f"/></marker></defs>
+<rect width="800" height="560" fill="#ffffff"/>
+<rect x="16" y="10" width="134" height="30" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="83" y="31" font-size="15" font-weight="400" fill="#14181f" text-anchor="middle">Example screen</text>
+<rect x="16" y="108" width="768" height="442" rx="10" fill="#ffffff" stroke="#14181f" stroke-width="2" />
+<path d="M16 170H784" fill="none" stroke="#14181f" stroke-width="1.5"/>
+<text x="32" y="134" font-size="18" font-weight="700" fill="#14181f" text-anchor="start">Urazuke: scope of guarantee report</text>
+<text x="32" y="158" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Invoice approval system / approval decision function</text>
+<text x="36" y="196" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">Rule</text>
+<text x="478" y="196" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">Coverage</text>
+<path d="M32 206H546" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="36" y="234" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">1</text>
+<text x="56" y="234" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">You cannot approve your own invoice</text>
+<rect x="414" y="213" width="128" height="30" rx="5" fill="#0f7b4f" stroke="#0f7b4f" stroke-width="1.5" />
+<text x="478" y="234" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Proved</text>
+<path d="M32 250H546" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="36" y="278" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">2</text>
+<text x="56" y="278" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Only same-company approvers can approve</text>
+<rect x="414" y="257" width="128" height="30" rx="5" fill="#0f7b4f" stroke="#0f7b4f" stroke-width="1.5" />
+<text x="478" y="278" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Proved</text>
+<path d="M32 294H546" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="36" y="322" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">3</text>
+<text x="56" y="322" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">The approve button shows correctly</text>
+<rect x="414" y="301" width="128" height="30" rx="5" fill="#0b57d0" stroke="#0b57d0" stroke-width="1.5" />
+<text x="478" y="322" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Tested</text>
+<path d="M32 338H546" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="36" y="366" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">4</text>
+<text x="56" y="366" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Logged-in user data is correct</text>
+<rect x="414" y="345" width="128" height="30" rx="5" fill="#fff1a8" stroke="#14181f" stroke-width="1.5" />
+<text x="478" y="366" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">Assumed</text>
+<path d="M32 382H546" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="36" y="410" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">5</text>
+<text x="56" y="410" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Page load speed</text>
+<rect x="414" y="389" width="128" height="30" rx="5" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5" />
+<text x="478" y="410" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">Out of scope</text>
+<rect x="404" y="176" width="148" height="254" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="568" y="184" width="200" height="246" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="582" y="210" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">Rule approval</text>
+<rect x="580" y="222" width="176" height="64" rx="5" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="590" y="247" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Developer's tech lead</text>
+<text x="590" y="272" font-size="15" font-weight="700" fill="#0f7b4f" text-anchor="start">✓ Approved</text>
+<rect x="580" y="296" width="176" height="64" rx="5" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="590" y="321" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Client contact</text>
+<text x="590" y="346" font-size="15" font-weight="700" fill="#0f7b4f" text-anchor="start">✓ Approved</text>
+<rect x="580" y="376" width="176" height="40" rx="6" fill="#14181f" stroke="#14181f" stroke-width="2" />
+<text x="668" y="402" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Export report</text>
+<rect x="32" y="444" width="736" height="92" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="46" y="468" font-size="15" font-weight="700" fill="#c2410c" text-anchor="start">Notice</text>
+<text x="46" y="493" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">CI: a change broke the proof of rule 1. Merge stopped</text>
+<text x="46" y="519" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Verdict: bug (the requester check was dropped)</text>
+<rect x="262" y="10" width="258" height="86" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2" />
+<path d="M466 96L478 175L490 96" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<text x="274" y="33" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">What's new</text>
+<text x="274" y="55" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Shows even what is not</text>
+<text x="274" y="75" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">proved, in 4 categories</text>
+<rect x="534" y="10" width="250" height="86" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2" />
+<path d="M656 96L668 183L680 96" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<text x="546" y="33" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">Key point</text>
+<text x="546" y="55" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Developer and client</text>
+<text x="546" y="75" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">both approve the rules</text>
+</svg>

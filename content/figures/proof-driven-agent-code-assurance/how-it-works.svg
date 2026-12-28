@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 548" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>言葉の説明が規則になり、証明と報告書になる流れ</title>
+<desc>コードと普段の言葉の説明からエージェントが規則を書き、点検と人の承認を経て検証器が証明する。結果は証明つきコードとCIの検査、4区分の報告書になる。</desc>
+<defs><marker id="how-it-works-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#14181f"/></marker></defs>
+<rect width="800" height="548" fill="#ffffff"/>
+<rect x="206" y="92" width="374" height="440" rx="10" fill="#ECF0F5" stroke="#ECF0F5" stroke-width="1" />
+<rect x="206" y="92" width="374" height="440" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="206" y="10" width="578" height="64" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2" />
+<path d="M380 74L392 91L404 74" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<text x="218" y="33" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">ここが新しい</text>
+<text x="218" y="55" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">言葉の確認、規則の点検、証明、報告を1つの手順にまとめた</text>
+<text x="16" y="98" font-size="16" font-weight="700" fill="#0b57d0" text-anchor="start">入力</text>
+<text x="612" y="212" font-size="16" font-weight="700" fill="#c2410c" text-anchor="start">出力</text>
+<rect x="16" y="108" width="168" height="52" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="28" y="130" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">対象のコード</text>
+<text x="28" y="150" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">TypeScript</text>
+<rect x="16" y="174" width="168" height="104" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2" />
+<text x="28" y="197" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">普段の言葉の説明</text>
+<text x="28" y="221" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">「自分が出した</text>
+<text x="28" y="242" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">請求書は</text>
+<text x="28" y="263" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">承認できない」</text>
+<path d="M184 134H222" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-a)"/>
+<path d="M184 190H222" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-a)"/>
+<rect x="224" y="106" width="316" height="98" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="236" y="130" font-size="17" font-weight="700" fill="#0f7b4f" text-anchor="start">1 コーディングエージェント</text>
+<text x="236" y="153" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">コードとテストを読み、人に質問する</text>
+<text x="236" y="174" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">答えを規則（形式仕様）に書く</text>
+<text x="236" y="195" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">TypeScript は「//@」で始まる注釈</text>
+<path d="M382 204V224" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-a)"/>
+<rect x="224" y="226" width="316" height="64" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="236" y="250" font-size="17" font-weight="700" fill="#0f7b4f" text-anchor="start">2 規則の点検</text>
+<text x="236" y="274" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">わざとバグを入れ、証明が失敗するか見る</text>
+<path d="M382 290V312" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-a)"/>
+<rect x="224" y="314" width="316" height="70" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2" />
+<circle cx="252" cy="332" r="9" fill="#ffffff" stroke="#14181f" stroke-width="2"/><path d="M236 362V358Q236 345 252 345Q268 345 268 358V362Z" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="284" y="340" font-size="17" font-weight="700" fill="#14181f" text-anchor="start">人が規則を読んで承認</text>
+<text x="284" y="365" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">ここだけは人が判断する</text>
+<path d="M382 384V406" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-a)"/>
+<rect x="224" y="408" width="316" height="110" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="236" y="432" font-size="17" font-weight="700" fill="#0f7b4f" text-anchor="start">3 検証器が証明する</text>
+<text x="236" y="457" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">TypeScript → LemmaScript → Lean</text>
+<text x="236" y="480" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Rust → Verus</text>
+<text x="236" y="503" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Go → Gobra</text>
+<path d="M540 426H562V156H542" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-a)"/>
+<text x="600" y="116" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">証明に失敗したら</text>
+<text x="600" y="137" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">コードを直す。</text>
+<text x="600" y="158" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">規則を直す時は人が</text>
+<text x="600" y="179" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">もう一度承認</text>
+<path d="M562 172L596 150" fill="none" stroke="#14181f" stroke-width="1.5"/>
+<path d="M540 480H610" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-a)"/>
+<path d="M596 480V244H610" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-a)"/>
+<rect x="612" y="222" width="172" height="44" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="698" y="250" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">証明つきコード</text>
+<path d="M698 266V288" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-a)"/>
+<rect x="612" y="290" width="172" height="68" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="624" y="314" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">CI の検査</text>
+<text x="624" y="338" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">変更のたびに動く</text>
+<rect x="612" y="376" width="172" height="156" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="624" y="400" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">報告書の4区分</text>
+<rect x="624" y="410" width="148" height="25" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="698" y="428" font-size="15" font-weight="400" fill="#14181f" text-anchor="middle">証明済み</text>
+<rect x="624" y="439" width="148" height="25" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="698" y="457" font-size="15" font-weight="400" fill="#14181f" text-anchor="middle">テスト済み</text>
+<rect x="624" y="468" width="148" height="25" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="698" y="486" font-size="15" font-weight="400" fill="#14181f" text-anchor="middle">前提として信頼</text>
+<rect x="624" y="497" width="148" height="25" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="698" y="515" font-size="15" font-weight="400" fill="#14181f" text-anchor="middle">対象外</text>
+<rect x="16" y="314" width="168" height="110" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2" />
+<path d="M184 338L223 348L184 358" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<text x="28" y="337" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">ポイント</text>
+<text x="28" y="359" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">証明が保証する</text>
+<text x="28" y="379" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">のは、人が承認</text>
+<text x="28" y="399" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">した規則だけ</text>
+</svg>

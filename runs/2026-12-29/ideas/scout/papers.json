@@ -1,0 +1,90 @@
+{
+  "group": "papers",
+  "collected_at": "2026-12-28",
+  "candidates": [
+    {
+      "id": "matmul-free-llm-neuromorphic",
+      "research_title": "World's most energy-efficient billion-parameter large language model uses brain-inspired chips（UCSC の発表の題名。論文は Nature Computational Science 掲載、s43588-026-01089-4。論文の原題は未確認）",
+      "org": "University of California, Santa Cruz（Jason Eshraghian 研究室、Intel と協力）",
+      "country": "US",
+      "published": "2026-12-18",
+      "primary_url": "https://news.ucsc.edu/2026/12/worlds-most-energy-efficient-llm-uses-brain-inspired-chips/",
+      "paper_url": "https://www.nature.com/articles/s43588-026-01089-4",
+      "what_is_new": "行列積を使わない言語モデル（3.7億、13億、27億パラメータ）を、Intel のニューロモーフィックチップ Loihi 2 に載せて動かした。結合の約90%を取り除く疎化により、13億パラメータのモデルを約10分の1の数のチップに収めた。",
+      "evidence_of_usefulness": "UCSC の発表によると、約2.5W で毎秒約100トークンを生成し、GPU 上の同等の Transformer より使用エネルギーが96%超少ない。約90%の疎化では性能がわずかに下がった。",
+      "existing_products": [
+        {
+          "name": "BrainChip Sequora（端末向け生成AIのプロセッサIP）",
+          "url": "https://audioxpress.com/news/brainchip-launches-sequora-processor-ip-for-on-device-generative-ai-and-voice-interaction",
+          "note": "低消費電力の端末内生成AIという用途は近い。検索結果の見出しで確認しただけで中身は未確認。本研究の行列積なしモデルを使うかは不明"
+        },
+        {
+          "name": "Intel Loihi 2",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1502",
+          "note": "本研究が使った研究用チップ"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "電池駆動の機器で、データを外に送らず長時間 LLM を動かしたい機器メーカーの消費電力の悩みを減らせる可能性がある。",
+      "unmet_need": {
+        "product": "Intel Loihi 2",
+        "gap": "Intel は研究用チップと位置づけており、この成果を一般の製品にそのまま載せられる状態とは確認できない",
+        "who": "端末に低消費電力の LLM を組み込みたい開発者（出典の記述ではなく当方の整理）",
+        "url": "https://www.intc.com/news-events/press-releases/detail/1502",
+        "quote": "Loihi 2 is Intel's second-generation neuromorphic research chip."
+      },
+      "scale_guess": "small",
+      "notes": "中心の手法は新しくない。行列積なしモデルのプレプリントは 2024年6月（https://arxiv.org/abs/2406.02528）、Loihi 2 への実装は 2025年3月（https://arxiv.org/abs/2503.18002）に公開済みで、新しいのは査読誌掲載と発表。Nature の論文ページは開いておらず、数値は大学の発表による。小資本なら専用チップではなく通常のチップ向けの軽量化サービスなどに絞る必要がある。特許・ライセンスは未確認。"
+    },
+    {
+      "id": "solar-photocatalytic-battery-leaching",
+      "research_title": "Full-sunlight-driven photocatalytic recovery of critical metals from spent lithium-ion batteries via organic acid leaching",
+      "org": "Korea Institute of Science and Technology (KIST)、KAIST、MIT ほか",
+      "country": "other",
+      "published": "2026-11-06",
+      "primary_url": "https://doi.org/10.1038/s41467-026-78307-0",
+      "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873930",
+      "what_is_new": "太陽光で動く再利用可能な光触媒と弱い有機酸を組み合わせ、使用済みリチウムイオン電池の正極材から金属を溶かし出す。過酸化水素を反応の中で作るため、外から酸化剤を加えない。LCO、NCM、NCA の正極材で試した。",
+      "evidence_of_usefulness": "論文（Nature Communications 17:12458、PMC 全文）で、LCO から Li 96.77%、Co 98.81% を浸出。光触媒は複数回の利用後も初期活性の95%超を保った。反応時間は24時間で、光が弱い条件では36時間で Li と Co が約97%。シミュレーションに基づく経済性評価では15年の正味現在価値が 7.9×10^8（通貨単位は本文の表記 $）。従来法よりエネルギー使用と温室効果ガス排出が少ないとする評価もある。",
+      "existing_products": [],
+      "implementation_level": "none",
+      "business_hint": "廃電池の再資源化事業者の、薬品とエネルギーの費用や環境負荷を下げられる可能性がある。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "英語と日本語で各1回検索し、この方式の製品・企業は見つからなかった（探した範囲に限る）。経済性と環境の評価は実験の速度定数を使った計算で、実証プラントではない。反応が遅い。有機酸の浸出や光触媒の特許は未確認。論文のライセンスは CC BY-NC-ND。日本企業が使う場合は実施許諾の確認が要る。"
+    }
+  ],
+  "lists_read": [],
+  "errors": [
+    {
+      "url": "https://www.nature.com/nature/research-articles",
+      "code": "other",
+      "reason": "curl が HTTP 503（Springer Nature のサービス利用不可ページ）。回避せず WebSearch で代替"
+    },
+    {
+      "url": "https://www.nature.com/articles/s41467-026-78307-0",
+      "code": "other",
+      "reason": "curl が HTTP 503。公開されている PMC の全文で確認"
+    },
+    {
+      "url": "https://www.science.org/toc/science/394/6829",
+      "code": "curl_403",
+      "reason": "search_only のサイトだが curl で1回読み、403。以後は読んでいない"
+    },
+    {
+      "url": "https://phys.org/news/2026-12-molecular-sensor-similar-gas-molecules.html",
+      "code": "other",
+      "reason": "HTTP 400（サーバーの方針で拒否）。回避していない"
+    },
+    {
+      "url": "https://techxplore.com/news/2026-12-ultrathin-transistors-power-chip.html",
+      "code": "other",
+      "reason": "HTTP 400（サーバーの方針で拒否）。回避していない"
+    },
+    {
+      "url": "https://www.hpcwire.com/off-the-wire/brainchip-launches-sequora-for-low-power-generative-ai-at-the-edge/",
+      "code": "curl_403",
+      "reason": "製品の確認で403。回避していない"
+    }
+  ]
+}

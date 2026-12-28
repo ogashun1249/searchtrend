@@ -1,0 +1,140 @@
+{
+  "verdict": "pass",
+  "scores": {
+    "research": 5,
+    "novelty": 5,
+    "market_data": 5,
+    "differentiation": 4,
+    "viability": 3,
+    "beginner_friendly": 5,
+    "no_hype": 5,
+    "product_concrete": 4,
+    "figures": 4
+  },
+  "issues": [
+    {
+      "severity": "should",
+      "where": "ビジネスモデル「検出器一式は、税関が買った…比べる相手として仮に置きました」",
+      "problem": "比べる相手は蛍光X線分析装置で、モトイロの一式はX線源を含まない検出器。中身の範囲が違うことが書かれておらず、同じ中身の値段比較に見える。",
+      "fix": "「落札されたのは分析装置で、X線源を含まないモトイロの一式とは中身の範囲が違います」と1文足す。",
+      "evidence": "https://www.customs.go.jp/kyotsu/chotatsu/nyusatsu/n_tokyo/rakusatsu0611.pdf (件名: エネルギー分散型蛍光X線分析装置の調達)"
+    },
+    {
+      "severity": "should",
+      "where": "図 architecture.svg の検出器ヘッド「冷却」",
+      "problem": "本文は「室温動作を狙える」を SLcam との差に挙げ、技術スタックでは「温度管理」と書く。図だけ「冷却」で、低温に冷やす装置とも読める。",
+      "fix": "図の「冷却」を「温度管理」にそろえる。",
+      "evidence": "本文 技術スタックの表 / 競合の表"
+    }
+  ],
+  "checked_urls": [
+    "https://www.riken.jp/press/2026/20261228_1/index.html",
+    "https://kyodonewsprwire.jp/release/202606090578",
+    "https://www.mhlw.go.jp/content/001713848.pdf",
+    "https://www.customs.go.jp/kyotsu/chotatsu/nyusatsu/n_tokyo/rakusatsu0611.pdf",
+    "https://www.customs.go.jp/kyotsu/chotatsu/rakusatsu/r_okinawa/rakusatsu26_003.pdf",
+    "https://www.pref.saitama.lg.jp/saitec/kikiriyo/kaihokiki/bunsekikiki/bishobubunseki.html",
+    "https://newscast.jp/smart/news/5823302"
+  ],
+  "previous_round": {
+    "verdict": "revise",
+    "scores": {
+      "research": 4,
+      "novelty": 5,
+      "market_data": 5,
+      "differentiation": 4,
+      "viability": 3,
+      "beginner_friendly": 4,
+      "no_hype": 5,
+      "product_concrete": 4,
+      "figures": 3
+    },
+    "issues": [
+      {
+        "severity": "must",
+        "where": "ここが新しい の表「雑音: ピークは電子20個分」と、技術スタックの IMX711",
+        "problem": "製品に積む IMX711 の雑音は標準で電子34個、保証値60個とソニーが発表しているのに、原稿には研究の「電子20個分」しかない。検討メモ1章にはある数字。読者は買える部品でも20個分だと受け取る。また「なぜ事業になるのか」は研究と IMX711 の一致点だけを並べ、違って見える数字を伏せた形になっている。",
+        "fix": "「なぜ事業になるのか」か比較表の直後に「IMX711 の製品仕様の雑音は標準で電子34個分、保証値は60個分。研究の20個分は画素ごとの分布のピークで、測り方や条件が同じかは未確認」と書き、ソニーの発表にリンクする。表の20個分には「研究のセンサー」と付ける。",
+        "evidence": "https://kyodonewsprwire.jp/release/202606090578 / 検討メモ 1章「製品化」",
+        "status": "fixed",
+        "check": "雑音: 標準34・保証値60を追記、20個分は「研究のセンサー」と明記。ソニーの発表と一致"
+      },
+      {
+        "severity": "must",
+        "where": "図 architecture.svg の検出器ヘッド→処理基板の矢印「毎秒29.19GB」「2.88Gbps×48レーン」",
+        "problem": "1本の矢印に両立しない2つの数字がある。2.88Gbps×48レーンは毎秒138.24Gb、約17.3GBで、29.19GBは通らない。29.19GBは要旨の7.296Gpixel/sに1画素4バイトを掛けた値と合い(当方の計算)、12ビットで出るセンサーの配線上の量とは別とみられる。",
+        "fix": "矢印から「毎秒29.19GB」を外し「最大 毎秒26,100枚」「2.88Gbps×48レーン」にする。29.19GBを残すなら配線の量とは別だと分かる位置(処理基板の中)に「計算で扱う量」と書く。本文「データ量は1モジュールで毎秒29.19GB」も「要旨が示す処理の量は」とし、英語版の図も合わせる。",
+        "evidence": "https://indico.cern.ch/event/1428808/contributions/6505534/attachments/3061332/5413490/abstract_citius.pdf / https://www.sony-semicon.com/files/62/flyer_scientific/IMX711-AABY_Flyer.pdf",
+        "status": "fixed",
+        "check": "図の29.19GBを削除、本文に計算上の量で配線の量とは別と明記"
+      },
+      {
+        "severity": "must",
+        "where": "ビジネスモデルのプランの表",
+        "problem": "3つのプランが全部「金額未定」で、基準5の「誰がいくら払うか」が書かれていない。単価が非公開で粗利を出せない点は正直だが、読者は桁の見当も付けられない。",
+        "fix": "少なくとも有償検証と検出器一式に「仮の値段」と明記した額か幅を入れ、置き方を1文で添える(例: 検出器一式は税関の落札額533万〜935万円を比べる相手として仮置き。機種の機能は不明)。原価の裏付けではないこと、センサーの見積もり後に見直すことも書く。",
+        "evidence": "検討メモ 4章(税関の落札額)",
+        "status": "fixed",
+        "check": "3プランに仮の値段と置き方を記載"
+      },
+      {
+        "severity": "should",
+        "where": "ここが新しい の表と図の「SCC」",
+        "problem": "SCC が何の略か、本文のどこにも説明がない。",
+        "fix": "初出を「Smart Charge Collection(SCC、X線で生じた電荷と表面の余計な電荷の通り道を分ける構造)」とする。",
+        "evidence": "https://www.riken.jp/press/2026/20261228_1/index.html",
+        "status": "fixed",
+        "check": "SCCの正式名を追記"
+      },
+      {
+        "severity": "should",
+        "where": "図 before-after.svg の「余計な電流(暗電流)を回収する電極」",
+        "problem": "理研の発表にある事実で、図は正しい(ドレインが界面で生じた暗電流を回収する)。ただし本文に説明がなく、表の「別の電極」と同じものだと読者に伝わらない。",
+        "fix": "図はそのままでよい。本文に「中央の電極を囲む別の電極(ドレイン)が、表面で生じる余計な電流を先に回収する」と1文足し、表の0.05%の「別の電極」もドレインと書く。",
+        "evidence": "https://www.riken.jp/press/2026/20261228_1/index.html",
+        "status": "fixed",
+        "check": "ドレインの説明を追記。理研の発表と一致"
+      },
+      {
+        "severity": "should",
+        "where": "図 architecture.svg の「ここが新しい: センサーの近くで光子の記録に絞る」",
+        "problem": "FPGAでその場で光子の情報に絞る処理は、理研と東京エレクトロン デバイスが2025年の要旨で示している。モトイロの新しい点に見える。",
+        "fix": "「ここが新しい」を「ポイント」に変え、本文に理研などが同じ処理を示していると添える。",
+        "evidence": "https://indico.cern.ch/event/1428808/contributions/6505534/attachments/3061332/5413490/abstract_citius.pdf",
+        "status": "fixed",
+        "check": "図を「ポイント」に変え、先行発表を本文に明記"
+      },
+      {
+        "severity": "should",
+        "where": "検証の表「規制・法務」",
+        "problem": "ボックス型などを放射線装置室の外で使う場合は自動警報装置の対象外、という条件が抜けている。後の候補の遮へい箱入り装置に関わる。",
+        "fix": "「装置室の外で使うボックス型などは自動警報装置の対象外」を足す。2026年4月から特別教育の対象がX線装置を扱う業務全体に広がった点も足せると親切。",
+        "evidence": "https://www.mhlw.go.jp/content/001713848.pdf",
+        "status": "fixed",
+        "check": "ボックス型の除外と特別教育の拡大を追記。施行日は厚労省PDFの本文で確認"
+      },
+      {
+        "severity": "should",
+        "where": "{{CMOS}} の説明",
+        "problem": "「画素ごとに信号を読み出す半導体の方式」は CMOS イメージセンサーの説明で、CMOS そのものの定義ではない。",
+        "fix": "「CMOSセンサー」をひとまとまりで用語にし「画素ごとに読み出し回路を持つ画像センサーのこと。スマホのカメラにも使われる」とする。",
+        "evidence": "https://www.riken.jp/press/2026/20261228_1/index.html",
+        "status": "fixed",
+        "check": "CMOSセンサーの定義に修正"
+      }
+    ],
+    "checked_urls": [
+      "https://www.riken.jp/press/2026/20261228_1/index.html",
+      "https://kyodonewsprwire.jp/release/202606090578",
+      "https://www.sony-semicon.com/files/62/flyer_scientific/IMX711-AABY_Flyer.pdf",
+      "https://indico.in2p3.fr/event/32425/contributions/142756/attachments/88843/134381/20241118_hatsui_PIXEL2024_pub.pdf",
+      "https://indico.cern.ch/event/1428808/contributions/6505534/attachments/3061332/5413490/abstract_citius.pdf",
+      "https://arxiv.org/pdf/1210.4344",
+      "https://newscast.jp/smart/news/5823302",
+      "https://www.giiresearch.com/report/ires1949953-x-ray-fluorescence-market-by-product-type.html",
+      "https://www.mhlw.go.jp/content/001713848.pdf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708863/",
+      "https://hha.hitachi-hightech.com/en/product-range/products/benchtop-xrf-analyzers/ea8000-x-ray-particle-contaminant-analyzer"
+    ]
+  }
+}

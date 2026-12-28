@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>Tests check chosen examples; proofs check all inputs</title>
+<desc>An example rule: free shipping at $50 or more. Tests look only at $49.99 and $50.01 and leave the error at exactly $50, while the proof looks at everything and finds it.</desc>
+<defs><marker id="before-after-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#14181f"/></marker></defs>
+<rect width="800" height="560" fill="#ffffff"/>
+<text x="16" y="32" font-size="18" font-weight="700" fill="#14181f" text-anchor="start">Example rule: “free shipping at $50 or more”</text>
+<rect x="16" y="48" width="768" height="174" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="32" y="76" font-size="17" font-weight="700" fill="#0b57d0" text-anchor="start">Before (tests)</text>
+<text x="32" y="99" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Looks at 2 chosen points</text>
+<path d="M60 178H740" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#before-after-a)"/>
+<text x="740" y="206" font-size="14" font-weight="400" fill="#14181f" text-anchor="end">Order total</text>
+<text x="250" y="206" font-size="15" font-weight="400" fill="#14181f" text-anchor="middle">$49.99</text>
+<text x="400" y="206" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">$50</text>
+<text x="550" y="206" font-size="15" font-weight="400" fill="#14181f" text-anchor="middle">$50.01</text>
+<circle cx="250" cy="178" r="10" fill="#0f7b4f"/>
+<text x="250" y="156" font-size="15" font-weight="700" fill="#0f7b4f" text-anchor="middle">Test passes</text>
+<circle cx="550" cy="178" r="10" fill="#0f7b4f"/>
+<text x="550" y="156" font-size="15" font-weight="700" fill="#0f7b4f" text-anchor="middle">Test passes</text>
+<path d="M400 112V160" fill="none" stroke="#b91c1c" stroke-width="2"/>
+<path d="M391 169L409 187M409 169L391 187" fill="none" stroke="#b91c1c" stroke-width="4"/>
+<text x="400" y="102" font-size="16" font-weight="700" fill="#b91c1c" text-anchor="middle">The error that charges shipping remains</text>
+<rect x="16" y="236" width="768" height="258" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="32" y="264" font-size="17" font-weight="700" fill="#0f7b4f" text-anchor="start">PDD Kit (proof)</text>
+<text x="32" y="287" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Looks at all inputs</text>
+<rect x="300" y="246" width="468" height="66" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2" />
+<path d="M560 312L572 327L584 312" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<text x="312" y="269" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">Unlike tests</text>
+<text x="312" y="291" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Checks every input the rule covers, not chosen ones</text>
+<rect x="60" y="340" width="666" height="24" rx="4" fill="#0f7b4f" stroke="#0f7b4f" stroke-width="1" />
+<rect x="50" y="329" width="700" height="46" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M726 352H742" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#before-after-a)"/>
+<text x="155" y="358" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Checks it all</text>
+<circle cx="400" cy="352" r="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="250" y="396" font-size="15" font-weight="400" fill="#14181f" text-anchor="middle">$49.99</text>
+<text x="400" y="396" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">$50</text>
+<text x="550" y="396" font-size="15" font-weight="400" fill="#14181f" text-anchor="middle">$50.01</text>
+<text x="740" y="396" font-size="14" font-weight="400" fill="#14181f" text-anchor="end">Order total</text>
+<path d="M400 402V424H150V430" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#before-after-a)"/>
+<rect x="40" y="432" width="226" height="48" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
+<text x="153" y="462" font-size="16" font-weight="700" fill="#b91c1c" text-anchor="middle">Proof fails at $50</text>
+<path d="M266 456H296" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#before-after-a)"/>
+<rect x="298" y="432" width="226" height="48" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2" />
+<text x="411" y="462" font-size="16" font-weight="700" fill="#14181f" text-anchor="middle">Change &gt; to &gt;=</text>
+<path d="M524 456H554" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#before-after-a)"/>
+<rect x="556" y="432" width="210" height="48" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2" />
+<text x="661" y="462" font-size="16" font-weight="700" fill="#0f7b4f" text-anchor="middle">Proof passes</text>
+<text x="16" y="520" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">Remaining weakness: if the rule itself is wrong, proved code is wrong too</text>
+<text x="16" y="544" font-size="14" font-weight="400" fill="#14181f" text-anchor="start">Drawn from the example in the PDD Kit README</text>
+</svg>

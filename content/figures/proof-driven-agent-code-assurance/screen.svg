@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>ウラヅケの保証範囲の報告書画面（表示例）</title>
+<desc>請求書承認システムの5つの規則に、証明済み、テスト済み、前提として信頼、対象外の札が付き、2者の承認とCIの通知が並ぶ。</desc>
+<defs><marker id="screen-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#14181f"/></marker></defs>
+<rect width="800" height="560" fill="#ffffff"/>
+<rect x="16" y="10" width="134" height="30" rx="4" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="83" y="31" font-size="15" font-weight="400" fill="#14181f" text-anchor="middle">画面は表示例</text>
+<rect x="16" y="108" width="768" height="442" rx="10" fill="#ffffff" stroke="#14181f" stroke-width="2" />
+<path d="M16 170H784" fill="none" stroke="#14181f" stroke-width="1.5"/>
+<text x="32" y="134" font-size="18" font-weight="700" fill="#14181f" text-anchor="start">ウラヅケ 保証範囲の報告書</text>
+<text x="32" y="158" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">請求書承認システム / 承認の可否を決める関数</text>
+<text x="36" y="196" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">規則</text>
+<text x="478" y="196" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">確かめた範囲</text>
+<path d="M32 206H546" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="36" y="234" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">1</text>
+<text x="56" y="234" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">自分が出した請求書は承認できない</text>
+<rect x="414" y="213" width="128" height="30" rx="5" fill="#0f7b4f" stroke="#0f7b4f" stroke-width="1.5" />
+<text x="478" y="234" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">証明済み</text>
+<path d="M32 250H546" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="36" y="278" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">2</text>
+<text x="56" y="278" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">承認できるのは、同じ会社の承認者だけ</text>
+<rect x="414" y="257" width="128" height="30" rx="5" fill="#0f7b4f" stroke="#0f7b4f" stroke-width="1.5" />
+<text x="478" y="278" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">証明済み</text>
+<path d="M32 294H546" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="36" y="322" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">3</text>
+<text x="56" y="322" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">承認ボタンが画面に正しく出る</text>
+<rect x="414" y="301" width="128" height="30" rx="5" fill="#0b57d0" stroke="#0b57d0" stroke-width="1.5" />
+<text x="478" y="322" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">テスト済み</text>
+<path d="M32 338H546" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="36" y="366" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">4</text>
+<text x="56" y="366" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">ログイン中の利用者の情報は正しい</text>
+<rect x="414" y="345" width="128" height="30" rx="5" fill="#fff1a8" stroke="#14181f" stroke-width="1.5" />
+<text x="478" y="366" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">前提として信頼</text>
+<path d="M32 382H546" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="36" y="410" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">5</text>
+<text x="56" y="410" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">画面が開く速さ</text>
+<rect x="414" y="389" width="128" height="30" rx="5" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5" />
+<text x="478" y="410" font-size="15" font-weight="700" fill="#14181f" text-anchor="middle">対象外</text>
+<rect x="404" y="176" width="148" height="254" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="568" y="184" width="200" height="246" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="582" y="210" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">規則の承認</text>
+<rect x="580" y="222" width="176" height="64" rx="5" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="590" y="247" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">開発会社 技術責任者</text>
+<text x="590" y="272" font-size="15" font-weight="700" fill="#0f7b4f" text-anchor="start">✓ 承認済み</text>
+<rect x="580" y="296" width="176" height="64" rx="5" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5" />
+<text x="590" y="321" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">納品先 担当者</text>
+<text x="590" y="346" font-size="15" font-weight="700" fill="#0f7b4f" text-anchor="start">✓ 承認済み</text>
+<rect x="580" y="376" width="176" height="40" rx="6" fill="#14181f" stroke="#14181f" stroke-width="2" />
+<text x="668" y="402" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">報告書を出力</text>
+<rect x="32" y="444" width="736" height="92" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="2" />
+<text x="46" y="468" font-size="15" font-weight="700" fill="#c2410c" text-anchor="start">通知</text>
+<text x="46" y="493" font-size="15" font-weight="700" fill="#14181f" text-anchor="start">CI: 変更で規則1の証明が失敗。取り込みを停止</text>
+<text x="46" y="519" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">判定: バグ（申請者の確認が抜けた）</text>
+<rect x="262" y="10" width="258" height="86" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2" />
+<path d="M466 96L478 175L490 96" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<text x="274" y="33" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">ここが新しい</text>
+<text x="274" y="55" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">証明していない所まで</text>
+<text x="274" y="75" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">4つに分けて見せる</text>
+<rect x="534" y="10" width="250" height="86" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2" />
+<path d="M656 96L668 183L680 96" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<text x="546" y="33" font-size="16" font-weight="700" fill="#14181f" text-anchor="start">ポイント</text>
+<text x="546" y="55" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">規則は開発会社と納品先の</text>
+<text x="546" y="75" font-size="15" font-weight="400" fill="#14181f" text-anchor="start">2人で承認する</text>
+</svg>

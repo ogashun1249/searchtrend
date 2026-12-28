@@ -1,0 +1,189 @@
+{
+  "id": "ntt-doc-code-traceability-ai-ready",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "設計書とコードの食い違いに困る企業は多いが、同じ作業の診断を ROUTE06 が2026年12月8日に始めており、無料の OSS もあり、NTT 自身もサービス化を視野に入れている。NTT の80%は意図的に埋めた41件の検出率で、誤検出の件数も手法の詳細も公表されておらず、再現して差別化に使える根拠がない。既存のものでは足りない顧客を出典つきで特定できなかったため、「競合と差別化」と「技術の成熟度」を×とし no-go。",
+  "evidence_tasks": [
+    {
+      "name": "NTT トレーサビリティ解析技術の予備実験（ATRS、誤り41件）",
+      "input_output": "サンプルアプリ ATRS の仕様書・設計書・コードを入力し、設計書に意図的に埋め込んだ41件の誤り（仕様書やコードとの矛盾、抜け漏れなど）を検出できるかを測る",
+      "compared": "検出の手法を変えた。従来手法は関連する文書を検索して参照する RAG（11件、27%）、提案手法は成果物間の対応関係を構造化して照らし合わせる（33件、80%）。使ったモデル、プロンプト、RAG の設定は発表に書かれておらず、手法以外の条件がそろっていたかは確認できない",
+      "quote": "設計書に意図的に埋め込んだ41件の誤り（仕様書、コードとの矛盾、抜け漏れなど）を対象に、誤りを検出できるかを評価しました。",
+      "fit": "partial",
+      "gap": "設計書とコードの食い違いを探す作業は同じだが、誤りは人が埋め込んだもので対象は約32 KSLOC のサンプルアプリ1つであり、長年の改修で自然に生じた食い違いや誤検出の量は測っていない（少なくとも発表に記載がない）。",
+      "source": "https://group.ntt/jp/newsrelease/2026/10/23/261023a.html"
+    },
+    {
+      "name": "CASCADE のベンチマーク（RQ1、Java の71件の不整合と814件の整合）",
+      "input_output": "Java のメソッドとその文書（Javadoc など）の組を入力し、両者が食い違っているかどうかを答える二値分類",
+      "compared": "同じ組に対して検出の手法を変えた。汎用 LLM への質問（メソッドと文書だけを渡す条件と、クラス全体も渡す条件）、その4回答の多数決、既存の専用モデル（DocChecker、C4RLLaMA）、文書からテストとコードを生成して実行で確かめる CASCADE",
+      "quote": "a novel dataset of 71 inconsistent and 814 consistent code-documentation pairs drawn from open-source Java projects",
+      "fit": "partial",
+      "gap": "文書とコードの食い違いを判定する点は同じだが、メソッド単位の英語の説明が対象で、業務システムの設計書や複数の工程にまたがる対応付けは扱わない。",
+      "source": "https://arxiv.org/html/2604.19400"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2025年 1兆3044億円、2030年予測 2兆1234億円（年平均10.2%成長）",
+      "scope": "国内 IT モダナイゼーションサービス市場（IDC Japan、支出額）。移行作業などを含む全体で、設計書とコードの突合だけの市場ではない",
+      "source": "https://it.impress.co.jp/articles/-/28987"
+    },
+    {
+      "figure": "2024年度 1兆3943億円、2029年度予測 2兆2450億円（年平均10.0%成長）",
+      "scope": "国内のレガシー＆オープンレガシーマイグレーション・モダナイゼーション市場（デロイト トーマツ ミック経済研究所、ベンダー40社の調査）",
+      "source": "https://atmarkit.itmedia.co.jp/ait/articles/2511/25/news046.html"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "ROUTE06 レガシーシステム診断サービス",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news030.html",
+      "difference": "設計書とコードを突き合わせ、乖離一覧と設計書・コード対応表を納品する同じ作業のサービス。NTT の手法は公開されておらず、これより精度が高いと言える比較もない"
+    },
+    {
+      "name": "NTT（自社でのサービス化を視野）",
+      "url": "https://cloud.watch.impress.co.jp/docs/news/2150437.html",
+      "difference": "研究の持ち主。グループ内の長期運用システムで検証し、SIer や情報システム部門向けのサービス化も視野に入れると述べており、後から同じ手法で入る側に優位がない"
+    },
+    {
+      "name": "spec-code-ai-reviewer（OSS、MIT）",
+      "url": "https://note.com/techsenichiya/n/n14e742f25fa4",
+      "difference": "Excel の設計書とコードを LLM で突き合わせる無料の道具。研究は対応関係を先に構造化する点が違うが、同じ条件での比較はない"
+    },
+    {
+      "name": "CoDD（codd-dev、OSS、MIT）",
+      "url": "https://pypi.org/pypi/codd-dev/json",
+      "difference": "要件・設計・コード・テストのつながりの地図を作り、既存のコードから設計書を復元して実際との差を一覧にすると説明する。構造化という発想も近い"
+    },
+    {
+      "name": "富士通 Fujitsu Application Transform",
+      "url": "https://cloud.watch.impress.co.jp/docs/news/2097465.html",
+      "difference": "コードから設計書を作り直すサービス。既存の設計書との食い違いの検出は、開いた記事には書かれていない"
+    },
+    {
+      "name": "プライム・ストラテジー Magatama.AI for ソースコード管理・ドキュメント管理",
+      "url": "https://it.impress.co.jp/articles/-/27323",
+      "difference": "ローカル環境の LLM でコードと仕様書を解析する。2026年以降の提供予定と発表。食い違いの検出が機能に含まれるかは記事からは分からない"
+    },
+    {
+      "name": "Jitera",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2607/16/news047.html",
+      "difference": "コードと文書を連携して AI に渡す基盤で、カプコンが採用。食い違いの検出精度は開いた記事に書かれていない"
+    },
+    {
+      "name": "CoreStory（米国、シリーズ A 3200万ドル）",
+      "url": "https://siliconangle.com/2025/10/28/corestory-raises-32m-help-companies-modernize-legacy-code-ai/",
+      "difference": "古いコードから文書を生成する。既存の設計書との照合が中心ではない"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "固定範囲の診断を入口にし、移行・内製化支援へつなぐ",
+      "example": "ROUTE06。診断150万円、設計・実装・受入テスト2000万円から、内製化支援600万円（30万ステップ規模の目安、税別）",
+      "url": "https://it.impress.co.jp/articles/-/30159"
+    },
+    {
+      "name": "SaaS として設計書の生成を提供",
+      "example": "富士通 Fujitsu Application Transform（価格は確認できず）",
+      "url": "https://cloud.watch.impress.co.jp/docs/news/2097465.html"
+    }
+  ],
+  "delivery": [
+    "保守会社が改修案件の前に使う診断サービス（食い違いの一覧と該当箇所を納品）",
+    "情報システム部門が閉域内で動かす検査ツール",
+    "変更のたびに設計書への影響を示す、リポジトリ連携の継続監視"
+  ],
+  "stack": [
+    "LLM（クラウド API、または閉域向けの公開重みモデル）",
+    "コードの構文解析（tree-sitter など）と呼び出し関係の抽出",
+    "Excel・Word の設計書を構造化する変換処理",
+    "要件・設計・コード・テストの対応を持つグラフまたは関係データベース",
+    "食い違いの候補をテスト実行と人の確認で絞る仕組み",
+    "正解つきの評価用データ（誤検出も測れるもの）"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "経済産業省の委員会の調査では、ユーザー企業の61%がレガシーシステムを保有し、システムの仕様を可視化していない企業が41%（n=304）。ROUTE06 の調査では設計書が全て最新と答えた企業は39.6%（売り手による調査である点に注意）。",
+      "source": "https://www.ipa.go.jp/disc/committee/begoj90000002xuk-att/legacy-system-modernization-committee-20250528-report.pdf"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "○",
+      "why": "国内のモダナイゼーション市場は1兆円を超え、2社とも年10%程度の成長を見込む。ただし突合だけの市場規模を示す出典は見つからない。",
+      "source": "https://it.impress.co.jp/articles/-/28987"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "同じ作業の診断が2026年12月に始まり、無料の OSS もあり、研究の持ち主もサービス化を視野に入れる。既存のものがあるだけでは×にしないが、閉域・小規模・継続監視のどの切り口でも、既存では足りない顧客を示す出典を見つけられず、参入の余地を具体的に言えない。",
+      "source": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news030.html"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "×",
+      "why": "TRL 3〜4 程度（発表内容からの推定）。サンプルアプリ1つの予備実験で、実案件での検証はこれから。誤検出の件数と手法の詳細が公表されておらず、第三者が80%を再現できる見通しが立たない。",
+      "source": "https://group.ntt/jp/newsrelease/2026/10/23/261023a.html"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "試作は公開の LLM と OSS で数人でも作れると見るが（推定）、正解つきの実案件データを集めて誤検出を測る費用と期間が読めない。",
+      "source": ""
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "顧客の設計書とソースコードという機密を預かる。ROUTE06 は NDA を結び、金融では外部に送らない閉域環境が求められる例がある。医療機器や電波法には当たらないと見る（推定）。",
+      "source": "https://it.impress.co.jp/articles/-/29233"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "ROUTE06 は業務フローから設計書までを構造化データとして関連付ける技術の特許（第7825910号）を持つと報じられ、抵触の調査が要る。NTT の特許と外部への提供条件は確認できていない。評価に使った ATRS は Apache License 2.0。",
+      "source": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news030.html"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "売り先は情報システム部門と保守会社だが、移行まで請け負う大手や ROUTE06 は既に入口を持つ。小さな新規参入者が機密のコードを預かる信用を得る道筋が要る。",
+      "source": "https://it.impress.co.jp/articles/-/30159"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "ROUTE06 の価格の目安は診断150万円に対し、設計・実装・受入テストが2000万円から。診断は単発で、金額の大きい後工程を持たない事業者は継続の売上を作りにくい（後半は推定）。",
+      "source": "https://it.impress.co.jp/articles/-/30159"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "誤検出が多いと確認の手間が増える。打ち手は、テスト実行で裏づけの取れた食い違いだけを報告すること。ただし CASCADE では適合率0.88と引き換えに再現率が0.21に下がった。",
+      "source": "https://arxiv.org/html/2604.19400"
+    }
+  ],
+  "sources": [
+    "https://group.ntt/jp/newsrelease/2026/10/23/261023a.html",
+    "https://cloud.watch.impress.co.jp/docs/news/2150437.html",
+    "https://arxiv.org/html/2604.19400",
+    "https://arxiv.org/html/2604.22432",
+    "https://www.ipa.go.jp/disc/committee/begoj90000002xuk-att/legacy-system-modernization-committee-20250528-report.pdf",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news030.html",
+    "https://it.impress.co.jp/articles/-/30090",
+    "https://it.impress.co.jp/articles/-/30159",
+    "https://it.impress.co.jp/articles/-/29070",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/25/news047.html",
+    "https://it.impress.co.jp/articles/-/28987",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2511/25/news046.html",
+    "https://cloud.watch.impress.co.jp/docs/news/2097465.html",
+    "https://it.impress.co.jp/articles/-/27323",
+    "https://note.com/techsenichiya/n/n14e742f25fa4",
+    "https://pypi.org/pypi/codd-dev/json",
+    "https://it.impress.co.jp/articles/-/29233",
+    "https://siliconangle.com/2025/10/28/corestory-raises-32m-help-companies-modernize-legacy-code-ai/",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2607/16/news047.html",
+    "https://raw.githubusercontent.com/Macchinetta/atrs/master/LICENSE.txt"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "group": "us_public",
+  "collected_at": "2026-12-29",
+  "candidates": [
+    {
+      "id": "underwater-silk-microneedle-fish-vaccine",
+      "research_title": "Design of Water-Resistant, Food-Grade Microneedles for Fish Injection and Underwater Cargo Delivery",
+      "org": "MIT（Marelli lab）、米農務省（USDA）National Center for Cool and Cold Water Aquaculture",
+      "country": "US",
+      "published": "2026-11-02",
+      "primary_url": "https://news.mit.edu/2026/mit-engineers-design-safer-more-efficient-vaccination-system-farmed-fish-1102",
+      "paper_url": "https://doi.org/10.1021/acsnano.6c06013",
+      "what_is_new": "食品グレードのシルクの微細針をシェラックで防水し、ぬれた魚の皮膚に刺して付着させたままワクチン（不活化菌・DNA）を放出し、その後分解する方式。素材の調整で放出時間を15分から10〜24時間まで変えられる。",
+      "evidence_of_usefulness": "ニジマスで試験し、1〜2gの魚に水中で投与できると研究者が説明。DNAプラスミドは乾燥状態4週間の保存で構造の半分を維持（MITニュース本文、ACS Nano 論文）。養殖場で大規模に使うには課題が残ると明記。防御効果の数値はニュース本文に無い。",
+      "existing_products": [
+        {
+          "name": "フィッシュテック NFT25（PHARMAQ Fishteq / ゾエティス）",
+          "url": "https://gentosha-go.com/articles/-/73139",
+          "note": "画像で体長を測る自動連続注射器。針で投与する装置で、対象は体長120〜250mm"
+        },
+        {
+          "name": "Skala Maskon 自動ワクチン接種機",
+          "url": "https://businessnorway.com/solutions/skala-maskon-automated-vaccination-machine-for-farmed-fish",
+          "note": "養殖魚向けの自動注射装置。ページは403で未読（検索結果の題名のみ）"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "注射するには小さすぎる稚魚を抱える養殖業者に、水中で投与できる使い切りの微細針ワクチンを提供し、病気による損失と手作業を減らす。",
+      "unmet_need": {
+        "product": "フィッシュテック NFT25",
+        "gap": "投与対象が体長120〜250mmに限られ、それより小さい魚には使えない",
+        "who": "小さい稚魚の段階で病気を防ぎたい養殖業者",
+        "url": "https://gentosha-go.com/articles/-/73139",
+        "quote": "投与対象：体長120～250mmの魚"
+      },
+      "scale_guess": "large",
+      "notes": "水産用医薬品・投与器具として承認が必要。大量の魚に針をどう当てるかの装置は未開発。特許状況は未確認。unmet_need の引用は幻冬舎ゴールドオンラインに転載されたゾエティスの製品情報（リリース原本は未確認）。implementation_level は微細針方式の製品が英日検索で見つからなかったという意味。"
+    },
+    {
+      "id": "sewn-fabric-mold-optimized-concrete-beam",
+      "research_title": "Affordable construction of topology optimized reinforced concrete through fabric formwork",
+      "org": "MIT（Carstensen group）、Boston University",
+      "country": "US",
+      "published": "2026-11-06",
+      "primary_url": "https://news.mit.edu/2026/fabric-molds-could-bring-material-saving-concrete-beams-within-reach-1106",
+      "paper_url": "https://www.sciencedirect.com/science/article/abs/pii/S2352710226022941",
+      "what_is_new": "トポロジー最適化とグラフィックスタティクスで梁の形と鉄筋経路を設計し、コンクリートの重みによる布の変形を見込んだ型紙を自動生成して、縫った布の型枠で打設する方法。3Dプリンターや切削型を使わない。",
+      "evidence_of_usefulness": "3mの試験梁は、同じ荷重用の従来梁に比べコンクリート約3分の1、鉄筋半分。設計荷重の約30%までの載荷でたわみが計算の約2%以内。1本あたり費用はグローバルサウスで約10〜20%安く、グローバルノースでは約16〜55%高い（MITニュース本文）。破壊試験は今後。",
+      "existing_products": [
+        {
+          "name": "Fastfoot（Fab-Form）布製フーチング型枠",
+          "url": "https://buildblock.com/products/accessories/fastfoot/",
+          "note": "布型枠は製品があるが基礎（フーチング）用。最適化した梁の型紙生成は含まないとみられる（検索範囲では梁向け製品は見つからない）"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "一品ものや少量の意匠梁・屋根材を作る建設会社や設計事務所に、型紙の自動生成と縫製型枠を提供して、材料と特殊型枠の費用を減らす。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "日米など人件費が高い地域では従来より高くなると研究側が示している。建築基準への適合と破壊試験が未了。繰り返し使う矩形梁には向かない。特許・ソフト公開は未確認。"
+    },
+    {
+      "id": "heat-stable-crispatus-vaginal-biotherapeutic",
+      "research_title": "Stabilization of Lactobacillus crispatus by an extremophilic formulation for cold chain-independent intravaginal biotherapeutics",
+      "org": "MIT（Traverso lab）、Brigham and Women's Hospital ほか",
+      "country": "US",
+      "published": "2026-12-02",
+      "primary_url": "https://news.mit.edu/2026/protective-casing-microbes-may-enable-bacterial-vaginosis-therapies-1202",
+      "paper_url": null,
+      "what_is_new": "約500の添加剤の組み合わせを調べ、グルコン酸カリウムとL-ヒスチジン（いずれもFDAのGRAS）で L. crispatus を高温でも生かす処方を見つけた。錠剤、粉末、ゲル、徐放リングにできる。",
+      "evidence_of_usefulness": "60度で2か月超の保存後も生菌を検出。各剤形で動物モデルへの送達に成功。研究チームが調べた市販5製品は表示どおりの生菌数が無く、最高でも表示の23%（MITニュース本文、Science Translational Medicine 掲載）。ヒト試験は3〜5年以内を目標。",
+      "existing_products": [
+        {
+          "name": "市販の L. crispatus 坐剤・サプリ",
+          "url": "https://news.mit.edu/2026/protective-casing-microbes-may-enable-bacterial-vaginosis-therapies-1202",
+          "note": "製品は存在する。今回の耐熱処方を使うものではない"
+        },
+        {
+          "name": "LACTIN-V（Osel、開発中の生菌製剤）",
+          "url": "https://www.marchofdimes.org/our-work/research/blog/landmark-uk-trial-tests-probiotic-to-prevent-preterm-birth",
+          "note": "臨床試験段階の L. crispatus 製剤（検索結果で確認、ページは未読）"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "冷蔵流通が難しい地域の女性や製薬会社に、常温で運べる細菌性腟症向けの生菌製剤と安定化処方を提供する。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "研究チームは Seco Bio を起業済みで、特許・ライセンスはそこに関わる可能性が高い（未確認）。医薬品として臨床試験が必要。菌株ごとに添加剤の最適化が要る。Science Translational Medicine の DOI は未確認。市販品の第三者調査（PMC6921017）は reCAPTCHA と MDPI の403で読めず unmet_need は空。"
+    }
+  ],
+  "lists_read": [
+    {
+      "url": "https://www.nist.gov/news-events/news",
+      "method": "curl",
+      "latest": "2026-12-18"
+    },
+    {
+      "url": "https://www.darpa.mil/rss.xml",
+      "method": "curl",
+      "latest": "2026-12-16"
+    },
+    {
+      "url": "https://www.energy.gov/science/listings/science-highlights",
+      "method": "curl",
+      "latest": "2026-12-17"
+    },
+    {
+      "url": "https://www.nsf.gov/news",
+      "method": "curl",
+      "latest": "2026-12-18"
+    },
+    {
+      "url": "https://news.mit.edu/topic/research",
+      "method": "curl",
+      "latest": "2026-12-24"
+    },
+    {
+      "url": "https://www.berkeley.edu/news/",
+      "method": "curl",
+      "latest": "2026-12-28"
+    },
+    {
+      "url": "https://www.cmu.edu/news/",
+      "method": "curl",
+      "latest": "2026-12-22"
+    },
+    {
+      "url": "https://hai.stanford.edu/news",
+      "method": "curl",
+      "latest": "2026-12-18"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://www.nih.gov/news-events/news-releases",
+      "code": "curl_403",
+      "reason": "403。site: 検索では直近の該当発表を確認できなかった"
+    },
+    {
+      "url": "https://news.stanford.edu/",
+      "code": "curl_403",
+      "reason": "403。site: 検索で代替したが一覧の見出しと日付は取れていない"
+    }
+  ]
+}

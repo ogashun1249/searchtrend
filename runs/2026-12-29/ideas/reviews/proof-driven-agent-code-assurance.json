@@ -1,0 +1,123 @@
+{
+  "verdict": "pass",
+  "scores": {
+    "research": 5,
+    "novelty": 3,
+    "market_data": 5,
+    "differentiation": 4,
+    "viability": 3,
+    "beginner_friendly": 4,
+    "no_hype": 5,
+    "product_concrete": 4,
+    "figures": 4
+  },
+  "issues": [
+    {
+      "severity": "should",
+      "where": "architecture.svg の吹き出し「ここが新しい 証明の検査が顧客の CI に残り、変更のたびに動く」",
+      "problem": "本文の「ここが新しい」と how-it-works.svg は、新しさを「言葉の確認、規則の点検、証明、報告を1つの手順にした点」としていて、CI での検査は入っていない。CI で証明を回すこと自体が新しいと読める。",
+      "fix": "見出しを「納品後も続く」や「ポイント」に変える。",
+      "evidence": "原稿「### ここが新しい」、検討メモ 1節"
+    },
+    {
+      "severity": "should",
+      "where": "「次に Rust と Go への対応を足します」、しくみの手順5「Go は Gobra がコードをそのまま調べます」",
+      "problem": "対応表では、Go は外部に依存しない自己完結したパッケージだけが対象。業務アプリの Go ならどれでも証明できるように読める。",
+      "fix": "「Go は、ほかに依存しない小さなパッケージに限る」と1か所に足す。",
+      "evidence": "https://raw.githubusercontent.com/githubnext/pdd-kit/main/packages/core/docs/proof-backends.md"
+    }
+  ],
+  "previous_must_check": [
+    {
+      "where": "MVP の期間と人数",
+      "status": "fixed",
+      "note": "筆者の想定で、出典のある見積もりではない旨と見直し方が書かれた"
+    },
+    {
+      "where": "before-after.svg の吹き出しと本文「ここが新しい」",
+      "status": "fixed",
+      "note": "吹き出しは「テストとの違い」に変わり、本文に全入力の証明は従来の形式検証でもできると明記された。PNG で確認"
+    }
+  ],
+  "previous_should_check": "4件とも反映済み（TypeScript の実証が無いこと、6つの前提と証明の手間、工数が未計測であること、取り込む範囲と architecture.svg）",
+  "checked_urls": [
+    "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/",
+    "https://raw.githubusercontent.com/githubnext/pdd-kit/main/README.md",
+    "https://raw.githubusercontent.com/githubnext/pdd-kit/main/packages/core/docs/proof-backends.md",
+    "https://it.impress.co.jp/articles/-/29417",
+    "https://response.jp/release/dreamnews/20260824/305909.html",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2606/16/news041.html",
+    "https://arxiv.org/html/2509.22908"
+  ],
+  "previous_round": {
+    "verdict": "revise",
+    "scores": {
+      "research": 4,
+      "novelty": 3,
+      "market_data": 5,
+      "differentiation": 4,
+      "viability": 3,
+      "beginner_friendly": 4,
+      "no_hype": 4,
+      "product_concrete": 4,
+      "figures": 3
+    },
+    "issues": [
+      {
+        "severity": "must",
+        "where": "### MVP と開発の順番「最初の 3〜6 か月は、開発者2人と営業兼任1人を目安にします」「最初の2か月で…公開します」",
+        "problem": "期間と人数に出典も検討メモの根拠も無いのに、想定だと書かれていない。読者は資金計画の根拠として読む。利用者の場面の表には「日数は想定で、実績ではありません」と断りがあり、扱いもそろっていない。",
+        "fix": "この節に「期間と人数は筆者の想定で、出典のある見積もりではありません。見本づくりの工数を測って見直します」と1文足す。",
+        "evidence": "検討メモ 8節「必要な資金と期間」（金額の出典は無い。期間の記載も無い）"
+      },
+      {
+        "severity": "must",
+        "where": "content/figures/proof-driven-agent-code-assurance/before-after.svg の吹き出し「ここが新しい 選んだ例ではなく、規則が対象とする全入力を確かめる」、本文「### ここが新しい」",
+        "problem": "全入力を確かめるのは従来の形式検証の性質で、PDD Kit の新しさではない。本文の「証明の道具自体は前からあります。新しいのは…1つの手順にまとめたこと」と食い違い、読者が新規性を取り違える。",
+        "fix": "図の吹き出しの見出しを「テストとの違い」などに変える。本文の「### ここが新しい」には、全入力の証明は従来の形式検証にもあり、新しいのは言葉の確認・規則の点検・証明・報告を1つの手順にした点だと1文足す（表はテストとの比較として残してよい）。",
+        "evidence": "検討メモ 1節「新しいのは検証器ではない」"
+      },
+      {
+        "severity": "should",
+        "where": "### 実証はどこまで進んでいるか「ブログの例は Rust だけで、TypeScript などへの対応は README の対応表によります」",
+        "problem": "ブログは例が Rust だけなのではなく、「PDD Kit only verifies Rust today」と対応自体が Rust だけだと書いている。最初の商品は TypeScript なので、Microsoft の実証が TypeScript には無いことをはっきり伝えたい。",
+        "fix": "「11月のブログの時点では対応は Rust だけと書かれています。TypeScript は現在の README の対応表にありますが、PDD Kit で TypeScript の業務コードを証明した公表事例は見つかりませんでした」とする。",
+        "evidence": "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/"
+      },
+      {
+        "severity": "should",
+        "where": "### 実証はどこまで進んでいるか の PDD Kit の行",
+        "problem": "ブログの重要な制限が抜けている。証明は6つの信頼した部品（bcrypt、データベースの参照、時計など）を前提とし、「Proofs still take real effort」と証明の手間も認めている。後者は受託の採算に直結する。",
+        "fix": "「分からないこと」の列か直後の文に、6つの部品は証明せず前提としたこと、証明にはまだ手間がかかると開発元が書いていることを足す。",
+        "evidence": "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/"
+      },
+      {
+        "severity": "should",
+        "where": "## ビジネスモデル の料金表",
+        "problem": "仮の値段とは明記されているが、1件あたりの工数の想定が無く、3人の体制で採算が合うかを読者が考えられない。",
+        "fix": "想定工数を仮と断って添えるか、「1件に何人日かかるかが未計測なので、40万円で赤字にならないかは試行で確かめる」と書く。",
+        "evidence": "検討メモ 4節「初回は人の作業が中心で粗利は低い」"
+      },
+      {
+        "severity": "should",
+        "where": "### システム構成「対象の関数だけを顧客別の実行環境に取り込みます」",
+        "problem": "しくみの節ではエージェントがコードとテストを読む。関数だけの取り込みで足りるように読め、顧客が同意する送信範囲があいまいになる。",
+        "fix": "「対象の関数と、それに必要な型・テスト」のように範囲を書き、architecture.svg の「対象の関数だけ」もそろえる。",
+        "evidence": "原稿「技術のしくみ」の手順2"
+      }
+    ],
+    "checked_urls": [
+      "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/",
+      "https://raw.githubusercontent.com/githubnext/pdd-kit/main/README.md",
+      "https://raw.githubusercontent.com/githubnext/pdd-kit/main/packages/core/docs/proof-backends.md",
+      "https://it.impress.co.jp/articles/-/29417",
+      "https://response.jp/release/dreamnews/20260824/305909.html",
+      "https://www.certora.com/pricing",
+      "https://it-trend.jp/security_assessment_service/article/61-7052",
+      "https://atmarkit.itmedia.co.jp/ait/articles/2606/16/news041.html",
+      "https://raw.githubusercontent.com/midspiral/LemmaScript/HEAD/README.md",
+      "https://raw.githubusercontent.com/midspiral/node-casbin-lemmascript/lemmascript/README_LemmaScript.md",
+      "https://raw.githubusercontent.com/midspiral/hono-lemmascript/lemmascript/README_LemmaScript.md"
+    ]
+  }
+}

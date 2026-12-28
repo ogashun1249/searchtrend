@@ -1,0 +1,187 @@
+{
+  "id": "xrcmos-3d-stacked-element-imaging",
+  "verdict": "go",
+  "scale": "large",
+  "reason": "センサーは「IMX711」として2026年6月に量産出荷が発表されており、自社で半導体を作らなくても部品として組み込む道がある。点を走査する既存装置は広い範囲の測定に時間がかかり、一括で撮る先行品 SLcam は視野が 12.7mm 角と狭いため、広い視野を室温で一度に撮る元素カメラに条件付きで参入の余地がある。ただし実証は大出力のX線源と金属片によるもので、卓上機や工場での異物検査の性能は示されていないため、go は研究室向けの検出器・装置から始める場合に限る。",
+  "evidence_tasks": [
+    {
+      "name": "X線管を使った5種類の金属の元素分布撮像（「CITIUS」の文字）",
+      "input_output": "Ti・Fe・Ni・Cu・Au の金属片で作った文字にX線を当て、出てくる蛍光X線のエネルギーから、どの場所にどの金属があるかを画像で答える",
+      "compared": "方式や条件を変えた比較はない。1つの試料を1つの構成で撮った実証。2024年の発表資料の同じ題材の実験は、Mo ターゲット 50kV・300mA、毎秒26,100フレーム、326秒、850万フレーム",
+      "quote": "チタン、鉄、ニッケル、銅、金がそれぞれどの文字に使われているかを画像で識別できることを実証した",
+      "fit": "partial",
+      "gap": "元素の場所を画像で見分ける点は同じだが、試料は金属片の文字で、微小異物・微量元素・実製品、小型X線管では確かめていない。",
+      "source": "https://www.riken.jp/press/2026/20261228_1/index.html"
+    },
+    {
+      "name": "読み出し回数とエネルギー分解能の測定（5.9keV）",
+      "input_output": "5.9keV のX線を入れ、エネルギーのピークの幅（半値全幅）を測る",
+      "compared": "1画素の信号を1回読む（毎秒26,100フレーム）条件と、8回読む（毎秒2,200フレーム）条件",
+      "quote": "8-sampling @ 2.2 kframes/s 216 eV FWHM (22 e-rms)",
+      "fit": "partial",
+      "gap": "元素を見分ける土台の性能だが、検出器単体の測定で、実際の試料の判別精度や検出下限ではない。",
+      "source": "https://indico.in2p3.fr/event/32425/contributions/142756/attachments/88843/134381/20241118_hatsui_PIXEL2024_pub.pdf"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2025年 9.17億ドル、2032年 13.81億ドル（2026〜2032年の年平均成長率 6.0%、QYResearch）",
+      "scope": "世界の蛍光X線分析装置（XRF）。ハンドヘルド型なども含み、元素カメラだけの数字ではない",
+      "source": "https://newscast.jp/smart/news/5823302"
+    },
+    {
+      "figure": "2025年 37.2億ドル、2026年 40.1億ドル、2032年 64.4億ドル（年平均成長率 8.14%、GII 掲載レポート）",
+      "scope": "世界の蛍光X線市場。上の QYResearch の約4倍で、範囲の取り方が異なるとみられる",
+      "source": "https://www.giiresearch.com/report/ires1949953-x-ray-fluorescence-market-by-product-type.html"
+    },
+    {
+      "figure": "2025年度の生産高 8,068.7億円（前年度比 107.1%）、輸出高 5,434.0億円",
+      "scope": "日本の分析機器全体。医用検査機器を含み、X線分析装置だけの内訳は表にない",
+      "source": "https://www.jaima.or.jp/jp/about/activities/statistics/fy2025/"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "日立ハイテク EA8000E（電池の異物分析装置）",
+      "url": "https://hha.hitachi-hightech.com/en/product-range/products/benchtop-xrf-analyzers/ea8000-x-ray-particle-contaminant-analyzer",
+      "difference": "透過X線で異物を見つけ、その場所だけをXRFで分析する。200×250mm の範囲の 20µm の金属粒子の検出と組成分析に30分。元素カメラは面の元素を一度に撮るが、20µm の異物を見つける性能は示されていない"
+    },
+    {
+      "name": "SLcam（IFG、PNSensor などのカラーX線カメラ）",
+      "url": "https://arxiv.org/abs/1210.4344",
+      "difference": "走査なしで元素分布を撮る直接の先行品。視野 12.7mm 角、-26℃ で 152eV。IMX711 は 27.88×52.85mm で面積が約9倍、室温動作を狙えるが、分解能は SLcam の方が細かい。現在の販売状況と価格は未確認"
+    },
+    {
+      "name": "Bruker M4 TORNADO などの走査型 micro-XRF",
+      "url": "https://www.mit.pref.miyagi.jp/wp-content/uploads/2022/03/微小部蛍光X線分析装置　（μ-XRF）.pdf",
+      "difference": "20µm 以下の点で 190×160mm をマッピングできる。元素カメラは走査を省ける一方、点の細かさと軽元素では走査型が有利"
+    },
+    {
+      "name": "理研ほか mxdCMOS（30素子の集積型SDD）",
+      "url": "https://www.riken.jp/press/2026/20260316_1/index.html",
+      "difference": "5.9keV で 170eV と分解能が細かく、走査を速くする別の解決策。元素カメラは試料や集光点を動かさない点が違う"
+    },
+    {
+      "name": "ブルックヘブン国立研究所 3FI",
+      "url": "https://arxiv.org/html/2507.14425",
+      "difference": "同じ目的の一括撮像チップで 8.04keV で 308eV。ただし 32×32 画素の小規模な試作"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "研究機関の技術を許諾で受け、検出器を製品として売る",
+      "example": "DECTRIS（スイス PSI 発。約150人）",
+      "url": "https://www.psi.ch/en/news/industry-news/from-researcher-to-entrepreneur"
+    },
+    {
+      "name": "用途を絞った検査装置の販売と保守",
+      "example": "日立ハイテク EA8000E",
+      "url": "https://hha.hitachi-hightech.com/en/product-range/products/benchtop-xrf-analyzers/ea8000-x-ray-particle-contaminant-analyzer"
+    },
+    {
+      "name": "センサーの後段のデータ処理基板を共同開発し、要件に合わせて作り込む",
+      "example": "東京エレクトロン デバイス（CITIUS 向けFPGA基板）",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2604/24/news089.html"
+    }
+  ],
+  "delivery": [
+    "研究室向けの元素カメラ（検出器ヘッド＋処理基板＋解析ソフト）。既にX線源を持つ大学・企業の分析部門が、装置に取り付けて使う",
+    "X線遮へい箱に入れた卓上の元素撮像装置。電子部品・材料の品質保証の担当者が、不良品の元素の偏りを走査なしで一次確認する（小型X線管での実証が前提）",
+    "分析装置・検査装置メーカー向けの組み込みモジュール。装置メーカーが自社の搬送・X線源と組み合わせる"
+  ],
+  "stack": [
+    "センサー: ソニー IMX711（650µm厚シリコン、72.6µm画素、最大毎秒26,100フレーム）",
+    "読み出し: SLVS-EC 2.88Gbps×48レーンを受けるFPGA基板、500V級のバイアス電源、冷却・温度管理",
+    "X線系: X線管、コリメーターまたはポリキャピラリー、遮へい箱、インターロック",
+    "処理: 3×3画素の電荷の足し合わせ、画素ごとの校正、スペクトルのピーク分離、元素マップ化（FPGA＋GPU）",
+    "ソフト: Python / C++ の解析、測定レシピ、報告書の出力、既存の品質管理システムとの連携",
+    "データ: 組成が分かる標準試料と、顧客の良品・不良品"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "電池では、セル製造で混入する金属異物が安全上の重大な欠陥とされ、日立も異物の種類とサイズの影響を調べる技術を2026年11月に発表した。ただし、元素カメラに費用を払う顧客の声は確認できていない",
+      "source": "https://www.mdpi.com/1996-1073/19/11/2511/htm"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "蛍光X線分析装置は成長予測だが、調査会社の間で2025年の規模が約4倍違う。一括撮像の元素カメラだけの市場規模は見つからなかった",
+      "source": "https://newscast.jp/smart/news/5823302"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "IMX711 を積んだ市販の元素カメラは今回の検索では見つからず、視野の広さと室温動作で SLcam と差がつく。分解能と微小点では既存の SDD・走査型が有利で、広く速く撮る用途に絞る必要がある",
+      "source": "https://arxiv.org/abs/1210.4344"
+    },
+    {
+      "item": "技術の成熟度（TRLの目安）",
+      "grade": "△",
+      "why": "センサーは量産出荷が発表され、検出器は放射光施設に導入済み（当方の目安で TRL 8〜9）。X線管を使う研究室・工場向け装置は理研も「見込み」とする段階（同 4〜5）",
+      "source": "https://www.riken.jp/press/2026/20261228_1/index.html"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "センサー製造の投資は避けられるが、48レーンの高速読み出し、500V の高電圧、X線遮へいを含む装置開発が要る。開発費・期間・センサーの単価を示す出典は見つからず、金額は未確認",
+      "source": "https://www.sony-semicon.com/files/62/flyer_scientific/IMX711-AABY_Flyer.pdf"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "放射線装置室で使う管電圧10kV以上の工業用装置は、2027年10月1日から自動警報装置と安全装置が義務になる。ボックス型などを装置室の外で使う場合は自動警報装置の対象外。輸出管理の該非は未確認",
+      "source": "https://www.mhlw.go.jp/content/001713848.pdf"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "画素構造は理研の発案で、ソニーと共同開発した。完成品のセンサーを買う形なら画素を自作せずに済むが、関連特許の番号、範囲、利用許諾の条件は確認できなかった",
+      "source": "https://kyodonewsprwire.jp/release/202606090578"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "研究機関・公設試は入札で分析装置を買っており、理化学機器の商社が落札している。工場向けは既存の装置メーカーとの提携が現実的",
+      "source": "https://www.customs.go.jp/kyotsu/chotatsu/nyusatsu/n_tokyo/rakusatsu0611.pdf"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "走査機能の有無は不明だが、税関が買った蛍光X線分析装置の落札額は約533万円と935万円。元素カメラの価格と原価は未確認で、保守・ソフト・標準試料の継続収入を組み合わせる必要がある",
+      "source": "https://www.customs.go.jp/kyotsu/chotatsu/rakusatsu/r_okinawa/rakusatsu26_003.pdf"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "最大のリスクは小型X線管で光子が足りず時間がかかること。装置を作る前に、30〜50W級のX線管と顧客の実試料で、検出下限と時間を既存装置と比べて中止の基準を決める",
+      "source": "https://indico.in2p3.fr/event/32425/contributions/142756/attachments/88843/134381/20241118_hatsui_PIXEL2024_pub.pdf"
+    }
+  ],
+  "sources": [
+    "https://www.riken.jp/press/2026/20261228_1/index.html",
+    "https://kyodonewsprwire.jp/release/202606090578",
+    "https://www.sony-semicon.com/files/62/flyer_scientific/IMX711-AABY_Flyer.pdf",
+    "https://indico.in2p3.fr/event/32425/contributions/142756/attachments/88843/134381/20241118_hatsui_PIXEL2024_pub.pdf",
+    "https://indico.cern.ch/event/1428808/contributions/6505534/attachments/3061332/5413490/abstract_citius.pdf",
+    "https://arxiv.org/abs/1210.4344",
+    "https://hha.hitachi-hightech.com/en/product-range/products/benchtop-xrf-analyzers/ea8000-x-ray-particle-contaminant-analyzer",
+    "https://www.riken.jp/press/2026/20260316_1/index.html",
+    "https://monoist.itmedia.co.jp/mn/articles/2604/24/news089.html",
+    "https://arxiv.org/html/2507.14425",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11708863/",
+    "https://newscast.jp/smart/news/5823302",
+    "https://www.giiresearch.com/report/ires1949953-x-ray-fluorescence-market-by-product-type.html",
+    "https://www.jaima.or.jp/jp/about/activities/statistics/fy2025/",
+    "https://www.mhlw.go.jp/content/001713848.pdf",
+    "https://www.customs.go.jp/kyotsu/chotatsu/nyusatsu/n_tokyo/rakusatsu0611.pdf",
+    "https://www.customs.go.jp/kyotsu/chotatsu/rakusatsu/r_okinawa/rakusatsu26_003.pdf",
+    "https://www.psi.ch/en/news/industry-news/from-researcher-to-entrepreneur",
+    "https://dectris.com/about-dectris",
+    "https://www.pref.saitama.lg.jp/saitec/kikiriyo/kaihokiki/bunsekikiki/bishobubunseki.html",
+    "https://www.mdpi.com/1996-1073/19/11/2511/htm",
+    "https://monoist.itmedia.co.jp/mn/articles/2611/24/news025.html",
+    "https://www.mit.pref.miyagi.jp/wp-content/uploads/2022/03/微小部蛍光X線分析装置　（μ-XRF）.pdf"
+  ]
+}
