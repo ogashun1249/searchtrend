@@ -1,0 +1,134 @@
+{
+  "week": "2026-12-29",
+  "topics": [
+    {
+      "slug": "openssh-10-7-default-key-post-quantum",
+      "title_idea": "OpenSSH 10.7 で ssh-keygen の既定が Ed25519 から変わった。新旧の鍵と耐量子の署名を手元で比べる",
+      "why_trending": "2026-12-28 に OpenSSH 10.7 が公開。HN 479pt・122コメント、LWN と Phoronix が当日報道。ssh-keygen の既定が ECDSA P-384 になり、ML-DSA-87 + P-384 の複合署名が加わった。AI による大量の脆弱性報告を受けて当面リリースを増やすとも発表",
+      "impact": {
+        "score": 5,
+        "why": "世界中のサーバー・クラウド・Git の接続に使われる SSH の標準実装で、鍵の既定が変わる"
+      },
+      "buzz": {
+        "score": 4,
+        "ja": [
+          "10.6 の複合鍵を試した Qiita: https://qiita.com/yush/items/5e506dffeb407ccab78a（いいね1件）"
+        ],
+        "global": [
+          "HN 479pt/122コメント",
+          "LWN https://lwn.net/Articles/1116736/",
+          "Phoronix https://www.phoronix.com/news/OpenSSH-10.7-Released"
+        ],
+        "well_known_product": true
+      },
+      "value": {
+        "innovation": "○ 耐量子への移行が日常の道具の既定に入る",
+        "applications": "○ サーバー運用、Git、CI の鍵、踏み台",
+        "easy_to_try": "○ ソースから数分でビルドでき、localhost で試せる",
+        "business": "△ 鍵の棚卸しと移行支援",
+        "easy_to_adopt": "○ 鍵の種類を指定するだけ。古い相手との互換だけ確認が要る"
+      },
+      "evidence": [
+        {
+          "source": "official",
+          "url": "https://www.openssh.com/txt/release-10.7"
+        },
+        {
+          "source": "oss_releases",
+          "url": "https://www.openssh.com/releasenotes.html"
+        },
+        {
+          "source": "global_platforms",
+          "url": "https://lwn.net/Articles/1116736/"
+        },
+        {
+          "source": "reddit",
+          "url": "https://www.phoronix.com/news/OpenSSH-10.7-Released"
+        }
+      ],
+      "verify_plan": "公式のリリースノート https://www.openssh.com/txt/release-10.7 の全文を最初に読み、下の前提が合っているか確かめる（違えばリリースノートを優先）。\n【実行して確かめる部分】(1) https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/ から openssh-10.7p1.tar.gz を取り、リリースノートの SHA256（base64 表記）と照合して、作業用の prefix にビルドする（システムには入れない）。比べる相手として1つ前の 10.6p1 と、Ubuntu の LTS などで今も使われる古めの版（例 9.6p1）も同じ条件でビルドする。(2) 各版で引数なしの ssh-keygen が作る鍵の種類、公開鍵と秘密鍵のファイルの大きさ。(3) 10.7 で ed25519・ecdsa 384・mldsa44-ed25519・mldsa87-p384 の鍵を作り（正確な -t の名前は ssh-keygen と ssh -Q で確かめる）、公開鍵の1行の長さ、ssh-keygen -Y sign の署名の大きさ、署名と検証の時間（同じ回数、中央値と幅。プロセス起動を含むなら明記）。(4) localhost の高いポートで専用設定の sshd を起動し、10.7 どうしでログインが通ること、サーバーのログと ssh -v に出る鍵交換とホスト鍵・公開鍵の種類。接続1回の時間を鍵の種類ごとに測る。(5) 互換: 10.7 で作った各鍵を 10.6 と 9.6 の sshd に登録してログインし、通る/通らないと実際のメッセージを表にする。逆に古いクライアントから 10.7 の sshd も1つ試す。(6) 余裕があれば、既存の Ed25519 の鍵が 10.7 でそのまま使えることと、予告されている無効化に備えて ssh -Q kex と接続時の kex を確かめる方法。\n【確かめない部分】脆弱性の再現はしない（攻撃コードを作らない）。量子計算機への強さ、FIDO の鍵、GitHub などの外部サービスへの実際の接続（対応状況は公式文書の URL がある時だけ書く）、次の版の予告の中身。\n計測は30分以内。既定の変更と、複合署名の鍵での localhost ログインのどちらも実行できなければ failed。official_claims: リリースノートに性能・容量の数値が無いので空。",
+      "official_claims": [],
+      "search_keywords": [
+        "OpenSSH 10.7",
+        "ssh-keygen 既定 変更",
+        "ECDSA P-384 Ed25519 どちら",
+        "mldsa87-p384",
+        "SSH 耐量子 鍵"
+      ],
+      "competition": {
+        "ja_hands_on_articles": 1,
+        "urls": [
+          "https://qiita.com/yush/items/5e506dffeb407ccab78a",
+          "https://pasqualepillitteri.it/ja/news/39673/openssh-ecdsa-p-384-default-kagi",
+          "https://dev.to/frankchu/243x-bigger-keys-opensshs-new-p-384-default-1b89",
+          "https://dev.classmethod.jp/articles/openssh-pqc-support-github/",
+          "https://linuxiac.com/openssh-adopts-new-cryptographic-defaults/"
+        ],
+        "gaps": "検索3回の範囲では、変更の予告を伝える記事と 10.6 の複合鍵を作るだけの記事が中心。正式版どうしの互換（古い sshd にどの鍵で入れるか）と、大きさ・時間を並べた実測は見つからなかった（網羅的ではない）",
+        "our_angle": "正式版をビルドし、『今の Ed25519 の鍵を作り直す必要があるか』『新しい既定の鍵は古いサーバーで通るか』『耐量子の鍵は今使えるか』に実際の出力で答える"
+      },
+      "affiliate_angle": "Linux サーバー・ネットワークセキュリティの関連書籍",
+      "apply_angle": "『変更点 / 効く製品・運用 / 手元で確かめた出力の有無』の3列の表（d-20261219-2）。応用先は踏み台・CI・Git の鍵の配布手順、構成管理での鍵の種類の指定。小さなプロダクトの種は、authorized_keys と sshd の版を読み、移行できる鍵を一覧にする棚卸しの道具"
+    }
+  ],
+  "agenda_used": [
+    {
+      "id": "d-20261223-3",
+      "used": false,
+      "note": "見送り。決定の『impact 4 以上でもっと新しい動きがあれば見送ってよい』に当たる。前日公開の OpenSSH 10.7 は impact 5・HN 479pt、HTML-in-Canvas は正式版から2か月で正式版の HN は3pt。期限は 12-29 なので、続けるかは会議で決める"
+    },
+    {
+      "id": "d-20261219-2",
+      "used": true,
+      "note": "verify_plan の分け方と3列の表を使う"
+    },
+    {
+      "id": "d-20261227-1",
+      "used": false,
+      "note": "順番は 12-31 を目安（Ruby 4.1）"
+    },
+    {
+      "id": "d-20261225-5",
+      "used": false,
+      "note": "順番は 2027-01-01 を目安（Rust 1.101）"
+    }
+  ],
+  "runner_up": [
+    {
+      "slug": "ruby-4-1-zjit-benchmark",
+      "impact": 4,
+      "reason": "policy",
+      "note": "d-20261227-1。12-31 の回の最有力"
+    },
+    {
+      "slug": "chrome-157-html-in-canvas",
+      "impact": 4,
+      "reason": "low_buzz",
+      "note": "d-20261223-3。もっと新しく影響の大きい OpenSSH 10.7 を優先した"
+    },
+    {
+      "slug": "rust-1-101-function-opt-level",
+      "impact": 4,
+      "reason": "policy",
+      "note": "d-20261225-5。2027-01-01 を目安"
+    },
+    {
+      "slug": "fastapi-mcp-support",
+      "impact": 4,
+      "reason": "other",
+      "note": "HN 182pt。手元で試しやすい。どの版で入ったかの確認が要る"
+    },
+    {
+      "slug": "dav1d-1-6-scalability",
+      "impact": 3,
+      "reason": "other",
+      "note": "HN 270pt。効果は多コアが前提で、4コアでは差が出にくい"
+    },
+    {
+      "slug": "ansible-galaxy-breach",
+      "impact": 4,
+      "reason": "other",
+      "note": "HN 391pt。調査が続いていて、動かして確かめる題材になりにくい"
+    }
+  ]
+}
