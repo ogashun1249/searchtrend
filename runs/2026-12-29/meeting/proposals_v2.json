@@ -1,0 +1,85 @@
+{
+  "round": 2,
+  "proposals": [
+    {
+      "id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "FastAPI の新機能 app.mcp() で既存の API を AI に公開すると何が守られなくなるか: 認証と「返す項目の絞り込み」を、HTTP と MCP で並べて確かめる",
+      "why_now": "FastAPI 0.169.0（2026-12-27）に「Add MCP support with app.mcp() and FastMCP」が入った（https://fastapi.tiangolo.com/release-notes/ 。最新は 0.170.1、12-28）。Hacker News では2026-12-29 の確認時点で192ポイント（https://news.ycombinator.com/item?id=51086720）で、コメントの懸念は公式文書の『FastAPI の依存関係は、全体に付けたものも含め MCP のツールには効かない』に向いている（https://fastapi.tiangolo.com/tutorial/mcp/）。既存の API に数行足すだけで AI から呼べるようになる一方、認証を付けたつもりの処理が開いたままになりうる。",
+      "novelty": "公式の2ページで分かることが多い。FastMCP の文書（https://gofastmcp.com/integrations/fastapi.md）は、全体に付けた依存関係も MCP では動かないこと、auth の渡し方、Depends() だけの引数は登録時に TypeError になること、両方の Depends を1つの注釈に書く形、StaticTokenVerifier が開発用であることまで載せている。FastAPI の文書（https://fastapi.tiangolo.com/tutorial/mcp/）も同じ注意を載せる。これらは記事の発見とせず、公式の説明として引く。\n記事が足すのは次の2つ。(a) 同じ関数を『依存関係だけ / ミドルウェア / auth』で守り、HTTP と MCP の両方から呼んだ実出力の対照表。(b) response_model で HTTP では消える項目が MCP では返ること。(b) は Hacker News のコメント（https://news.ycombinator.com/item?id=51086720）に報告があり、記事では報告者がいることを書く。FastMCP の上のページと FastAPI の MCP のページの本文には、response_model への言及を見つけられなかった（2026-12-29 に語句で検索。ほかのページは未確認）。\n日英の検索では、0.169 以降の app.mcp() を実測した記事は見つからなかった（網羅的ではない）。",
+      "value": {
+        "innovation": "AI から業務システムを安全に呼ぶ入口の作り方を、再現できる形で残す",
+        "applications": "社内 API、在庫・予約・問い合わせのシステムを AI の道具にする",
+        "easy_to_try": "Python と pip だけ。API キーも AI の契約も要らない（FastMCP のコマンドから呼べる）",
+        "business": "既存 API の AI 対応を請け負う時の確認項目になる",
+        "easy_to_adopt": "今の FastAPI アプリに数行足す形。守り方ごとの書き換えの量と、返す項目を絞る直し方も示す"
+      },
+      "how": "日程と順番: 先の決定を優先し、Ruby 4.1（d-20261227-1）→ Rust 1.101（d-20261225-5）→ この題材 の順。同じ回に重なったら必ずこの題材が譲る。目安は 2027-01-03、先の2本のどちらかがずれたら 01-05、2本ともずれたら 01-07。アジェンダの期限は 2027-01-07。category は web、tags に fastapi・mcp。\n入れ方: `pip install \"fastapi[mcp]==<版>\" uvicorn` と書く（fastmcp-slim だけを入れた環境では app.mcp() が RuntimeError になった、と critic が確認）。fastapi・fastmcp-slim の版を記録し、すべて 127.0.0.1 で動かす。\nverify_plan:\n(1) 全体に依存関係で鍵の確認を付けた同じ関数を、HTTP と MCP から鍵なしで呼ぶ。\n(2) 依存関係だけ / ミドルウェア / app.mcp(auth=...) の3つで、それぞれ『鍵なし』『正しい鍵』を HTTP と MCP の両方から試し、応答をそのまま表にする。MCP は初期化だけでなくツールの呼び出しまで確かめる。\n(3) response_model を付けた関数を HTTP と MCP から呼び、返る項目を比べる。続けて直し方として、関数の中で絞った型のオブジェクトを作って返した場合を測る。戻り値の型を書くだけで辞書を返した場合も並べる。\n(4) 補足として短く: Depends() だけの引数は登録時に TypeError になり、両方の Depends を書くと直る。公式の説明どおりであることの確認として扱い、発見とは書かない。\n反論の回の下見（2026-12-29、FastAPI 0.170.1、fastmcp-slim 4.2.12、Python 3.13.18。MCP 側は同じプロセスの中の Client から呼んだ。記事では使わず測り直す）: (3) は HTTP が {\"name\":\"a\"}、MCP は password_hash も返した。戻り値の型を書いて辞書を返しただけでは、警告は出たが password_hash は返った。型のオブジェクトを作って返すと {\"name\":\"a\"} だけになった。(4) は両方の Depends で、HTTP・MCP とも5が返った。\n記事の結論は『公開前に確かめる3つ』（MCP から鍵なしで呼ぶ / 返る項目を HTTP と見比べる / 引数の一覧に内部の値が出ていないか見る）と、守り方の選び方の表。『この3つで安全』とは書かず、確かめた範囲を示す。StaticTokenVerifier は手元の確認用で、本番向けとは書かない。OAuth 全体、FastAPI Cloud、実際の AI アプリからの接続は対象外と明記する。FastAPI の不具合とは書かない。\n入れ替え: 期限が今日の d-20261223-3（HTML-in-Canvas）は、12-29 の topics.json で見送られた（正式版から2か月、HN 3ポイント）ので、延長せず枠を空ける案とする。",
+      "metric": "2027-01-07 に brief.json で: published に date>=2027-01-03・kind=trial・en=true で tags に fastapi を含む記事が1本あり、agenda_used にこの決定が used=true。その回の審査が2回以内。Ruby か Rust を先に出して 01-07 まで順番が来なかった場合だけ、1回延長する。順番が来て見送れば未達。",
+      "review_on": "2027-01-07",
+      "status": "revised",
+      "response_to_critique": "事実: 認める。FastMCP の文書に TypeError になると明記されていることを自分でも確かめた。『公式文書と違う所が見つかった』は取り消し、補足の確認に下げた。\n新規性: 認める。novelty を FastMCP のページとの差に書き直し、独自の部分を対照表と response_model の2つに絞った。\n価値: 採用。手元でも再現し、計画の (3) に入れた。さらに、戻り値の型を書いて辞書を返すだけでは消えず、型のオブジェクトを作って返すと消えることを下見で確かめたので、直し方まで書ける。\n実行: 入れ方を fastapi[mcp] と明記し、ツールの呼び出しまで測ると書いた。\n指標: Ruby → Rust → この題材 の順と決め、重なれば譲る。期限と評価日は 2027-01-07 にした。"
+    },
+    {
+      "id": "p2",
+      "type": "topic",
+      "for": "explore",
+      "title": "障害タイムトラベルの2本目: 小さな規則の変更から、世界中の Cloudflare が27分止まった日（2019-07-02）。直す道具にも入れない中での対応をたどる",
+      "why_now": "企画の評価日は 2027-01-06 で、公開は12-27 の1本だけ。評価の前に2本目が無いと『題材が続くか』を判定できない。1本目は審査1回で通り、must は0件（brief.json runs[12-27]）。題材は公式の事後報告がある（https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/）。\n今、検索が多いという根拠は無い。Hacker News の698ポイント（https://news.ycombinator.com/item?id=20421538）は2019年の反応で、当時広く読まれたことしか示さない。この提案の目的は、見る人の増加を約束することではなく、企画が2本目も質を保って作れるかを確かめること。",
+      "novelty": "先行例がある。Incident Drill（https://incident-drill-drb.pages.dev/incidents/cloudflare-regex-waf-outage）は同じ障害を練習の題材に掲げるが、2026-12-29 の時点で、公開ページは時系列の静的な紹介だけで、『Practice This Scenario』は順番待ちの登録欄に進む。英語の解説も多い（https://www.infoq.com/news/2019/07/waf-causes-outage/ 、https://surfingcomplexity.blog/2019/08/02/contributors-mitigators-risks-cloudflare-2019-07-02-outage/ 。本文は未読）。差は、登録なしで今すぐ場面を選びながらたどれること、日本語で読めること、選択肢ごとに報告の該当箇所を示すこと。日英各1回の検索では同じ形のページは出てこなかった（網羅的ではない）。1本目がデータの消失だったのに対し、今回は『直す道具にも入れなくなる』障害で、学べることが重ならない。",
+      "value": {
+        "innovation": "公開された失敗の知見を、専門外の人にも使える形で広める",
+        "applications": "新人の研修、障害対応の読み合わせ、配布手順の見直し",
+        "easy_to_try": "登録なしで数分。選ぶだけ",
+        "business": "運用の研修の題材に使える",
+        "easy_to_adopt": "『自分の現場で今日確かめること』を3つ持ち帰れる"
+      },
+      "how": "日程: 2027-01-03 の explore-run（12-31 はミニツール、01-01 はクイズが先。重なれば先の2つを優先）。ずれたら 01-05。slug 案 cloudflare-2019-regex-outage-replay。config/series.json の format に従う。\n場面は7つ、選択肢は場面2〜5の4か所。時刻は報告の UTC のまま。該当箇所は報告の見出しで示す（2026-12-29 に本文で確かめた）。\n場面1（13:42）小さな規則の変更を自動で配布。選択なし。[What happened]\n場面2（約3分後から）WAF の試験の異常、続いて通信の急減、502、各地の CPU 枯渇の知らせ。問い『まず何を疑う?』\n ・見たことのない攻撃 = 当時疑った原因 [What happened: speculation it was an attack]\n ・WAF の故障 = 最初の呼び出しが示していたもの、14:00 に特定 [What happened: 最初の呼び出しの記述と 14:00 の記述]\n場面3（14:00 まで）問い『原因をどう裏づける?』3つとも、別々の担当者が実際にしたこと [What happened: 14:00 の段落]\n ・動いている機械の CPU の記録を取る ／ ・strace で調べる ／ ・エラーの記録を見る\n場面4（14:02）問い『どう止める?』\n ・WAF を全世界で止める = 提案され、14:07 に実行した行動 [What happened]\n ・変更を元に戻す手順を使う = 報告が問題点に挙げた手順。WAF 全体を2回作り直すため時間がかかりすぎる [What went wrong]。『その場で比べたかは報告に無い』と表示する\n場面5（14:02〜14:07）自社の認証が落ち、管理画面にも Jira にも入れない。問い『どうやって入る?』\n ・普段あまり使わない迂回の手段を使う = 実際の行動 [What happened]\n ・管理画面を自社の網から切り離す = 後から挙げた対策 [What's happened since last Tuesday]。『後の対策から。当時は用意が無かった』と表示する\n場面6（14:07 停止、14:09 に通信と CPU が戻る → 1都市で確認）有料顧客の通信を外した1都市で、原因と直ったことの両方を確かめる。選択なし。[What happened]\n場面7（14:52）WAF を全世界で戻す。その後の対策の一覧。選択なし。[What happened、What's happened since last Tuesday]\n選択肢9個のうち、当時の行動・仮説・警報に基づくものが7個、報告が後から挙げたもの（問題点と対策）が2個。後の2個は、選んだその場で由来を表示する。攻撃を疑ったことを間違いとして扱わない。この表を <slug>.checks.md の下書きにする。\n冒頭に、報告が『正規表現が悪かった』だけの話ではないと述べていることを書き、本文では重なった問題（外れていた CPU の保護、段階的でない配布、戻す手順の遅さ、入れなくなった道具など）を並べる。出典リンクは節ごとに分ける。\n正規表現が遅くなる理由は報告の付録を出典にやさしく説明する。読む人のブラウザーが固まるおそれがあるので、重い式を動かす部品は付けない。担当者の名前は出さない。",
+      "metric": "2027-01-05 に brief.json で: published に date>=2027-01-03・series=incident-replay・en=true が1本あり、agenda_used にこの決定が used=true。審査が2回以内で、場面か選択肢が報告と違うという must が0件。先の題材がずれて順番が来なければ1回だけ延長。",
+      "review_on": "2027-01-05",
+      "status": "revised",
+      "response_to_critique": "事実: 採用。題名から『1つの正規表現で』を外し、報告の趣旨を冒頭に書くことにした。\n企画: 選択肢と該当箇所の対を4場面分書いた。9個中7個は当時の行動・仮説・警報から作れ、後から挙げたものは2個だけなので、創作に頼らずに format の3場面以上を満たせる。根拠が足りない場面1・6・7 は選択なしにした。\n新規性: Incident Drill を自分でも開いて同じ状態を確かめ、先行例として書いた。\n価値: 認める。今の需要の根拠は無いと why_now に明記し、目的を企画の継続性の確認に絞った。"
+    },
+    {
+      "id": "p3",
+      "type": "topic",
+      "for": "explore",
+      "title": "エラー原因さがしの2本目:『Permission denied (publickey)』は鍵・権限・ユーザー名のどれが原因か。質問で絞り、手元で起こした出力と見比べる",
+      "why_now": "同じエラーの質問は Stack Overflow で累計 2,507,867 回と 2,057,626 回見られている（2026-12-29 に API で確認。https://stackoverflow.com/questions/2643502/ 、https://stackoverflow.com/questions/12940626/）。長年の累計で、今の検索数ではない。error-finder の評価日は 2027-01-08 で、公開はまだ1本なので、2本目を評価の前に出す。\nOpenSSH 10.7 で鍵の既定が変わったことを、このエラーが増える理由にはしない（今日の記事の実測では、今ある鍵も新しい既定の鍵も3版すべてのサーバーに入れた）。記事とは、検証の環境が同じという関係でリンクする。",
+      "novelty": "静的な解説はそろっている。SSD Nodes の日本語ページ（https://www.ssdnodes.com/learn/lang/ja/fix-ssh-permission-denied-publickey）は ssh -v の行から原因を5つに分け、サーバーの記録を原因の番号に結び付けている。Linuxize（https://linuxize.com/post/fix-ssh-permission-denied-publickey/）は原因を9つ載せる。GitHub の日本語文書（https://docs.github.com/ja/authentication/troubleshooting-ssh/error-permission-denied-publickey）は上から順に確かめる形。『画面とサーバーの記録を並べる』ことは新しさとして主張しない。\n差は、見えているものを選ぶと候補が絞られる対話型であること。特に、サーバーの記録を見られない人に、どこまで絞れて、管理者に何を頼めばよいかを返す。日英の検索では同じエラーを質問で絞る無料ページは見つからなかった（提案と critic の検索。網羅的ではない）。作る回でもう一度探し、見つかれば format に従って選ばない。",
+      "value": {
+        "innovation": "新しい発明ではない。つまずきやすい入口をなくし、サーバーや Git を試せる人を増やす",
+        "applications": "Git、クラウドのサーバー、CI の接続",
+        "easy_to_try": "選ぶだけ。エラー文も鍵も入力させない",
+        "business": "社内の問い合わせ対応の手引きに使える",
+        "easy_to_adopt": "確かめるコマンドをそのまま使える"
+      },
+      "how": "日程: 2027-01-05 の explore-run。先の題材（ミニツール、クイズ、障害タイムトラベル）と重なれば譲り、01-07 にする。slug 案 ssh-permission-denied-publickey。\n環境: OpenSSH 10.7p1 を公式ソースから作り、127.0.0.1 の専用 sshd で起こす。sshd の設定は StrictModes yes と明記し、記事の try-keys.sh は使い回さない（あれは一時フォルダーの鍵を使う検証用で StrictModes no）。鍵は他人が書けないフォルダーに置く。ページには『記事の手順は検証用の例外で、実際のサーバーでは yes のまま』と書く。\n原因は6つ。すべて 2026-12-29 の反論の回に StrictModes yes で起こせた（root で実行、作る回で起こし直す）。\n1. 鍵がサーバーに登録されていない: Offering public key のあと拒否。サーバーの記録は既定では拒否の理由が出ず、LogLevel VERBOSE なら Failed publickey と指紋が出た。根拠 https://man.openbsd.org/ssh.1（AUTHENTICATION）、https://man.openbsd.org/sshd.8（AUTHORIZED_KEYS FILE FORMAT）\n2. 秘密鍵の権限が広い（0644）: UNPROTECTED PRIVATE KEY FILE と This private key will be ignored。根拠 https://man.openbsd.org/ssh.1（FILES: 他人が読める秘密鍵は無視する）\n3. ユーザー名が違う: 接続側は1と同じ。サーバーの記録は Invalid user。根拠 https://man.openbsd.org/ssh.1（[user@]hostname と -l）、存在しない名前の扱いは https://man.openbsd.org/sshd_config（PerSourcePenalties の invaliduser）\n4. authorized_keys の権限が広い（0666）: 接続側は1と同じ。サーバーの記録は Authentication refused: bad ownership or modes。根拠 https://man.openbsd.org/sshd.8（FILES）、https://man.openbsd.org/sshd_config（StrictModes の既定は yes）\n5. 鍵の種類・署名方式が合わない: 接続側の設定が原因なら Skipping ... not in PubkeyAcceptedAlgorithms、サーバーが古い ssh-rsa だけを受け付ける時は Skipping ... not supported by server で、どちらも Offering は出ない。サーバーが Ed25519 を受け付けない時は Offering が出たあと拒否され、サーバーの記録に signature algorithm ssh-ed25519 not in PubkeyAcceptedAlgorithms と出た。根拠 https://man.openbsd.org/ssh_config と https://man.openbsd.org/sshd_config（PubkeyAcceptedAlgorithms）\n6. 鍵が見つからず、送られていない: Offering が無く、Trying private key が並ぶだけ。根拠 https://man.openbsd.org/ssh_config（IdentityFile）\n質問は4つ、それぞれ『分からない』あり:\nQ1 相手は GitHub か、サーバーか → GitHub なら公式文書の説明（ユーザー名は git、sudo を付けない、鍵の登録）と明記\nQ2 警告の枠が出たか → はい = 2\nQ3 -v の出方 → Skipping がある = 5 ／ Offering も Skipping も無い = 6 ／ Offering がある = Q4 へ\nQ4 サーバーの記録 → Invalid user = 3 ／ bad ownership = 4 ／ not in PubkeyAcceptedAlgorithms = 5 ／ 拒否の理由が無い = 1 を第一候補に ／ 見られない = 1つに決めない\n『見られない』の結果: 『1・3・4・5 のどれか。接続側だけでは区別できません』と出し、(i) ユーザー名を契約や案内の書面で確かめる、(ii) ssh-keygen -lf で自分の公開鍵の指紋を出す、(iii) 管理者に、時刻・ユーザー名・指紋を伝えて記録と登録を見てもらう、の順に示す。管理者に送る文の例を付け、秘密鍵は送らないと書く。\n注意も載せる: 失敗を続けると次の接続が一時的に拒否されることがある（sshd_config の PerSourcePenalties。最初の下見で Connection reset by peer になった）。\n避けたい対処: chmod 777、StrictModes no、パスワード認証を開ける、秘密鍵を人に送る、ssh-rsa（SHA-1）を無条件で許す。それぞれ理由を書く。クラウド事業者ごとの初期ユーザー名の一覧は載せない。",
+      "metric": "2027-01-07 に brief.json で: published に date>=2027-01-05・series=error-finder・en=true が1本あり、agenda_used にこの決定が used=true。審査が2回以内で、原因と答えの組の誤りの must が0件（1本目は2回で pass、1回目の correctness は2）。順番が来なければ1回だけ延長。",
+      "review_on": "2027-01-07",
+      "status": "revised",
+      "response_to_critique": "新規性: 認める。SSD Nodes は自分でも本文を読み、記録と原因の対応があることを確かめた。差を『対話型で絞ること』と『サーバーの記録を見られない人への答え』に絞り直した。\n実行: 指摘どおり。StrictModes yes で原因4を起こせることを確かめ、記事のスクリプトは使い回さないと明記し、ページ上でも食い違いを説明することにした。\n価値: 認める。既定の変更を理由にした文を消し、増える根拠は無いと書いた。\n企画: 鍵の種類の不一致を原因5に加え、3通りの出方を手元で起こした。『鍵が送られていない』も原因6として行き先を作った。記録を見られない時は1つに決めず、4候補と管理者への頼み方を返す。\n方針: 6原因すべてに公式の man ページの該当箇所を付けた。\n追加で分かったこと: 未登録の鍵は、既定の LogLevel ではサーバーの記録に理由が出なかった。質問4の『拒否の理由が無い』はこの結果に合わせた。"
+    },
+    {
+      "id": "p4",
+      "type": "process",
+      "for": "both",
+      "title": "再審査の前に前回の審査結果を r1・r2 の名前で残し、全題材の審査回数を note に必ず書いて、差し戻しを brief.json から数えられるようにする",
+      "why_now": "今日の審査4件（OpenSSH、事業アイデア2本、pip）は progress の note では全部『2回目で pass』だが、残っているファイルは各1つ。1回目の結果は上書きされ、最後のファイルの previous_round の中にだけ残る。scripts/meeting_brief.py の review_summary は previous_round を読まないので、brief.json では4件とも1回で通ったように見える。12-23 も上書きされて git の履歴で数え直し（runs/2026-12-27/meeting/MINUTES.md）、d-20261227-1・2・3 の指標には『SUMMARY.md と合わせて数える』という但し書きが付いた。12-19・12-21・12-25 は .r1.json が残っており、やり方が回ごとに違う。",
+      "novelty": "新しい仕組みではなく、できた回のやり方を手順に書いて毎回そろえるだけ。",
+      "value": {
+        "innovation": "なし（内部の改善）",
+        "applications": "事業アイデア・試してみた・ITを楽しむ の3つに同じように効く",
+        "easy_to_try": "文を足すだけ（3ファイル各1か所）",
+        "business": "なし",
+        "easy_to_adopt": "scripts/ と審査役の定義は変えない。meeting_brief.py は reviews フォルダーの *.json を全部読むので、そのまま数えられる"
+      },
+      "how": "3ファイルの各1か所を置き換える。変える前の文は、2026-12-29 にそれぞれのファイルに1回だけあることを確かめた。\n【1】.claude/commands/daily-run.md\nbefore: `verdict` が `pass` なら完了。`revise` なら writer に reviews ファイルのパスを渡して直させ、再度 review。\nafter: `verdict` が `pass` なら完了。`revise` なら writer に reviews ファイルのパスを渡して直させ、再度 review。\n再審査を頼む直前に、前の結果を `mv runs/<日付>/reviews/<slug>.json runs/<日付>/reviews/<slug>.r<回>.json` で残し（1回目は r1、2回目は r2）、審査役にはそのパスも「前回の結果」として渡す。審査が終わったら（pass、見送りのどちらでも）、工程 `review` の最後の note に、審査した題材を1つも省かず『<slug>: <回数>回目で pass』か『<slug>: <回数>回で見送り』と書く（1回で通った題材も書く）。\n【2】.claude/commands/idea-run.md\nbefore: revise なら idea-writer に reviews のパスを渡して直させ、再度 review。\nafter: revise なら idea-writer に reviews のパスを渡して直させ、再度 review。再審査を頼む直前に、前の結果を `mv runs/<日付>/ideas/reviews/<slug>.json runs/<日付>/ideas/reviews/<slug>.r<回>.json` で残し（1回目は r1、2回目は r2）、審査役にはそのパスも「前回の結果」として渡す。審査が終わったら（pass、見送りのどちらでも）、工程 `idea_review` の最後の note に、審査した題材を1つも省かず『<slug>: <回数>回目で pass』か『<slug>: <回数>回で見送り』と書く（1回で通った題材も書く）。\n【3】.claude/commands/explore-run.md\nbefore: revise なら explore-maker に reviews のパスを渡して直させ、もう一度審査する（差し戻しは最大2回）。\nafter: revise なら explore-maker に reviews のパスを渡して直させ、もう一度審査する（差し戻しは最大2回）。再審査を頼む直前に、前の結果を `mv runs/<日付>/explore/reviews/<slug>.json runs/<日付>/explore/reviews/<slug>.r<回>.json` で残し（1回目は r1、2回目は r2）、審査役にはそのパスも「前回の結果」として渡す。審査が終わったら（pass、見送りのどちらでも）、工程 `explore_review` の最後の note に、審査した題材を1つも省かず『<slug>: <回数>回目で pass』か『<slug>: <回数>回で見送り』と書く（1回で通った題材も書く）。\ncp でなく mv にするのは、審査役が結果を書けなかった時に、古い結果を新しい結果と取り違えないため。\n審査の基準、差し戻しの上限、審査役の定義は変えない。過去のファイルは直さない。1つのコミットにまとめる。\nnote の文は、審査の後で no-go に変わった題材にも書く（例: 『<slug>: 1回で見送り』）。",
+      "metric": "2027-01-03 に、12-31・01-01・01-03 の実行を次の順で調べる（通ったかどうかは問わない）。\n(1) brief.json の runs[].reviews の file から、審査した題材の slug をすべて出す（.r1・.r2 は同じ題材にまとめる）。各 slug の回数が stages の review・idea_review・explore_review の note に書かれているか見る。note が空、または slug か回数が無ければ、それだけで欠け1件と数える。\n(2) 回数が N の題材に、.r1 から .r(N-1) までのファイルがすべてあるか見る。足りなければ欠け1件。\n(3) note の書き間違いを見つけるため、最後の結果のファイルを開き、前回の審査を示す項目（previous_round、previous_issues_status、previous_issues_check、previous_must_check など previous で始まる項目か、2以上の round）があるのに .r1 が無ければ欠け1件。\nSUMMARY は使わない。欠けが0件で、差し戻しが1件以上あれば keep。欠けが1件以上なら原因を見て1回だけ延長。差し戻しが1件も無ければ 2027-01-07 まで延長。",
+      "review_on": "2027-01-03",
+      "status": "revised",
+      "response_to_critique": "事実の確認に感謝する。変える3文が各ファイルに1回だけあることは、この回でも確かめた。\n指標（自己申告）: 認める。回数の記入を手順に入れ、全題材で必須にした。書かれていないこと自体を欠けと数えるので、12-23 のような空の note は keep にならない。さらに、審査役が書いた結果の中の『前回』の項目と突き合わせる。残る弱点: 前回の項目は審査役の必須項目ではないので、note に『1回目』と誤って書き、審査役も前回に触れなければ見逃す。それを完全に防ぐには scripts/ か審査役の定義の変更が要り、会議では変えられないので、今回は入れない。\n指標（対象）: 採用。pass に限らず、見送りと no-go を含む、審査したすべての題材を対象にした。SUMMARY は使わないことにした。"
+    }
+  ]
+}

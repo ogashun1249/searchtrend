@@ -1,6 +1,6 @@
 {
   "_comment": "自己改善の会議（/meeting）で承認された、次の実行で優先して検討する題材と型。approver が更新し、/idea-run と /daily-run の select が読む。expires を過ぎた項目は使わない。",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": [
     {
       "id": "d-20261219-2",
@@ -10,32 +10,18 @@
       "expires": "2026-12-31"
     },
     {
-      "id": "d-20261223-3",
-      "for": "articles",
-      "kind": "topic",
-      "expires": "2026-12-29",
-      "text": "12-27 以降の回で（12-25 には使わない）、ページに既にある要素を画像として保存する方法を Chrome 157 の HTML-in-Canvas・html2canvas 1.4.1・snapDOM 3.11.0 で比べる試してみた記事を検討する。verify_plan は runs/2026-12-23/meeting/proposals_v2.json の p3.how を使い、時間は全方式で「要素がある状態から PNG ができるまで」にそろえ、canvas に入れる手間と親の CSS が外れる例を主題にする。impact 4 以上でもっと新しい動きがあれば、agenda_used に理由を残して見送ってよい。"
-    },
-    {
       "id": "d-20261225-5",
       "for": "articles",
       "kind": "topic",
       "expires": "2027-01-03",
-      "text": "d-20261223-3（HTML-in-Canvas）と d-20261227-1（Ruby 4.1）の後（2027-01-01 を目安、使えなければ 01-03）に、Rust 1.101 の #[optimize] を x86_64 と wasm32（Node.js で実行）で実測し、「全体を s にして speed を足す」と「全体を 3 にして size を足す」のどちらがよいかを測った関数の範囲で答える記事を検討する。verify_plan は runs/2026-12-25/meeting/proposals_v2.json の p5.how を使い、提案の準備の数値は使わず測り直す。順番が来たのに見送る時は runner_up に理由を残す。"
-    },
-    {
-      "id": "d-20261225-1",
-      "for": "explore",
-      "kind": "topic",
-      "expires": "2027-01-03",
-      "text": "新企画 error-finder（エラー原因さがし）の1本目として、pip の externally-managed-environment を 12-29 の explore-run で作る（12-27 は incident-replay。それがずれたら 12-31）。出典と題材は runs/2026-12-25/meeting/proposals_v2.json の p1.how の1を使い、python3.12 で再現する（既定の python3 は 3.13 でエラーが出ない）。原因を2個以上手元で起こせなければ、同じ p1.how の2（git の dubious ownership）に替える。"
+      "text": "d-20261227-1（Ruby 4.1）の後（2027-01-01 を目安、使えなければ 01-03）に、Rust 1.101 の #[optimize] を x86_64 と wasm32（Node.js で実行）で実測し、「全体を s にして speed を足す」と「全体を 3 にして size を足す」のどちらがよいかを測った関数の範囲で答える記事を検討する。verify_plan は runs/2026-12-25/meeting/proposals_v2.json の p5.how を使い、提案の準備の数値は使わず測り直す。順番が来たのに見送る時は runner_up に理由を残す。"
     },
     {
       "id": "d-20261227-1",
       "for": "articles",
       "kind": "topic",
       "expires": "2027-01-05",
-      "text": "d-20261223-3（HTML-in-Canvas、12-29）の次の回（12-31 を目安、ずれたら 2027-01-01。予備は 01-03 と 01-05）に、Ruby 4.1.0 の JIT なし・YJIT・ZJIT で累積時間が何回目・何秒で入れ替わるかを処理ごとに測る記事を優先して検討する（category は devtools、tags に ruby・zjit・yjit）。verify_plan は runs/2026-12-27/meeting/proposals_v2.json の p1.how を使い、data/meeting/decisions.jsonl の d-20261227-1 の conditions を写す（1つの秒数に一般化しない、Rails は測らず紹介だけ）。見送る時は runner_up に理由を残す。"
+      "text": "次の回（12-31 を目安、ずれたら 2027-01-01。予備は 01-03 と 01-05）に、Ruby 4.1.0 の JIT なし・YJIT・ZJIT で累積時間が何回目・何秒で入れ替わるかを処理ごとに測る記事を優先して検討する（category は devtools、tags に ruby・zjit・yjit）。verify_plan は runs/2026-12-27/meeting/proposals_v2.json の p1.how を使い、data/meeting/decisions.jsonl の d-20261227-1 の conditions を写す（1つの秒数に一般化しない、Rails は測らず紹介だけ）。見送る時は runner_up に理由を残す。"
     },
     {
       "id": "d-20261227-2",
@@ -50,6 +36,27 @@
       "kind": "topic",
       "expires": "2027-01-05",
       "text": "d-20261227-2 の次の回（2027-01-01 を目安、ずれたら 01-03 か 01-05。01-01 より前には使わない）に、quiz の2本目として Confidential Computing の5問（守れるもの・守れないもの）を作る（slug 案 confidential-computing-quiz）。5問の骨子と出典、selected.json の demand に入れる URL は runs/2026-12-27/meeting/proposals_v2.json の p3 を使い、正解は原文で確かめ直す。/articles/sev-snp-min-tcb-go-sev-guest へリンクする。"
+    },
+    {
+      "id": "d-20261229-1",
+      "for": "articles",
+      "kind": "topic",
+      "expires": "2027-01-07",
+      "text": "d-20261227-1（Ruby 4.1）と d-20261225-5（Rust 1.101）の後（2027-01-03 を目安、ずれたら 01-05 か 01-07。重なったらこの題材が譲る）に、FastAPI の app.mcp() で既存の API を公開した時、認証と response_model の絞り込みが HTTP と MCP でどう違うかを並べて確かめる記事を検討する（category は web、tags に fastapi・mcp）。verify_plan は runs/2026-12-29/meeting/proposals_v2.json の p1.how を使い、decisions.jsonl の d-20261229-1 の conditions を写す。見送る時は runner_up に理由を残す。"
+    },
+    {
+      "id": "d-20261229-2",
+      "for": "explore",
+      "kind": "topic",
+      "expires": "2027-01-05",
+      "text": "mini-tools（d-20261227-2）と quiz（d-20261227-3）の後（2027-01-03 を目安、ずれたら 01-05）に、incident-replay の2本目として 2019-07-02 の Cloudflare の障害を作る（slug 案 cloudflare-2019-regex-outage-replay）。場面は runs/2026-12-29/meeting/proposals_v2.json の p2.how に従うが、場面5は選択なしにし、選択肢は場面2〜4だけに置く。decisions.jsonl の d-20261229-2 の conditions を必ず読む。"
+    },
+    {
+      "id": "d-20261229-3",
+      "for": "explore",
+      "kind": "topic",
+      "expires": "2027-01-07",
+      "text": "d-20261229-2 の次の回（2027-01-05 を目安、ずれたら 01-07。先の題材と重なったら譲る）に、error-finder の2本目として SSH の Permission denied (publickey) を作る（slug 案 ssh-permission-denied-publickey）。原因6つと質問4つは runs/2026-12-29/meeting/proposals_v2.json の p3.how に従い、StrictModes yes の専用 sshd で起こし直す。サーバーの記録を見られない時は1つに決めない。decisions.jsonl の d-20261229-3 の conditions に従う。"
     }
   ]
 }

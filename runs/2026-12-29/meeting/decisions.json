@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-29",
+  "evaluations": [
+    {
+      "id": "d-20261219-5",
+      "result": "keep",
+      "evidence": "(1) 満たした: 12-21 から 12-29 の5回とも stages.scout.note が決めた書式。(2) webfetch_limit は 1・13・0・0・0。12-23 の1回だけ5以上で、延長後の 12-27・12-29 は0。(3) 満たした: 候補が0件のグループは 12-27・12-29 とも無い。延長は1回までなので今回決める。12-27 以降の改善は d-20261225-3 の効果を含み、この変更だけの効果とは言えないが、副作用が無く、記録の書式は今も集計に使っているので残す。",
+      "new_review_on": ""
+    },
+    {
+      "id": "d-20261223-1",
+      "result": "keep",
+      "evidence": "(1) 満たした: published に 2026-12-27 の gitlab-2017-database-outage-replay（series=incident-replay、en=true）。(2) 満たした: 1回目で pass、must 0件、審査のファイル1つ（stages.explore_review.note も同じ）。(3) 満たした: checks.md の表に7場面と選択肢14個すべての根拠がある。should 3件のうち2件は、後の対策を当時の行動に言い換えた選択肢の示し方についてで、2本目（d-20261229-2）の条件に入れた。定番にするかは 2027-01-06 以降の最初の会議で決める。",
+      "new_review_on": ""
+    },
+    {
+      "id": "d-20261223-3",
+      "result": "revert",
+      "evidence": "未達: published に HTML-in-Canvas の記事は無く、agenda_used は 12-27・12-29 とも used=false。12-29 の理由は『前日公開の OpenSSH 10.7 は impact 5・HN 479pt、HTML-in-Canvas は正式版から2か月で HN 3pt』で、決定が認めた見送り方に当たる。順番が来て見送ったので延長せず、agenda から外す。リポジトリの変更は無いので git revert は不要。",
+      "new_review_on": ""
+    },
+    {
+      "id": "d-20261223-5",
+      "result": "keep",
+      "evidence": "(1) 満たした: 12-25・12-27・12-29 の分析15件すべてに evidence_tasks があり、compared が空のものは0件。(2) 満たした: 12-29 の2本の1回目の must（previous_round にある計5件）に、評価実験の問題か比べた条件の取り違えは0件。近いものは、X線センサーの研究値と製品仕様の違いを書いていないという1件と、証明の図の新規性の見せ方の1件で、どちらも別の種類と判断した。(3) 満たした: 原稿の後に no-go へ変わった研究は0件（go=2 の2本とも公開）。go があった回は 12-29 の1回だけなので、効果が証明されたとは言わない。",
+      "new_review_on": ""
+    },
+    {
+      "id": "d-20261225-3",
+      "result": "keep",
+      "evidence": "approver が scout の JSON を sites 37件と突き合わせて数えた。(1) 満たした: 60日以内の日付が取れた一覧は 12-27 が27件、12-29 が27件（指標は22件以上）。(2) 満たした: 2回とも37件すべてに lists_read か errors の記録がある。(3) 満たした: webfetch_limit と not_tried の合計は2回とも0件（指標は5件以下）。(4) 満たした: 候補は19件と15件（指標は14件以上）。15件は線に近いので、次の回からも scout.note の candidates を見ておく。",
+      "new_review_on": ""
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d-20261229-1",
+      "proposal_id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "FastAPI の新機能 app.mcp() で既存の API を AI に公開すると何が守られなくなるか: 認証と「返す項目の絞り込み」を、HTTP と MCP で並べて確かめる",
+      "verdict": "approve",
+      "reason": "critic の major（TypeError は公式に明記済み、FastMCP の文書との差が無い、response_model の漏れが計画に無い、入れ方の指定が無い、枠の取り合い）は、どれも出典か再現があり妥当。ideator はすべて認め、独自の部分を『HTTP と MCP の対照表』と『response_model で消える項目が MCP では返ること』に絞り、直し方も下見し、Ruby → Rust → この題材の順と決めたので、would_accept_if を満たす。approver も2つの公式ページに response_model の語が無いことを確かめた。公開直後で話題があり、API キーなしで試せて、既存の API に取り入れる人に直接役立つので採る。",
+      "conditions": "verify_plan は runs/2026-12-29/meeting/proposals_v2.json の p1.how に従い、下見の数値と出力は使わず測り直す。MCP は同じプロセスの中の Client だけでなく、認証の比較は HTTP で待ち受けた MCP に対して、ツールの呼び出しまで行う。公式2ページに書いてあること（依存関係が効かない、TypeError、auth の渡し方）は公式の説明として引き、発見と書かない。response_model の違いは Hacker News に報告者がいることを書く。FastAPI の不具合と書かない。『この3つで安全』と書かない。OAuth 全体・FastAPI Cloud・実際の AI アプリからの接続は試していないと明記する。実測記事が『ない』と書かない。Ruby（d-20261227-1）と Rust（d-20261225-5）に枠を譲る。",
+      "metric": "2027-01-07 に brief.json で: published に date>=2027-01-03・kind=trial・en=true で tags に fastapi を含む記事が1本あり、agenda_used にこの決定が used=true。その回の審査が2回以内。Ruby か Rust を先に出して 01-07 まで順番が来なかった場合だけ、1回延長する。順番が来て見送れば未達。",
+      "review_on": "2027-01-07",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261229-2",
+      "proposal_id": "p2",
+      "type": "topic",
+      "for": "explore",
+      "title": "障害タイムトラベルの2本目: 小さな規則の変更から、世界中の Cloudflare が27分止まった日（2019-07-02）。直す道具にも入れない中での対応をたどる",
+      "verdict": "approve",
+      "reason": "critic の minor（題名が報告の主旨と逆、選択肢が創作に寄る、先行例の漏れ、需要の根拠が弱い）に ideator はすべて対応した。approver が報告の本文で9個の選択肢を照合し、場面2〜4の7個は記述と合った。ただし場面5の『管理画面を自社の網から切り離す』は合わない。報告の対策は、顧客が使う Dashboard と API を Cloudflare の edge から外せるようにするもので、社員が社内の管理画面に入れなかった問題の対策ではない。場面5を選択なしにしても、選択肢のある場面は3つ残り format を満たすので、条件で直して採る。需要の根拠が無い点は残るが、2本目を質を保って作れるかを企画の評価の前に確かめる目的は妥当。",
+      "conditions": "runs/2026-12-29/meeting/proposals_v2.json の p2.how に従う。ただし場面5は選択なしにし、迂回の手段で入ったことを事実として見せる（『管理画面を自社の網から切り離す』の選択肢は使わない。Dashboard と API を edge から外す対策は、顧客が使えなくなった問題の対策として場面7か本文に書く）。選択肢は場面2〜4の7個。場面4の『変更を元に戻す手順』には、その場で比べたかは報告に無いことを、選んだその場で表示する。1本目の should を繰り返さない: 後から挙げた問題点・対策に基づく選択肢があることを『読む時の注意』に書き、出典リンクは節ごとに分ける。maker は報告を読み直し、全部の対を checks.md に残す。『1つの正規表現で止まった』と読める題名にしない。担当者の名前を出さない。今の検索が多い、ほかに無い、とは書かない。ミニツール（d-20261227-2）とクイズ（d-20261227-3）に枠を譲る。",
+      "metric": "2027-01-05 に brief.json で: published に date>=2027-01-03・series=incident-replay・en=true が1本あり、agenda_used にこの決定が used=true。審査が2回以内で、場面か選択肢が報告と違うという must が0件。先の題材がずれて順番が来なければ1回だけ延長。",
+      "review_on": "2027-01-05",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261229-3",
+      "proposal_id": "p3",
+      "type": "topic",
+      "for": "explore",
+      "title": "エラー原因さがしの2本目:『Permission denied (publickey)』は鍵・権限・ユーザー名のどれが原因か。質問で絞り、手元で起こした出力と見比べる",
+      "verdict": "approve",
+      "reason": "critic の major（静的な解説が既にそろう、StrictModes no のままでは原因4が起きない、鍵の既定の変更を理由にできない、鍵の種類の不一致とサーバーの記録を見られない人の行き先が無い、公式の出典が無い）はどれも妥当。ideator はすべて認め、差を『質問で絞ること』と『記録を見られない人への答え』に絞り、StrictModes yes で6原因を起こし直し、原因ごとに公式の man ページを付け、見られない時は1つに決めない形にしたので、would_accept_if を満たす。累計約250万回と約206万回見られたエラーで、企画の評価（2027-01-08）の前に2本目を出せるので採る。",
+      "conditions": "runs/2026-12-29/meeting/proposals_v2.json の p3.how に従い、下見の出力は使わず作る回に起こし直す。作る前に、同じエラー文を質問で絞る無料ページが無いことをもう一度確かめ、あれば選ばない。sshd は 127.0.0.1 だけで待ち受け、StrictModes yes で起こす。記事の try-keys.sh は使い回さず、違う理由をページに書く。起こせなかった原因は『公式文書の説明』と明記する。root で確かめたことと OpenSSH の版を書く。1つに絞れない時は候補を並べ、断定しない。閲覧数は累計と書く。『OpenSSH 10.7 でこのエラーが増える』『ほかに無い』と書かない。最初の手順に権限を広げる・検証を無効にするコマンドを置かない。1本目の1回目の must（書いた手順が別の環境で失敗した）を繰り返さないよう、結果に出す手順は対象の環境ごとに実行して確かめる。先の3つの題材に枠を譲る。",
+      "metric": "2027-01-07 に brief.json で: published に date>=2027-01-05・series=error-finder・en=true が1本あり、agenda_used にこの決定が used=true。審査が2回以内で、原因と答えの組の誤りの must が0件（1本目は2回で pass、1回目の correctness は2）。順番が来なければ1回だけ延長。",
+      "review_on": "2027-01-07",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261229-4",
+      "proposal_id": "p4",
+      "type": "process",
+      "for": "both",
+      "title": "再審査の前に前回の審査結果を r1・r2 の名前で残し、全題材の審査回数を note に必ず書いて、差し戻しを brief.json から数えられるようにする",
+      "verdict": "approve",
+      "reason": "critic は minor で、事実と変更先は確かめたうえで、note の自己申告に頼る点と、pass しない題材が数えられない点を指摘した。ideator は、回数の記入を全題材で必須にし、書かれていなければ欠けと数え、審査役の結果にある前回の項目とも突き合わせ、見送りも対象にしたので採る。前回の項目が必須でないため見逃しが残るという ideator の自己申告は妥当だが、変更は3文で戻しやすく、今日の4件とも1回目の結果が brief.json に出ていないので効果がある。審査の基準は変えない。",
+      "conditions": "actions の3件だけを変え、1つのコミットにまとめる。審査の基準、差し戻しの上限（最大2回）、審査役の定義、scripts/ は変えない。過去のファイルは直さない。mv は、直しが終わって再審査を頼む直前に行う（writer・idea-writer・explore-maker が直す間は <slug>.json を読むため）。途中から再開した時に <slug>.json が無く .r<回>.json だけがあれば、再審査待ちとして審査を頼む。",
+      "metric": "2027-01-03 に、12-31・01-01・01-03 の実行を次の順で調べる（通ったかどうかは問わない）。\n(1) brief.json の runs[].reviews の file から、審査した題材の slug をすべて出す（.r1・.r2 は同じ題材にまとめる）。各 slug の回数が stages の review・idea_review・explore_review の note に書かれているか見る。note が空、または slug か回数が無ければ、それだけで欠け1件と数える。\n(2) 回数が N の題材に、.r1 から .r(N-1) までのファイルがすべてあるか見る。足りなければ欠け1件。\n(3) note の書き間違いを見つけるため、最後の結果のファイルを開き、前回の審査を示す項目（previous_round、previous_issues_status、previous_issues_check、previous_must_check など previous で始まる項目か、2以上の round）があるのに .r1 が無ければ欠け1件。\nSUMMARY は使わない。欠けが0件で、差し戻しが1件以上あれば keep。欠けが1件以上なら原因を見て1回だけ延長。差し戻しが1件も無ければ 2027-01-07 まで延長。",
+      "review_on": "2027-01-03",
+      "needs_user": false,
+      "status": "open"
+    }
+  ],
+  "actions": [
+    {
+      "decision_id": "d-20261229-4",
+      "kind": "edit",
+      "file": ".claude/commands/daily-run.md",
+      "before": "`verdict` が `pass` なら完了。`revise` なら writer に reviews ファイルのパスを渡して直させ、再度 review。",
+      "after": "`verdict` が `pass` なら完了。`revise` なら writer に reviews ファイルのパスを渡して直させ、再度 review。\n再審査を頼む直前に、前の結果を `mv runs/<日付>/reviews/<slug>.json runs/<日付>/reviews/<slug>.r<回>.json` で残し（1回目は r1、2回目は r2）、審査役にはそのパスも「前回の結果」として渡す。審査が終わったら（pass、見送りのどちらでも）、工程 `review` の最後の note に、審査した題材を1つも省かず『<slug>: <回数>回目で pass』か『<slug>: <回数>回で見送り』と書く（1回で通った題材も書く）。",
+      "note": "1/3。3件を1つのコミットにまとめる"
+    },
+    {
+      "decision_id": "d-20261229-4",
+      "kind": "edit",
+      "file": ".claude/commands/idea-run.md",
+      "before": "revise なら idea-writer に reviews のパスを渡して直させ、再度 review。",
+      "after": "revise なら idea-writer に reviews のパスを渡して直させ、再度 review。再審査を頼む直前に、前の結果を `mv runs/<日付>/ideas/reviews/<slug>.json runs/<日付>/ideas/reviews/<slug>.r<回>.json` で残し（1回目は r1、2回目は r2）、審査役にはそのパスも「前回の結果」として渡す。審査が終わったら（pass、見送りのどちらでも）、工程 `idea_review` の最後の note に、審査した題材を1つも省かず『<slug>: <回数>回目で pass』か『<slug>: <回数>回で見送り』と書く（1回で通った題材も書く）。",
+      "note": "2/3。3件を1つのコミットにまとめる"
+    },
+    {
+      "decision_id": "d-20261229-4",
+      "kind": "edit",
+      "file": ".claude/commands/explore-run.md",
+      "before": "revise なら explore-maker に reviews のパスを渡して直させ、もう一度審査する（差し戻しは最大2回）。",
+      "after": "revise なら explore-maker に reviews のパスを渡して直させ、もう一度審査する（差し戻しは最大2回）。再審査を頼む直前に、前の結果を `mv runs/<日付>/explore/reviews/<slug>.json runs/<日付>/explore/reviews/<slug>.r<回>.json` で残し（1回目は r1、2回目は r2）、審査役にはそのパスも「前回の結果」として渡す。審査が終わったら（pass、見送りのどちらでも）、工程 `explore_review` の最後の note に、審査した題材を1つも省かず『<slug>: <回数>回目で pass』か『<slug>: <回数>回で見送り』と書く（1回で通った題材も書く）。",
+      "note": "3/3。3件を1つのコミットにまとめる"
+    }
+  ],
+  "user_proposals": []
+}

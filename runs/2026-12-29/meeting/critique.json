@@ -1,0 +1,118 @@
+{
+  "round": 1,
+  "critiques": [
+    {
+      "proposal_id": "p1",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "「下見では公式文書と実際の動きが違う所も1つ見つかった」((3) の TypeError) は、発見として書けない。FastMCP 側の公式文書が、FastAPI の Depends() だけの引数は登録時に TypeError になると既に明記している。FastAPI の文書も「could expose（ことがある）」という書き方。critic も FastAPI 0.170.1・fastmcp-slim 4.2.12 で TypeError を再現し、エラー文に直し方まで出ることを確かめた。",
+          "evidence": "https://gofastmcp.com/integrations/fastapi.md 、https://fastapi.tiangolo.com/tutorial/mcp/ 、proposals.json p1.how (3)"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "FastMCP の同じページは、全体に付けた依存関係も MCP では動かないこと、auth の渡し方、両方の Depends を1つの注釈に書く形、StaticTokenVerifier が開発用であることも載せている。(1)(3)(4) の結論と (2) の一部は公式2ページを読めば分かる。novelty は FastAPI の文書としか比べておらず、このページに触れていない。残る独自の部分は、ミドルウェアを含む対照表と実出力。なお日英の検索各1回では、0.169 以降の app.mcp() を実測した記事は出なかった（網羅的ではない）。",
+          "evidence": "https://gofastmcp.com/integrations/fastapi.md"
+        },
+        {
+          "aspect": "価値",
+          "problem": "「公開前に確かめる3行」を結論にするのに、認証以外の漏れが計画に無い。HN のコメントに、response_model で HTTP では消える項目が MCP では返るという報告がある。critic の再現でも、HTTP は {\"name\":\"a\"}、MCP は同じ関数で password_hash まで返した。認証を正しく付けても残る違いなので、触れずに確認項目を出すと、読者は守れたと誤解する。",
+          "evidence": "https://news.ycombinator.com/item?id=51086720 （Max_Yang のコメント）、critic の手元の再現（FastAPI 0.170.1）"
+        },
+        {
+          "aspect": "実行",
+          "problem": "この環境で実行できる。critic の確認では、ツールの呼び出しは、依存関係だけなら鍵なしで200と結果5、ミドルウェアなら鍵なしで401・鍵ありで200だった（提案で未確認だった部分）。ただし fastmcp-slim だけを入れた環境では app.mcp() が RuntimeError になり、fastapi[mcp] で動いた。how に入れ方の指定が無い。",
+          "evidence": "critic の手元の再現（Python 3.13、FastAPI 0.170.1）"
+        },
+        {
+          "aspect": "指標",
+          "problem": "2027-01-03 は Rust の期限と予備日で、Ruby の予備日でもある。先の2本のどちらかがずれると同じ枠を取り合う。metric は1回延長を認めるが、how の「ずれたら 01-05」も Ruby の予備日と重なる。どちらを先にするかが書かれていない。",
+          "evidence": "brief.json agenda.items d-20261225-5（expires 2027-01-03）、d-20261227-1（予備 01-03・01-05）"
+        }
+      ],
+      "would_accept_if": "(3) を「公式文書と違う」と書かず、novelty で FastMCP の公式ページとの差を示す。確認項目に response_model の違いを入れるか、対象外と明記する。Ruby・Rust と枠が重なった時の順番を決める。"
+    },
+    {
+      "proposal_id": "p2",
+      "severity": "minor",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "時刻と場面の材料は報告の本文で確かめ、一致した（13:42、3分後、14:00、14:02、14:07、14:09、14:52、strace、1都市での確認）。問題は題名の「1つの正規表現で…止まった」。報告自身が、27分間止まった経緯は「正規表現が悪かった」よりずっと複雑だと述べている。題名が出典の主旨と逆の印象を与える。",
+          "evidence": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/ （What happened の直前）"
+        },
+        {
+          "aspect": "企画",
+          "problem": "選択肢が創作に寄りやすい。報告が当時の行動・仮説として書くのは、攻撃の疑い、WAF の全世界停止、迂回手段、1都市での確認などで、ある場面で比べた別の案はほとんど無い。3場面以上に2〜3個の選択肢を置くと、後の対策を当時の行動に言い換えたものに頼る。1本目も同じ点で should を受けた。提案は表示で対応するとしているが、どの場面にどの選択肢を置くかが無く、足りるか判定できない。",
+          "evidence": "config/series.json incident-replay の format、brief.json runs[2026-12-27].reviews（gitlab-2017）の should 2件目"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "novelty に無い先行例がある。Incident Drill が同じ障害を題材に「Practice This Scenario」を掲げている。ただし開いて確かめると、質問も選択肢もない静的な紹介で、ボタンは順番待ちの登録に進む。今すぐ使える競合ではないが、先行例として書くべき。ほかに英語の解説は多い。",
+          "evidence": "https://incident-drill-drb.pages.dev/incidents/cloudflare-regex-waf-outage 、https://www.infoq.com/news/2019/07/waf-causes-outage/"
+        },
+        {
+          "aspect": "価値",
+          "problem": "今見る人が増える根拠は弱い。挙げた Hacker News の反応は2019年のもので、今の検索の需要は示されていない。audience も取れないので、公開後に確かめることもできない。",
+          "evidence": "https://news.ycombinator.com/item?id=20421538 、brief.json audience.available=false"
+        }
+      ],
+      "would_accept_if": "題名を、正規表現だけが原因と読めない形にする。選択肢を置く3場面以上について、選択肢と報告の該当箇所の対を示す。"
+    },
+    {
+      "proposal_id": "p3",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "新規性",
+          "problem": "「加える点は、原因ごとに接続する側の画面とサーバーの記録を並べること」は、既にかなり行われている。SSD Nodes の日本語ページは ssh -v の出方で「鍵が送られていない／サーバーが拒否した」に分け、サーバーの記録（Failed publickey、bad ownership or modes）を原因の番号に結び付けている。Linuxize も原因9個、-v の出力、サーバーの記録、早見表を載せる。質問で絞る対話型のページは、critic の日英各1回の検索でも見つからなかった（網羅的ではない）ので、差として言えるのは主にそこだけ。",
+          "evidence": "https://www.ssdnodes.com/learn/lang/ja/fix-ssh-permission-denied-publickey 、https://linuxize.com/post/fix-ssh-permission-denied-publickey/"
+        },
+        {
+          "aspect": "実行",
+          "problem": "「記事と同じ手順で専用 sshd を起こす」のままでは原因4が起きない。記事の検証用スクリプトは sshd の設定に StrictModes no を入れており、authorized_keys の権限の検査が止まる。しかも提案は StrictModes no を「避けたい対処」に挙げるので、つなぐ先の記事の手順と食い違って見える。",
+          "evidence": "runs/2026-12-29/verify/openssh-10-7-default-key-post-quantum/example/try-keys.sh:30、proposals.json p3.how の原因4と「避けたい対処」"
+        },
+        {
+          "aspect": "価値",
+          "problem": "「鍵の既定が変わった今、見直す人の次の一手」は、つなぐ記事の結果と合わない。記事の実測では、今ある Ed25519 も新しい既定の P-384 も 9.6・10.6・10.7 のどのサーバーにも入れた。既定の変更でこのエラーが増える根拠は無い。Stack Overflow の閲覧数は API で確かめ、一致した（累計で、今の検索数ではないと提案も書いている）。",
+          "evidence": "content/articles/2026-12-29-openssh-10-7-default-key-post-quantum.md の要点、https://stackoverflow.com/questions/2643502/"
+        },
+        {
+          "aspect": "企画",
+          "problem": "よくある原因が抜けている。鍵の種類や署名方式が合わず、鍵が送られない・受け付けられない場合を、上の2ページはどちらも独立した原因にしている。提案の質問「Offering public key が出るか」で「いいえ」になる代表例なのに、行き先が無い。また原因3と4は接続側の表示が同じなので、サーバーの記録を見られない人には1つに絞れない。その時の結果が書かれていない。",
+          "evidence": "SSD Nodes の原因5、Linuxize の原因7（Key type not accepted）、proposals.json p3.how の原因3・4"
+        },
+        {
+          "aspect": "方針",
+          "problem": "format は「原因は公式文書に書かれたものだけ」とするが、原因2（秘密鍵の権限）と、自分のサーバーでの原因3（Invalid user）に対応する公式文書が出典に挙がっていない。GitHub の文書にあるのは git ユーザーの話で、sshd_config の StrictModes は原因4の根拠。",
+          "evidence": "config/series.json error-finder の format、https://docs.github.com/ja/authentication/troubleshooting-ssh/error-permission-denied-publickey"
+        }
+      ],
+      "would_accept_if": "novelty を既存2ページとの差に書き直す。原因4を StrictModes yes で起こすと明記する。鍵の種類の不一致と「サーバーの記録を見られない」時の結果を決める。原因ごとに公式文書の URL を付ける。"
+    },
+    {
+      "proposal_id": "p4",
+      "severity": "minor",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "主張は確かめられた。before の3文はそれぞれのファイルにちょうど1回ある。今日の審査4件は1ファイルずつで、1回目の結果は previous_round の中にあり、meeting_brief.py はそれを読まない。reviews の *.json は全部読むので、.r1.json は scripts/ を変えずに数えられる。変更先も会議が変えてよい3ファイルだけ。",
+          "evidence": "scripts/meeting_brief.py review_summary()、runs/2026-12-29/{reviews,ideas/reviews,explore/reviews}/*.json、brief.json rules.editable_by_meeting"
+        },
+        {
+          "aspect": "指標",
+          "problem": "欠けを自己申告の note に頼って探すので、見逃しがある。再審査しても note に回数を書かなければ「欠け0件」で keep になる。実際、12-23 の review の note は空で、その回の1回目のファイルは上書きされていた。note に回数を書く決まりは提案に無い。また SUMMARY は会議の時点で未作成のことがある（12-29 の handover は3つとも null）。",
+          "evidence": "brief.json runs[2026-12-23].stages.review.note、runs[2026-12-29].handover、runs/2026-12-27/meeting/MINUTES.md:10"
+        },
+        {
+          "aspect": "指標",
+          "problem": "数える対象が「pass とある題材」だけなので、3回とも通らず見送った題材や、審査の後に no-go へ変わった研究で r1 が欠けても未達にならない。差し戻しの回数を知る目的では、この場合が最も重要。",
+          "evidence": "proposals.json p4.metric、brief.json runs[2026-12-23].stages.idea_review.note"
+        }
+      ],
+      "would_accept_if": "note の自己申告に頼らずに再審査の有無を判定できる線にし、pass しなかった題材も対象に含める。"
+    }
+  ]
+}
