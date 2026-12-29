@@ -1,0 +1,403 @@
+{
+ "group": "reddit",
+ "collected_at": "2026-12-28T23:25:00Z",
+ "items": [
+  {
+   "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "summary_ja": "Claude Desktop に、遠隔から復号して端末情報を収集できる非公開モジュールがあると解析者が指摘し、Anthropic の技術者が不正利用対策の実験だったと認めて無効化したと報じられた。見出しの「trojan」は投稿者の表現で、会話内容は対象外と同社側は説明したとされる。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51080837",
+    "https://news.ycombinator.com/item?id=51093851",
+    "https://www.bitdoze.com/news/2026-12-28/"
+   ],
+   "published": "2026-12-27",
+   "signals": "HN 2807点/746コメント。確認用ツールの投稿 425点/139コメント。解析記事の別投稿も話題（いずれも取得時点）",
+   "impact": "広く使われる AI デスクトップアプリの端末情報収集と、企業の端末監査に関わる",
+   "entities": [
+    "Claude Desktop",
+    "Anthropic",
+    "umber-finch"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Anthropic is stealing researchers' work and banning their accounts?",
+   "summary_ja": "Claude に入力した未公開の研究案を Anthropic が利用し、アカウントを停止したのではないかとする X の投稿が HN で広がった。第三者の検証は確認していない。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51086611"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 1710点/509コメント",
+   "impact": "AI サービスに入力したデータの扱いへの不信。研究者・開発者に関わる",
+   "entities": [
+    "Anthropic",
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "I'm Exhausted",
+   "summary_ja": "15年ソフトウェアに携わる投稿者が、AI による仕事と生活の急変に疲れたと書いた HN のテキスト投稿が大きな共感を集めた。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51083345"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 1984点/828コメント",
+   "impact": "開発者の働き方と AI 疲れの議論",
+   "entities": [
+    "AI coding"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Pulling up the ladder, locking down the future",
+   "summary_ja": "AI 時代の締め付けと将来への影響を論じる個人ブログ記事が HN 上位に入った。本文は冒頭以外を精査していない。",
+   "urls": [
+    "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+    "https://news.ycombinator.com/item?id=51074546"
+   ],
+   "published": "2026-12-27",
+   "signals": "HN 1637点/684コメント",
+   "impact": "AI 利用の囲い込みをめぐる議論",
+   "entities": [
+    "AI"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+   "summary_ja": "Epoch AI の分析で、48GB の MacBook Pro で動く最良の公開重みモデルは、フロンティアモデルの能力に平均11.2か月遅れで追いついていた（2024年1月以降、ECI 指標）。",
+   "urls": [
+    "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+    "https://news.ycombinator.com/item?id=51062875"
+   ],
+   "published": null,
+   "signals": "HN 1200点/475コメント（HN 掲載は 12-26）",
+   "impact": "ローカル LLM の実用性を測る指標。個人・企業の自前運用の判断に関わる",
+   "entities": [
+    "Epoch AI",
+    "ECI",
+    "open-weight models"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Major breach of Ansible's official registry",
+   "summary_ja": "Lava が、Ansible Galaxy の本番基盤がゼロデイで侵害されたと公表した。12-26 から停止中で、12-7 以降に取得したコレクションは完全性の確認を推奨している。",
+   "urls": [
+    "https://lava.security/blog/ansible-galaxy-compromise",
+    "https://news.ycombinator.com/item?id=51090466",
+    "https://news.ycombinator.com/item?id=51079983",
+    "https://www.bitdoze.com/news/2026-12-28/"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 391点/88コメント、停止の投稿 242点/92コメント",
+   "impact": "構成管理の公式レジストリの侵害。世界の運用現場のサプライチェーンに影響する",
+   "entities": [
+    "Ansible Galaxy",
+    "Red Hat"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "BunkerBuster: 13-year-old Linux IPv6 flaw lets packets bypass host firewall rules (CVE-2026-157642)",
+   "summary_ja": "Linux の IPv6 再構成の不具合で、ホストのファイアウォールが遮断したサービスに外部から到達できると Ikotas Labs が公表した。6.6.166、6.12.123、6.18.69、7.3.10、7.4 に修正が入るとダイジェストが報じている。",
+   "urls": [
+    "https://ikotaslabs.com/en/news/2026-12-28",
+    "https://www.bitdoze.com/news/2026-12-28/"
+   ],
+   "published": "2026-12-28",
+   "signals": "ダイジェストの開発者向け上位で紹介。HN・Reddit の点数は確認していない",
+   "impact": "Linux カーネルを使うサーバー全般のファイアウォール設定に関わる",
+   "entities": [
+    "Linux kernel",
+    "IPv6",
+    "netfilter",
+    "CVE-2026-157642"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "OpenSSH 10.7",
+   "summary_ja": "OpenSSH 10.7 が 12-28 に公開された。リリースノートは AI による、または AI を使ったセキュリティ報告が大量に届いていると述べている。",
+   "urls": [
+    "https://www.openssh.org/releasenotes.html",
+    "https://news.ycombinator.com/item?id=51087429"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 479点/122コメント",
+   "impact": "ほぼ全ての Linux・BSD サーバーが使う SSH 実装の更新",
+   "entities": [
+    "OpenSSH 10.7"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux man-pages are no longer maintained due to lack of funding",
+   "summary_ja": "Linux man-pages の保守が資金不足で止まるとするメーリングリスト投稿が話題になった。元の投稿ページは開けず、HN の見出しで把握した。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51093501"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 436点/205コメント",
+   "impact": "Linux の基本文書の保守と OSS の資金問題",
+   "entities": [
+    "Linux man-pages"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Dedicated Cryptanalysis Safeguards for Gemini",
+   "summary_ja": "Google DeepMind が、広く使われる暗号を弱める用途を禁止事項に明記し、最新の Gemini モデルに対策を入れ始めた。",
+   "urls": [
+    "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "https://news.ycombinator.com/item?id=51074534",
+    "https://www.bitdoze.com/news/2026-12-28/"
+   ],
+   "published": "2026-12-27",
+   "signals": "HN 183点/217コメント。r/GoogleGemini でも話題（ダイジェスト経由）",
+   "impact": "AI と暗号の安全性。セキュリティ業務での利用制限に関わる",
+   "entities": [
+    "Gemini",
+    "Google DeepMind"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Mistral AI discloses breach, asks users to rotate credentials",
+   "summary_ja": "Mistral が、11月3〜4日に作成された一部の Vibe サンドボックスに第三者がアクセスしたと利用者に通知し、認証情報の更新を求めた。",
+   "urls": [
+    "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+    "https://news.ycombinator.com/item?id=51091536",
+    "https://www.bitdoze.com/news/2026-12-28/"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 136点/23コメント。r/MistralAI でも話題（ダイジェスト経由）。BleepingComputer、The Hacker News が報道",
+   "impact": "コーディングエージェントのクラウド実行環境に置いた秘密情報の漏えいリスク",
+   "entities": [
+    "Mistral Vibe"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Vim 9.2.1611 fixes command-execution flaws, led by modeline key-code injection (CVE-2026-160591)",
+   "summary_ja": "端末版 Vim は細工されたテキストファイルを開くだけで、modelinestrict が有効でも OS コマンドを実行される恐れがある。9.2.1608 で修正され、一連の修正は 9.2.1611 まで。",
+   "urls": [
+    "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+    "https://www.bitdoze.com/news/2026-12-28/"
+   ],
+   "published": "2026-12-28",
+   "signals": "The Hacker News とダイジェストが報道。HN・Reddit の点数は不明",
+   "impact": "多くのサーバー・開発環境に入るエディタの脆弱性",
+   "entities": [
+    "Vim 9.2.1611",
+    "CVE-2026-160591"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Asahi Linux Progress Report: Linux 7.4",
+   "summary_ja": "Asahi Linux が Linux 7.4 に合わせた進捗を公開した。M5 系の初期 DeviceTree や M3 系の周波数情報などの投稿を報告している。",
+   "urls": [
+    "https://asahilinux.org/2026/12/progress-report-7-4/",
+    "https://news.ycombinator.com/item?id=51072336"
+   ],
+   "published": "2026-12-27",
+   "signals": "HN 544点/227コメント",
+   "impact": "Apple Silicon の Linux 対応と本流カーネルへの取り込み",
+   "entities": [
+    "Asahi Linux",
+    "Linux 7.4"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "M4 Max on Linux: up to 2.8x the battery life",
+   "summary_ja": "M4 Max 上の Linux で電池持ちを最大2.8倍にしたとする個人の投稿が HN で話題になった。元ページは開いておらず、数値は投稿の見出しによる。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51080048"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 738点/365コメント",
+   "impact": "Apple Silicon で Linux を使う利用者に関わる",
+   "entities": [
+    "Apple M4 Max",
+    "Linux"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "FastAPI now supports MCP (powered by FastMCP)",
+   "summary_ja": "FastAPI の公式ドキュメントに、FastMCP を使う MCP（Model Context Protocol）対応のチュートリアルが載り、HN で取り上げられた。",
+   "urls": [
+    "https://fastapi.tiangolo.com/tutorial/mcp/",
+    "https://news.ycombinator.com/item?id=51086720"
+   ],
+   "published": null,
+   "signals": "HN 182点/44コメント",
+   "impact": "普及した Python Web フレームワークから AI エージェント向け API を公開できる",
+   "entities": [
+    "FastAPI",
+    "FastMCP",
+    "MCP"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "New Collision Attacks on SHA-512",
+   "summary_ja": "SHA-512 への新しい衝突攻撃の論文が ePrint に掲載された。攻撃の段数などの中身は確認していない。",
+   "urls": [
+    "https://eprint.iacr.org/2026/3595",
+    "https://news.ycombinator.com/item?id=51072633"
+   ],
+   "published": null,
+   "signals": "HN 648点/200コメント（HN 掲載は 12-27）",
+   "impact": "広く使われるハッシュ関数の安全性評価に関わる",
+   "entities": [
+    "SHA-512"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Geoffrey Hinton wants open weights banned",
+   "summary_ja": "Geoffrey Hinton が公開重みモデルの禁止を主張していると The Next Web が報じた。",
+   "urls": [
+    "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban",
+    "https://news.ycombinator.com/item?id=51090253"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 251点/338コメント",
+   "impact": "公開重みモデルの規制議論。ローカル LLM 利用者に関わる",
+   "entities": [
+    "open-weight models"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Cut Qwen4's thinking by 57% on agent turns without fine-tuning by using logit biases",
+   "summary_ja": "r/LocalLLaMA で、logit bias だけで Qwen4 のエージェント1ターンの思考トークンを 5,663 から 2,447 に減らしたという報告が紹介された。数値は投稿者の10ターンの試験によるもので、Reddit のスレッドは開いていない。",
+   "urls": [
+    "https://www.bitdoze.com/news/2026-12-27/"
+   ],
+   "published": "2026-12-27",
+   "signals": "r/LocalLLaMA の注目投稿としてダイジェストが選出（点数は不明）",
+   "impact": "追加学習なしで推論コストを下げる手法",
+   "entities": [
+    "Qwen4",
+    "logit bias"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Running Muse Glimmer 1.5 30b on RTX 3070 (8gb) at 40 tok/s",
+   "summary_ja": "2bit 量子化（7.27GB）の 30B モデルを VRAM 8GB の GPU で 40 tok/s、48k コンテキストで動かしたという投稿が r/LocalLLaMA で紹介された。投稿者の報告値。",
+   "urls": [
+    "https://www.bitdoze.com/news/2026-12-27/"
+   ],
+   "published": "2026-12-27",
+   "signals": "r/LocalLLaMA の注目投稿としてダイジェストが選出（点数は不明）",
+   "impact": "手頃な GPU でのローカル LLM 実行",
+   "entities": [
+    "Muse Glimmer 1.5 30B",
+    "RTX 3070"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Lawyer with too many GPUs: DeepSeek-V4.1-Flash on 8x V100 and 4x V100",
+   "summary_ja": "独自の量子化とカーネル改良により、旧世代の V100 で DeepSeek-V4.1-Flash を約510 tok/s で動かしたとする投稿が紹介された。投稿者の報告値。",
+   "urls": [
+    "https://www.bitdoze.com/news/2026-12-28/"
+   ],
+   "published": "2026-12-28",
+   "signals": "r/LocalLLaMA の注目投稿としてダイジェストが選出（点数は不明）",
+   "impact": "中古・旧世代 GPU での大型モデル運用",
+   "entities": [
+    "DeepSeek-V4.1-Flash",
+    "NVIDIA V100"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Refusal removal for open-weight LLMs by rotating MLP neurons",
+   "summary_ja": "MLP ニューロンの回転で拒否応答を除く手法が紹介された。Qwen4 35B では拒否率が下がっても実際の回答数は競合手法より少なく、拒否率だけでは評価できないことが示されたとダイジェストは述べている。",
+   "urls": [
+    "https://www.bitdoze.com/news/2026-12-28/"
+   ],
+   "published": "2026-12-28",
+   "signals": "r/LocalLLaMA の注目投稿としてダイジェストが選出（点数は不明）",
+   "impact": "公開重みモデルの安全対策の脆さと評価方法",
+   "entities": [
+    "Qwen4 35B"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Navidrome 0.66.0 fixes nine security flaws; Pocket ID 3.4.0 and FreshRSS 1.31.1 security releases",
+   "summary_ja": "セルフホスト向けの Navidrome、Pocket ID、FreshRSS がセキュリティ修正版を出した。公開日は 12-22〜24 で、12-28 のダイジェストがまとめて紹介した。",
+   "urls": [
+    "https://www.bitdoze.com/news/2026-12-28/"
+   ],
+   "published": "2026-12-28",
+   "signals": "ダイジェストの Self-Hosting 欄上位",
+   "impact": "セルフホスト利用者の更新対応",
+   "entities": [
+    "Navidrome 0.66.0",
+    "Pocket ID 3.4.0",
+    "FreshRSS 1.31.1"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Time to DeClaude",
+   "summary_ja": "Claude の利用をやめて他のモデルへ移ることを呼びかけるサイトが HN で話題になった。",
+   "urls": [
+    "https://de-claude.net/",
+    "https://news.ycombinator.com/item?id=51093837"
+   ],
+   "published": null,
+   "signals": "HN 751点/154コメント（HN 掲載は 12-28）",
+   "impact": "Claude Desktop の件などを受けた乗り換えの動き",
+   "entities": [
+    "Claude",
+    "open models"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.reddit.com/r/programming/top/.rss?t=week",
+   "reason": "429、再試行で404"
+  },
+  {
+   "url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week",
+   "reason": "429、再試行で404"
+  },
+  {
+   "url": "https://www.reddit.com/r/webdev/top/.rss?t=week",
+   "reason": "404"
+  },
+  {
+   "url": "https://www.reddit.com/r/selfhosted/top/.rss?t=week",
+   "reason": "404"
+  },
+  {
+   "url": "https://www.reddit.com/r/ClaudeAI/top/.rss?t=week",
+   "reason": "404"
+  },
+  {
+   "url": "https://www.reddit.com/r/devops/top/.rss?t=week",
+   "reason": "404"
+  },
+  {
+   "url": "https://github.com/LayoutXML/Umber-Finch-check",
+   "reason": "403"
+  },
+  {
+   "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+   "reason": "401"
+  }
+ ],
+ "notes": "Reddit の RSS は6件とも読めず、WebSearch の site:reddit.com 検索も当期の結果なし。代替は Bitdoze の日次ダイジェスト(12-26〜28)、HN Algolia API、一次ページ。Reddit のスレッドは開いていないため urls に入れていない（リンクはダイジェスト内）。Reddit の点数・コメント数は取れていない。HN 由来の項目は Reddit での話題とは限らない。r/webdev・r/devops・r/programming の投稿は確認できていない。期間は 12-26 以降。前回(12-27)で扱った話題は除いた。Forgejo Actions の悪用（CVE-2026-159194、修正は 12-23）は前回未掲載だが期間外のため items に入れていない（https://corgea.com/research/forgejo-actions-pull-request-target-base-ref-cve-2026-159194-december-2026）。WebFetch は使っていない。"
+}

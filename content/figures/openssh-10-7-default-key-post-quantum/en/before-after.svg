@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 596" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>Keys created by ssh-keygen</title>
+<desc>With no type given, ssh-keygen creates Ed25519 keys up to 10.6 and ECDSA P-384 keys in 10.7. Neither is post-quantum; post-quantum keys are created only when you name the type.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#14181f"/></marker></defs>
+<rect x="0" y="0" width="800" height="596" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="12" y="12" width="776" height="128" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="32" y="40" font-size="18" fill="#14181f" font-weight="700">Up to 10.6</text>
+<rect x="32" y="52" width="196" height="76" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="130" y="84" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">ssh-keygen</text>
+<text x="130" y="109" font-size="15" fill="#14181f" text-anchor="middle">no type given</text>
+<line x1="232" y1="90" x2="276" y2="90" stroke="#14181f" stroke-width="2" marker-end="url(#a)"/>
+<rect x="290" y="52" width="250" height="76" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="415" y="81" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">Ed25519 key</text>
+<rect x="360.0" y="93" width="110" height="26" rx="13" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/><text x="415.0" y="111.5" font-size="15" fill="#0b57d0" font-weight="700" text-anchor="middle">Classical</text>
+<line x1="544" y1="90" x2="586" y2="90" stroke="#14181f" stroke-width="2" marker-end="url(#a)"/>
+<rect x="592" y="52" width="176" height="76" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="680" y="81" font-size="15" fill="#14181f" text-anchor="middle">File name</text>
+<text x="680" y="108" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">id_ed25519</text>
+<rect x="12" y="156" width="776" height="222" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="32" y="184" font-size="18" fill="#14181f" font-weight="700">10.7</text>
+<rect x="32" y="200" width="196" height="76" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="130" y="232" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">ssh-keygen</text>
+<text x="130" y="257" font-size="15" fill="#14181f" text-anchor="middle">no type given</text>
+<line x1="232" y1="238" x2="276" y2="238" stroke="#14181f" stroke-width="2" marker-end="url(#a)"/>
+<rect x="290" y="200" width="250" height="76" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+<text x="415" y="229" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">ECDSA P-384 key</text>
+<rect x="295.0" y="241" width="240" height="26" rx="13" fill="#ffffff" stroke="#c2410c" stroke-width="2"/><text x="415.0" y="259.5" font-size="15" fill="#c2410c" font-weight="700" text-anchor="middle">Classical (not post-quantum)</text>
+<line x1="544" y1="238" x2="586" y2="238" stroke="#14181f" stroke-width="2" marker-end="url(#a)"/>
+<rect x="592" y="200" width="176" height="76" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+<text x="680" y="229" font-size="15" fill="#14181f" text-anchor="middle">File name</text>
+<text x="680" y="256" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">id_ecdsa</text>
+<rect x="281" y="190" width="497" height="96" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M296 308 H518 L530 288 L542 308 H762 Q768 308 768 314 V364 Q768 370 762 370 H296 Q290 370 290 364 V314 Q290 308 296 308 Z" fill="#fff1a8" stroke="#14181f" stroke-width="2"/><text x="306" y="333" font-size="16" fill="#14181f" font-weight="700">What changed</text><text x="306" y="356" font-size="15" fill="#14181f">Key type and file name both change</text>
+<rect x="12" y="394" width="776" height="190" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="32" y="423" font-size="18" fill="#0f7b4f" font-weight="700">Other path: post-quantum keys only when you name the type</text>
+<rect x="32" y="438" width="264" height="60" rx="8" fill="#ECF0F5" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="164" y="463" font-size="16" fill="#14181f" font-weight="700" text-anchor="middle">ssh-keygen</text>
+<text x="164" y="486" font-size="16" fill="#14181f" font-weight="700" text-anchor="middle">-t mldsa44-ed25519</text>
+<line x1="300" y1="468" x2="338" y2="468" stroke="#14181f" stroke-width="2" marker-end="url(#a)"/>
+<rect x="344" y="438" width="290" height="60" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="1.5"/>
+<text x="356" y="474" font-size="15" fill="#14181f" font-weight="700">mldsa44-ed25519 key</text>
+<rect x="532" y="455" width="106" height="26" rx="13" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/><text x="585.0" y="473.5" font-size="15" fill="#0f7b4f" font-weight="700" text-anchor="middle">post-quantum</text>
+<text x="646" y="474" font-size="15" fill="#14181f" font-weight="700">from 10.6</text>
+<rect x="32" y="510" width="264" height="60" rx="8" fill="#ECF0F5" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="164" y="535" font-size="16" fill="#14181f" font-weight="700" text-anchor="middle">ssh-keygen</text>
+<text x="164" y="558" font-size="16" fill="#14181f" font-weight="700" text-anchor="middle">-t mldsa87-p384</text>
+<line x1="300" y1="540" x2="338" y2="540" stroke="#14181f" stroke-width="2" marker-end="url(#a)"/>
+<rect x="344" y="510" width="290" height="60" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="1.5"/>
+<text x="356" y="546" font-size="15" fill="#14181f" font-weight="700">mldsa87-p384 key</text>
+<rect x="532" y="527" width="106" height="26" rx="13" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/><text x="585.0" y="545.5" font-size="15" fill="#0f7b4f" font-weight="700" text-anchor="middle">post-quantum</text>
+<text x="646" y="535" font-size="15" fill="#14181f" font-weight="700">added in 10.7</text>
+<text x="646" y="558" font-size="15" fill="#b91c1c" font-weight="700">newly added</text>
+</svg>

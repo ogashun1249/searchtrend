@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-29",
+  "selected": {
+    "series": "error-finder",
+    "slug": "pip-externally-managed-environment",
+    "title_idea": "pip の error: externally-managed-environment は何が原因か。質問に答えて直し方を選ぶ",
+    "question": "pip install がこのエラーで止まった。自分の場合は何が原因で、最初に何をすればよいか",
+    "demand": [
+      "https://stackoverflow.com/questions/75608323/",
+      "https://discuss.python.org/t/56900",
+      "https://linuxize.com/post/fix-pip-externally-managed-environment/"
+    ],
+    "existing": [
+      {
+        "url": "https://itsfoss.com/externally-managed-environment",
+        "gap": "英語の解説記事。読み通して自分の場合を探す形"
+      },
+      {
+        "url": "https://linuxize.com/post/fix-pip-externally-managed-environment/",
+        "gap": "英語の解説記事（本文は未読、検索結果で確認）。質問で絞る形ではない"
+      },
+      {
+        "url": "https://www.jeffgeerling.com/blog/2023/how-solve-error-externally-managed-environment-when-installing-pip3",
+        "gap": "英語の記事（本文は未読、検索結果で確認）。原因ごとの再現出力を並べたものではない"
+      }
+    ],
+    "sources": [
+      "https://packaging.python.org/en/latest/specifications/externally-managed-environments/",
+      "https://peps.python.org/pep-0668/",
+      "https://pipx.pypa.io/latest/"
+    ],
+    "related_pages": [
+      "/explore/git-short-hash-length-calculator"
+    ],
+    "outline": "必読: runs/2026-12-25/meeting/proposals_v2.json の p1.how の1、data/meeting/decisions.jsonl の d-20261225-1 の conditions、config/series.json の error-finder の format。提案の準備の結果は使わず、python3.12（既定の python3 は 3.13 でエラーが出ない）で起こし直す。作る前に、同じエラー文を質問で絞る無料ページが無いか検索で確かめる。手元で起こせる原因が2個未満なら、作らずに理由を返す（代わりは git の dubious ownership）。原因と答えの組の根拠は runs/2026-12-29/explore/drafts/pip-externally-managed-environment.checks.md に残す"
+  },
+  "agenda_used": [
+    {
+      "id": "d-20261225-1",
+      "used": true,
+      "note": "決定どおり 12-29 に error-finder の1本目を作る"
+    },
+    {
+      "id": "d-20261227-2",
+      "used": false,
+      "note": "次の回（12-31 を目安）"
+    },
+    {
+      "id": "d-20261227-3",
+      "used": false,
+      "note": "2027-01-01 より前には使わない"
+    }
+  ],
+  "runner_up": [
+    {
+      "series": "mini-tools",
+      "title_idea": "コンテナの CPU 上限から応答時間の目安を出す道具",
+      "note": "d-20261227-2。12-31 を目安"
+    }
+  ]
+}

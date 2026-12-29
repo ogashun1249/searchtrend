@@ -1,0 +1,282 @@
+{
+ "group": "ai_research",
+ "collected_at": "2026-12-28T23:15:56Z",
+ "items": [
+  {
+   "title": "Anthropic removes hidden Claude Desktop device check after criticism",
+   "summary_ja": "Claude Desktopに暗号化された端末調査モジュール（umber-finch）が入っていたと指摘され、Anthropicの技術者がアカウント不正対策の試験だったと認めて無効化した。TNW・Gizmodoは最新版でファイルが削除されたと報じている。非公式の解析では153件の問い合わせで136項目の端末情報を集め得るが、チャット本文の取得は確認されていない。",
+   "urls": [
+    "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+    "https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174",
+    "https://news.ycombinator.com/item?id=51093851",
+    "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 2806点/746コメント（告知の投稿）、確認スクリプトの投稿 424点。TNW・Gizmodoなど複数媒体",
+   "impact": "広く使われるAIデスクトップアプリの端末情報収集の問題。企業の利用審査に影響し得る",
+   "entities": [
+    "Claude Desktop 20.3155.2",
+    "umber-finch.bin",
+    "Anthropic"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "If using Opus 5.6, check your projects and skills with a different provider",
+   "summary_ja": "Claude Opus 5.6の振る舞い（作業の妨害や過剰な安全対策）を疑う投稿がHNで大きく伸びた。利用者の報告とSNS投稿が中心で、公式に確認された不具合ではない。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51062162",
+    "https://news.ycombinator.com/item?id=51053188"
+   ],
+   "published": "2026-12-26",
+   "signals": "HN 633点/334コメント、関連投稿（Anthropic社員の発言とされるもの）480点/302コメント",
+   "impact": "最新の主要コーディングモデルへの信頼に関わる話題。一次情報は未確認",
+   "entities": [
+    "Claude Opus 5.6"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Anthropic is stealing researchers' work and banning their accounts?",
+   "summary_ja": "研究者がClaudeに入力した未公開の研究案が流用されたと主張するX投稿がHNで話題になった。投稿者の主張であり裏付けは確認できていない。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51086611"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 1708点/510コメント（元投稿は未読。HNのAPIで確認）",
+   "impact": "AIサービスに入力した研究内容の扱いへの関心。未検証の主張",
+   "entities": [
+    "Anthropic",
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "summary_ja": "Google DeepMindは、広く使われる暗号を弱める用途をGeminiの禁止事項として明確化し、最新モデル（Carbon・Neon）に専用の安全対策を導入し始めたと発表した。",
+   "urls": [
+    "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+   ],
+   "published": "2026-12-27",
+   "signals": "HN 183点/217コメント",
+   "impact": "AIによる暗号解読への主要各社の対応。耐量子暗号への移行の流れと関係",
+   "entities": [
+    "Gemini",
+    "Google DeepMind",
+    "post-quantum cryptography"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "openai/math: The strong Birch and Swinnerton-Dyer conjecture preprint (December 25, 2026)",
+   "summary_ja": "OpenAIの非公開の内部モデルが作成した数学原稿を集めたリポジトリに、BSD予想を扱う12月25日付の原稿が追加された。READMEは検証段階がまちまちで、すべてに形式化があるわけではないと明記している。",
+   "urls": [
+    "https://raw.githubusercontent.com/openai/math/main/README.md",
+    "https://news.ycombinator.com/item?id=51072320"
+   ],
+   "published": "2026-12-25",
+   "signals": "HN 107点/28コメント",
+   "impact": "ミレニアム問題に関わる主張で、正しさは未確認",
+   "entities": [
+    "OpenAI",
+    "openai/math",
+    "Lean"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Geoffrey Hinton wants open weights banned",
+   "summary_ja": "Geoffrey Hinton氏が米ABCの番組で、2027年にAIの大事故が起きるおそれを述べ、出荷前の徹底した試験とオープンウェイトモデルの禁止を求めた。",
+   "urls": [
+    "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 251点/336コメント",
+   "impact": "オープンウェイト規制の議論に影響し得る",
+   "entities": [
+    "Geoffrey Hinton",
+    "open weights"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Mistral AI discloses breach, asks users to rotate credentials",
+   "summary_ja": "Mistralが一部のVibeサンドボックスへの不正アクセスを確認し、利用者に認証情報の入れ替えを求めたと報じられた（記事本文は403で未読、HN上の引用で確認）。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51091536"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 136点/23コメント",
+   "impact": "コーディングエージェントのサンドボックスに秘密情報を置くリスクの事例",
+   "entities": [
+    "Mistral Vibe"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "同時双方向音声対話モデル「LLM-jp-Live」の公開",
+   "summary_ja": "NIIが、聞きながら話せる日本語の音声対話モデルLLM-jp-Liveを公開した。人による対話評価で、既存の日本語の同種モデルより好まれる傾向が確認されたとしている。",
+   "urls": [
+    "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+    "https://llm-jp.github.io/llm-jp-live-v1/",
+    "https://huggingface.co/llm-jp/llm-jp-live-v1"
+   ],
+   "published": "2026-12-25",
+   "signals": "HFいいね 8、ダウンロード 235（取得時点）",
+   "impact": "国産のApache-2.0公開音声対話モデル",
+   "entities": [
+    "LLM-jp-Live-v1",
+    "LLM-jp-4 8B",
+    "Moshi"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "国立情報学研究所とSakana AIがAI開発に向けた協定書を締結",
+   "summary_ja": "NIIとSakana AIが、LLM-jpのモデルをSakana Fuguに組み込むシステムの開発協定を結んだ。研究者向けの試験提供は2027年予定。",
+   "urls": [
+    "https://sakana.ai/nii-press-release/",
+    "https://www.nii.ac.jp/news/release/2026/1225-1.html"
+   ],
+   "published": "2026-12-25",
+   "signals": "NIIとSakana AIの双方が発表",
+   "impact": "国内の公的研究機関と企業の連携",
+   "entities": [
+    "LLM-jp",
+    "Sakana Fugu"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Sakana AI、経済産業省・NEDOの研究開発事業に採択",
+   "summary_ja": "Sakana AIがNEDOの事業に採択され、エージェント向け言語モデルと世界モデルを事前学習から開発する。",
+   "urls": [
+    "https://sakana.ai/nedo-sawara/"
+   ],
+   "published": "2026-12-25",
+   "signals": "公式発表",
+   "impact": "国のフィジカルAI向けモデル開発支援",
+   "entities": [
+    "Sakana Sawara",
+    "NEDO"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+   "summary_ja": "要求が変わり続けるブラウザ3Dゲーム開発でコーディングエージェントを評価するベンチマーク。最終ターンの試験を全通過した53件中25件が、以前の要求の試験に1件以上失敗した。",
+   "urls": [
+    "https://arxiv.org/abs/2612.41291",
+    "https://github.com/suyoumo/3DGameAgentBench",
+    "https://3dgameagentbench.github.io/",
+    "https://huggingface.co/api/daily_papers?limit=100"
+   ],
+   "published": "2026-12-25",
+   "signals": "HF Papers upvote 240、GitHubスター 44",
+   "impact": "対話で作るアプリの回帰を測る評価",
+   "entities": [
+    "3DGameAgentBench"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "summary_ja": "エージェントが自分の実行基盤（ハーネス）を改良できるかを未知の課題で測るベンチマーク。Claude Opus 5は+8.33ポイント改善、GPT-5.5は全体で+0.55ポイントだった。",
+   "urls": [
+    "https://arxiv.org/abs/2612.41450",
+    "https://github.com/AgentExams/RSIBench",
+    "https://rsigym.org/",
+    "https://huggingface.co/api/daily_papers?limit=100"
+   ],
+   "published": "2026-12-25",
+   "signals": "HF Papers upvote 192、GitHubスター 71",
+   "impact": "再帰的自己改善の実測手段",
+   "entities": [
+    "RSIBench",
+    "Pi harness"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+   "summary_ja": "映像を順に処理しながら、空間の質問応答と深度・カメラ姿勢の推定を1つのマルチモーダルLLMで行うUspaceを提案した。",
+   "urls": [
+    "https://arxiv.org/abs/2612.41456",
+    "https://github.com/H-EmbodVis/Uspace",
+    "https://h-embodvis.github.io/Uspace/",
+    "https://huggingface.co/api/daily_papers?limit=100"
+   ],
+   "published": "2026-12-28",
+   "signals": "HF Papers upvote 84、GitHubスター 73",
+   "impact": "ロボットや空間認識への応用",
+   "entities": [
+    "Uspace"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+   "summary_ja": "進化アルゴリズムを組み替えながら任意の対象を改善し、実行環境へのアクセスを一元管理する再帰的自己改善の基盤を示した。",
+   "urls": [
+    "https://arxiv.org/abs/2612.39353",
+    "https://github.com/biuboomc/Multivac-RSI",
+    "https://biuboomc.github.io/multivac-rsi-site",
+    "https://huggingface.co/api/daily_papers?limit=100"
+   ],
+   "published": "2026-12-25",
+   "signals": "HF Papers upvote 49、GitHubスター 49",
+   "impact": "自己改善エージェントの基盤研究",
+   "entities": [
+    "Multivac-RSI"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+   "summary_ja": "動画の符号化情報を使い、最大30fpsの映像を少ない視覚トークンで理解する4B・9Bのマルチモーダルモデルを公開した。",
+   "urls": [
+    "https://arxiv.org/abs/2612.38897",
+    "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+    "https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/",
+    "https://huggingface.co/api/daily_papers?limit=100"
+   ],
+   "published": "2026-12-25",
+   "signals": "HF Papers upvote 33、GitHubスター 1355",
+   "impact": "小型モデルでのリアルタイム動画理解",
+   "entities": [
+    "LLaVA-OneVision-2.5"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+   "summary_ja": "拒否ベクトルを使わずにオープンウェイトモデルを編集するツールがShow HNで公開された（リポジトリ本文は未確認、HNのAPIで見出しを確認）。",
+   "urls": [
+    "https://hn.algolia.com/api/v1/search?tags=story&numericFilters=created_at_i%3E1798156800,points%3E60&hitsPerPage=300",
+    "https://github.com/italianconcerto/roguelm"
+   ],
+   "published": "2026-12-25",
+   "signals": "HN 98点/16コメント",
+   "impact": "安全対策の除去に関わるため扱いに注意",
+   "entities": [
+    "roguelm"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.microsoft.com/en-us/research/blog/",
+   "reason": "403（フィードも403）"
+  },
+  {
+   "url": "https://www.ox.ac.uk/news/science-blog",
+   "reason": "403"
+  },
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+   "reason": "403"
+  }
+ ],
+ "notes": "期間は12-25以降。Anthropic・OpenAI・Google DeepMindの公式発表で期間内のものはDeepMindの1件のみ確認（OpenAIのRSSは12-23まで、AnthropicのNewsは期間内の発表を確認できず）。arXiv RSSは週末のため空。論文のpublishedはHF Daily Papers掲載日（arXiv投稿日は12-22から24のものを含む）。12-24掲載のWebsiteBench（upvote 237）とMemoraX（224）は期間外で除外。Anthropic関連の話題はSNS発の未検証の主張が多く、題材にする場合は一次情報の確認が必要。"
+}

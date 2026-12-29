@@ -19,19 +19,19 @@
       "note": "claims_table=na"
     },
     "review": {
-      "status": "in_progress",
-      "note": "1回目 revise（must 2、should 5）"
+      "status": "done",
+      "note": "2回目で pass、should も修正"
     },
     "seo": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "内部リンク1本。GSC なし"
     },
     "build": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0) explore=1"
     },
     "publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "scout": {
@@ -59,8 +59,8 @@
       "note": "html-builder: 1280/390 ok (ja,en; articles=0 ideas=2)"
     },
     "idea_publish": {
-      "status": "in_progress",
-      "note": "auto mode が main への commit と push を拒否。承認を確認中"
+      "status": "done",
+      "note": "71c7cff、4 URL とも 200"
     },
     "explore_select": {
       "status": "done",
@@ -75,11 +75,11 @@
       "note": "2回目で pass、must 0"
     },
     "explore_build": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0) explore=1"
     },
     "explore_publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "meeting_brief": {
@@ -136,6 +136,10 @@
       "idea_review": {
         "status": "done",
         "note": "2回目で pass"
+      },
+      "idea_publish": {
+        "status": "done",
+        "note": ""
       }
     },
     "xrcmos-3d-stacked-element-imaging": {
@@ -150,6 +154,10 @@
       "idea_review": {
         "status": "done",
         "note": "2回目で pass"
+      },
+      "idea_publish": {
+        "status": "done",
+        "note": ""
       }
     },
     "sparse-supervision-distillation": {
@@ -164,6 +172,10 @@
         "note": "success"
       },
       "draft": {
+        "status": "done",
+        "note": ""
+      },
+      "review": {
         "status": "done",
         "note": ""
       }
@@ -438,7 +450,82 @@
       "stage": "explore_build",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-29T00:00:24+00:00",
+      "topic": "pdd-kit-proof-driven-development",
+      "stage": "idea_publish",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-29T00:00:24+00:00",
+      "topic": "xrcmos-3d-stacked-element-imaging",
+      "stage": "idea_publish",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-29T00:00:24+00:00",
+      "stage": "idea_publish",
+      "status": "done",
+      "note": "71c7cff、4 URL とも 200"
+    },
+    {
+      "at": "2026-12-29T00:00:24+00:00",
+      "topic": "openssh-10-7-default-key-post-quantum",
+      "stage": "review",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-29T00:00:24+00:00",
+      "stage": "review",
+      "status": "done",
+      "note": "2回目で pass、should も修正"
+    },
+    {
+      "at": "2026-12-29T00:00:24+00:00",
+      "stage": "seo",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-29T00:01:17+00:00",
+      "stage": "seo",
+      "status": "done",
+      "note": "内部リンク1本。GSC なし"
+    },
+    {
+      "at": "2026-12-29T00:01:17+00:00",
+      "stage": "build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-29T00:05:01+00:00",
+      "stage": "build",
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0) explore=1"
+    },
+    {
+      "at": "2026-12-29T00:05:01+00:00",
+      "stage": "explore_build",
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0) explore=1"
+    },
+    {
+      "at": "2026-12-29T00:05:01+00:00",
+      "stage": "publish",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-29T00:05:01+00:00",
+      "stage": "explore_publish",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-28T23:59:13+00:00"
+  "updated_at": "2026-12-29T00:05:01+00:00"
 }

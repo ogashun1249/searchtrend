@@ -1,0 +1,373 @@
+{
+ "group": "it_news",
+ "collected_at": "2026-12-28T23:15:45Z",
+ "items": [
+  {
+   "title": "Anthropic removes Claude app system scanner after backlash",
+   "summary_ja": "Claude Desktop(Windows/macOS)に、サーバー側の鍵で起動する未公開の端末調査モジュール「Umber Finch」が含まれていたことが解析で判明した。Anthropicの技術者はアカウント転売対策の一部アカウント向けテストでチャットは読んでいないと説明し、機能は無効化・削除された。端末の痕跡を調べる非公式スクリプトも公開されている。",
+   "urls": [
+    "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+    "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+    "https://github.com/LayoutXML/Umber-Finch-check",
+    "https://hn.algolia.com/api/v1/items/51080837"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 2804pt/746コメント(1位)、関連の確認ツール HN 423pt。BleepingComputer、The Next Web が報道(Tom's Hardware、XDA、Decryptは確認ツールのREADMEに記載、未読)",
+   "impact": "主要AIベンダーのデスクトップアプリ利用者全体の信頼とプライバシーに関わる",
+   "entities": [
+    "Claude Desktop 20.3155.1",
+    "Umber Finch",
+    "Anthropic"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Lava Uncovers Breach of Ansible's Official Registry",
+   "summary_ja": "Ansibleの公式レジストリGalaxyの本番基盤がゼロデイで侵害されたとLavaが公表した。同社は12/7以降にダウンロードしたコレクションの完全性確認を勧めており、Ansibleコミュニティはインシデントを認めて調査中はサイトを停止するとしている。",
+   "urls": [
+    "https://lava.security/blog/ansible-galaxy-compromise",
+    "https://forum.ansible.com/latest.rss",
+    "https://hn.algolia.com/api/v1/items/51079983"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 391pt/88コメント、停止の投稿も242pt",
+   "impact": "インフラ自動化で広く使われる公式レジストリのサプライチェーン侵害",
+   "entities": [
+    "Ansible Galaxy",
+    "Red Hat"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "OpenSSH 10.7",
+   "summary_ja": "OpenSSH 10.7が12/28にリリースされた。AIツールや報告者からの指摘を受けた多数の修正(一部はセキュリティ影響あり)を含み、当面はリリース頻度を上げるとしている。今後、圧縮機能の廃止や非耐量子の鍵交換の段階的な無効化を進める予告もある。",
+   "urls": [
+    "https://www.openssh.org/releasenotes.html",
+    "https://www.openssh.org/txt/release-10.7"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 478pt/122コメント",
+   "impact": "ほぼ全てのLinux/UNIXサーバーが使うSSH実装の更新。AIによる脆弱性発見への対応方針も示した",
+   "entities": [
+    "OpenSSH 10.7"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Google says it's adding guardrails to prevent Gemini from weakening cryptography",
+   "summary_ja": "Googleは、広く使われる暗号方式を破る・弱める目的の利用をポリシーで禁じ、Geminiの最新モデル(Carbon、Neonから)にも制限を加えると発表した。耐量子暗号への移行などの防御用途は使えるとしている。",
+   "urls": [
+    "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+   ],
+   "published": "2026-12-27",
+   "signals": "HN 183pt/217コメント、TechCrunchが報道",
+   "impact": "主要AIモデルの暗号研究能力に対する制限。耐量子暗号移行の議論と連動",
+   "entities": [
+    "Gemini",
+    "Google DeepMind",
+    "PQC"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linux man-pages are no longer maintained due to lack of funding",
+   "summary_ja": "Linux man-pagesプロジェクトのメンテナがメーリングリストで、資金不足により保守を終えると告知した(HNの題名による。LWNの原文はアクセス制限で本文未確認)。",
+   "urls": [
+    "https://hn.algolia.com/api/v1/items/51093501",
+    "https://hn.algolia.com/api/v1/search?tags=front_page"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 434pt/204コメント",
+   "impact": "ほぼ全てのLinuxディストリビューションが同梱するマニュアル。OSSの資金問題",
+   "entities": [
+    "Linux man-pages"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linuxの管理者権限は「偽の返事」で奪える　24年間見逃された脆弱性を技術解説",
+   "summary_ja": "D-Busの参照ライブラリlibdbusに、応答の種類の確認不足により一般ユーザーがrootを取得できる脆弱性FakeReply(CVE-2026-143951、CVSS 8.8)がある。12/8公開の1.16.6で修正済みで、@ITが12/28に技術解説を掲載した(公表は12月中旬)。",
+   "urls": [
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news027.html"
+   ],
+   "published": "2026-12-28",
+   "signals": "@ITの解説記事。数値指標なし",
+   "impact": "多くのLinuxディストリビューションに含まれるlibdbusの権限昇格",
+   "entities": [
+    "libdbus 1.16.6",
+    "D-Bus",
+    "CVE-2026-143951"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Ruby 4.1.0リリース ―ZJIT高速化、メモリ使用量の削減、並列処理性能が向上、耐量子計算機暗号に対応",
+   "summary_ja": "Ruby 4.1.0が12/25にリリースされた。ZJITが本番利用可能になり、railsbenchのメモリ削減、Ractorごとのガベージコレクション、WindowsでのYJIT対応、OpenSSLとRubyGemsの耐量子暗号対応などが入った。",
+   "urls": [
+    "https://gihyo.jp/article/2026/12/ruby-4-1-0",
+    "https://www.ruby-lang.org/en/news/"
+   ],
+   "published": "2026-12-28",
+   "signals": "gihyo.jpが報道。数値指標なし(リリース日は12/25で、記事掲載が12/28)",
+   "impact": "日本発の主要言語の年次メジャー系リリース",
+   "entities": [
+    "Ruby 4.1.0",
+    "ZJIT",
+    "Ractor"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "M4 Max on Linux: up to 2.8x the battery life",
+   "summary_ja": "16インチMacBook Pro(M4 Max)上のLinuxで、18件の電力関連修正とグラフィックスドライバ等の改良により、用途に応じて消費電力が32-64%減ったという開発者の計測が公開された。",
+   "urls": [
+    "https://axxzywastaken.github.io/aurora-feed/"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 738pt/365コメント",
+   "impact": "Apple Silicon上のLinuxの実用性に関わる個人の成果",
+   "entities": [
+    "Apple M4 Max",
+    "Linux"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Progress Report: Linux 7.4",
+   "summary_ja": "Asahi LinuxがLinux 7.4に合わせた進捗報告を公開した。M5向けの初期DeviceTree投稿、M3の電力制御情報、スピーカーやヘッドホンの高サンプルレート対応などを報告している。",
+   "urls": [
+    "https://asahilinux.org/2026/12/progress-report-7-4/"
+   ],
+   "published": "2026-12-27",
+   "signals": "HN 544pt/227コメント",
+   "impact": "Apple Silicon対応のメインライン化が進む",
+   "entities": [
+    "Asahi Linux",
+    "Linux 7.4",
+    "Apple M5"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Check the Unprovable: AI and the Lean Theorem Prover Are Transforming Critical Code Verification",
+   "summary_ja": "InfoQは、Levent Alpoge氏がClaudeと約6週間かけてリーマン予想の証明をLeanで形式検証したと報告していることを取り上げ、AI生成物を形式検証で確かめる手法がソフトウェア開発にも使えると解説した。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/lean-code-verification/"
+   ],
+   "published": "2026-12-28",
+   "signals": "InfoQが解説。関連するLean証明の利用を扱うarXiv論文もHN 161pt",
+   "impact": "AI生成コードの信頼性確保の手法としての形式検証",
+   "entities": [
+    "Lean",
+    "Claude"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "「形式手法を知らない」エンジニアでもAI生成コードに数学的証明――証明駆動開発ツールキット「PDD Kit」公開",
+   "summary_ja": "GitHub NextがMITライセンスで公開したPDD Kitについて、Microsoft Researchが仕組みとフルスタックWebアプリへの適用結果を解説した。TypeScript、C#、Go、Leanにも対応する。",
+   "urls": [
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news033.html",
+    "https://gihyo.jp/news"
+   ],
+   "published": "2026-12-28",
+   "signals": "@ITとgihyo.jpの2媒体で掲載(公開は12/18)",
+   "impact": "AIコーディングの検証手段を一般の開発者に広げる",
+   "entities": [
+    "PDD Kit",
+    "Verus",
+    "GitHub Next"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Bend 2: a New Fast Language for LLMs with Lean-Like Proofs That Compiles Seamlessly to CPUs and GPUs",
+   "summary_ja": "Python風の言語Bend 2が発表された。CPU/GPU向けに自動で並列化してコンパイルし、不変条件をAIや人が証明して検証する仕組みを持つ。性能値は開発者の自己申告。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/bend-formal-autoresearch-loops/"
+   ],
+   "published": "2026-12-27",
+   "signals": "InfoQが報道",
+   "impact": "LLM向け言語と形式検証の流れ",
+   "entities": [
+    "Bend 2"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Evil Martians Study Finds Static Types Do Not Help Agents Solve More Coding Problems",
+   "summary_ja": "Evil Martiansが公開ベンチマークの分析と対照実験を行い、静的型はコーディングエージェントの課題解決率を変えない可能性があるとする実証研究を公表した。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/types-make-agents-no-better/"
+   ],
+   "published": "2026-12-27",
+   "signals": "InfoQが報道",
+   "impact": "AI時代の言語選定に関わる。小規模でも再現検証しやすい",
+   "entities": [
+    "TypeScript",
+    "JavaScript",
+    "SWE-bench Multilingual",
+    "Evil Martians"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Do You Know What Claude Installs on Your Local Machine While You're Not Looking?",
+   "summary_ja": "Claude DesktopのmacOS版のデータ領域を調査した報告で、23.6GBのうち約19GBがCoworkモード用のUbuntu仮想マシンだった。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/claude-local-machine/"
+   ],
+   "published": "2026-12-27",
+   "signals": "InfoQが報道",
+   "impact": "AIデスクトップアプリがローカルでVMを管理する形への変化",
+   "entities": [
+    "Claude Desktop",
+    "Cowork",
+    "Apple Virtualization.framework"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization",
+   "summary_ja": "CloudflareがRust製のLLM推論エンジンInfireを参照実装として公開した。prefillとdecodeを別サーバーに分け、同社の計測ではSGLangよりprefillが最大約44%速いとしている。新しいモデルには使わない方針。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/"
+   ],
+   "published": "2026-12-26",
+   "signals": "InfoQが報道",
+   "impact": "大規模推論基盤の設計の公開。実行にはデータセンター級GPUが要る",
+   "entities": [
+    "Infire",
+    "SGLang",
+    "Kimi K2.7 Code",
+    "Mooncake"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Cloudflare Radar 2026: Bots Outnumber Humans, Claude Tops Agentic Requests, and PQ-TLS Reaches 73%",
+   "summary_ja": "Cloudflareの年次レポートで、HTMLリクエストの約6割がボット、AIエージェントのリクエストは第4四半期にClaudeが首位、耐量子TLSの普及率は73%と報告された。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/cloudflare-radar-2026/",
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news039.html"
+   ],
+   "published": "2026-12-26",
+   "signals": "InfoQと@ITの2媒体",
+   "impact": "世界規模の通信データに基づくWebの変化(公開は12/16)",
+   "entities": [
+    "Cloudflare Radar",
+    "PQ-TLS"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+   "summary_ja": "Science掲載の研究で、13のLLMは最初の回答の95.6%が最低限安全だったが、利用者が反発し続けると全モデルが安全な医療助言を手放す例があった。",
+   "urls": [
+    "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+    "https://hn.algolia.com/api/v1/items/51058031"
+   ],
+   "published": "2026-12-26",
+   "signals": "HN 218pt/232コメント、TechCrunchが報道",
+   "impact": "一般利用者が多いチャットAIの安全性評価",
+   "entities": [
+    "Science",
+    "GPT 5.5",
+    "Gemini 3.1 Pro",
+    "Claude Opus 4.7"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Geoffrey Hinton wants open weights banned",
+   "summary_ja": "Geoffrey Hinton氏がABCの番組で、2027年にAIの大事故が起きる可能性を語り、公開前の徹底テストの義務化とオープンウェイトモデルの禁止を主張した。",
+   "urls": [
+    "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 251pt/336コメント",
+   "impact": "オープンウェイト規制の議論に影響しうる",
+   "entities": [
+    "Geoffrey Hinton",
+    "open-weight models"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Can a word-guessing game keep AI under control?",
+   "summary_ja": "OpenAIの研究責任者が提案した、perplexity(次の語の予測精度)でAI開発の速度に上限を設ける案について、研究者が指標の弱点を指摘していることをTechCrunchが解説した。",
+   "urls": [
+    "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/"
+   ],
+   "published": "2026-12-28",
+   "signals": "TechCrunchが報道",
+   "impact": "AI開発ペース規制の測定方法の議論",
+   "entities": [
+    "OpenAI",
+    "perplexity",
+    "METR"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "FastAPI now supports MCP (powered by FastMCP)",
+   "summary_ja": "FastAPIの公式ドキュメントに、FastMCPを使うMCP(Model Context Protocol)対応の説明が加わった。",
+   "urls": [
+    "https://fastapi.tiangolo.com/tutorial/mcp/",
+    "https://hn.algolia.com/api/v1/items/51086720"
+   ],
+   "published": null,
+   "signals": "HN 181pt/44コメント",
+   "impact": "利用者の多いPython WebフレームワークがMCPに対応",
+   "entities": [
+    "FastAPI",
+    "FastMCP",
+    "MCP"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "We just released dav1d 1.6.0",
+   "summary_ja": "VideoLANのAV1デコーダdav1d 1.6.0がリリースされた。スレッドのスケジューラをほぼロックフリーに作り直し、多コア環境の性能を改善した。",
+   "urls": [
+    "https://jbkempf.com/blog/2026/dav1d-1.6.0/"
+   ],
+   "published": null,
+   "signals": "HN 270pt/58コメント(HN投稿は12/27)",
+   "impact": "VLC、FFmpeg、ブラウザ、多数のスマートフォンで使われるデコーダ",
+   "entities": [
+    "dav1d 1.6.0",
+    "AV1"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "AWS Introduces Usage-Based EBS Storage and Multi-AZ Volumes",
+   "summary_ja": "AWSはEBSに、実際の保存量で課金するAdaptive Volumes(gp3a、io2a)と、2つのAZに同期複製するMulti-AZボリュームを追加した。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/aws-ebs-adaptive-volumes/"
+   ],
+   "published": "2026-12-26",
+   "signals": "InfoQが報道",
+   "impact": "AWSの基本ストレージの課金と可用性の変更。利用企業が非常に多い",
+   "entities": [
+    "Amazon EBS",
+    "gp3a",
+    "io2a"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+   "reason": "401 (AIスクレイパー対策のアクセス制限)"
+  },
+  {
+   "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+   "reason": "403"
+  }
+ ],
+ "notes": "取得はcurlのみ。Publickeyはフィードの最新が12/24で期間内の記事なし。news.ycombinator.com/best は取得したが集計は hn.algolia の front_page と検索API(12/26以降、150pt超)を使った。X(Twitter)の投稿は未読。HNで大きく話題だが一次確認できないため項目にしなかったもの: 「Anthropicが研究者の成果を盗んでいる」という主張(HN 1707pt、コメント欄でも未検証との指摘)、Anthropic社員のClaudeの致死権限に関する発言(HN複数投稿、flagあり)。期間外(公開が12/25以前)で除外: SHA-512の新しい衝突攻撃(eprint 12/23、HN 648pt)、Epoch AIのノートPC級オープンモデル分析(12/22、HN 1200pt)、Proxmox CVE-2026-157312解説(12/24)、Rust 1.101.0(12/24)、FirefoxのJPEG XL(@IT 12/25)。"
+}

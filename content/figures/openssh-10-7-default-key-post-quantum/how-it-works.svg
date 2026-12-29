@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 576" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>SSH の接続で鍵が使われる3か所</title>
+<desc>手元の PC とサーバーの間で、鍵交換、ホスト鍵、ユーザーの鍵が順に使われる。10.7 の既定では前の2つが耐量子で、ユーザーの鍵の P-384 は耐量子ではない。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#14181f"/></marker></defs>
+<rect x="0" y="0" width="800" height="576" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="24" y="16" width="180" height="416" rx="8" fill="#ECF0F5" stroke="#0b57d0" stroke-width="2"/>
+<text x="114" y="42" font-size="18" fill="#0b57d0" font-weight="700" text-anchor="middle">手元の PC</text>
+<text x="114" y="64" font-size="15" fill="#14181f" text-anchor="middle">ssh</text>
+<rect x="596" y="16" width="180" height="416" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="686" y="42" font-size="18" fill="#0f7b4f" font-weight="700" text-anchor="middle">サーバー</text>
+<text x="686" y="64" font-size="15" fill="#14181f" text-anchor="middle">sshd</text>
+<text x="220" y="98" font-size="16" fill="#14181f" font-weight="700">1. 鍵交換：通信を隠す鍵を作る</text>
+<text x="220" y="126" font-size="15" fill="#14181f">mlkem768x25519-sha256</text>
+<rect x="498" y="108" width="82" height="26" rx="13" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/><text x="539.0" y="126.5" font-size="15" fill="#0f7b4f" font-weight="700" text-anchor="middle">耐量子</text>
+<line x1="212" y1="150" x2="588" y2="150" stroke="#14181f" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="36" y="96" width="156" height="58" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/><text x="114" y="120" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">使い捨ての鍵</text><text x="114" y="142" font-size="15" fill="#14181f" text-anchor="middle">両側で作る</text>
+<rect x="608" y="96" width="156" height="58" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="1.5"/><text x="686" y="120" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">使い捨ての鍵</text><text x="686" y="142" font-size="15" fill="#14181f" text-anchor="middle">両側で作る</text>
+<line x1="220" y1="176" x2="580" y2="176" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="220" y="206" font-size="16" fill="#14181f" font-weight="700">2. ホスト鍵：サーバーが本物か確かめる</text>
+<text x="220" y="234" font-size="15" fill="#14181f">ssh-mldsa44-ed25519</text>
+<rect x="498" y="216" width="82" height="26" rx="13" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/><text x="539.0" y="234.5" font-size="15" fill="#0f7b4f" font-weight="700" text-anchor="middle">耐量子</text>
+<line x1="588" y1="256" x2="212" y2="256" stroke="#14181f" stroke-width="2" marker-end="url(#a)"/>
+<text x="400" y="280" font-size="15" fill="#14181f" text-anchor="middle">初めてつなぐ相手の場合</text>
+<rect x="36" y="212" width="156" height="58" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/><text x="114" y="236" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">相手を確認</text><text x="114" y="258" font-size="15" fill="#14181f" text-anchor="middle">本物のサーバーか</text>
+<rect x="608" y="212" width="156" height="58" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="1.5"/><text x="686" y="236" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">ホスト鍵</text><text x="686" y="258" font-size="15" fill="#14181f" text-anchor="middle">サーバーに置く</text>
+<text x="220" y="330" font-size="16" fill="#14181f" font-weight="700">3. ユーザーの鍵：利用者を確かめる</text>
+<text x="220" y="360" font-size="15" fill="#14181f">ecdsa-sha2-nistp384</text>
+<rect x="446" y="342" width="134" height="26" rx="13" fill="#ffffff" stroke="#c2410c" stroke-width="2"/><text x="513.0" y="360.5" font-size="15" fill="#c2410c" font-weight="700" text-anchor="middle">耐量子ではない</text>
+<line x1="212" y1="382" x2="588" y2="382" stroke="#14181f" stroke-width="2" marker-end="url(#a)"/>
+<text x="400" y="406" font-size="15" fill="#14181f" text-anchor="middle">送るのは公開鍵と署名</text>
+<rect x="36" y="326" width="156" height="58" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/><text x="114" y="350" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">秘密鍵 id_ecdsa</text><text x="114" y="372" font-size="15" fill="#14181f" text-anchor="middle">PC の外に出ない</text>
+<rect x="608" y="326" width="156" height="58" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="1.5"/><text x="686" y="350" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">authorized_keys</text><text x="686" y="372" font-size="15" fill="#14181f" text-anchor="middle">公開鍵を登録</text>
+<rect x="12" y="304" width="776" height="116" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M136 448 H388 L400 422 L412 448 H664 Q670 448 670 454 V528 Q670 534 664 534 H136 Q130 534 130 528 V454 Q130 448 136 448 Z" fill="#fff1a8" stroke="#14181f" stroke-width="2"/><text x="146" y="473" font-size="16" fill="#14181f" font-weight="700">ここが変わった</text><text x="146" y="496" font-size="15" fill="#14181f">ssh-keygen の既定が Ed25519 から P-384 に。</text><text x="146" y="519" font-size="15" fill="#14181f">ただし耐量子ではない</text>
+<text x="400" y="560" font-size="15" fill="#14181f" text-anchor="middle">OpenSSH 10.7 どうし、既定の設定、手元の localhost での結果</text>
+</svg>

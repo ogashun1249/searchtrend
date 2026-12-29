@@ -1,0 +1,320 @@
+{
+  "group": "global_platforms",
+  "collected_at": "2026-12-28T23:15:02Z",
+  "items": [
+    {
+      "title": "OpenSSH 10.7 released",
+      "summary_ja": "OpenSSH 10.7 が公開された。ssh-keygen の既定鍵を ed25519 から ECDSA P-384 に変更し、耐量子の複合署名 ssh-mldsa87-p384 を追加。-O proxy モードのクライアント側 use-after-free などのセキュリティ修正を含み、AI（Anthropic の OSS スキャナ等）による大量の報告を受けて当面はリリース頻度を上げる。次版では古典的な有限体 DH などを既定で無効化すると予告。",
+      "urls": [
+        "https://www.openssh.com/releasenotes.html",
+        "https://lwn.net/Articles/1116736/",
+        "https://www.phoronix.com/news/OpenSSH-10.7-Released"
+      ],
+      "published": "2026-12-28",
+      "signals": "LWN と Phoronix が当日報道。Phoronix コメント 5 件（取得時点）",
+      "impact": "世界のサーバーとクラウドの遠隔管理の標準実装。既定の鍵種と署名の優先順位の変更は運用者と開発者の全般に影響する",
+      "entities": [
+        "OpenSSH 10.7",
+        "ML-DSA-87",
+        "ECDSA P-384",
+        "post-quantum cryptography",
+        "Anthropic OSS scanner"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "A pause for man-pages maintenance",
+      "summary_ja": "Linux man-pages と shadow のメンテナー Alejandro Colomar 氏が、経済的に続けられないとして両プロジェクトの作業を一時的かつ無期限に停止すると表明した。",
+      "urls": [
+        "https://lwn.net/Articles/1116771/"
+      ],
+      "published": "2026-12-28",
+      "signals": "LWN が当日報道（コメント数は匿名では非表示）",
+      "impact": "man-pages と shadow（ユーザー・パスワード管理ツール）はほぼすべての Linux ディストリビューションが利用する基盤",
+      "entities": [
+        "man-pages",
+        "shadow",
+        "OSS の持続可能性"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
+      "summary_ja": "共有 Kubernetes クラスタの AI 推論で、RBAC では防げない操作（許可外モデルへのルーティングや GPU の利用など）を Kyverno の CEL ポリシーで制御する方法を CNCF ブログが示した。",
+      "urls": [
+        "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/"
+      ],
+      "published": "2026-12-28",
+      "signals": "CNCF 公式ブログ（F5 の著者）",
+      "impact": "Gateway API Inference Extension を使う企業のマルチテナント AI 基盤の運用に直接効く",
+      "entities": [
+        "Kyverno",
+        "Gateway API Inference Extension",
+        "CEL",
+        "NGINX Gateway Fabric",
+        "Kubernetes"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "[$] File descriptors with strings attached",
+      "summary_ja": "Josef Bacik 氏が、ファイルディスクリプタを他プロセスに渡す際に可能な操作を制限する「seal」を付ける仕組みを提案している。",
+      "urls": [
+        "https://lwn.net/Articles/1114754/"
+      ],
+      "published": "2026-12-28",
+      "signals": "LWN の有料記事（コメント 4 件）。本文は未読で、トップページの要約に基づく",
+      "impact": "Linux のプロセス間の権限分離に関わり、サンドボックスやコンテナに影響しうる提案段階の機能",
+      "entities": [
+        "Linux kernel",
+        "file descriptor seals"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Microsoft Engineer Nearly Halves Linux's SMP Init Time With 3 Lines Of Code / Microsoft Helps Optimize Linux Boot Process For Many-Core Systems",
+      "summary_ja": "Microsoft の Saurabh Sengar 氏の workqueue 修正により、多コア環境の起動処理が高速化した。640 vCPU の Hyper-V ゲストで smp_init 中のある走査が計 177ms かかっていたのを削減する修正が 7.5 に入り、別の小さな修正（7.4 stable に反映）は SMP 初期化時間をほぼ半減させる。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-Init-SMP-Half-Microsoft",
+        "https://www.phoronix.com/news/Linux-7.5-Workqueue"
+      ],
+      "published": "2026-12-28",
+      "signals": "Phoronix の2記事。コメント 23 件と 16 件",
+      "impact": "大規模 vCPU の VM を提供するクラウド事業者と利用者の起動時間に効く",
+      "entities": [
+        "Linux 7.5",
+        "Linux 7.4 stable",
+        "workqueue",
+        "Azure"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "The Many Great Graphics Driver Additions In Linux 7.5 From RDNA5 To Crescent Island",
+      "summary_ja": "Linux 7.5 の DRM 更新で、AMD GFX13（RDNA5 と見込まれる）の初期対応が始まり、Intel Crescent Island は force_probe 指定なしで有効になる。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-DRM-Graphics"
+      ],
+      "published": "2026-12-28",
+      "signals": "Phoronix の記事。コメント 2 件",
+      "impact": "GPU・AI アクセラレータを使うサーバーとデスクトップの対応範囲が広がる",
+      "entities": [
+        "Linux 7.5",
+        "AMDGPU",
+        "Intel Crescent Island"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Early Linux 7.5 Benchmarks Showing Some Nice Performance Gains On AMD Strix Halo",
+      "summary_ja": "開発中の Linux 7.5（12月24日時点）と 7.4 を AMD Strix Halo 搭載ノートで比較した初期ベンチマークが公開された。安定版の公開は2月末までと見込まれている。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks"
+      ],
+      "published": "2026-12-27",
+      "signals": "Phoronix の記事。コメント 5 件",
+      "impact": "次期カーネルの性能傾向を示す初期データ（単一機種の測定）",
+      "entities": [
+        "Linux 7.5",
+        "AMD Ryzen AI Max+ PRO 395"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "F2FS Enables Sub-Page Block Size Support + Other Enhancements For Linux 7.5",
+      "summary_ja": "Linux 7.5 の F2FS が、ページより小さいブロックサイズに対応する。16K や 64K ページの ARM64 環境などで役立つ。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-F2FS"
+      ],
+      "published": "2026-12-28",
+      "signals": "Phoronix の記事",
+      "impact": "F2FS を使う Android などのフラッシュ機器と大きいページの ARM64 環境に関係する",
+      "entities": [
+        "Linux 7.5",
+        "F2FS",
+        "ARM64"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "NTFS Driver Lands O_TMPFILE Support & Many Fixes For Linux 7.5",
+      "summary_ja": "Linux 7.5 の新しい NTFS ドライバに O_TMPFILE 対応と多数の修正が入った。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-NTFS"
+      ],
+      "published": "2026-12-26",
+      "signals": "Phoronix の記事。コメント 9 件",
+      "impact": "Windows とディスクを共有する Linux 利用者に関係する",
+      "entities": [
+        "Linux 7.5",
+        "NTFS"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Linux 7.5 Perf Tools Adds AMD Zen 6 Metrics, Gets Ready For Diamond Rapids & Nova Lake",
+      "summary_ja": "Linux 7.5 の perf ツールが AMD Zen 6 の指標と Intel Diamond Rapids のイベントに対応し、シンボルあたりのメモリ使用量も減らした。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-Perf-Tools"
+      ],
+      "published": "2026-12-27",
+      "signals": "Phoronix の記事。コメント 1 件",
+      "impact": "次世代サーバー CPU の性能分析を行う開発者と運用者に効く",
+      "entities": [
+        "Linux 7.5",
+        "perf",
+        "AMD Zen 6",
+        "Intel Diamond Rapids"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Linux Staging Area's Future Unknown With Running Out Of Low-Hanging Fruit",
+      "summary_ja": "Greg Kroah-Hartman 氏が、drivers/staging は手を付けやすい作業が尽きつつあると述べ、この領域の今後が不透明になっていると Phoronix が報じた。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-Staging"
+      ],
+      "published": "2026-12-28",
+      "signals": "Phoronix の記事。コメント 2 件",
+      "impact": "カーネルの新規参加者の入口となってきた領域の行方に関わる",
+      "entities": [
+        "Linux 7.5",
+        "drivers/staging"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Linux Performance Very Competitive To macOS On Apple M6 With Aurora Silicon",
+      "summary_ja": "ベータ版の Linux ディストリビューション Aurora Silicon（M4～M6 にも対応）を Apple M6 Mac mini で動かし、macOS 27.3 と性能比較した記事が公開された。",
+      "urls": [
+        "https://www.phoronix.com/review/apple-m6-macos-linux"
+      ],
+      "published": "2026-12-28",
+      "signals": "Phoronix のレビュー記事。コメント 9 件",
+      "impact": "Apple Silicon 上の Linux の選択肢が広がる。Phoronix は AI を使った開発の成果として紹介している",
+      "entities": [
+        "Aurora Silicon",
+        "Apple M6",
+        "macOS 27.3"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Asahi Linux Ending Out 2026 With Trackpad Improvements, KVM On Apple M3",
+      "summary_ja": "Asahi Linux が2026年末の進捗報告を公開した。M5 の初期 Device Tree のアップストリーム、M3 の USB などのドライバ、トラックパッドや音声の改善が挙げられている。",
+      "urls": [
+        "https://www.phoronix.com/news/Asahi-Linux-EOY2026"
+      ],
+      "published": "2026-12-27",
+      "signals": "Phoronix の記事。コメント 9 件",
+      "impact": "Apple Silicon で Linux を使う開発者に関係する",
+      "entities": [
+        "Asahi Linux",
+        "Apple M3",
+        "Apple M5",
+        "KVM"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Dav1d 1.6 Released With Much Greater Scalability For Today's High Core Count CPUs",
+      "summary_ja": "AV1 デコーダ dav1d 1.6 が公開された。スケジューラがほぼロックフリーになり、AV1 デコードが32スレッドで約12%、64スレッドで約40%速くなったとされる。",
+      "urls": [
+        "https://www.phoronix.com/news/dav1d-1.6-Released"
+      ],
+      "published": "2026-12-27",
+      "signals": "Phoronix の記事。コメント 18 件",
+      "impact": "ブラウザや動画アプリで広く使われる AV1 ソフトウェアデコーダの大型更新",
+      "entities": [
+        "dav1d 1.6",
+        "AV1",
+        "VideoLAN"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "AV2 Decoder Being Written In Rust With Vulkan Compute Shaders",
+      "summary_ja": "次世代コーデック AV2 を Rust と Vulkan コンピュートシェーダで復号するオープンソースプロジェクト AV2-Vulkan が登場した。初期段階で、多くの処理はまだ CPU で行う。",
+      "urls": [
+        "https://www.phoronix.com/news/AV2-Vulkan"
+      ],
+      "published": "2026-12-28",
+      "signals": "Phoronix の記事。コメント 13 件",
+      "impact": "AV2 の GPU 支援デコードに向けた初期の取り組み",
+      "entities": [
+        "AV2",
+        "AV2-Vulkan",
+        "Rust",
+        "Vulkan"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "GCC LLM Skills To Help Open-Source Compiler Developers",
+      "summary_ja": "GCC 開発者の Jeff Law 氏が、回帰バグの優先度付けや Patchwork の管理を支援する非公式の LLM スキル集を投稿した。GCC は LLM 生成の法的に重要なコードの受け入れは禁じている。",
+      "urls": [
+        "https://www.phoronix.com/news/GCC-LLM-Skills"
+      ],
+      "published": "2026-12-27",
+      "signals": "Phoronix の記事。コメント 1 件",
+      "impact": "基盤コンパイラの開発で AI を補助作業に使う事例",
+      "entities": [
+        "GCC",
+        "LLM skills"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Intel's Jay Compiler Providing Nice Performance Gains For Intel Gaming / AI / Graphics On Linux",
+      "summary_ja": "Mesa 26.3 で Intel Xe2 以降に既定で有効になった新シェーダコンパイラ Jay の性能を Phoronix が測定した。",
+      "urls": [
+        "https://www.phoronix.com/review/intel-jay-linux"
+      ],
+      "published": "2026-12-27",
+      "signals": "Phoronix のレビュー記事。コメント 19 件",
+      "impact": "Intel GPU を使う Linux 利用者の描画と AI 処理の性能に関係する",
+      "entities": [
+        "Mesa 26.3",
+        "Intel Jay",
+        "Xe2",
+        "Xe3"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "LoongArch Sees New BPF JIT Features & Other Improvements For Linux 7.5",
+      "summary_ja": "Linux 7.5 で LoongArch の BPF JIT が間接ジャンプや大きなスタック、arena atomics などに対応した。",
+      "urls": [
+        "https://www.phoronix.com/news/Linux-7.5-LoongArch"
+      ],
+      "published": "2026-12-28",
+      "signals": "Phoronix の記事",
+      "impact": "中国の独自 CPU アーキテクチャの Linux 対応が進む。影響範囲は LoongArch 利用者",
+      "entities": [
+        "Linux 7.5",
+        "LoongArch",
+        "eBPF"
+      ],
+      "hands_on_possible": false
+    }
+  ],
+  "unreachable": [
+    {
+      "url": "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/overview.html",
+      "reason": "403"
+    },
+    {
+      "url": "https://docs.redhat.com/en/documentation/openshift_container_platform/",
+      "reason": "403"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/tag/confidential-computing/",
+      "reason": "404（フィードは項目 0 件）"
+    },
+    {
+      "url": "https://github.com/tc39/proposals",
+      "reason": "403（raw.githubusercontent の finished-proposals.md は取得できたが日付のある新着の確認には使っていない）"
+    }
+  ],
+  "notes": "対象は 2026-12-26 以降。年末で基盤 OSS の大型リリースは OpenSSH 10.7 のほかに確認できず。Kubernetes ブログ（最新 12-23）、CCC（最新 12-17）、Chrome、web.dev、WebKit、Mozilla Hacks、MDN、W3C（最新 12-22）、OpenStack、OpenShift、Linux Foundation に期間内の新着は確認できなかった。confidential-containers は curl が 403 で、WebFetch の保存版（12月4日時点）では v0.24.0 が最新。kernelnewbies と AMD SEV のページは項目化していない。anacron バックドア、Ruby 4.1、7.5 の TDX・ドライバコア・暗号・サウンドの話題は前回（12-27）収集済みのため除いた。Phoronix の項目は本文の冒頭を確認した。コメント数は取得時点。"
+}

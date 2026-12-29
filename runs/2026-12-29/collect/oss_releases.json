@@ -1,0 +1,470 @@
+{
+ "group": "oss_releases",
+ "collected_at": "2026-12-28T23:30:00Z",
+ "items": [
+  {
+   "title": "Major breach of Ansible's official registry",
+   "summary_ja": "セキュリティ企業Lavaが12-26、Ansible Galaxyの本番基盤がゼロデイで侵害されたと発見し報告した。Galaxyは停止中で、12-28にAnsibleコミュニティがインシデントを認めた。Lavaは12-7以降に取得したコレクションの完全性確認を勧めている。",
+   "urls": [
+    "https://lava.security/blog/ansible-galaxy-compromise",
+    "https://status.ansible.community"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 391pt/88コメント、別の停止スレ 242pt/92コメント",
+   "impact": "IT基盤の自動化で広く使われるAnsibleの公式レジストリの侵害。利用企業の運用に直接影響",
+   "entities": [
+    "Ansible Galaxy",
+    "Red Hat"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "summary_ja": "Claude Code担当のAnthropic社員が、一部のClaude Desktopアカウントで不正なアカウント量産・再販を検知するテストを行ったと投稿した。同氏はチャットは読んでおらず、テストは停止したと述べた。見出しの「trojan」はHN投稿者の表現。",
+   "urls": [
+    "https://api.fxtwitter.com/addyosmani/status/2137276318526148657",
+    "https://hn.algolia.com/api/v1/items/51080837"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 2806pt/746コメント。確認ツールの投稿も 423pt/138コメント",
+   "impact": "Claude Desktopの利用者と、配布アプリに対する信頼に関わる。技術的な挙動は一次情報で未確認",
+   "entities": [
+    "Claude Desktop",
+    "Anthropic"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "OpenSSH 10.7",
+   "summary_ja": "OpenSSH 10.7が公開された。AIを使ったセキュリティ報告が急増し、AIで見つかった不具合が別の研究者にも独立に発見される例があるため、当面はリリース頻度を上げるとしている。移植版は10.7p2と表示される。",
+   "urls": [
+    "https://www.openssh.org/releasenotes.html",
+    "https://www.openssh.org/txt/release-10.7",
+    "https://lwn.net/Articles/1116736/",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 478pt/122コメント。LWN、Phoronixでも掲載",
+   "impact": "ほぼ全てのLinux/Unixサーバーとクラウドで使うSSH実装の更新",
+   "entities": [
+    "OpenSSH 10.7"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux man-pages are no longer maintained due to lack of funding",
+   "summary_ja": "Linux man-pagesとshadowのメンテナが、経済的に続けられないとして両プロジェクトの作業を当面停止すると表明した。",
+   "urls": [
+    "https://lwn.net/Articles/1116771/"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 435pt/204コメント。LWNに掲載",
+   "impact": "全Linuxディストリビューションが使うマニュアルとアカウント管理ツールの保守に関わる",
+   "entities": [
+    "Linux man-pages",
+    "shadow"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "New Collision Attacks on SHA-512",
+   "summary_ja": "清華大学の研究者が、段数を減らしたSHA-512の37段と38段で実際に衝突する例を示し、39段の理論攻撃も改良した。全段のSHA-512を破ったものではない。",
+   "urls": [
+    "https://eprint.iacr.org/2026/3595"
+   ],
+   "published": "2026-12-27",
+   "signals": "HN 648pt/200コメント",
+   "impact": "広く使われるハッシュ関数の安全余裕の評価に関わる(published はHNに投稿された日)",
+   "entities": [
+    "SHA-512"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Dedicated Cryptanalysis Safeguards for Gemini",
+   "summary_ja": "Google DeepMindは、広く使われる暗号の安全性を下げる用途をGeminiで禁止すると利用ポリシーで明確化し、最新のGeminiモデルに専用の防止策を入れ始めた。",
+   "urls": [
+    "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+   ],
+   "published": "2026-12-27",
+   "signals": "HN 183pt/217コメント",
+   "impact": "AIによる暗号解析への対策。暗号研究でGeminiを使う人に影響",
+   "entities": [
+    "Gemini",
+    "Google DeepMind",
+    "PQC"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Insecure RSA Keys in China's Passport-Issuing Certificates",
+   "summary_ja": "Hanno Böck氏が、ICAOの公開リストにある中国のパスポート発行用証明書のRSA鍵に、秘密鍵を復元できる2種類の欠陥(Fermat分解、素因数の共有)があると公表した。",
+   "urls": [
+    "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 171pt/23コメント",
+   "impact": "国際的な旅券の電子署名の信頼性に関わる。鍵の検査手法は他の公開鍵にも使える",
+   "entities": [
+    "RSA",
+    "ICAO"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Mistral AI discloses breach, asks users to rotate credentials",
+   "summary_ja": "Mistral AIは、11月初めに一部のVibeサンドボックスへ不正アクセスがあったとして、顧客に認証情報の失効・更新を求めた。影響を受けた顧客数は公表していない。",
+   "urls": [
+    "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 136pt/23コメント",
+   "impact": "コーディングエージェントの実行環境にあるソースコードや認証情報の漏えいリスク",
+   "entities": [
+    "Mistral Vibe"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Secret scanning adds Anthropic and Baseten detectors",
+   "summary_ja": "GitHubのシークレットスキャンがAnthropicのOAuthトークン類やBasetenのAPIキーなどの検出を追加した。AnthropicのOAuthトークンとクライアントシークレットはpush protectionで既定でブロックする。",
+   "urls": [
+    "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/"
+   ],
+   "published": "2026-12-26",
+   "signals": "他メディアでの言及は未確認",
+   "impact": "GitHubの利用者全体の認証情報漏えい対策に関わる",
+   "entities": [
+    "GitHub secret scanning",
+    "Anthropic",
+    "Baseten"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "FastAPI now supports MCP (powered by FastMCP)",
+   "summary_ja": "FastAPIの公式ドキュメントに、FastAPIアプリへMCPサーバーを追加する方法が掲載された。FastAPIは12-27から12-28に0.169.0から0.170.1まで公開されている。MCP対応がどの版で入ったかは未確認。",
+   "urls": [
+    "https://fastapi.tiangolo.com/tutorial/mcp/",
+    "https://fastapi.tiangolo.com/release-notes/",
+    "https://pypi.org/pypi/fastapi/json"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 181pt/44コメント",
+   "impact": "利用者の多いPythonのWebフレームワークで、既存APIをAIエージェントに公開しやすくなる",
+   "entities": [
+    "FastAPI 0.170",
+    "FastMCP",
+    "MCP"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "dav1d 1.6.0 Concorde",
+   "summary_ja": "AV1デコーダdav1d 1.6.0が公開された。スレッドのスケジューラをほぼロックフリーに作り直し、多コアCPUでの拡張性を改善した。",
+   "urls": [
+    "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-26",
+   "signals": "HN 270pt/58コメント。Phoronixでも掲載",
+   "impact": "VLC、FFmpeg、ブラウザ、多くのスマートフォンで使われるデコーダ",
+   "entities": [
+    "dav1d 1.6.0",
+    "AV1"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Progress Report: Linux 7.4 - Asahi Linux",
+   "summary_ja": "Asahi LinuxがLinux 7.4向けの進捗報告を公開した。M5系の初期DeviceTreeの投稿、M3のCPU動作点情報、音声のサンプルレート対応などを報告している。",
+   "urls": [
+    "https://asahilinux.org/2026/12/progress-report-7-4/",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-27",
+   "signals": "HN 544pt/227コメント。Phoronixでも掲載",
+   "impact": "Apple Silicon機でのLinux利用者と上流カーネルに影響",
+   "entities": [
+    "Asahi Linux",
+    "Linux 7.4"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "M4 Max on Linux: up to 2.8× the battery life",
+   "summary_ja": "個人が16インチMacBook Pro(M4 Max)で、Linuxの18件の電力修正などの前後を測定し、用途により消費電力が32〜64%減ったと公開した。1台での測定値。",
+   "urls": [
+    "https://axxzywastaken.github.io/aurora-feed/",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 738pt/365コメント。PhoronixもAurora Siliconのベータを報道",
+   "impact": "Apple Silicon上のLinuxの実用性に関わる",
+   "entities": [
+    "Aurora Silicon",
+    "Apple M4"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Microsoft Engineer Nearly Halves Linux's SMP Init Time With 3 Lines Of Code",
+   "summary_ja": "Microsoftのエンジニアによる3行の変更がマージされ、多コア環境でのLinux起動時のsmp_init時間がほぼ半減したとPhoronixが報じた。本文は403で未確認(RSSの要約に基づく)。",
+   "urls": [
+    "https://www.phoronix.com/news/Linux-Init-SMP-Half-Microsoft",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-28",
+   "signals": "Phoronixで報道",
+   "impact": "多コアのサーバーやVMの起動時間短縮。クラウド事業者に関係",
+   "entities": [
+    "Linux 7.5",
+    "smp_init"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Early Linux 7.5 Benchmarks Showing Some Nice Performance Gains On AMD Strix Halo",
+   "summary_ja": "Phoronixがマージウィンドウ途中のLinux 7.5をAMD Strix Haloで測定し、7.4系と比べて性能向上がみられると報じた。本文は未確認。",
+   "urls": [
+    "https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-27",
+   "signals": "Phoronixで報道",
+   "impact": "次期カーネルの性能傾向。開発途中の版の測定",
+   "entities": [
+    "Linux 7.5",
+    "AMD Strix Halo"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "The Many Great Graphics Driver Additions In Linux 7.5 From RDNA5 To Crescent Island",
+   "summary_ja": "Linux 7.5のDRM(グラフィックス・AI/NPU)の大量の変更がマージされた。本文は未確認。",
+   "urls": [
+    "https://www.phoronix.com/news/Linux-7.5-DRM-Graphics",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-28",
+   "signals": "Phoronixで報道",
+   "impact": "次世代GPUとAIアクセラレータのLinux対応",
+   "entities": [
+    "Linux 7.5",
+    "DRM",
+    "RDNA5",
+    "Crescent Island"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "GCC LLM Skills To Help Open-Source Compiler Developers",
+   "summary_ja": "GCCは法的に重要な分量のLLM生成コードの受け入れを禁じているが、開発者の作業を助ける非公式のLLMスキルが投稿された。",
+   "urls": [
+    "https://www.phoronix.com/news/GCC-LLM-Skills",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-27",
+   "signals": "Phoronixで報道",
+   "impact": "主要OSSコンパイラの開発におけるAI利用の動き",
+   "entities": [
+    "GCC"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Modernising speed.python.org",
+   "summary_ja": "CPythonの性能計測サイトspeed.python.orgを改修した。欠けていた最新結果の表示を直し、直近30日の性能推移グラフを追加し、深刻なセキュリティ問題も修正した。",
+   "urls": [
+    "https://blog.python.org/2026/12/spe-refresh/"
+   ],
+   "published": "2026-12-27",
+   "signals": "Python公式ブログ。他の反応は未確認",
+   "impact": "CPythonの性能回帰を追いやすくなる",
+   "entities": [
+    "CPython",
+    "pyperformance"
+   ],
+   "hands_on_possible": true
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://github.com/torvalds/linux/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/kubernetes/kubernetes/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/openshift/origin/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/openstack/nova/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/microsoft/vscode/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/nodejs/node/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/denoland/deno/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/oven-sh/bun/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/python/cpython/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/rust-lang/rust/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/golang/go/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/vercel/next.js/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/vitejs/vite/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/facebook/react/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/sveltejs/svelte/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/astral-sh/uv/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/astral-sh/ruff/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/pytorch/pytorch/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/huggingface/transformers/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/langchain-ai/langchain/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/modelcontextprotocol/specification/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/docker/compose/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/hashicorp/terraform/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/supabase/supabase/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/tailwindlabs/tailwindcss/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/containerd/containerd/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/cilium/cilium/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/envoyproxy/envoy/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/vllm-project/vllm/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://github.com/llvm/llvm-project/releases.atom",
+   "reason": "403 (GitHub API も 403)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/OpenSSH-10.7-Released",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/Linux-Init-SMP-Half-Microsoft",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/GCC-LLM-Skills",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/dav1d-1.6-Released",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/Linux-7.5-DRM-Graphics",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/Linux-7.5-Staging",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/Linux-7.5-Driver-Core",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/AV2-Vulkan",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/Asahi-Linux-EOY2026",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://www.phoronix.com/news/Linux-7.5-Perf-Tools",
+   "reason": "403 (ボット確認ページ。RSSの要約で代替)"
+  },
+  {
+   "url": "https://discourse.llvm.org/c/announce/46.rss",
+   "reason": "429"
+  }
+ ],
+ "notes": "GitHubは全32リポジトリで403のため、PyPI・npm・nodejs.org・kernel.org・公式フィードで代替確認した。確認できた範囲で12-26以降の主要な安定版は少ない(Next.js・Bun・Supabaseはcanary/betaのみ、Claude Code・Vite・uv・PyTorch等の新版はなし、kernel.orgの安定版も追加なし)。レジストリを確認していないリポジトリ(openshift、openstack、cilium等)の版は未確認。AWSの12-28の告知は小規模な2件のみで除外。前回(12-27)収集済みの話題は原則除外。HNの数値は収集時点のAlgolia API。"
+}

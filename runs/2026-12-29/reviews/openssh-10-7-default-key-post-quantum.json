@@ -1,0 +1,112 @@
+{
+  "verdict": "pass",
+  "scores": {
+    "accuracy": 5,
+    "verification": 5,
+    "sources": 5,
+    "originality": 5,
+    "safety": 5,
+    "usefulness": 4,
+    "beginner_friendly": 4,
+    "human_voice": 4
+  },
+  "issues": [
+    {
+      "severity": "should",
+      "where": "技術のしくみ「耐量子の ML-DSA と従来の署名を組み合わせた」",
+      "problem": "ML-DSA にホバー説明がない。本文で説明のない専門用語として残っているのは、ほぼこれだけ。",
+      "fix": "例: {{ML-DSA|米国の標準化機関 NIST が標準にした、量子計算機に耐えるとされる署名方式}}。",
+      "evidence": "原稿61行目"
+    },
+    {
+      "severity": "should",
+      "where": "検証の REPORT.md の environment",
+      "problem": "libssl-dev と zlib1g-dev が未追記（前回からの持ち越し）。原稿の修正は不要。",
+      "fix": "REPORT.md に2つを足す。",
+      "evidence": "REPORT.md の frontmatter、原稿74行目"
+    }
+  ],
+  "checked_urls": [
+    "https://www.openssh.com/txt/release-10.7",
+    "https://www.openssh.com/txt/release-10.6",
+    "https://www.openssh.org/pq.html",
+    "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p1.tar.gz"
+  ],
+  "previous_round": {
+    "verdict": "revise",
+    "scores": {
+      "accuracy": 3,
+      "verification": 4,
+      "sources": 4,
+      "originality": 5,
+      "safety": 4,
+      "usefulness": 4,
+      "beginner_friendly": 3,
+      "human_voice": 4
+    },
+    "issues": [
+      {
+        "severity": "must",
+        "where": "解説「リリースノートには、鍵に関する変更が2つ載っています」",
+        "problem": "リリースノートの記載と数が合わない。New features には、この2つのほかに、FIDO の鍵の ES384 対応（sk-ecdsa-sha2-nistp384@openssh.com）と、公開鍵署名の既定の優先順を耐量子の複合方式優先に変えたことも載っている。後者は、記事の表にある「ホスト鍵の既定が ssh-mldsa44-ed25519」の理由でもある。",
+        "fix": "「鍵に関する主な変更は次の2つです」のように総数と読めない書き方にする。できれば署名の優先順の変更も1項目足し、ホスト鍵の行の説明につなげる。",
+        "evidence": "https://www.openssh.com/txt/release-10.7 の New features（ES384 FIDO/U2F の項、change default public-key signature preference order の項）",
+        "status": "fixed: 「主なものを挙げます」に変わり、署名の優先順の変更も加わった。ホスト鍵の行の説明ともつながっている"
+      },
+      {
+        "severity": "must",
+        "where": "記事のポイント、手順、新旧の版でログインできるか、まとめ",
+        "problem": "説明のない専門用語が3つ以上ある（基準7）。ssh-keygen（最初の行から出る主役のコマンド）、RSA（互換表）、FIDO（まとめ）、SHA256（手順3）。公開鍵と秘密鍵の関係も説明がないまま、結果や authorized_keys の説明で使われている。",
+        "fix": "初出にホバー説明を付ける。例: ssh-keygen=SSH で使う秘密鍵と公開鍵の組を作るコマンド、RSA=大きな数の素因数分解の難しさを使う古くからの公開鍵暗号、FIDO=USB などのセキュリティキーで本人確認する規格、SHA256=データから256ビットの値を計算し、内容が同じか確かめる方法。",
+        "evidence": "原稿の該当箇所に {{用語|説明}} がない",
+        "status": "fixed: ssh-keygen、RSA、FIDO、SHA256 に正確なホバーが付き、公開鍵と秘密鍵の関係も説明された"
+      },
+      {
+        "severity": "should",
+        "where": "解説の「AI が見つけたものを含む大量の不具合報告を受け」とまとめ",
+        "problem": "10.7 にはセキュリティ修正が多数入っている（既定ではない -O proxy の多重化で、信頼した相手が悪意を持つ場合に遠隔から悪用できるクライアントの不具合など）が、記事は「不具合」としか書かず、試験範囲にも触れていない。鍵を替えなくてよいという結論を、更新も急がなくてよいと読まれるおそれがある。",
+        "fix": "「セキュリティの不具合報告」と書き、鍵の作り直しと本体の更新は別の話で、10.7 にはセキュリティ修正が含まれることを、リリースノートへのリンクとともに1〜2文で足す。",
+        "evidence": "https://www.openssh.com/txt/release-10.7 の冒頭と Security の節",
+        "status": "fixed: セキュリティ修正が含まれることと、鍵の作り直しとは別の話であることが、解説とまとめに入った。「先頭の3件を除けば影響は限られる」も原文と一致"
+      },
+      {
+        "severity": "should",
+        "where": "「筆者も取り違えたかと思いました」「見分けがつかず、面倒でした」",
+        "problem": "この感想は log.md と REPORT.md に記録がない。ログにあるのは、版の表示が 10.7p2 だったことと、クライアントに Permission denied しか出なかったことまで。",
+        "fix": "事実だけにする。例: 「手元でも 10.7p1 をビルドして 10.7p2 と表示されました」「この1行だけでは、鍵の登録忘れと見分けがつきません」。",
+        "evidence": "log.md 2節、6節の「失敗時の出力」",
+        "status": "fixed: 記録のない感想が消え、事実だけになった"
+      },
+      {
+        "severity": "should",
+        "where": "手順「一般ユーザーでの動作は未確認です」",
+        "problem": "読者の多くは一般ユーザーで試すので、確かめられるなら確かめた方がよい。審査で、検証時にビルドした 10.7p1（/tmp/osshv/opt/10.7p1）を使い、一般ユーザー ubuntu で example/try-keys.sh を実行したところ、4種類ともログイン OK だった（PORT=22334）。ビルドと install は一般ユーザーでは試していない。",
+        "fix": "検証側で実行して log.md に残したうえで、「スクリプトは一般ユーザーでも動いた。ビルドは root でのみ確認」のように書き分ける。記録しないなら今のままでよい。",
+        "evidence": "審査時の実行結果。4行とも Accepted publickey for ubuntu",
+        "status": "not_changed: 記録しない場合は今のままでよいとした指摘なので問題ない"
+      },
+      {
+        "severity": "should",
+        "where": "try-keys.sh の2〜3行目のコメント",
+        "problem": "使い方のコメントが検証環境の /tmp/osshv/opt/10.7p1 のままで、手順の ~/sshtry/10.7 と違う。初心者が迷う。",
+        "fix": "記事と example/ の両方で、コメントのパスを ~/sshtry/10.7 にそろえる。",
+        "evidence": "原稿の手順5、手順8、example/try-keys.sh",
+        "status": "fixed: 記事と example/ のコメントがそろい、コード全体も diff で一致"
+      },
+      {
+        "severity": "should",
+        "where": "環境と依存関係の libssl-dev、zlib1g-dev",
+        "problem": "REPORT.md の環境に載っていない（書き手の申告どおり）。審査で dpkg を見ると、この環境には両方入っていた（libssl-dev 3.0.13-0ubuntu3.18、zlib1g-dev 1:1.3.dfsg-3.1ubuntu2.3）。記述に誤りは見つからない。",
+        "fix": "原稿は直さなくてよい。REPORT.md の environment に2つを足す。",
+        "evidence": "審査時の dpkg -l の出力",
+        "status": "not_changed: REPORT.md の environment は未追記。原稿には影響しない"
+      }
+    ],
+    "checked_urls": [
+      "https://www.openssh.com/txt/release-10.7",
+      "https://www.openssh.com/txt/release-10.6",
+      "https://www.openssh.org/pq.html",
+      "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/"
+    ]
+  }
+}

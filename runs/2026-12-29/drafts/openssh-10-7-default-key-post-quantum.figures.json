@@ -1,0 +1,41 @@
+[
+  {
+    "name": "how-it-works",
+    "section": "技術のしくみ",
+    "kind": "仕組み",
+    "must_show": [
+      "左に『手元の PC（ssh）』、右に『サーバー（sshd）』の箱。間に上から順に3段の矢印",
+      "1段目『1. 鍵交換: 通信を隠す鍵を作る』双方向の矢印。方式名 mlkem768x25519-sha256、札『耐量子』",
+      "2段目『2. ホスト鍵: サーバーが本物か確かめる』右から左への矢印。ssh-mldsa44-ed25519、札『耐量子』、注記『初めてつなぐ相手の場合』",
+      "3段目『3. ユーザーの鍵: 利用者を確かめる』左から右への矢印。PC 側に秘密鍵 id_ecdsa、サーバー側に authorized_keys（公開鍵）。ecdsa-sha2-nistp384、札『耐量子ではない』",
+      "下に注記『OpenSSH 10.7 どうし、既定の設定、手元の localhost での結果』"
+    ],
+    "novelty": [
+      "3段目を赤の破線で囲み、吹き出し『ここが変わった: ssh-keygen の既定が Ed25519 から P-384 に。ただし耐量子ではない』"
+    ],
+    "facts": [
+      "鍵交換とホスト鍵の名前: runs/2026-12-29/verify/openssh-10-7-default-key-post-quantum/log.md の 5 と 6",
+      "既定の鍵の種類: runs/2026-12-29/verify/openssh-10-7-default-key-post-quantum/REPORT.md の『既定の変更』の表",
+      "秘密鍵そのものが送られるように描かない（送るのは公開鍵と署名）。P-384 に『耐量子』『量子に強い』の印を付けない"
+    ]
+  },
+  {
+    "name": "before-after",
+    "section": "技術のしくみ",
+    "kind": "比較",
+    "must_show": [
+      "上段『10.6 まで』: コマンド ssh-keygen（種類の指定なし）→ Ed25519 の鍵、ファイル id_ed25519、札『従来の方式』",
+      "下段『10.7』: 同じコマンド → ECDSA P-384 の鍵、ファイル id_ecdsa、札『従来の方式（耐量子ではない）』",
+      "下段の下に別の枝『種類を指定したときだけ耐量子の鍵』: ssh-keygen -t mldsa44-ed25519（10.6 から）と ssh-keygen -t mldsa87-p384（10.7 で追加）、札『耐量子』"
+    ],
+    "novelty": [
+      "下段の P-384 と id_ecdsa を赤の破線で囲み、吹き出し『ここが変わった: 種類もファイル名も変わる』",
+      "-t mldsa87-p384 に小さく『新しく追加』"
+    ],
+    "facts": [
+      "種類とファイル名: runs/2026-12-29/verify/openssh-10-7-default-key-post-quantum/REPORT.md の『既定の変更』の表",
+      "-t の名前と使える版: runs/2026-12-29/verify/openssh-10-7-default-key-post-quantum/log.md の 4、リリースノート 10.6 と 10.7",
+      "P-384 と耐量子の鍵は別の枝に分け、同じ色や同じ札にしない"
+    ]
+  }
+]

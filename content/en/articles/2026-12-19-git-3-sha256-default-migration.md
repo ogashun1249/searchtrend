@@ -12,7 +12,7 @@ sources:
   - https://git-scm.com/docs/BreakingChanges
   - https://phoronix.com/news/Git-2.98-rc0
 verify_dir: runs/2026-12-19/verify/git-3-sha256-default-migration
-source_sha: 46fd9a2b2d10
+source_sha: fbf2df5fbcdd
 ---
 
 > **Key points**
@@ -202,6 +202,8 @@ The audit is simple: feed the SHA-256 repository made by this script to each too
 As a small product, a service that scans an organization's repositories and tools and lists "places that do not work with SHA-256" looks possible (untested). For uses where collision resistance of IDs translates directly into value, such as signing, supply chain verification and audit logs, this is a reason to consider switching to SHA-256 repositories early. You would keep existing SHA-1 repositories and move only newly created ones to SHA-256, which brings in the Git 3.0 default ahead of time. However, support in hosting and CI was outside the scope of this test, so check your own environment before moving.
 
 You can work through an outage at a service that hosts Git in [GitLab's 2017 database outage, replayed with what the team knew](/explore/gitlab-2017-database-outage-replay).
+
+SSH keys are another case of a changing default: [OpenSSH 10.7 default key is P-384: compatibility tested](/articles/openssh-10-7-default-key-post-quantum) checks logins between old and new versions.
 
 ## References
 

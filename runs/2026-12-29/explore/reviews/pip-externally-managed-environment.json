@@ -1,0 +1,200 @@
+{
+ "verdict": "pass",
+ "round": 2,
+ "scores": {
+  "correctness": 4,
+  "works": 5,
+  "usability": 4,
+  "usefulness": 4,
+  "honesty": 5,
+  "fun": 3
+ },
+ "recomputed": [
+  {
+   "input": "全135通りの選択（自分で書いた判定と比較、幅390px）",
+   "expected": "venv→container→uv→brew→app→lib の順。残る候補も一致",
+   "shown": "不一致 0、横のはみ出し 0",
+   "ok": true
+  },
+  {
+   "input": "作った・PC・import・apt install（uv venv で作成）",
+   "expected": ".venv/bin/python -m pip は No module named pip（終了コード1）。uv pip install は成功（cowsay 6.1）",
+   "shown": "両方の作り方の手順と、No module named pip なら uv に変える説明",
+   "ok": true
+  },
+  {
+   "input": "作った・PC・import・managed by uv",
+   "expected": "uv pip install PACKAGE の案内が要る",
+   "shown": "同じ手順が出る",
+   "ok": true
+  },
+  {
+   "input": "作った・PC・import（python3.12 -m venv で作成）",
+   "expected": ".venv/bin/python -m pip install が成功。uv pip install も成功",
+   "shown": "1つ目の手順のとおり",
+   "ok": true
+  },
+  {
+   "input": "作った・コンテナ・import・apt install",
+   "expected": "有効化が次の RUN に続かないことと、コンテナ未確認の表示",
+   "shown": "【手元で再現、コンテナでは未確認】と ENV PATH の補足",
+   "ok": true
+  },
+  {
+   "input": "作っていない・PC・道具・managed by uv",
+   "expected": "uv tool install で pycowsay が入る（入れ先を /tmp にして確認）",
+   "shown": "補足に uv tool install PACKAGE",
+   "ok": true
+  },
+  {
+   "input": "分からない・PC・import・apt install",
+   "expected": ".venv がない場所では False と No such file（終了コード2）。lib と venv を見分けられる",
+   "shown": "lib が先頭、残る候補に venv。ls -d .venv の確認あり",
+   "ok": true
+  },
+  {
+   "input": "uv venv myenv のように .venv 以外の名前で作り、有効にせず uv pip install",
+   "expected": "No virtual environment found（終了コード2）。VIRTUAL_ENV を指定すると成功",
+   "shown": "どちらも、プロジェクトのフォルダーで実行すれば有効化は要りません",
+   "ok": false
+  }
+ ],
+ "issues": [
+  {
+   "severity": "should",
+   "where": "content/widgets/pip-externally-managed-environment/finder.html の CAUSES.venv.fixNote",
+   "problem": "「有効化は要りません」は、uv pip では .venv という名前の時だけ正しい。別の名前で作ると見つからずに止まる。別の仮想環境が有効な時は、そちらに入る。",
+   "fix": "「uv pip は .venv という名前なら有効化なしで見つけます。別の名前なら、有効にしてから実行します」に変える。",
+   "evidence": "/tmp/rev2/e で uv venv myenv → uv pip install cowsay → No virtual environment found（終了コード2）。探す順は https://docs.astral.sh/uv/pip/environments/ （VIRTUAL_ENV、Conda、.venv の順）"
+  }
+ ],
+ "previous_issues_check": [
+  {
+   "severity": "must",
+   "item": "uv venv の環境で最初の手順が失敗する",
+   "fixed": true,
+   "note": "部品の原因・手順、本文の表・再現結果・再発防止のすべてに反映。手順は再現で成功"
+  },
+  {
+   "severity": "should",
+   "item": "lib と venv を見分けられない",
+   "fixed": true
+  },
+  {
+   "severity": "should",
+   "item": "uv の時に道具向けの案内がない",
+   "fixed": true
+  },
+  {
+   "severity": "should",
+   "item": "コンテナで venv ありの場合の説明がない",
+   "fixed": true
+  }
+ ],
+ "checked_urls": [
+  "https://docs.astral.sh/uv/pip/environments/",
+  "https://docs.astral.sh/uv/guides/tools/",
+  "https://pythonspeed.com/articles/activate-virtualenv-dockerfile/",
+  "https://www.sudo.ws/docs/man/sudoers.man/",
+  "https://packaging.python.org/en/latest/specifications/externally-managed-environments/"
+ ],
+ "notes": [
+  "仮想環境の外の pip での install は、指示により実行していない。エラー文、--user でも止まること、managed by uv の文は今回は再現せず、エラー文と managed by uv の文は前回の審査の記録による。",
+  "uv venv を有効にしたシェルで pip が外のもの（/usr/local/bin/pip）になることは、type pip と pip --version で確認した。",
+  "sudoers の secure_path は専用の項目を読めず、env_reset の項の「有効ならその値を PATH に使う」という記述で確認した。",
+  "Docker でのビルド、Homebrew、apt での pipx の導入は確かめていない。",
+  "render_widgets.js は ok、PNG 2枚に崩れなし。外部通信と JavaScript エラーなし。やり直し・矢印・Tab・Enter の操作も動いた。check_article.py も OK。"
+ ],
+ "previous_round": {
+  "verdict": "revise",
+  "scores": {
+   "correctness": 2,
+   "works": 5,
+   "usability": 4,
+   "usefulness": 4,
+   "honesty": 4,
+   "fun": 3
+  },
+  "recomputed": [
+   {
+    "input": "全135通りの選択（判定と残る候補を自分のスクリプトで計算）",
+    "expected": "原稿の表の優先順 venv→container→uv→brew→app→lib",
+    "shown": "不一致 0",
+    "ok": true
+   },
+   {
+    "input": "venv なし・PC・import・apt install",
+    "expected": "python3.12 -m pip install cowsay がエラー（終了コード1）、venv を作って .venv/bin/python -m pip で成功",
+    "shown": "OS の Python に直接。手順も同じ",
+    "ok": true
+   },
+   {
+    "input": "venv なし・PC・import・managed by uv",
+    "expected": "uv の Python 3.12.13 で managed by uv の文が出て、uv venv と uv pip install で成功",
+    "shown": "uv が入れた Python。手順も同じ",
+    "ok": true
+   },
+   {
+    "input": "venv なし・PC・コマンドの道具・apt install",
+    "expected": "pipx（1.22.0）で pycowsay が入り動く（apt での pipx 導入は未実行）",
+    "shown": "pipx の手順",
+    "ok": true
+   },
+   {
+    "input": "venv あり（uv venv で作成）・PC・import・apt install または managed by uv",
+    "expected": "uv venv は pip を入れないので .venv/bin/python -m pip は No module named pip（終了コード1）。正しくは uv pip install PACKAGE（成功を確認）",
+    "shown": ".venv/bin/python -m pip install PACKAGE。pip がない場合の説明なし",
+    "ok": false
+   },
+   {
+    "input": "最初からやり直す（全部 分からない）、Tab・矢印・Enter だけの操作、幅390px",
+    "expected": "4つとも unknown、残る候補5つ、横のはみ出しなし",
+    "shown": "そのとおり。JavaScript エラーと外部通信もなし",
+    "ok": true
+   }
+  ],
+  "issues": [
+   {
+    "severity": "must",
+    "where": "content/widgets/pip-externally-managed-environment/finder.html の CAUSES.venv（fix・fixNote・why）と runs/2026-12-29/explore/drafts/pip-externally-managed-environment.md の表1行目・「再発を防ぐ」",
+    "problem": "uv venv で作った仮想環境だと、最初の手順が必ず失敗する。uv venv は pip を入れないため、有効にしていても pip は外のものが動いてこのエラーになる。その人が「作った」を選ぶと「.venv/bin/python -m pip install」を案内され、No module named pip で止まる。「managed by uv」を選んでも同じ案内になる。原因の説明も「有効化はそのシェルだけ」なので、有効化済みのこの場合に合わない。",
+    "fix": "venv の原因に、uv venv で作った場合は uv pip install PACKAGE を使うことと、No module named pip と出たらこの場合に当たることを書く。why にも「uv venv の環境には pip がなく、有効にしても外の pip が動く」を足す。venv=作った かつ msg=uv は uv の手順に振り分けるのも一案（変えたら本文の表、checks.md も合わせる）。",
+    "evidence": "/tmp/rev1/uvv で uv 0.11.32 を使い再現。(1) uv venv --python /usr/bin/python3.12 → .venv/bin に pip なし → .venv/bin/python -m pip install cowsay → 「No module named pip」rc=1。(2) uv の Python で uv venv を作って有効化 → type pip は uv の Python 側 → pip install cowsay は managed by uv のエラー。(3) uv pip install cowsay → + cowsay==6.1"
+   },
+   {
+    "severity": "should",
+    "where": "content/widgets/pip-externally-managed-environment/finder.html の CAUSES.lib.check と CAUSES.venv.check",
+    "problem": "venv だけ「分からない」にすると候補が lib と venv の2つ残るが、確かめるコマンドでは区別できない。False も、OS 側の pip の場所も、両方の原因で同じ結果になる。",
+    "fix": "プロジェクトのフォルダーで ls -d .venv（または pyvenv.cfg の有無）を見る確認を足し、あれば venv、なければ lib と書く。",
+    "evidence": ".venv がある場所とない場所の両方で python3.12 は False、pip --version は /usr/lib/python3/dist-packages/pip"
+   },
+   {
+    "severity": "should",
+    "where": "content/widgets/pip-externally-managed-environment/finder.html の CAUSES.uv",
+    "problem": "コマンドの道具を入れたい人にも、uv の時は import 用の uv venv と uv pip install だけが出る。brew には道具向けの補足があるのに uv にはない。",
+    "fix": "fixNote に、コマンドとして使う道具なら uv tool install PACKAGE（uv の公式文書を出典に）と足す。",
+    "evidence": "no・host・app・uv を選んだ表示"
+   },
+   {
+    "severity": "should",
+    "where": "content/widgets/pip-externally-managed-environment/finder.html の CAUSES.venv（コンテナの場合）",
+    "problem": "「作った」と「コンテナ」を選ぶと、コンテナは未確認なのに【手元で再現】と出て、別の端末を開いた話だけになる。Dockerfile で有効化が次の RUN に続かないことに触れていない。",
+    "fix": "Dockerfile では RUN ごとにシェルが変わるので ENV PATH を使う、と補足し、コンテナでは未確認と書く。",
+    "evidence": "yes・container・lib・apt を選んだ表示"
+   }
+  ],
+  "checked_urls": [
+   "https://packaging.python.org/en/latest/specifications/externally-managed-environments/",
+   "https://peps.python.org/pep-0668/",
+   "https://docs.brew.sh/Language-Runtimes-and-Packages",
+   "https://pipx.pypa.io/latest/how-to/install-pipx.html",
+   "https://docs.astral.sh/uv/reference/cli/",
+   "https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/p/python@3.14.rb"
+  ],
+  "notes": [
+   "uv の CLI 一覧はページが長く、該当箇所まで読めなかった。--break-system-packages の警告は手元の uv help pip install（0.11.32）で確認した。",
+   "sudoers、Dockerfile、venv、uv managed.rs、pipx トップの各ページは WebFetch の上限のため開いていない。",
+   "先行ページがないことは検索手段がなく確かめていない。"
+  ]
+ }
+}

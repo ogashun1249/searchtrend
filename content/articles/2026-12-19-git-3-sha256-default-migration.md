@@ -202,6 +202,8 @@ compatObjectFormat の件は少し焦りました。設定を消せば戻る見�
 
 Git を預かるサービスの障害は、[GitLab障害（2017年）を当時の情報だけでたどる 本番データはなぜ消えたのか](/explore/gitlab-2017-database-outage-replay)で体験できます。
 
+既定の方式が変わる例は SSH の鍵にもあり、[OpenSSH 10.7の既定の鍵はP-384 旧版との互換を実測](/articles/openssh-10-7-default-key-post-quantum)で新旧の版のログインを確かめています。
+
 ## 参考リンク
 
 - [Git - BreakingChanges](https://git-scm.com/docs/BreakingChanges)

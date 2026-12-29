@@ -1,0 +1,235 @@
+<p class="w-note" id="ef-intro"></p>
+<div class="w-row">
+  <div><label for="ef-venv" id="ef-venv-l">Virtual environment</label><select id="ef-venv"></select></div>
+  <div><label for="ef-place" id="ef-place-l">Where</label><select id="ef-place"></select></div>
+  <div><label for="ef-want" id="ef-want-l">What to install</label><select id="ef-want"></select></div>
+  <div><label for="ef-msg" id="ef-msg-l">Error message</label><select id="ef-msg"></select></div>
+</div>
+<p><button type="button" id="ef-reset"></button></p>
+<div class="w-result">
+  <div aria-live="polite"><span id="ef-lead"></span><strong class="w-value" id="ef-name"></strong><p id="ef-rest"></p></div>
+  <div id="ef-detail"></div>
+</div>
+<button type="button" class="w-choice" id="ef-toggle" aria-expanded="false" aria-controls="ef-all"></button>
+<div id="ef-all" hidden></div>
+<noscript><p class="w-note">This tool needs JavaScript. The causes and first steps are also in the table in the text below.</p></noscript>
+<script>
+(() => {
+  "use strict";
+  // Display strings live in T, QUESTIONS and CAUSES
+  const T = {
+    intro: "Answer four questions and the cause and first step change. Example answers are filled in now.",
+    unknown: "Not sure",
+    reset: "Start over",
+    sure: "Closest cause",
+    unsure: "Not narrowed to one yet. Check this candidate first",
+    rest: (names) => "Other remaining candidates: " + names.map((n) => "\"" + n + "\"").join(", "),
+    showAll: "Read all causes at once",
+    hideAll: "Close all causes",
+    basis: { run: "[Reproduced by us] ", doc: "[From official docs] ", untested: "[Reproduced by us, not checked in a container] " },
+    why: "Cause",
+    check: "Command to check",
+    output: "Output when it applies",
+    fix: "Steps to try first",
+    avoid: "What to avoid, and why",
+    source: "Sources: ",
+    pkg: "Replace PACKAGE with the name of what you want to install. "
+  };
+  const QUESTIONS = [
+    { id: "venv", label: "1. Did you create a virtual environment (venv)?", example: "no",
+      options: [["no", "No"], ["yes", "Yes, or I think I activated one"]] },
+    { id: "place", label: "2. Where did you run it?", example: "host",
+      options: [["host", "My PC or server"], ["container", "A container (Dockerfile etc.)"]] },
+    { id: "want", label: "3. What do you want to install?", example: "lib",
+      options: [["lib", "A library to import"], ["app", "A tool to run as a command"]] },
+    { id: "msg", label: "4. Which words appear in the error?", example: "apt",
+      options: [["apt", "apt install"], ["uv", "managed by uv"], ["brew", "brew install"], ["other", "None of these"]] }
+  ];
+  const PEP = ["PEP 668", "https://peps.python.org/pep-0668/"];
+  const SPEC = ["Externally Managed Environments (spec)", "https://packaging.python.org/en/latest/specifications/externally-managed-environments/"];
+  const VENV = ["Python docs: venv", "https://docs.python.org/3/library/venv.html"];
+  const RUNS = ["Dockerfiles and activation (Python⇒Speed)", "https://pythonspeed.com/articles/activate-virtualenv-dockerfile/"];
+  const IN_VENV = "python3 -c \"import sys; print(sys.prefix != sys.base_prefix)\"";
+  const CAUSES = {
+    lib: {
+      name: "You tried to install straight into the OS Python",
+      basis: "run",
+      why: "pip ran outside a virtual environment, so the target was the Python managed by the OS.",
+      check: IN_VENV + "\nls -d .venv",
+      output: "False\nls: cannot access '.venv': No such file or directory",
+      outNote: "Run this in your project folder. False means you are outside a virtual environment. If .venv is found, see “A venv exists, but the outside pip is running”. If you used another name, look for that name.",
+      fix: "python3 -m venv .venv\n.venv/bin/python -m pip install PACKAGE\n.venv/bin/python your_script.py",
+      fixNote: "Run this in your project folder. On Debian or Ubuntu, if line 1 fails, run sudo apt install python3-full first.",
+      avoid: "Adding --break-system-packages. What you install can be loaded ahead of the libraries OS commands use, which may break those commands.",
+      src: [SPEC, PEP, VENV]
+    },
+    venv: {
+      name: "A venv exists, but the outside pip is running",
+      basis: "run",
+      why: "Activation applies only to that shell. In a new terminal, for example, typing pip runs the outside one. An environment made with uv venv has no pip, so the outside pip runs even when it is activated.",
+      check: "ls -d .venv\npip --version",
+      output: ".venv\npip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)",
+      outNote: "Run this in your project folder. It applies if .venv exists and the path after from is not inside it. If there is no .venv, see “You tried to install straight into the OS Python”.",
+      fix: "# if created with python3 -m venv\n.venv/bin/python -m pip install PACKAGE\n\n# if created with uv venv\nuv pip install PACKAGE",
+      fixNote: "If you do not know which you used, try the first. If you get No module named pip, switch to the uv method below it. Change .venv to the name of your folder. The first method works without activation. uv pip finds a folder named .venv without activation; with another name, activate it first.",
+      containerNote: "In a Dockerfile each RUN uses a separate shell, so activation in one RUN does not carry to the next. Put the venv bin at the front of PATH, as in ENV PATH=\"/opt/venv/bin:$PATH\". We have not tried this inside a container.",
+      avoid: "Retrying with sudo pip install. Depending on settings, sudo replaces PATH, so a pip outside the venv may run (per the sudo documentation).",
+      src: [VENV, ["uv: using environments", "https://docs.astral.sh/uv/pip/environments/"], RUNS, ["sudoers secure_path", "https://www.sudo.ws/docs/man/sudoers.man/"]]
+    },
+    app: {
+      name: "You tried to install a command tool into the OS Python",
+      basis: "run",
+      why: "Even a command-line tool goes into the OS Python if installed with pip. pipx, which makes a separate environment for each tool, suits this.",
+      check: IN_VENV,
+      output: "False",
+      outNote: "False means you are outside a virtual environment.",
+      fix: "sudo apt install pipx\npipx ensurepath\npipx install PACKAGE",
+      fixNote: "Line 1 is for Debian and Ubuntu. On Fedora use sudo dnf install pipx, on macOS brew install pipx. Reopen the terminal after line 2.",
+      avoid: "Installing for all users with sudo pip install --break-system-packages. The tool's dependencies also go into the OS Python and may affect OS commands.",
+      src: [["Installing pipx", "https://pipx.pypa.io/latest/how-to/install-pipx.html"], PEP]
+    },
+    container: {
+      name: "The container OS carries the same marker",
+      basis: "doc",
+      why: "The spec recommends that distributors keep the marker file in container images too, so the same error appears inside a container.",
+      check: "ls /usr/lib/python3*/EXTERNALLY-MANAGED",
+      output: "/usr/lib/python3.12/EXTERNALLY-MANAGED",
+      outNote: "Run this inside the container. The output is an example taken on Ubuntu 24.04, not in a container.",
+      fix: "RUN python3 -m venv /opt/venv\nENV PATH=\"/opt/venv/bin:$PATH\"\nRUN pip install PACKAGE",
+      fixNote: "Three lines for your Dockerfile. On Debian or Ubuntu bases, install python3-venv with apt on an earlier line. We have not tried a Docker build.",
+      avoid: "Settling for --break-system-packages. The impact is smaller in a container you can rebuild, but the PEP 668 authors recommend a virtual environment because OS commands can break.",
+      src: [SPEC, PEP, ["Dockerfile ENV", "https://docs.docker.com/reference/dockerfile/#env"]]
+    },
+    uv: {
+      name: "You tried to change a uv-installed Python directly",
+      basis: "run",
+      why: "A Python provided by uv carries the same marker. It means uv, not the OS, manages it.",
+      check: "python3 -m pip install PACKAGE",
+      output: "This Python installation is managed by uv and should not be modified.",
+      outNote: "It applies if this line appears within the error message.",
+      fix: "uv venv\nuv pip install PACKAGE",
+      fixNote: "Run this in your project folder. It creates .venv, and uv pip installs into it. For a command-line tool, run uv tool install PACKAGE instead.",
+      avoid: "Adding --break-system-packages. The uv documentation says this option is intended for CI (automated testing and the like) and should be used with caution.",
+      src: [["uv 0.11.32 source (marker message)", "https://github.com/astral-sh/uv/blob/0.11.32/crates/uv-python/src/managed.rs"], ["uv: using environments", "https://docs.astral.sh/uv/pip/environments/"], ["uv: installing tools", "https://docs.astral.sh/uv/guides/tools/"], ["uv: command reference", "https://docs.astral.sh/uv/reference/cli/"]]
+    },
+    brew: {
+      name: "You tried to install straight into Homebrew Python",
+      basis: "doc",
+      why: "Homebrew adds the same marker to the Python it distributes. This case is common on a Mac.",
+      check: "python3 -m pip install PACKAGE",
+      output: "To install Python packages system-wide, try brew install",
+      outNote: "It applies if this line appears within the error message. We checked the text in Homebrew's own file; it is not output from our machine.",
+      fix: "python3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install PACKAGE",
+      fixNote: "For a command-line tool, brew install pipx followed by pipx install PACKAGE suits better.",
+      avoid: "Upgrading Homebrew's pip with pip install --upgrade pip. The official docs say not to.",
+      src: [["Homebrew: languages and packages", "https://docs.brew.sh/Language-Runtimes-and-Packages"], ["Homebrew python@3.14", "https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/p/python@3.14.rb"]]
+    }
+  };
+
+  // Checked from the top; the first match is the answer
+  const decide = (a) => {
+    if (a.venv === "yes") return "venv";
+    if (a.place === "container") return "container";
+    if (a.msg === "uv") return "uv";
+    if (a.msg === "brew") return "brew";
+    if (a.want === "app") return "app";
+    return "lib";
+  };
+  // "Not sure" expands to every answer; collect the causes that remain
+  const candidates = (a) => {
+    let list = [{}];
+    QUESTIONS.forEach((q) => {
+      const values = a[q.id] === "unknown" ? q.options.map((o) => o[0]) : [a[q.id]];
+      const next = [];
+      list.forEach((x) => values.forEach((v) => next.push(Object.assign({}, x, { [q.id]: v }))));
+      list = next;
+    });
+    const found = new Set(list.map(decide));
+    return Object.keys(CAUSES).filter((k) => found.has(k));
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
+  const title = (box, text) => { const p = make("p"); p.appendChild(make("strong", text)); box.appendChild(p); };
+  const code = (box, text) => { const pre = make("pre"); pre.tabIndex = 0; pre.appendChild(make("code", text)); box.appendChild(pre); };
+
+  // place is the answer to question 2; show containerNote only when a container is possible
+  const detail = (box, c, place) => {
+    const note = place !== "host" && c.containerNote;
+    box.appendChild(make("p", T.basis[note ? "untested" : c.basis] + c.why));
+    title(box, T.fix);
+    code(box, c.fix);
+    box.appendChild(make("p", (c.fix.includes("PACKAGE") ? T.pkg : "") + c.fixNote, "w-note"));
+    if (note) box.appendChild(make("p", note, "w-note"));
+    title(box, T.check);
+    code(box, c.check);
+    title(box, T.output);
+    code(box, c.output);
+    box.appendChild(make("p", c.outNote, "w-note"));
+    title(box, T.avoid);
+    box.appendChild(make("p", c.avoid));
+    const cite = make("p", T.source, "w-note");
+    c.src.forEach((s, i) => {
+      if (i) cite.appendChild(document.createTextNode(" / "));
+      const a = make("a", s[0]);
+      a.href = s[1];
+      a.target = "_blank";
+      a.rel = "noopener";
+      cite.appendChild(a);
+    });
+    box.appendChild(cite);
+  };
+
+  const update = () => {
+    const a = {};
+    QUESTIONS.forEach((q) => { a[q.id] = $("ef-" + q.id).value; });
+    const key = decide(a);
+    const rest = candidates(a).filter((k) => k !== key);
+    $("ef-lead").textContent = rest.length ? T.unsure : T.sure;
+    $("ef-name").textContent = CAUSES[key].name;
+    $("ef-rest").textContent = rest.length ? T.rest(rest.map((k) => CAUSES[k].name)) : "";
+    $("ef-rest").hidden = !rest.length;
+    clear($("ef-detail"));
+    detail($("ef-detail"), CAUSES[key], a.place);
+  };
+
+  $("ef-intro").textContent = T.intro;
+  $("ef-reset").textContent = T.reset;
+  $("ef-toggle").textContent = T.showAll;
+  QUESTIONS.forEach((q) => {
+    $("ef-" + q.id + "-l").textContent = q.label;
+    const sel = $("ef-" + q.id);
+    q.options.concat([["unknown", T.unknown]]).forEach((o) => {
+      const opt = make("option", o[1]);
+      opt.value = o[0];
+      sel.appendChild(opt);
+    });
+    sel.value = q.example;
+    sel.addEventListener("change", update);
+  });
+  Object.keys(CAUSES).forEach((k) => {
+    const box = make("div", "", "w-result");
+    box.appendChild(make("strong", CAUSES[k].name, "w-value"));
+    detail(box, CAUSES[k]);
+    $("ef-all").appendChild(box);
+  });
+  $("ef-reset").addEventListener("click", () => {
+    QUESTIONS.forEach((q) => { $("ef-" + q.id).value = "unknown"; });
+    update();
+    $("ef-venv").focus();
+  });
+  $("ef-toggle").addEventListener("click", () => {
+    const open = $("ef-all").hidden;
+    $("ef-all").hidden = !open;
+    $("ef-toggle").textContent = open ? T.hideAll : T.showAll;
+    $("ef-toggle").setAttribute("aria-expanded", String(open));
+  });
+  update();
+})();
+</script>

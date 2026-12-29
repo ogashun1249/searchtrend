@@ -1,0 +1,235 @@
+<p class="w-note" id="ef-intro"></p>
+<div class="w-row">
+  <div><label for="ef-venv" id="ef-venv-l">仮想環境</label><select id="ef-venv"></select></div>
+  <div><label for="ef-place" id="ef-place-l">場所</label><select id="ef-place"></select></div>
+  <div><label for="ef-want" id="ef-want-l">入れたいもの</label><select id="ef-want"></select></div>
+  <div><label for="ef-msg" id="ef-msg-l">エラー文</label><select id="ef-msg"></select></div>
+</div>
+<p><button type="button" id="ef-reset"></button></p>
+<div class="w-result">
+  <div aria-live="polite"><span id="ef-lead"></span><strong class="w-value" id="ef-name"></strong><p id="ef-rest"></p></div>
+  <div id="ef-detail"></div>
+</div>
+<button type="button" class="w-choice" id="ef-toggle" aria-expanded="false" aria-controls="ef-all"></button>
+<div id="ef-all" hidden></div>
+<noscript><p class="w-note">この道具は JavaScript で動きます。原因と最初の手順は、下の本文の表でも読めます。</p></noscript>
+<script>
+(() => {
+  "use strict";
+  // ここから T・QUESTIONS・CAUSES だけを訳せば英語版になる（value と key は変えない）
+  const T = {
+    intro: "4つの質問に選んで答えると、原因と最初の一手が変わります。いまは例の答えが入っています。",
+    unknown: "分からない",
+    reset: "最初からやり直す",
+    sure: "いちばん近い原因",
+    unsure: "まだ1つに絞れません。最初に確かめる候補",
+    rest: (names) => "ほかに残る候補: " + names.map((n) => "「" + n + "」").join(""),
+    showAll: "全部の原因を一度に読む",
+    hideAll: "全部の原因を閉じる",
+    basis: { run: "【手元で再現】", doc: "【公式文書の説明】", untested: "【手元で再現、コンテナでは未確認】" },
+    why: "原因",
+    check: "確かめるコマンド",
+    output: "当てはまる時の出力",
+    fix: "最初に試す手順",
+    avoid: "避けたい対処とその理由",
+    source: "根拠: ",
+    pkg: "PACKAGE は入れたいものの名前に置き換えます。"
+  };
+  const QUESTIONS = [
+    { id: "venv", label: "1. 仮想環境（venv）は作った？", example: "no",
+      options: [["no", "作っていない"], ["yes", "作った、または有効にしたつもり"]] },
+    { id: "place", label: "2. どこで実行した？", example: "host",
+      options: [["host", "自分のPCやサーバー"], ["container", "コンテナ（Dockerfile など）"]] },
+    { id: "want", label: "3. 何を入れたい？", example: "lib",
+      options: [["lib", "import する部品"], ["app", "コマンドとして使う道具"]] },
+    { id: "msg", label: "4. エラー文の中にある言葉は？", example: "apt",
+      options: [["apt", "apt install"], ["uv", "managed by uv"], ["brew", "brew install"], ["other", "どれもない"]] }
+  ];
+  const PEP = ["PEP 668", "https://peps.python.org/pep-0668/"];
+  const SPEC = ["Externally Managed Environments（仕様）", "https://packaging.python.org/en/latest/specifications/externally-managed-environments/"];
+  const VENV = ["Python 公式: venv", "https://docs.python.org/3/library/venv.html"];
+  const RUNS = ["Dockerfile と有効化（Python⇒Speed の解説）", "https://pythonspeed.com/articles/activate-virtualenv-dockerfile/"];
+  const IN_VENV = "python3 -c \"import sys; print(sys.prefix != sys.base_prefix)\"";
+  const CAUSES = {
+    lib: {
+      name: "OS の Python に、直接入れようとした",
+      basis: "run",
+      why: "仮想環境の外で pip を動かしたため、OS が管理する Python が書き込み先になりました。",
+      check: IN_VENV + "\nls -d .venv",
+      output: "False\nls: cannot access '.venv': No such file or directory",
+      outNote: "プロジェクトのフォルダーで実行します。False は、仮想環境の外という意味です。.venv が見つかった時は「仮想環境はあるのに、外の pip が動いている」のほうです。別の名前で作ったなら、その名前で探します。",
+      fix: "python3 -m venv .venv\n.venv/bin/python -m pip install PACKAGE\n.venv/bin/python your_script.py",
+      fixNote: "プロジェクトのフォルダーで実行します。1行目が失敗する Debian・Ubuntu では、先に sudo apt install python3-full を実行します。",
+      avoid: "--break-system-packages を付ける。OS のコマンドが使う部品より、入れたものが優先して読まれ、OS 側のコマンドが壊れるおそれがあります。",
+      src: [SPEC, PEP, VENV]
+    },
+    venv: {
+      name: "仮想環境はあるのに、外の pip が動いている",
+      basis: "run",
+      why: "有効化は、そのシェルだけに効きます。別の端末を開いた時などは、同じ pip でも外のものが動きます。uv venv で作った環境には pip が入っていないので、有効にしていても外の pip が動きます。",
+      check: "ls -d .venv\npip --version",
+      output: ".venv\npip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)",
+      outNote: "プロジェクトのフォルダーで実行します。.venv があり、from の後ろがそのフォルダーでなければ当てはまります。.venv がなければ「OS の Python に、直接入れようとした」のほうです。",
+      fix: "# python3 -m venv で作った場合\n.venv/bin/python -m pip install PACKAGE\n\n# uv venv で作った場合\nuv pip install PACKAGE",
+      fixNote: "どちらで作ったか分からなければ、上から試します。No module named pip と出たら、下の uv の方法に変えます。.venv は作ったフォルダーの名前に合わせます。上の方法は有効化なしで動きます。uv pip は、.venv という名前なら有効化なしで見つけます。別の名前なら、有効にしてから実行します。",
+      containerNote: "Dockerfile では、RUN ごとに別のシェルが動くので、前の RUN での有効化は次に続きません。ENV PATH=\"/opt/venv/bin:$PATH\" のように、仮想環境の bin を PATH の先頭に置きます。コンテナの中では試していません。",
+      avoid: "sudo pip install でやり直す。sudo は設定によって PATH を置き換えるので、仮想環境の外の pip が動くことがあります（sudo の公式文書の説明）。",
+      src: [VENV, ["uv: 環境の使い方", "https://docs.astral.sh/uv/pip/environments/"], RUNS, ["sudoers の secure_path", "https://www.sudo.ws/docs/man/sudoers.man/"]]
+    },
+    app: {
+      name: "コマンドの道具を、OS の Python に入れようとした",
+      basis: "run",
+      why: "コマンドとして使う道具も、pip で入れると OS の Python が書き込み先になります。道具ごとに専用の環境を作る pipx が向いています。",
+      check: IN_VENV,
+      output: "False",
+      outNote: "False は、仮想環境の外という意味です。",
+      fix: "sudo apt install pipx\npipx ensurepath\npipx install PACKAGE",
+      fixNote: "1行目は Debian・Ubuntu の場合です。Fedora は sudo dnf install pipx、macOS は brew install pipx。2行目の後は端末を開き直します。",
+      avoid: "sudo pip install --break-system-packages で全員向けに入れる。道具が連れてくる部品まで OS の Python に入り、OS 側のコマンドに影響するおそれがあります。",
+      src: [["pipx の入れ方", "https://pipx.pypa.io/latest/how-to/install-pipx.html"], PEP]
+    },
+    container: {
+      name: "コンテナの OS にも、同じ印が付いている",
+      basis: "doc",
+      why: "仕様は、コンテナ用のイメージにも印のファイルを残すよう配布元に勧めています。コンテナの中でも同じエラーが出ます。",
+      check: "ls /usr/lib/python3*/EXTERNALLY-MANAGED",
+      output: "/usr/lib/python3.12/EXTERNALLY-MANAGED",
+      outNote: "コンテナの中で実行します。出力は、コンテナではない Ubuntu 24.04 で取った例です。",
+      fix: "RUN python3 -m venv /opt/venv\nENV PATH=\"/opt/venv/bin:$PATH\"\nRUN pip install PACKAGE",
+      fixNote: "Dockerfile に書く3行です。Debian・Ubuntu 系では、前の行で python3-venv を apt で入れておきます。Docker でのビルドは試していません。",
+      avoid: "--break-system-packages で済ませる。作り直せるコンテナでは影響は小さめですが、PEP 668 の著者は、OS のコマンドが壊れうるとして仮想環境を勧めています。",
+      src: [SPEC, PEP, ["Dockerfile の ENV", "https://docs.docker.com/reference/dockerfile/#env"]]
+    },
+    uv: {
+      name: "uv が入れた Python を、直接変えようとした",
+      basis: "run",
+      why: "uv が用意した Python にも同じ印が付いています。OS ではなく uv が管理しているという意味です。",
+      check: "python3 -m pip install PACKAGE",
+      output: "This Python installation is managed by uv and should not be modified.",
+      outNote: "エラー文の途中に、この1行があれば当てはまります。",
+      fix: "uv venv\nuv pip install PACKAGE",
+      fixNote: "プロジェクトのフォルダーで実行します。.venv ができ、uv pip はそこへ入れます。コマンドとして使う道具なら、代わりに uv tool install PACKAGE を実行します。",
+      avoid: "--break-system-packages を付ける。uv の公式文書は、このオプションを CI（自動テストなど）向けとし、注意して使うよう書いています。",
+      src: [["uv 0.11.32 のソース（印の文）", "https://github.com/astral-sh/uv/blob/0.11.32/crates/uv-python/src/managed.rs"], ["uv: 環境の使い方", "https://docs.astral.sh/uv/pip/environments/"], ["uv: 道具の入れ方", "https://docs.astral.sh/uv/guides/tools/"], ["uv: コマンド一覧", "https://docs.astral.sh/uv/reference/cli/"]]
+    },
+    brew: {
+      name: "Homebrew の Python に、直接入れようとした",
+      basis: "doc",
+      why: "Homebrew は、自分が配る Python に同じ印を付けています。Mac で起きやすい形です。",
+      check: "python3 -m pip install PACKAGE",
+      output: "To install Python packages system-wide, try brew install",
+      outNote: "エラー文の途中に、この行があれば当てはまります。文は Homebrew の配布元のファイルで確かめたもので、手元の実行結果ではありません。",
+      fix: "python3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install PACKAGE",
+      fixNote: "コマンドとして使う道具なら、brew install pipx の後に pipx install PACKAGE が向いています。",
+      avoid: "pip install --upgrade pip で Homebrew 側の pip を上げる。公式文書が、しないよう書いています。",
+      src: [["Homebrew: 言語とパッケージ", "https://docs.brew.sh/Language-Runtimes-and-Packages"], ["Homebrew の python@3.14", "https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/p/python@3.14.rb"]]
+    }
+  };
+
+  // 上から順に当てはめる。先に当たったものが答え
+  const decide = (a) => {
+    if (a.venv === "yes") return "venv";
+    if (a.place === "container") return "container";
+    if (a.msg === "uv") return "uv";
+    if (a.msg === "brew") return "brew";
+    if (a.want === "app") return "app";
+    return "lib";
+  };
+  // 「分からない」は全部の答えの可能性として広げ、残る原因を集める
+  const candidates = (a) => {
+    let list = [{}];
+    QUESTIONS.forEach((q) => {
+      const values = a[q.id] === "unknown" ? q.options.map((o) => o[0]) : [a[q.id]];
+      const next = [];
+      list.forEach((x) => values.forEach((v) => next.push(Object.assign({}, x, { [q.id]: v }))));
+      list = next;
+    });
+    const found = new Set(list.map(decide));
+    return Object.keys(CAUSES).filter((k) => found.has(k));
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
+  const title = (box, text) => { const p = make("p"); p.appendChild(make("strong", text)); box.appendChild(p); };
+  const code = (box, text) => { const pre = make("pre"); pre.tabIndex = 0; pre.appendChild(make("code", text)); box.appendChild(pre); };
+
+  // place は質問2の答え。コンテナの可能性がある時だけ containerNote を出す
+  const detail = (box, c, place) => {
+    const note = place !== "host" && c.containerNote;
+    box.appendChild(make("p", T.basis[note ? "untested" : c.basis] + c.why));
+    title(box, T.fix);
+    code(box, c.fix);
+    box.appendChild(make("p", (c.fix.includes("PACKAGE") ? T.pkg : "") + c.fixNote, "w-note"));
+    if (note) box.appendChild(make("p", note, "w-note"));
+    title(box, T.check);
+    code(box, c.check);
+    title(box, T.output);
+    code(box, c.output);
+    box.appendChild(make("p", c.outNote, "w-note"));
+    title(box, T.avoid);
+    box.appendChild(make("p", c.avoid));
+    const cite = make("p", T.source, "w-note");
+    c.src.forEach((s, i) => {
+      if (i) cite.appendChild(document.createTextNode(" / "));
+      const a = make("a", s[0]);
+      a.href = s[1];
+      a.target = "_blank";
+      a.rel = "noopener";
+      cite.appendChild(a);
+    });
+    box.appendChild(cite);
+  };
+
+  const update = () => {
+    const a = {};
+    QUESTIONS.forEach((q) => { a[q.id] = $("ef-" + q.id).value; });
+    const key = decide(a);
+    const rest = candidates(a).filter((k) => k !== key);
+    $("ef-lead").textContent = rest.length ? T.unsure : T.sure;
+    $("ef-name").textContent = CAUSES[key].name;
+    $("ef-rest").textContent = rest.length ? T.rest(rest.map((k) => CAUSES[k].name)) : "";
+    $("ef-rest").hidden = !rest.length;
+    clear($("ef-detail"));
+    detail($("ef-detail"), CAUSES[key], a.place);
+  };
+
+  $("ef-intro").textContent = T.intro;
+  $("ef-reset").textContent = T.reset;
+  $("ef-toggle").textContent = T.showAll;
+  QUESTIONS.forEach((q) => {
+    $("ef-" + q.id + "-l").textContent = q.label;
+    const sel = $("ef-" + q.id);
+    q.options.concat([["unknown", T.unknown]]).forEach((o) => {
+      const opt = make("option", o[1]);
+      opt.value = o[0];
+      sel.appendChild(opt);
+    });
+    sel.value = q.example;
+    sel.addEventListener("change", update);
+  });
+  Object.keys(CAUSES).forEach((k) => {
+    const box = make("div", "", "w-result");
+    box.appendChild(make("strong", CAUSES[k].name, "w-value"));
+    detail(box, CAUSES[k]);
+    $("ef-all").appendChild(box);
+  });
+  $("ef-reset").addEventListener("click", () => {
+    QUESTIONS.forEach((q) => { $("ef-" + q.id).value = "unknown"; });
+    update();
+    $("ef-venv").focus();
+  });
+  $("ef-toggle").addEventListener("click", () => {
+    const open = $("ef-all").hidden;
+    $("ef-all").hidden = !open;
+    $("ef-toggle").textContent = open ? T.hideAll : T.showAll;
+    $("ef-toggle").setAttribute("aria-expanded", String(open));
+  });
+  update();
+})();
+</script>
