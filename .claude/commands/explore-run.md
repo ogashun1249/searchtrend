@@ -47,7 +47,7 @@ NG なら出力をそのまま渡して直させる（最大2回）。
 
 ## 3. explore_review
 `explore-reviewer` に「draft=<原稿>、出力 runs/<日付>/explore/reviews/<slug>.json」と依頼する。
-revise なら explore-maker に reviews のパスを渡して直させ、もう一度審査する（差し戻しは最大2回）。3回目も pass しなければ今回は出さず、
+revise なら explore-maker に reviews のパスを渡して直させ、もう一度審査する（差し戻しは最大2回）。再審査を頼む直前に、前の結果を `mv runs/<日付>/explore/reviews/<slug>.json runs/<日付>/explore/reviews/<slug>.r<回>.json` で残し（1回目は r1、2回目は r2）、審査役にはそのパスも「前回の結果」として渡す。審査が終わったら（pass、見送りのどちらでも）、工程 `explore_review` の最後の note に、審査した題材を1つも省かず『<slug>: <回数>回目で pass』か『<slug>: <回数>回で見送り』と書く（1回で通った題材も書く）。3回目も pass しなければ今回は出さず、
 `content/widgets/<slug>/` と `content/figures/<slug>/` を消して skipped にする。
 pass したら原稿を `content/explore/<日付>-<slug>.md` にコピーする。
 

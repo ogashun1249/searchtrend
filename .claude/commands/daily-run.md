@@ -136,6 +136,7 @@ NG なら、出力をそのまま writer に渡して直させる（最大2回�
 ### 3c. review（評価と改善のループ）
 `fact-checker` に「draft=runs/<日付>/drafts/<slug>.md、出力 runs/<日付>/reviews/<slug>.json」と依頼する。
 `verdict` が `pass` なら完了。`revise` なら writer に reviews ファイルのパスを渡して直させ、再度 review。
+再審査を頼む直前に、前の結果を `mv runs/<日付>/reviews/<slug>.json runs/<日付>/reviews/<slug>.r<回>.json` で残し（1回目は r1、2回目は r2）、審査役にはそのパスも「前回の結果」として渡す。審査が終わったら（pass、見送りのどちらでも）、工程 `review` の最後の note に、審査した題材を1つも省かず『<slug>: <回数>回目で pass』か『<slug>: <回数>回で見送り』と書く（1回で通った題材も書く）。
 差し戻しは最大2回。3回目も pass しない題材は今回は出さない（skipped、理由を note に）。
 
 ## 4. seo（公開済み記事の検索対策を少しずつ改善する）

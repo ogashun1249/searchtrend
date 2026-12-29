@@ -89,7 +89,7 @@ go の研究だけ、`idea-writer` に「id=<id>、日付=<日付>、出力 runs
 
 ### 3c. idea_review
 `idea-reviewer` に「draft=runs/<日付>/ideas/drafts/<slug>.md、出力 runs/<日付>/ideas/reviews/<slug>.json」と依頼する。
-revise なら idea-writer に reviews のパスを渡して直させ、再度 review。差し戻しは最大2回。3回目も pass しなければ今回は出さない。
+revise なら idea-writer に reviews のパスを渡して直させ、再度 review。再審査を頼む直前に、前の結果を `mv runs/<日付>/ideas/reviews/<slug>.json runs/<日付>/ideas/reviews/<slug>.r<回>.json` で残し（1回目は r1、2回目は r2）、審査役にはそのパスも「前回の結果」として渡す。審査が終わったら（pass、見送りのどちらでも）、工程 `idea_review` の最後の note に、審査した題材を1つも省かず『<slug>: <回数>回目で pass』か『<slug>: <回数>回で見送り』と書く（1回で通った題材も書く）。差し戻しは最大2回。3回目も pass しなければ今回は出さない。
 pass した原稿のうち、最大本数までを `content/ideas/<date>-<slug>.md` にコピーする（多ければ方針に合う順）。
 
 ## 4. idea_build
