@@ -1,0 +1,129 @@
+{
+  "week": "2026-12-31",
+  "topics": [
+    {
+      "slug": "ruby-4-1-zjit-vs-yjit-warmup",
+      "title_idea": "Ruby 4.1 の JIT はどれを選ぶ？ ZJIT・YJIT・JIT なしの累積時間を処理ごとに実測",
+      "why_trending": "2026-12-25 に Ruby 4.1.0 公開。ZJIT を本番で使える段階とし、YJIT の利用者に両方を試すよう勧めた。HN 283pt・150コメント（What's New in Ruby 4.1）、メモリ削減の公式記事 230pt・133コメント、gihyo.jp・Phoronix・LWN が報道",
+      "impact": {
+        "score": 4,
+        "why": "GitHub・Shopify などの大規模な Web サービスを含め世界中で使われる言語の年次リリースで、本番向けの JIT の選択肢が増えた"
+      },
+      "buzz": {
+        "score": 4,
+        "ja": [
+          "gihyo.jp: https://gihyo.jp/article/2026/12/ruby-4-1-0"
+        ],
+        "global": [
+          "HN 283pt https://news.ycombinator.com/item?id=51045612",
+          "HN 230pt https://news.ycombinator.com/item?id=50975459",
+          "Phoronix https://phoronix.com/news/Ruby-4.1-Released",
+          "LWN https://lwn.net/Articles/1116502/"
+        ],
+        "well_known_product": true
+      },
+      "value": {
+        "innovation": "○ 新しい JIT の弱点（暖機）を、選ぶ基準に変える",
+        "applications": "○ バッチ、CI、CLI、テンプレートの描画（Rails は測らず、公式の設定方法を紹介するだけ）",
+        "easy_to_try": "○ Rails 以外は起動時の引数を1つ替えるだけ。Rails は config.yjit = false と initializer の2か所",
+        "business": "△ デプロイの多いサービスの応答時間と台数の見直し",
+        "easy_to_adopt": "○ 付けるスクリプトの中身を自分の処理に替えて判断できる"
+      },
+      "evidence": [
+        {
+          "source": "official",
+          "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/"
+        },
+        {
+          "source": "it_news",
+          "url": "https://gihyo.jp/article/2026/12/ruby-4-1-0"
+        },
+        {
+          "source": "official_blog",
+          "url": "https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/"
+        }
+      ],
+      "verify_plan": "時期: 12-29 は HTML-in-Canvas（d-20261223-3）、12-31 をこれ、01-01 を Rust（d-20261225-5。01-01 か 01-03 も認められている）にする。予備は 01-03 と 01-05。\n下見のやり直し（2026-12-27、4コアのこの環境。記事には使わず、verifier が測り直す）: 公式の ruby-4.1.0.tar.gz のビルドは2分36秒。3処理×3設定×各10回（順番は入れ替え）の計測は2分44秒。各回の中央値の曲線で、累積時間が入れ替わった所は次のとおり（プロセスの起動時間は含まない）。\n| 処理 | JIT なし→ZJIT | YJIT→ZJIT | 最後までの累積（なし / YJIT / ZJIT の中央値） |\n| fib(20) を2,000回 | 1回目から | 入れ替わらない（ほぼ同じ） | 0.86 / 0.12 / 0.12秒 |\n| ブロックの多い処理を1,000回 | 1回目から | 13回目、0.01秒 | 4.36 / 0.66 / 0.45秒 |\n| liquid で200行の表を2,000回 | 18回目、0.05秒 | 1,426回目、1.3秒 | 4.81 / 1.90 / 1.83秒 |\nliquid の最後の累積は YJIT 1.68〜2.66秒、ZJIT 1.67〜2.89秒で幅が重なるので、「入れ替わった」とは言えず「差なし」と書くべき例になる。前回の3回だけの下見では約1,000回だった。逆転点は処理でも測るたびにも動くので、1つの秒数にはできない。\nverify_plan:\n【実行する】(1) ソースの SHA-256 を公式の値と照合してビルド（計測の30分とは別枠。目安3〜5分）。(2) 上の3処理×3設定（JIT なし・--yjit・--zjit）を順番を入れ替えて各10回。1回ごとの累積時間を記録する。(3) 処理ごとに、入れ替わる回数と秒を、10回それぞれで求めて中央値と幅を出す。最後まで入れ替わらなければ「なし」、幅が重なれば「差なし」。(4) 同じ実行の中で最大メモリを読む（追加の計測はしない）。計測は30分以内。\n【外したもの】Rails の最小アプリと、Ruby 4.0.0 + YJIT。\n【書くこと】Rails では、公式の発表が config.yjit = false にして initializer で RubyVM::ZJIT.enable を呼ぶよう勧めていること（起動時だけのコードをコンパイルしないため）。これは出典つきの紹介で、測っていないと明記する。プロセスの起動時間を含まないことも書く。\n【確かめない】Rails、本番のアプリ、Shopify の35〜45分、Ractor、Windows、耐量子暗号。\nofficial_claims は、同じ指標を測れるものだけにする（無ければ空）。\n記事の答えは「処理 / 入れ替わる回数と秒（幅）/ 選ぶなら」の表1つと、自分の処理で測るスクリプト。「N 秒より短ければ」という一般化はしない。Shopify の配信アプリでは暖機が分の単位だったことを、一般化できない例として並べる。category は devtools、tags に ruby・zjit・yjit。\n【会議の条件】verify_plan は proposals_v2.json の p1.how に従う。下見の数値は記事に使わず測り直す。『N 秒より短ければ』と一般化せず、幅が重なる差は『差なし』と書く。Rails は公式の設定方法の紹介だけにし、測っていないと明記する。プロセスの起動時間を含まないことを書く。ソースは公式の SHA-256 と照合する。Ruby 4.0 の先行スライドに触れ、4.1 の実測記事が『ない』と書かない。計測は30分以内（ビルドは別枠）。順番は HTML-in-Canvas（d-20261223-3）の後、Rust（d-20261225-5）の前。\n【ソース】https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz SHA256=26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3（公式の発表ページで 12-31 に確認）。ZJIT のビルドには Rust 1.85.0 以降が要る。\n【official_claims が空の理由】公式の数値は rubybench の49ベンチマークの比較と railsbench のメモリで、今回の3処理とは指標も条件も違う。",
+      "official_claims": [],
+      "search_keywords": [
+        "Ruby 4.1",
+        "ZJIT YJIT 比較",
+        "ZJIT 使い方",
+        "Ruby JIT ウォームアップ"
+      ],
+      "competition": {
+        "ja_hands_on_articles": 1,
+        "urls": [
+          "https://speakerdeck.com/nao_072/20261030-lt",
+          "https://speed.ruby-lang.org/",
+          "https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/",
+          "https://pasqualepillitteri.it/ja/news/47090/ruby-4-1-zjit-production-ready"
+        ],
+        "gaps": "4.1.0 を自分の環境で処理ごとに測り、どの時点で選ぶ JIT が入れ替わるかまで示すものは、日英2回の検索では出てこなかった（網羅的ではない。本文に「ない」と書かない）",
+        "our_angle": "公式の数字は大きなベンチマークと配信アプリの平均で、毎日更新の比較表もある（https://speed.ruby-lang.org/ 、上の Shopify の記事）。日本語の先行例には、Ruby 4.0 で JIT なし・YJIT・ZJIT を同じ Mac で比べ、暖機の推移（1,000回×120バッチ）と安定後の時間を載せた LT のスライドがある（https://speakerdeck.com/nao_072/20261030-lt ）。だから「暖機を手元で測った」だけでは新しくない。\n違いは2つ。(1) 本番向けとされた 4.1.0 で測る。(2) 1回ごとの速さではなく、始めからの累積時間が入れ替わる回数と秒を処理ごとに出し、読者が自分の処理で同じ表を作れる短いスクリプトを付ける。4.1 の実測記事は、日本語で計3回の検索では出てこなかった（網羅的ではないので、本文に「ない」と書かない）。"
+      },
+      "affiliate_angle": "Ruby の書籍",
+      "apply_angle": "バッチ・CI・CLI・テンプレートの描画で、自分の処理を短いスクリプトで測って JIT を選ぶ。Rails は公式の設定方法を、測っていないと明記して紹介する。変更点 / 効く製品・運用 / 手元で確かめた出力の有無 の3列の表を置く"
+    }
+  ],
+  "agenda_used": [
+    {
+      "id": "d-20261227-1",
+      "used": true,
+      "note": "12-31 の題材として採用。verify_plan は p1.how と会議の条件をそのまま写した"
+    },
+    {
+      "id": "d-20261219-2",
+      "used": false,
+      "note": "クラスター全体を立てられない基盤 OSS のための型で、Ruby は全体を手元で動かせる。3列の表だけ取り入れた"
+    },
+    {
+      "id": "d-20261225-5",
+      "used": false,
+      "note": "Rust 1.101 は Ruby の次（01-01 を目安）という順番のため"
+    },
+    {
+      "id": "d-20261229-1",
+      "used": false,
+      "note": "FastAPI の MCP は Ruby と Rust の後という順番のため"
+    }
+  ],
+  "runner_up": [
+    {
+      "slug": "rust-1-101-function-opt-level",
+      "impact": 4,
+      "reason": "policy",
+      "note": "d-20261225-5。次の回（01-01）の最有力"
+    },
+    {
+      "slug": "fastapi-mcp-support",
+      "impact": 4,
+      "reason": "policy",
+      "note": "d-20261229-1。01-03 を目安"
+    },
+    {
+      "slug": "glibc-output-charset-lpe",
+      "impact": 5,
+      "reason": "other",
+      "note": "CVE-2026-136270。HN 1,389pt で今日の最大の話題。多くの環境が未修正の間に、権限昇格の再現手順を記事にしない"
+    },
+    {
+      "slug": "kubernetes-1-38-api-server-write-throughput",
+      "impact": 4,
+      "reason": "other",
+      "note": "公式の数値は大規模クラスターが前提で、4コアでは同じ条件にできない"
+    },
+    {
+      "slug": "ladybird-windows-alpha",
+      "impact": 3,
+      "reason": "env_blocked",
+      "note": "HN 808pt。Windows 版のアルファで、この環境では動かせない"
+    },
+    {
+      "slug": "lightpanda-1-0",
+      "impact": 3,
+      "reason": "low_buzz",
+      "note": "手元で試せる。AI エージェント向けのブラウザとして次点"
+    }
+  ]
+}
