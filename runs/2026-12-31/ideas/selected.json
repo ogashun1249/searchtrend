@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-31",
+  "selected": [
+    {
+      "id": "tohoku-aisin-sttmram-instant-on-ai-soc",
+      "slug_idea": "mram-instant-on-edge-ai",
+      "research_title": "A 65.7ms Quick-instant-on and 50.7mJ/frame Tiny YOLOv3-based Object-d（プレスリリース: 世界初、STT-MRAMを搭載した16nm AI SoCを開発）",
+      "org": "東北大学 国際集積エレクトロニクス研究開発センター、アイシン",
+      "published": "2026-11-02",
+      "primary_url": "https://www.tohoku.ac.jp/japanese/2026/11/press20261102-03-emram.html",
+      "why": "重みとOSの起動データをチップ内の不揮発メモリに置き、使わない時は電源を切れるという新しい性質。Groq の例に近い",
+      "scale_guess": "large",
+      "scout_file": "runs/2026-12-31/ideas/scout/jp_public.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 車載、電池駆動カメラ、設備点検",
+        "easy_to_try": "△",
+        "business": "○",
+        "easy_to_adopt": "△ 専用チップが前提"
+      }
+    },
+    {
+      "id": "nec-vlm-small-damage-triage",
+      "slug_idea": "small-damage-image-triage",
+      "research_title": "NEC、現場画像に小さく写る被害を高精度に把握し、新たな被災事象にも対応できるVLM技術を開発",
+      "org": "NEC（東北大学 岡谷研究室との共同研究）",
+      "published": "2026-10-14",
+      "primary_url": "https://jpn.nec.com/press/202610/20261014_01.html",
+      "why": "VLM の弱点だった小さな対象を捉え、事象を後から足せる。確認枚数を約1/9にした数値がある",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-31/ideas/scout/jp_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 道路・設備・建物の点検",
+        "easy_to_try": "○ 公開VLMで似た構成を組める",
+        "business": "○",
+        "easy_to_adopt": "○ 既存の車載カメラ画像"
+      }
+    },
+    {
+      "id": "fools-gold-decoy-defense-open-weights",
+      "slug_idea": "open-weight-model-tamper-resistance",
+      "research_title": "Fool's Gold: Defensive Deception Against Safety-Removal Attacks on Open-Weight Models",
+      "org": "Microsoft（Mark Russinovich。紹介記事は Microsoft Azure の研究者）",
+      "published": "2026-12-14",
+      "primary_url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+      "why": "公開重みモデルの安全策を外された後も働く防御という新しい考え方。世界的に影響の大きい AI の安全の研究",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-31/ideas/scout/us_corporate.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 公開・納品するモデル全般",
+        "easy_to_try": "△",
+        "business": "△",
+        "easy_to_adopt": "○ 公開前の追加学習",
+        "unmet_need": "gpt-oss: 公開後は、拒否を外す再学習に対して提供元が追加の対策をしたり利用を止めたりできない https://arxiv.org/html/2508.10925v1"
+      }
+    },
+    {
+      "id": "tohoku-bulk-metal-auto-experiment",
+      "slug_idea": "autonomous-metal-heat-treatment-lab",
+      "research_title": "Development of an automated evaluation system for the process-structure-property relationship of structural metallic materials towards autonomous exploration（プレスリリース: 構造用金属材料の実験を一気通貫で自動化）",
+      "org": "東北大学 金属材料研究所、物質・材料研究機構（NIMS）、LaboRobo ほか",
+      "published": "2026-10-02",
+      "primary_url": "https://www.tohoku.ac.jp/japanese/2026/10/press20261002-03-AI.html",
+      "why": "板状の金属の熱処理から構造解析、衝撃試験までを一続きで自動化し、人の10倍以上の速度",
+      "scale_guess": "large",
+      "scout_file": "runs/2026-12-31/ideas/scout/jp_public.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 鉄鋼、自動車部品、積層造形",
+        "easy_to_try": "△",
+        "business": "○",
+        "easy_to_adopt": "△"
+      }
+    },
+    {
+      "id": "aist-iso18957-marine-biodeg-accelerated",
+      "slug_idea": "marine-biodegradation-fast-screening",
+      "research_title": "海水中でのプラスチックの生分解性を実験室で加速評価（ISO 18957:2026）",
+      "org": "産業技術総合研究所（日本バイオプラスチック協会と原案作成、NEDO委託事業）",
+      "published": "2026-12-10",
+      "primary_url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261210/pr20261210.html",
+      "why": "最大2年かかる評価を短くする試験法が国際規格になったばかり。受託試験という払う客の実例が既にある",
+      "scale_guess": "small",
+      "scout_file": "runs/2026-12-31/ideas/scout/jp_public.json",
+      "value": {
+        "innovation": "△",
+        "applications": "○ 包装、漁具、農業資材",
+        "easy_to_try": "△",
+        "business": "○",
+        "easy_to_adopt": "○ 既存の受託試験に足せる"
+      }
+    }
+  ],
+  "agenda_used": [],
+  "rejected": [
+    "smartphone 1枚の3D検査（single-image-3d-inspection）: 2026-12-25 に同じ研究を検討済み",
+    "breathing-antidepressant-adherence: 2026-12-19 に同じ研究を検討済み",
+    "vflash-primitive-decoding-robot-planning: 次点。下書きモデルの重みが未公開で、NVIDIA が自社の実行環境に取り込む可能性が高い",
+    "tta-ai-text-detector: 検出製品が多く、誤判定の害が大きい。日本語では未検証",
+    "toshiba-flexchess-multi-asset-flexibility: VPP・EMS の製品が多く、差が異メーカー接続に限られる",
+    "looped-prediction-transformer-shared-memory: 事前学習からやり直す必要があり、コードとモデルの公開が未確認",
+    "network-of-theseus-edge-model: 省メモリ・省電力の実機での効果が示されていない",
+    "uq-daaam-robot-memory: 改善幅が約5%で、前身の仕組みに依存する",
+    "ntt-algae-dic-soft-sensor: 5L の培養瓶での確認だけで、国内の客が少ない",
+    "fujitsu-underwater-construction-digital-twin: 検証中で、効果の数値が少ない",
+    "utokyo-second-skin-electrochromic-display: 研究段階で、耐久性と安全性が未確認",
+    "tsukuba-aist-musclejockey-ems-onset: 12名の実験だけで、練習の効果が未検証",
+    "is-man-llm-robotic-ultrasound: 発表元が日米以外で、医療機器の承認が要る",
+    "memristor-cim-rag-retrieval: 発表元が日米以外で、36Mb と小容量",
+    "food-omni-sensing-patch: 精度の数値を確認できない"
+  ]
+}
