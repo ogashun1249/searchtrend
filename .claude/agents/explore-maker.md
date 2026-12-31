@@ -33,7 +33,7 @@ model: opus
    - 個人情報、秘密情報（API キー、パスワード）、会社の内部情報を入力させない。
 
 ## 確かめる
-1. 計算や正誤は、部品と別に Python の短いスクリプトか出典の例で計算し直して合わせる。確かめた入力・期待値・出典を
+1. 実際に計測した時は、使ったスクリプトと生データを `runs/<日付>/explore/measure/` に残す（実行ファイルは除く）。計算や正誤は、部品と別に Python の短いスクリプトか出典の例で計算し直して合わせる。確かめた入力・期待値・出典を
    `runs/<日付>/explore/drafts/<slug>.checks.md` に表で書く（ツールは5組以上、クイズは全問の正解と根拠の一文）。
 2. `python3 scripts/check_article.py <原稿>` と `node scripts/render_widgets.js content/widgets/<slug>/*.html` を通し、PNG を Read で開いて見た目を確かめる。
 

@@ -16,7 +16,7 @@ model: sonnet
    - `content/figures/<slug>/*.svg` と `content/figures/<slug>/en/*.svg`（記事の図と英語版の図。PNG は .gitignore で除外）
    - `data/meeting/`（/meeting の会議記録・決定・アジェンダ。会議の工程の時）
    - `data/seo/history.jsonl`（seo-editor の変更履歴）
-   - `runs/<日付>/`（explore/ 以下の selected.json・drafts・reviews・SUMMARY.md、ideas/ 以下の scout・selected.json・analysis・drafts・reviews、collect、topics.json、verify の REPORT.md・log.md・example/、drafts、reviews、seo/audit.json・changes.md、progress.json、SUMMARY.md）
+   - `runs/<日付>/`（explore/ 以下の selected.json・drafts・reviews・SUMMARY.md、ideas/ 以下の scout・selected.json・analysis・drafts・reviews、collect、topics.json、verify の REPORT.md・log.md・example/ と、計測・確認に使ったスクリプトと生データ（raw/、作業場所の直下にある csv・json・jsonl・txt・sh・py、REPORT.md か log.md が名前を挙げている補助フォルダー）、explore/measure/（計測のスクリプトと生データ）。どちらも、ビルドで出来た物・取得した書庫・実行ファイル・モデルの重みは除く。続けて、drafts、reviews、seo/audit.json・changes.md、progress.json、SUMMARY.md）
      `runs/<日付>/seo/gsc.json` は .gitignore で除外されている。含まれていたらコミットしない（検索データを公開しない）。
    - `scripts/` の build_site.py・style.css（html-builder が直した場合のみ）
    それ以外（`.env`、鍵、大きなバイナリ、`node_modules`、`.venv`、`target/`）が含まれていたら止まって報告する。
