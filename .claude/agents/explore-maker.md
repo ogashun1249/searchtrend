@@ -20,7 +20,7 @@ model: opus
    - h2 は自由（例: 「## 計算のしかた」「## 前提と限界」「## 答えと解説」）。最後は必ず `## まとめ` と `## 参考リンク` の2つ。
    - 計算式・前提・正解の理由を本文にも書き、出典 URL を参考リンクに全部載せる。推定や簡略化した所は、そうと分かるように書く。
    - 難しい言葉には `{{用語|説明}}` を付ける。関係する公開済みの記事へ1〜2本リンクする（`/articles/<slug>`、`/ideas/<slug>`）。
-   - 書き方は `.claude/agents/writer.md` の「文体」の決まりに合わせる（AIっぽい表現、「この記事では」、「！」、太字の多用はしない）。
+   - 書き方は `.claude/agents/writer.md` の「初心者に教えるつもりで書く」と「文体」の決まりに合わせる（AIっぽい表現、「この記事では」、「！」、太字の多用はしない）。
 2. 部品 `content/widgets/<slug>/<名前>.html`（HTML の断片。日本語版だけを作る。英語版は html-builder が作る）
    - 素の HTML と `<script>`（即時関数で囲む）だけ。`<style>`、外部の読み込み、通信、保存、`innerHTML`、`onclick=` のような属性は使わない
      （check_article.py が調べる）。文字は `textContent`、要素は `createElement` で作り、イベントは `addEventListener` で付ける。

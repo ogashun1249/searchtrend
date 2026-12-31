@@ -32,6 +32,16 @@ FIG_RE = re.compile(r"!\[([^\]]*)\]\(fig:([\w.-]+)\)")
 TERM_RE = re.compile(r"\{\{([^{}|\n]+)\|([^{}\n]+)\}\}")
 SVG_BAD = re.compile(r"<script|<foreignObject|\son\w+\s*=|javascript:|<image|href=\"https?:|gradient|<filter|blur|drop-shadow|text-shadow", re.I)
 MIN_TERMS = 5
+LINK_URL_RE = re.compile(r"\]\([^()\s]*(?:\([^()\s]*\)[^()\s]*)*\)|<https?://[^>\s]+>|https?://[\w./?=&%#~+:;,@!$*'-]+")
+
+
+def visible_text(body: str) -> str:
+    """文字数を数えるための本文。コード、用語のホバー説明、リンクの URL は読む文字ではないので除く（ユーザーの判断 2026-12-31）。"""
+    s = re.sub(r"```.*?```", "", body, flags=re.S)
+    s = TERM_RE.sub(lambda m: m.group(1), s)
+    return LINK_URL_RE.sub(lambda m: "]" if m.group(0).startswith("]") else "", s)
+
+
 META_PHRASES = ["この記事では", "本記事では", "見ていきましょう", "説明しながら進めます", "解説していきます", "について解説します",
                 "いかがでしたか", "いかがでしたでしょうか", "結論から言うと", "と言えるでしょう", "ではないでしょうか", "まとめると",
                 "ぜひ試してみてください", "ぜひ試してみましょう"]
@@ -106,7 +116,7 @@ def check_explore(path: Path) -> list[str]:
     if h2s[-2:] != ["## まとめ", "## 参考リンク"]:
         problems.append("最後の h2 は「## まとめ」「## 参考リンク」の順にする")
     prose = re.sub(r"```.*?```", "", body, flags=re.S)
-    plain = TERM_RE.sub(lambda m: m.group(1), prose)
+    plain = visible_text(body)
     if not EXPLORE_MIN_CHARS <= len(plain) <= EXPLORE_MAX_CHARS:
         problems.append(f"本文は {EXPLORE_MIN_CHARS}〜{EXPLORE_MAX_CHARS} 文字（今 {len(plain)} 文字）")
     found = WIDGET_RE.findall(body)
@@ -190,13 +200,12 @@ def check(path: Path) -> list[str]:
         sec = re.search(rf"^{parent}.*?(?=^## |\Z)", body, flags=re.M | re.S)
         if not sec or h3 not in sec.group(0):
             problems.append(f"「{parent}」の中に「{h3}」がない（応用先・既存製品への取り入れ方・試し方を書く）")
-    plain = re.sub(r"```.*?```", "", body, flags=re.S)
-    plain = TERM_RE.sub(lambda m: m.group(1), plain)  # ホバーの説明文は数えない
+    plain = visible_text(body)
     lo, hi = (IDEA_MIN_CHARS, IDEA_MAX_CHARS) if idea else (MIN_CHARS, MAX_CHARS)
     if len(plain) < lo:
-        problems.append(f"本文（コードを除く）が短い: {len(plain)} < {lo} 文字")
+        problems.append(f"本文（コードと URL を除く）が短い: {len(plain)} < {lo} 文字")
     if len(plain) > hi:
-        problems.append(f"本文（コードを除く）が長い: {len(plain)} > {hi} 文字。要点に絞って削る")
+        problems.append(f"本文（コードと URL を除く）が長い: {len(plain)} > {hi} 文字。要点に絞って削る")
     if not body.lstrip().startswith("> **この記事のポイント**"):
         problems.append("本文の先頭が「> **この記事のポイント**」の要点ボックスになっていない")
     order = [body.find(h) for h in h2s]
