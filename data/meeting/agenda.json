@@ -1,55 +1,41 @@
 {
   "_comment": "自己改善の会議（/meeting）で承認された、次の実行で優先して検討する題材と型。approver が更新し、/idea-run と /daily-run の select が読む。expires を過ぎた項目は使わない。",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "items": [
     {
-      "id": "d-20261219-2",
+      "id": "d-20261231-1",
       "for": "articles",
-      "kind": "format",
-      "text": "型『動く部分だけ実測する基盤OSSリリース』: クラスターやカーネル全体を立てられなくても、公式に配布されたユーザー空間のバイナリやライブラリで新機能を少なくとも1つ実行できる基盤 OSS（Kubernetes・OpenStack・OpenShift など）は候補に残し、verify_plan に『実行して確かめる部分／確かめない部分』を分けて書く。記事の活かし方は『変更点 / 効く製品・運用 / 手元で確かめた出力の有無』の3列の表にする。フィーチャーゲート差分や型定義の読解だけの題材、手元カーネルで動かせない Linux カーネル新機能は選ばない。",
-      "expires": "2026-12-31"
+      "kind": "topic",
+      "expires": "2027-01-05",
+      "text": "次の回（2027-01-01。出せなければ 01-03 は Rust に譲り 01-05）に、Ansible Galaxy の侵害を受けて、改ざん4通り×確認方法6つを模擬サーバーで全部実行し、どの手順なら気づけるかを表にする記事を優先して検討する（category は security、tags に ansible・サプライチェーン）。verify_plan は runs/2026-12-31/meeting/proposals_v2.json の p1.how を使い、data/meeting/decisions.jsonl の d-20261231-1 の conditions を写す（運営のスレッドを読み直す、試験用の秘密鍵をリポジトリに入れない）。見送る時は runner_up に理由を残す。"
     },
     {
       "id": "d-20261225-5",
       "for": "articles",
       "kind": "topic",
       "expires": "2027-01-03",
-      "text": "d-20261227-1（Ruby 4.1）の後（2027-01-01 を目安、使えなければ 01-03）に、Rust 1.101 の #[optimize] を x86_64 と wasm32（Node.js で実行）で実測し、「全体を s にして speed を足す」と「全体を 3 にして size を足す」のどちらがよいかを測った関数の範囲で答える記事を検討する。verify_plan は runs/2026-12-25/meeting/proposals_v2.json の p5.how を使い、提案の準備の数値は使わず測り直す。順番が来たのに見送る時は runner_up に理由を残す。"
-    },
-    {
-      "id": "d-20261227-1",
-      "for": "articles",
-      "kind": "topic",
-      "expires": "2027-01-05",
-      "text": "次の回（12-31 を目安、ずれたら 2027-01-01。予備は 01-03 と 01-05）に、Ruby 4.1.0 の JIT なし・YJIT・ZJIT で累積時間が何回目・何秒で入れ替わるかを処理ごとに測る記事を優先して検討する（category は devtools、tags に ruby・zjit・yjit）。verify_plan は runs/2026-12-27/meeting/proposals_v2.json の p1.how を使い、data/meeting/decisions.jsonl の d-20261227-1 の conditions を写す（1つの秒数に一般化しない、Rails は測らず紹介だけ）。見送る時は runner_up に理由を残す。"
-    },
-    {
-      "id": "d-20261227-2",
-      "for": "explore",
-      "kind": "topic",
-      "expires": "2027-01-03",
-      "text": "error-finder（d-20261225-1、12-29）の次の回（12-31 を目安、ずれたら 2027-01-01 か 01-03）に、mini-tools の2本目としてコンテナの CPU 上限・並列数・仕事量から応答時間の目安を出す道具を作る（slug 案 container-cpu-limit-latency-calculator）。runs/2026-12-27/meeting/proposals_v2.json の p2.how と decisions.jsonl の d-20261227-2 の conditions に従い、『最長』などと書かず、計算を超えた実測と、同時に処理するともっと遅くなることを結果のすぐ横に常に出す。"
+      "text": "d-20261231-1（Ansible Galaxy）の次の 2027-01-03 に（予備日は無い。01-01 に Ansible を出せない時は 01-01 に繰り上げる）、Rust 1.101 の #[optimize] を x86_64 と wasm32（Node.js で実行）で実測し、「全体を s にして speed を足す」と「全体を 3 にして size を足す」のどちらがよいかを測った関数の範囲で答える記事を検討する。verify_plan は runs/2026-12-25/meeting/proposals_v2.json の p5.how を使い、提案の準備の数値は使わず測り直す。順番が来たのに見送る時は runner_up に理由を残す。"
     },
     {
       "id": "d-20261227-3",
       "for": "explore",
       "kind": "topic",
       "expires": "2027-01-05",
-      "text": "d-20261227-2 の次の回（2027-01-01 を目安、ずれたら 01-03 か 01-05。01-01 より前には使わない）に、quiz の2本目として Confidential Computing の5問（守れるもの・守れないもの）を作る（slug 案 confidential-computing-quiz）。5問の骨子と出典、selected.json の demand に入れる URL は runs/2026-12-27/meeting/proposals_v2.json の p3 を使い、正解は原文で確かめ直す。/articles/sev-snp-min-tcb-go-sev-guest へリンクする。"
+      "text": "次の回（2027-01-01 を目安、ずれたら 01-03 か 01-05）に、quiz の2本目として Confidential Computing の5問（守れるもの・守れないもの）を作る（slug 案 confidential-computing-quiz）。5問の骨子と出典、selected.json の demand に入れる URL は runs/2026-12-27/meeting/proposals_v2.json の p3 を使い、正解は原文で確かめ直す。/articles/sev-snp-min-tcb-go-sev-guest へリンクする。"
     },
     {
       "id": "d-20261229-1",
       "for": "articles",
       "kind": "topic",
       "expires": "2027-01-07",
-      "text": "d-20261227-1（Ruby 4.1）と d-20261225-5（Rust 1.101）の後（2027-01-03 を目安、ずれたら 01-05 か 01-07。重なったらこの題材が譲る）に、FastAPI の app.mcp() で既存の API を公開した時、認証と response_model の絞り込みが HTTP と MCP でどう違うかを並べて確かめる記事を検討する（category は web、tags に fastapi・mcp）。verify_plan は runs/2026-12-29/meeting/proposals_v2.json の p1.how を使い、decisions.jsonl の d-20261229-1 の conditions を写す。見送る時は runner_up に理由を残す。"
+      "text": "d-20261231-1（Ansible Galaxy）と d-20261225-5（Rust 1.101）の後（2027-01-05 を目安、ずれたら 01-07。重なったらこの題材が譲る）に、FastAPI の app.mcp() で既存の API を公開した時、認証と response_model の絞り込みが HTTP と MCP でどう違うかを並べて確かめる記事を検討する（category は web、tags に fastapi・mcp）。verify_plan は runs/2026-12-29/meeting/proposals_v2.json の p1.how を使い、decisions.jsonl の d-20261229-1 の conditions を写す。見送る時は runner_up に理由を残す。"
     },
     {
       "id": "d-20261229-2",
       "for": "explore",
       "kind": "topic",
       "expires": "2027-01-05",
-      "text": "mini-tools（d-20261227-2）と quiz（d-20261227-3）の後（2027-01-03 を目安、ずれたら 01-05）に、incident-replay の2本目として 2019-07-02 の Cloudflare の障害を作る（slug 案 cloudflare-2019-regex-outage-replay）。場面は runs/2026-12-29/meeting/proposals_v2.json の p2.how に従うが、場面5は選択なしにし、選択肢は場面2〜4だけに置く。decisions.jsonl の d-20261229-2 の conditions を必ず読む。"
+      "text": "quiz（d-20261227-3）の後（2027-01-03 を目安、ずれたら 01-05）に、incident-replay の2本目として 2019-07-02 の Cloudflare の障害を作る（slug 案 cloudflare-2019-regex-outage-replay）。場面は runs/2026-12-29/meeting/proposals_v2.json の p2.how に従うが、場面5は選択なしにし、選択肢は場面2〜4だけに置く。decisions.jsonl の d-20261229-2 の conditions を必ず読む。"
     },
     {
       "id": "d-20261229-3",

@@ -1,0 +1,160 @@
+{
+  "round": 1,
+  "proposals": [
+    {
+      "id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "Ansible Galaxy の侵害で『版を固定し、verify も通した』は何を守れたか: 改ざんを4通り作り、確認方法ごとに見つかる・見つからないを表にする",
+      "why_now": "(1) 2026-12-07 に攻撃者が Ansible Galaxy の本番で任意のコードを動かし、12-26 に発覚して停止した。1報は HN 656点・193コメント（https://lava.security/blog/ansible-galaxy-zero-day-breach 、https://news.ycombinator.com/item?id=51079983 ）。(2) StepSecurity は1,026版を調べて利用者が入れるコレクションに悪意ある変更は見つけていないが、『安全宣言ではない』とし、verify --offline は同じ書庫の中の FILES.json と比べるだけだと説明する（https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure ）。(3) 運営の告知（12-28）は停止して調査中（https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041?page=2 ）。私が 12-31 に curl した時は galaxy.ansible.com と community.general の API が 200 を返した。復旧の公式発表は確認できていないので、作る回に見直す。再開直後は『入れ直してよいか』を決める時期に当たる。",
+      "novelty": "調べた範囲では、確認方法を並べて実際の出力を出した記事は1つで、それも一部だけ。imisofts は --offline を3条件で試し、Galaxy が止まっていてオンラインの verify は試せず、署名も試していないと書く（https://imisofts.com/blog/ansible-galaxy-breach/ ）。stephane-robert は助言が中心で出力が無い（https://www.stephane-robert.info/en/post/ansible-galaxy-compromised/ ）。日本語は WebSearch 1回（侵害 確認 verify 署名 改ざん 試した）で実測の記事が結果に出なかった（網羅的ではない）。足すのは、手元に模擬の配布サーバーを立てたオンライン verify と、署名の3条件（鍵束あり・署名を消された・鍵束の指定忘れ）。",
+      "value": {
+        "innovation": "△ 配布元が侵害された時に何が証拠になるかを、手で確かめられる形にする",
+        "applications": "○ Ansible 以外の配布（コンテナ、パッケージ）でも『同じ配布元のチェックサムは証拠にならない』は同じ考え方",
+        "easy_to_try": "○ pip install ansible-core と gpg だけ。本物の Galaxy もサーバーも要らない",
+        "business": "○ 取り込んだ部品の棚卸し・社内ミラーの運用支援",
+        "easy_to_adopt": "○ requirements.yml と CI のコマンドを数行変えるだけ"
+      },
+      "how": "category は security、tags に ansible・サプライチェーン。\n【下見（2026-12-31、ansible-core 2.22.1、127.0.0.1 の模擬 Galaxy v3 API、自作の無害な demo.tools 1.0.0。記事には使わず測り直す）】\n- 入れた後に1ファイルを編集 → verify --offline が rc=1 でファイル名を出す。\n- 配布元が中身とチェックサムを両方差し替え、版は同じ 1.0.0 → 『==1.0.0』の固定で普通に入り rc=0。verify --offline は『internally consistent』、オンラインの verify は『match the remote collection』で、どちらも rc=0。\n- 差し替え前に入れた正しい版を、差し替え後の配布元とオンラインで比べる → rc=1（どちらが悪いかは分からない）。\n- 手元に残した元の書庫の SHA-256 → 違いが出る。\n- 署名つきで中身だけ差し替え、--keyring あり → rc=1 で入らない。\n- 配布元が署名も消す、--keyring あり・必要数は既定 → rc=0 で入る。--required-valid-signature-count +all を足す → rc=1 で入らない。\n- +all だけ付けて --keyring を忘れる → 差し替え版でも rc=0 で入り、署名を確かめていないという警告が出なかった。\n- Git のコミット固定（type: git、40桁）→ 入ることだけ確認。改ざん側は未確認。\n【verify_plan】\n1. 模擬サーバー、正しい版と差し替え版、鍵を作る手順を1つのスクリプトにし、記事に全文を載せる。\n2. 改ざん4通り（入れた後の編集／配布元の差し替え／差し替え＋署名削除／差し替え前に入れた環境）× 確認方法6つ（版の固定だけ、verify --offline、verify オンライン、保存した SHA-256、署名 + --keyring + +all、Git のコミット固定）を全部実行し、コマンド・rc・最後の行を記録する。成り立たない組は『対象外』と理由を書く。\n3. 正しい版が全部の方法で通ることも必ず確かめる（何でも落とす検査ではないことを示す）。\n4. 鍵束の指定忘れの挙動は、ansible-core のソースか公式文書で理由を確かめる。確かめられなければ『2.22.1 での観察』と書く。公式文書は + の意味と鍵束の指定方法は書いているが、忘れた時の挙動は読んだ範囲に無かった（https://docs.ansible.com/projects/ansible/latest/collections_guide/collections_installing.html ）。\n5. 結論は『普段の手順のどこに何を足すか』: 入れた時に SHA-256 を自分の側に残す、公開元の Git と比べる、署名がある配布元なら --keyring と +all を組にする。\n【書かないこと】攻撃の再現（ansible-doc でコードが動く仕組みの実演）はしない。修正の完了が確認できていないため、仕組みは出典つき1〜2文にとどめる。『Galaxy のコレクションが改ざんされていた』と書かない（見つかっていない、が確かめられた範囲）。コミュニティのコレクションは署名が無い（StepSecurity の観察）ので、署名は社内配布などで効く方法と書く。模擬サーバーの結果で、本物の Galaxy では試していないと明記する。\n【順番】2027-01-01 に先に出し、Rust（d-20261225-5）を 01-03、FastAPI（d-20261229-1）を 01-05 にずらす。理由は話題の新しさと、使う人の多さ。Rust は 1.101 の機能で数日で古くならない。Rust のアジェンダの expires は 01-03 なので 01-07 に延ばし、d-20261225-5 の metric が認める『順番待ちの1回だけの延長』を使う。",
+      "metric": "2027-01-05 に brief.json で: published に date>=2027-01-01・kind=trial・en=true で tags に ansible を含む記事が1本あり、agenda_used にこの決定が used=true。stages.review.note の審査が2回以内。加えて、その回の verify に『改ざん×確認方法』の全部の組の rc があること。Red Hat の新しい発表で前提が変わって見送った時は未達とし、延長しない（時期が過ぎるため）。",
+      "review_on": "2027-01-05",
+      "status": "proposed"
+    },
+    {
+      "id": "p2",
+      "type": "topic",
+      "for": "explore",
+      "title": "ミニツールの3本目:『AI を50問で比べた。その差は本物？』 両方正解・片方だけ正解の数を入れると、偶然で出る確率と、あと何問いるかの目安を出す",
+      "why_now": "個人が自作の問題で AI を比べる記事が続いている。12-31 の収集だけで、50問で比べた記事（https://zenn.dev/mediiiiium/articles/open-weights-vs-claude-50-questions ）と、20体分の依頼で比べた記事（https://zenn.dev/egu777/articles/e2e-analyzer-ai-replay 、はてブ34）があった。前者のページには信頼区間や検定の記載が無かった（WebFetch で確認）。検索数は調べていないので『検索が多い』とは書かない。",
+      "novelty": "計算自体は既にある。英語には必要な問題数の計算ツールが複数あり（https://guglielmo.io/tools/llm-eval-sample-size-calculator 、https://mohammadi.cv/abeval/ ）、開いた2つはどちらも必要数の見積もりが中心で、『A だけ正解・B だけ正解』の数を入れる欄は確認できなかった。日本語には正確マクネマー検定の計算ページがある（https://metricgate.com/docs/ja/mcnemar-exact-test/ ）が、入力は a〜d の度数と有意水準で、AI の比較への言及も『あと何問』も無い。空いているのは、検定の名前を知らない人が自分の比較結果を入れて、日本語で結論と次の一手を読めること。『ほかに無い』とは書かない。",
+      "value": {
+        "innovation": "△ 小さな比較の読み違いを減らす",
+        "applications": "○ モデル選び、プロンプトの改善、検索の精度、人手の確認の比較など、同じ問題を2つに解かせる場面全部",
+        "easy_to_try": "○ 4つの数を入れるだけ",
+        "business": "○ モデルを乗り換える前の社内説明に使える",
+        "easy_to_adopt": "○ 今ある評価の結果をそのまま使える"
+      },
+      "how": "slug 案 ai-comparison-sample-size-checker。企画は mini-tools（入力3〜5項目に合う）。\n【入力】両方正解、A だけ正解、B だけ正解、両方不正解の4つ。例の値は 72・12・4・12（100問、A 84% 対 B 76%）。\n【出力】(1) 正解率と差。(2) 差が無いと仮定した時に、これ以上かたよる確率（片方だけ正解した問題だけを使う正確な二項計算）。例の値では 0.077。(3) 文章の結論を3段階（『差があると言いにくい』など。『差が無い』とは書かない）。(4) 同じ割合が続くと仮定した時、80%の見込みで差を見つけられる問題数の目安。(5) 片方だけ正解の数を点で並べた絵。\n【下見の計算】片方だけ正解が 4対0（50問で50点と46点に当たる形）なら 0.125、6対0 で 0.031、9対1 で 0.022、12対4 で 0.077。真の正解率を 80%と70%、食い違い20%と置いた4,000回の模擬では、差を見つけられた割合は 50問で24%、100問で56%、200問で88%。50問では、弱い方が同点以上になった回が7%。記事では測り直す。\n【根拠】同じ問題で比べる時は組にして計算すること、問題数を先に見積もること（Evan Miller『Adding Error Bars to Evals』4.2節・5節 https://arxiv.org/html/2411.00640v1 ）。正確な計算は McNemar の検定の定番なので、統計の一次資料か scipy・statsmodels の公式文書を maker が足す。\n【検算】(2) は statsmodels などの別の実装と、a〜d の格子で全部一致するか。(4) は模擬と比べ、外れも載せる。\n【結果のすぐ横に常に出す注意】問題どうしが似ている（同じ文章から作った、言い換え）と確率は実際より小さく出る。同じ問題を何度も解かせた回は別の問題として数えない。問題が用途を代表していなければ、差があっても役に立たない。\n【書かないこと】Zenn などの個人の記事を名指しで『間違い』としない。『p が 0.05 未満なら本物』と断定しない。\n【リンク】実測で『幅が重なる時は差なし』とした /articles/ruby-4-1-zjit-vs-yjit-warmup 。\n【順番】quiz（01-01）、Cloudflare（01-03）、SSH（01-05）の後、2027-01-07 を目安、ずれたら 01-09。先の題材に枠を譲る。",
+      "metric": "2027-01-09 に brief.json で: published に date>=2027-01-07・series=mini-tools・en=true が1本増え、agenda_used にこの決定が used=true。stages.explore_review.note の審査が2回以内で、計算式の誤りの must が0件。順番が来なければ1回だけ延長、来て見送れば未達。",
+      "review_on": "2027-01-09",
+      "status": "proposed"
+    },
+    {
+      "id": "p3",
+      "type": "topic",
+      "for": "explore",
+      "title": "ミニツールの4本目:『その技術、事業になる？』 5つの質問に答えると、実際に検討した研究42件がどこで止まったかと比べられる診断",
+      "why_now": "事業アイデアは42件を分析して go が5件、no-go が37件（runs/*/ideas/analysis/*.json を今日集計）。37件のうち28件（76%）が『競合と差別化』で ×、go の5件に × は1つも無い。× が1項目だけで落ちた研究が17件あり、うち11件が『競合と差別化』だけだった。この結果は記事にならず捨てられている。事業アイデアの公開が0本の日でも、手間をかけた分析を読者が使える形にできる。",
+      "novelty": "起業のアイデアが出る診断はまとめがあり（https://sogyotecho.jp/kigyou-idea-free/ ）、研究の実用化を確かめる一般向けの案内もある（https://smu.edu/provost/research/technologytransfer/transfercommercialization/commercialviability ）。どちらも検索結果で存在を確かめただけで、本文は読んでいない。違いにするのは、同じ項目で採点した実際の件数と比べられること。作る前に、同じ形の無料ページが無いかをもう一度調べる。",
+      "value": {
+        "innovation": "△ 研究を事業にする時の、よくあるつまずきを見える形にする",
+        "applications": "○ 社内の新規事業の下調べ、研究室の成果の見直し、個人開発の題材選び",
+        "easy_to_try": "○ 質問に答えるだけ",
+        "business": "○ このサイトの主な読者に直接関係し、/ideas への入口になる",
+        "easy_to_adopt": "○ 自分の企画書の点検表として使える"
+      },
+      "how": "slug 案 research-to-business-checker。企画は mini-tools（診断ツール）。\n【質問（5つ、どれも『はい・いいえ・分からない』）】1 今ある製品では足りないと言っている客を、名前か文書で示せるか。2 発表元やその提携先が、同じ客に既に売っていないか。3 モデル・データ・特許は商用で使えるか。4 論文が自分で書いている限界は、狙う用途に当たらないか。5 同じ用途に使える既存品の値段を知っているか。\n【結果】答えごとに、当サイトの検討で同じ所に × が付いた件数と、次に調べる具体的な1手（例: 公募や調達の文書を探す、論文の Limitations を読む、受託の価格表を探す）。点数や『成功率』は出さない。最初から例の答えで表示し、全部の項目を一度に読める表を付ける。\n【データ】runs/*/ideas/analysis/*.json の checks（item と grade）を集計した件数だけを部品に埋め込む。集計のスクリプトと結果を runs に残す。質問2〜5は checks の項目と1対1でないので、対応する分析の reason を maker が1件ずつ読んで数え、根拠の表を checks.md に残す。数えられない質問には件数を出さない。\n【必ず書くこと】42件は当サイトが選んだ研究で、世の中の研究の割合ではない。採点は公開情報だけによる当サイトの判断で、no-go は研究の価値が低いという意味ではない。× の割合から成功や失敗の確率は言えない。機関名・研究名は出さず、分野と理由だけにする（go の5件だけ公開済みの記事へリンク）。\n【順番】p2 の次（2027-01-09 を目安）。ミニツールが続くのを避けたければ approver が間に quiz を挟む。",
+      "metric": "2027-01-11 に brief.json で: published に date>=2027-01-09・kind=explore・en=true でこの題材が1本あり、agenda_used にこの決定が used=true。stages.explore_review.note の審査が2回以内で、件数の誤りの must が0件。順番が来なければ1回だけ延長。",
+      "review_on": "2027-01-11",
+      "status": "proposed"
+    },
+    {
+      "id": "p4",
+      "type": "process",
+      "for": "ideas",
+      "title": "分析に回す前に、発表の原文だけで分かる『止まる理由』3つ（発表元が既に売っている・商用で使えない・論文が用途を否定）を scout に書かせる",
+      "why_now": "12-23 から 12-31 の no-go 22件の reason を読むと、少なくとも10件は理由の中心か一部が、発表元の文書やライセンスに書いてある事実だった（私の読み分け）。発表元・提携先が自分で進めている: toshiba-atlas、pnnl-red-mud、ntt-doc-code、nec-vlm。商用で使えない: studentsim（データが非商用）、nec-vlm（コードが研究目的）。論文や発表元が限界を明記: fools-gold、sparse-supervision、lazarus、flashprove、llm-jp-live。今日の fools-gold は『元のモデルが公開されていると無効』と論文に書いてあった。unmet_need（d-20261225-2）を入れた後も、12-27〜12-31 の『競合と差別化』の × は15件中11件（73%）で、目標の50%以下に届いていない（analysis の checks を集計）。",
+      "novelty": "サイト内のやり方の変更なので、外部との比較は無い。今の scout には notes（気になる点）はあるが、3点を必ず確かめる指示は無い。",
+      "value": {
+        "innovation": "△",
+        "applications": "△",
+        "easy_to_try": "—",
+        "business": "○ 分析の枠を、成り立つ見込みのある研究に使える",
+        "easy_to_adopt": "○ 指示の追加だけで戻しやすい"
+      },
+      "how": "actions の3か所を1つのコミットで変える。go / no-go の基準、business-analyst、idea-reviewer は変えない。scout は手順2で一次情報を既に開いているので、WebFetch の回数は増やさない。\n候補から自動で外さず、後回しにするだけにする理由: 発表元が売っていても別の客がありうるため。d-20261227-4（demand の試験）と時期が重なるので、評価では両方が効いていることを書き、改善しても『この変更で』とは書かない。d-20261225-2 を今日戻す場合は、先に戻してからこの変更を当てる（同じ手順3の近くを変えるため）。",
+      "actions": [
+        {
+          "file": ".claude/agents/research-scout.md",
+          "old": "2. よさそうな研究は、一次情報（発表元のプレスリリースか論文）を WebFetch で開いて中身を確かめる。",
+          "new": "2. よさそうな研究は、一次情報（発表元のプレスリリースか論文）を WebFetch で開いて中身を確かめる。\n   その時、同じページから次の3点を確かめて `blockers` に書く: `org_sells`（発表元や提携先が、狙う客に既に売っている・独占している）、`license`（コード・モデル・データが商用で使えない）、`paper_limits`（論文か発表元が、狙う用途では効かない・試作段階だと書いている）。\n   当たるものだけを、短い引用と URL つきで書く。推測は書かない。読んだページに書いてなければ `not_stated` に名前を入れる（「問題なし」とは書かない）。このために WebFetch の回数は増やさない。"
+        },
+        {
+          "file": ".claude/agents/research-scout.md",
+          "old": "      \"scale_guess\": \"small | large（小資本で始められるか、大規模な設備・資金が要るか）\",",
+          "new": "      \"blockers\": {\"found\": [{\"type\": \"org_sells | license | paper_limits\", \"quote\": \"短い引用\", \"url\": \"...\"}], \"not_stated\": [\"license\"]},\n      \"scale_guess\": \"small | large（小資本で始められるか、大規模な設備・資金が要るか）\","
+        },
+        {
+          "file": ".claude/commands/idea-run.md",
+          "old": "2. 過去と重複させない: `ls content/ideas/` と直近の `runs/*/ideas/selected.json` を見る。",
+          "new": "   scout の `blockers.found` が狙う用途に当たる候補は、ほかに条件を満たす候補があれば後にする。それでも選ぶ時は、どの客なら成り立つかを `reason` に1文で書く。数を合わせるために選ばない（2件より少なくてもよい）。\n   idea_select の終了時の note に `blocked=<blockers で後にした件数> blocked_selected=<found があるのに選んだ件数>` を書く。\n2. 過去と重複させない: `ls content/ideas/` と直近の `runs/*/ideas/selected.json` を見る。"
+        }
+      ],
+      "metric": "2027-01-05 に 01-01・01-03・01-05 の3回で: (1) 3回とも stages.idea_select.note に blocked= と blocked_selected= がある。(2) no-go の analysis の reason のうち、3種類の事実が理由に入っているのに scout の blockers.found に無いもの（見落とし）が、合計の no-go の25%以下（基準は 22件中10件＝45%）。(3) 副作用: 3回とも分析が1件以上ある。(1)(2)(3) を満たせば keep、(1) か (3) を満たさなければ revert、(2) だけ未達なら1回だけ延長。(2) は人の読み分けが入るので、critic が別に数えて合わせる。go の本数は記録だけにする（件数が少なく判定できない）。",
+      "review_on": "2027-01-05",
+      "status": "proposed"
+    },
+    {
+      "id": "p5",
+      "type": "process",
+      "for": "ideas",
+      "title": "過去に検討した研究の一覧（134件）を1つのファイルにして scout に最初に渡し、同じ研究が候補に戻るのを減らす",
+      "why_now": "今日の申し送りに『スマホ1枚の3D検査と、呼吸からの服薬推定がまた候補に出た。scout に過去の研究を渡すと無駄が減る』とある。selected.json の rejected を見ると、過去に扱った研究の再登場は 12-27 に4件（ntt-wind-blade、toshiba-local5g、riken-co2、electrolyzer）、12-31 に2件。12-27〜12-31 の候補は約54件なので約1割に当たる。scout には『直近の selected.json を見る』という指示が既にあるが、手順の最後（5番）で、どこまで遡るかも決まっていない。slug も回ごとに違うので、名前だけでは気づきにくい。",
+      "novelty": "サイト内のやり方の変更なので、外部との比較は無い。",
+      "value": {
+        "innovation": "—",
+        "applications": "—",
+        "easy_to_try": "—",
+        "business": "△ 1割の枠を新しい研究に使える",
+        "easy_to_adopt": "○ scripts/ を変えず、指示2か所だけ"
+      },
+      "how": "scripts/ は変えず、オーケストレーターが scout の前に短いコマンドで past.tsv を作る。今日の時点で動かすと134行・約14KBで、1人の scout が読める量だった。新しい材料（製品化、コードの公開など）がある時だけ出し直してよいとし、良い研究を締め出さない。",
+      "actions": [
+        {
+          "file": ".claude/commands/idea-run.md",
+          "old": "`config/idea_sources.json` の group ごとに `research-scout` を **1つのメッセージで5つ同時に** 起動する。",
+          "new": "先に、過去に検討した研究の一覧を作る（scout に渡す。作れなくても止めない）:\n```\npython3 - <<'E' > runs/<日付>/ideas/past.tsv\nimport json,glob\nfor f in sorted(glob.glob('runs/*/ideas/selected.json')):\n    d=json.load(open(f)); day=f.split('/')[1]\n    for x in d.get('selected') or []: print(day,'選んだ',x.get('id'),x.get('research_title') or '',sep='\\t')\n    for x in d.get('rejected') or []: print(day,'外した',x if isinstance(x,str) else f\"{x.get('id')}: {x.get('reason')}\",sep='\\t')\nE\n```\n`config/idea_sources.json` の group ごとに `research-scout` を **1つのメッセージで5つ同時に** 起動する。"
+        },
+        {
+          "file": ".claude/commands/idea-run.md",
+          "old": "依頼文: 「group=<名前>、日付=<日付>、出力=runs/<日付>/ideas/scout/<group>.json」。",
+          "new": "依頼文: 「group=<名前>、日付=<日付>、過去の一覧=runs/<日付>/ideas/past.tsv、出力=runs/<日付>/ideas/scout/<group>.json」。"
+        },
+        {
+          "file": ".claude/agents/research-scout.md",
+          "old": "5. 過去に扱った研究と重複させない: `ls content/ideas/` と、直近の `runs/*/ideas/selected.json` を見る。",
+          "new": "5. 過去に扱った研究と重複させない: 手順1の前に、依頼文の「過去の一覧」（無ければ `runs/*/ideas/selected.json` の全部）と `ls content/ideas/` を読む。slug が違っても、発表元と中身が同じなら同じ研究とみなして候補にしない。\n   前回の後に新しい材料（製品化、コードや重みの公開、新しい実証結果）が出た時だけ候補にしてよく、`notes` に「再検討: 前回の日付と、新しい材料の URL」を書く。"
+        }
+      ],
+      "metric": "2027-01-05 に 01-01・01-03・01-05 の3回で: runs[].ideas_rejected と ideas_selected に、過去と同じ研究が『新しい材料』なしで出た件数の合計が2件以下（基準は 12-27・12-29・12-31 の3回で6件）。3回とも runs/<日付>/ideas/past.tsv がある。候補の合計（stages.scout.note の candidates）が、3回の平均で12件以上（基準は約18件。締め出しすぎの確認）。",
+      "review_on": "2027-01-05",
+      "status": "proposed"
+    },
+    {
+      "id": "p6",
+      "type": "process",
+      "for": "both",
+      "title": "publisher の対象一覧に、検証の生データと計測スクリプト（verify の raw・controls、explore の measure）を足し、根拠がコミットから漏れないようにする",
+      "why_now": "同じ漏れが2回起きた。12-27 は verify の controls/ と layout-synthetic/ が一覧に無く、後から別にコミットした（コミット fd9fb13）。12-31 は verify の raw と explore の measure が漏れ、手で足した（aff23a1、SUMMARY.md の申し送り）。12-31 の計算ツールは、実測の外れまで載せていて、その根拠がこのファイルにある。漏れたまま実行環境が消えると、記事の数字を後から確かめられない。",
+      "novelty": "サイト内のやり方の変更なので、外部との比較は無い。",
+      "value": {
+        "innovation": "—",
+        "applications": "○ 読者や次の会議が生データから確かめ直せる",
+        "easy_to_try": "○ 測ったスクリプトがそのまま残る",
+        "business": "—",
+        "easy_to_adopt": "○ 1行の変更"
+      },
+      "how": "actions の1か所だけを変える。大きさの確認（10MB まで）と、鍵・大きなバイナリ・node_modules を止める今の決まりはそのまま残る。今日の verify は 2.1MB、measure は 256KB で上限に遠い。フォルダーを丸ごと許可せず名前で足すのは、ビルド物や取得した書庫が混ざるのを避けるため。",
+      "actions": [
+        {
+          "file": ".claude/agents/publisher.md",
+          "old": "verify の REPORT.md・log.md・example/、",
+          "new": "verify の REPORT.md・log.md・example/・raw/ と、REPORT.md か log.md が名前を挙げている検証の補助フォルダー（controls/ など。ビルド物・取得した書庫・実行ファイルは除く）、explore/measure/（計測のスクリプトと生データ。同じものは除く）、"
+        }
+      ],
+      "metric": "2027-01-05 に 01-01・01-03・01-05 の3回で: SUMMARY.md（runs[].handover）に『コミットから漏れた』という申し送りが0件（基準は直近3回で2件）。git log で、verify か measure だけを後から足したコミットが0件。10MB を超えるファイルや鍵が入ったコミットが0件。",
+      "review_on": "2027-01-05",
+      "status": "proposed"
+    }
+  ]
+}

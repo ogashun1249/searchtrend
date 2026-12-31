@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-31",
+  "evaluations": [
+    {
+      "id": "d-20261219-2",
+      "result": "keep",
+      "evidence": "(1) 満たした: 延長後の 12-27・12-29・12-31 の runner_up に、slug が kubernetes / openstack / openshift で impact 4以上かつ reason=env_blocked のものは0件。ただし 12-31 の kubernetes-1-38-api-server-write-throughput（impact 4）は reason=other だが、理由は「4コアでは同じ条件にできない」で環境の制約に近い。(2) 満たした: 12-21 の Kubernetes の記事（前回の評価で確認済み）。延長後に Kubernetes・OpenStack・OpenShift の記事は無く、型は 12-27 の SEV-SNP と 12-29 の OpenSSH で使われた。副作用は見当たらず、指示は daily-run.md と verifier.md に入っていて常に効くので、期限が来た agenda の項目は外す。効果が証明されたとは言わない。",
+      "new_review_on": ""
+    },
+    {
+      "id": "d-20261225-2",
+      "result": "revert",
+      "evidence": "(1) 未達: 「競合と差別化」の × は 12-27 が5件中4件、12-29 が5件中3件、12-31 が5件中4件で、合計15件中11件＝73%（線は50%以下、基準は78%）。(2) 記録: unmet_need つきで選ばれた研究は5件で × が4件（80%）、無い研究は10件で × が7件（70%）。公開した事業アイデアは2本（12-29）。(3) 満たした: 3回とも AI 分野が1件以上、webfetch_limit は3回とも0。延長の条件（分析が合計6件未満か、unmet_need つきが0件）には当たらない。critic の確認の記録が無いので承認者が URL を開き、5件中4件（gpt-realtime、ElementUSA、Kiro、gpt-oss）で製品名と足りない点の記載を確かめた。Grata の1件は確かめていないが、結論は変わらない。moat の取りやめも同じ期間に効いている。",
+      "new_review_on": ""
+    },
+    {
+      "id": "d-20261225-4",
+      "result": "keep",
+      "evidence": "(a) 満たした: published に 2026-12-27 の sev-snp-min-tcb-go-sev-guest（kind=trial、category=security、en=true、tags に sev-snp と confidential computing）があり、runs[12-27].agenda_used に used=true。審査は1回目で pass。(b) 満たした: verify の log.md に「verify: OK」と、最小 TCB で落ちた出力（min snp=0x06 と 0x1F で NG）がある。原稿に AMD-SB-3061・arXiv 2605.12990・AMD 56860・CSA の出典リンクと、9005 を対象外にした理由の節がある。記事化が済み、agenda には既に無い。",
+      "new_review_on": ""
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d-20261231-1",
+      "proposal_id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "Ansible Galaxy の侵害で『版を固定し、verify も通した』は何を守れたか: 改ざん4通り×確認方法6つを全部実行し、見つかる・見つからないを表にする",
+      "verdict": "approve",
+      "reason": "critic の major 6点（運営の 12-30 の更新の見落とし、HN の URL の取り違え、先行記事、署名が多くの読者に当てはまらないこと、警告の範囲、延長の規則違反）はどれも妥当。ideator はすべて認め、問いを『次に同じことが起きた時に気づけるか』に替え、新しい点を全部の組の実測に絞り、延長の求めを取り下げたので、would_accept_if を満たす。運営の更新（ダウンロード再開、改ざんの証拠なし、調査は継続）と HN の2件は承認者も開いて一致した。広く使われる配布元の侵害で、手元で試せて、CI に数行で取り入れられる。Rust の予備日が無くなる代償は、話題の新しさを優先して受け入れる。",
+      "conditions": "runs/2026-12-31/meeting/proposals_v2.json の p1.how に従い、下見の出力は使わず測り直す。導入に、運営の 12-30 の見解とその範囲、調べられたコミュニティのコレクションには署名が無かったことを書く。Lava と safeguard.sh を既存の記事として挙げ、しくみを発見と書かない。『警告が出ない』は install に限った話と書く。本物の Galaxy では読み取りだけの確認をし、模擬サーバーの結果と表で分ける。『Galaxy のコレクションが改ざんされていた』と書かず、攻撃を再現しない。作る回に運営のスレッドの1件目を読み直し、前提が変わっていれば書き直すか見送る。署名の試験に使う秘密鍵は一時フォルダーで作り、リポジトリに入れない（作る手順だけを残す）。正しい版が全部の方法で通ることを確かめる。",
+      "metric": "2027-01-05 に brief.json で: published に date>=2027-01-01・kind=trial・en=true で tags に ansible を含む記事が1本あり、agenda_used にこの決定が used=true。stages.review.note の審査が2回以内。加えて、その回の verify に『改ざん×確認方法』の全部の組の rc（対象外は理由）があり、本物と模擬の区別がある。運営が前提を覆す発表をして見送った時は未達とし、延長しない。",
+      "review_on": "2027-01-05",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261231-2",
+      "proposal_id": "p2",
+      "type": "topic",
+      "for": "explore",
+      "title": "ミニツールの3本目:『AI を50問で比べた。その差は本物？』 両方正解・片方だけ正解の数を入れると、偶然で出る確率と、あと何問いるかの目安を出す",
+      "verdict": "reject",
+      "reason": "ideator が取り下げた。critic の指摘（同じ用途の計算ツールが既にある、『あと何問』が一番小さな比較で楽観的な数を出す、需要の根拠が無い）を ideator も計算し直して認めた。出し直すなら、mini-tools の評価（2027-01-05）の後に、日本語の需要の URL を示すこと。",
+      "conditions": "",
+      "metric": "",
+      "review_on": "",
+      "needs_user": false,
+      "status": "closed"
+    },
+    {
+      "id": "d-20261231-3",
+      "proposal_id": "p3",
+      "type": "topic",
+      "for": "explore",
+      "title": "ミニツールの4本目:『その技術、事業になる？』 5つの質問に答えると、実際に検討した研究42件がどこで止まったかと比べられる診断",
+      "verdict": "reject",
+      "reason": "ideator が取り下げた。『go に × が無い』は採点の決まりの言い換えで、質問と採点の項目が対応せず、検索・話題の根拠も無いという critic の指摘を採る。件数を外すと違いも消える。",
+      "conditions": "",
+      "metric": "",
+      "review_on": "",
+      "needs_user": false,
+      "status": "closed"
+    },
+    {
+      "id": "d-20261231-4",
+      "proposal_id": "p4",
+      "type": "process",
+      "for": "ideas",
+      "title": "分析に回す前に、発表の原文だけで分かる『止まる理由』3つ（発表元が既に売っている・商用で使えない・論文が用途を否定）を scout に書かせる",
+      "verdict": "reject",
+      "reason": "ideator が取り下げた。no-go 22件中20件は『払う顧客や選ぶ理由を示せない』が入っていて、3種類の事実を先に見つけても go は増えないという critic の指摘を採る。困りごとから探す d-20261227-4 が 01-01 に始まるので、その 01-05 の中間確認の後に必要かを見直す。",
+      "conditions": "",
+      "metric": "",
+      "review_on": "",
+      "needs_user": false,
+      "status": "closed"
+    },
+    {
+      "id": "d-20261231-5",
+      "proposal_id": "p5",
+      "type": "process",
+      "for": "ideas",
+      "title": "過去の scout の候補（144件、発表元と URL つき）を短いコマンドで一覧にして scout に先に見せ、同じ研究が候補に戻るのを減らす",
+      "verdict": "approve",
+      "reason": "critic の major 4点（past.tsv が残らない、数字の誤り、発表元も URL も無い、次点を締め出す）に、ideator は元データを scout の出力に替え、件数を scout の JSON に残し、次点を通す形で答えた。承認者も URL の突き合わせで4件の一致と、144行・約23KB を確かめた。ただし『落ちた理由が弱さか枠かを区別しない』という critic の指摘は、『見送り』の扱いに残っている。12-19 に『LARS と重複』などで見送った GARL は、12-21 に新しい材料なしで候補に戻り、go になって公開された。提案の文のままだと、これを止めていた。そこで『見送り』は前回の理由を見て、枠や重なりが理由なら通すように文を狭めて承認する。",
+      "conditions": "decisions.json の actions の文を使う（提案の文から『見送り』の扱いを変えた）。先に d-20261225-2 の revert を当て、その後に当てる。research-scout.md だけを1つのコミットで変える。候補の数合わせをしない。d-20261227-4（demand）と同じ時期なので、× の割合や go の本数の変化をこの変更の効果と書かない。",
+      "metric": "2027-01-05 に 01-01・01-03・01-05 の3回で、コミット済みの runs/<日付>/ideas/scout/*.json と、brief.json の ideas_rejected を見る: (1) 過去と同じ研究なのに notes に『再検討』『前回の次点』『前回の見送り』『同じ研究の可能性』のどれも無い候補が、合計2件以下（基準は直近3回で6件。URL の一致は機械で数え、URL が違うものは ideas_rejected の『検討済み』『前回も見送り』などで拾う）。(2) 出力があった scout の JSON の8割以上で past_rows が1以上。(3) 副作用: demand を除いた候補の合計が、3回の平均で12件以上（基準は18件）。(1)(2)(3) を満たせば keep。(3) を満たさなければ revert。(1) か (2) だけ未達なら、1回だけ延長する。\n記録だけ: 印つきで戻った候補の数と、そこから選ばれた数・go の数。",
+      "review_on": "2027-01-05",
+      "needs_user": false,
+      "status": "open"
+    },
+    {
+      "id": "d-20261231-6",
+      "proposal_id": "p6",
+      "type": "process",
+      "for": "both",
+      "title": "計測スクリプトと生データの置き場所を決め、publisher の対象一覧に足して、記事の数字の根拠がコミットから漏れないようにする",
+      "verdict": "approve",
+      "reason": "critic は minor で、漏れの事実は認めたうえで、気づかれない漏れを数えられない、置き場所の決まりが無い、『同じもの』が曖昧と指摘した。ideator は置き場所を verifier と explore-maker に書き、直下のデータも対象にし、除くものを具体的に書き、記録が挙げるファイルとコミットの突き合わせで判定する形にしたので採る。12-29 の計測スクリプトが /tmp に残ったままなのは承認者も log.md で確かめた。CLAUDE.md の『結果はそのままの出力を根拠にする』を強める変更で、検査は弱めない。",
+      "conditions": "actions の3件だけを変え、1つのコミットにまとめる。10MB の上限と、鍵・大きなバイナリ・node_modules を止める決まりは変えない。生データに、秘密情報、試験用でも秘密鍵、他サイトの文章の写しを入れない。過去の回のファイルは直さない。",
+      "metric": "2027-01-05 に 01-01・01-03・01-05 の3回で: (1) その回の REPORT.md・log.md・explore の checks.md が名前を挙げている計測スクリプトと生データが、全部 git ls-files にある（critic が突き合わせる。基準は、公開のコミットの時点で直近3回とも漏れあり）。(2) verify か measure だけを後から足したコミットが0件。(3) 10MB を超えるファイル、実行ファイル、鍵が入ったコミットが0件。(1)(2)(3) を満たせば keep。(3) を満たさなければ revert。計測をした回が無ければ判定できないので、1回だけ延長する。",
+      "review_on": "2027-01-05",
+      "needs_user": false,
+      "status": "open"
+    }
+  ],
+  "actions": [
+    {
+      "decision_id": "d-20261225-2",
+      "kind": "revert",
+      "file": ".claude/agents/research-scout.md, .claude/commands/idea-run.md",
+      "commit_to_revert": "12d7b5be9a147a8b8d689a8e07464ba881d048b6c89bd7458956ee28462d09e6",
+      "note": "最初に当てる。複製したリポジトリで衝突しないことを確認した"
+    },
+    {
+      "decision_id": "d-20261231-5",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "5. 過去に扱った研究と重複させない: `ls content/ideas/` と、直近の `runs/*/ideas/selected.json` を見る。",
+      "after": "5. 過去に扱った研究と重複させない。手順2で WebFetch を使う前に、`ls content/ideas/` と、次のコマンドが出す過去の候補の一覧（日付・id・発表元・一次情報の URL・扱い）を見る。\n```\npython3 - <<'E'\nimport json,glob,os\ntoday='<日付>'; done={os.path.basename(f)[:-5] for f in glob.glob('runs/*/ideas/analysis/*.json')}\nrej=[x if isinstance(x,str) else json.dumps(x,ensure_ascii=False) for f in glob.glob('runs/*/ideas/selected.json') for x in json.load(open(f)).get('rejected') or []]\nn=0\nfor f in sorted(glob.glob('runs/*/ideas/scout/*.json')):\n    day=f.split('/')[1]\n    if day>=today: continue\n    for x in json.load(open(f)).get('candidates') or []:\n        i=str(x.get('id')); s='分析済み' if i in done else '次点' if any(i in r and '次点' in r for r in rej) else '見送り'\n        n+=1; print(day,i,str(x.get('org'))[:24],x.get('primary_url'),s,sep='\\t')\nprint('past_rows',n)\nE\n```\n   URL が同じか、発表元と研究の中身が同じなら、id が違っても同じ研究とみなす。扱いが「分析済み」の研究は、前回の後に新しい材料（製品化、コードや重みの公開、新しい実証結果）が出た時だけ候補にし、`notes` に「再検討: 前回の日付と、新しい材料の URL」を書く。\n   「見送り」の研究は、その日の `runs/<前回の日付>/ideas/selected.json` の `rejected` で前回の理由を見る。理由が研究そのものの弱さなら「分析済み」と同じ扱いにする。枠の不足や同じ回の他の候補との重なりが理由に入っているか、理由が見つからなければ候補にしてよく、`notes` に「前回の見送り: 日付と理由」と書く。\n   「次点」の研究は、新しい材料が無くても候補にしてよい。`notes` に「前回の次点: 日付」と書く。迷う時は候補にして `notes` に「同じ研究の可能性: 日付と id」と書く。\n   出力の JSON には、最後の行の件数を `past_rows` に写す（動かなければ 0 にして、`errors` に理由を書き、続ける）。",
+      "note": "1/2。2件を1つのコミットにまとめる。d-20261225-2 の revert の後に当てる"
+    },
+    {
+      "decision_id": "d-20261231-5",
+      "kind": "edit",
+      "file": ".claude/agents/research-scout.md",
+      "before": "  \"collected_at\": \"YYYY-MM-DD\",\n",
+      "after": "  \"collected_at\": \"YYYY-MM-DD\",\n  \"past_rows\": 0,\n",
+      "note": "2/2。2件を1つのコミットにまとめる。d-20261225-2 の revert の後に当てる"
+    },
+    {
+      "decision_id": "d-20261231-6",
+      "kind": "edit",
+      "file": ".claude/agents/publisher.md",
+      "before": "verify の REPORT.md・log.md・example/、",
+      "after": "verify の REPORT.md・log.md・example/ と、計測・確認に使ったスクリプトと生データ（raw/、作業場所の直下にある csv・json・jsonl・txt・sh・py、REPORT.md か log.md が名前を挙げている補助フォルダー）、explore/measure/（計測のスクリプトと生データ）。どちらも、ビルドで出来た物・取得した書庫・実行ファイル・モデルの重みは除く。続けて、",
+      "note": "1/3。3件を1つのコミットにまとめる"
+    },
+    {
+      "decision_id": "d-20261231-6",
+      "kind": "edit",
+      "file": ".claude/agents/verifier.md",
+      "before": "3. 動かすたびに、実行したコマンドと出力を `log.md` に追記する（出力は長ければ要点 40 行まで）。",
+      "after": "3. 動かすたびに、実行したコマンドと出力を `log.md` に追記する（出力は長ければ要点 40 行まで）。\n   記事の数字の元になった計測スクリプトと生データは、作業場所の `raw/` に置き、`log.md` にファイル名を書く。`/tmp` など作業場所の外で動かした時も、終わる前に `raw/` へ写す（ビルドで出来た物・取得した書庫・実行ファイルは写さない）。",
+      "note": "2/3。3件を1つのコミットにまとめる"
+    },
+    {
+      "decision_id": "d-20261231-6",
+      "kind": "edit",
+      "file": ".claude/agents/explore-maker.md",
+      "before": "1. 計算や正誤は、部品と別に Python の短いスクリプトか出典の例で計算し直して合わせる。",
+      "after": "1. 実際に計測した時は、使ったスクリプトと生データを `runs/<日付>/explore/measure/` に残す（実行ファイルは除く）。計算や正誤は、部品と別に Python の短いスクリプトか出典の例で計算し直して合わせる。",
+      "note": "3/3。3件を1つのコミットにまとめる"
+    }
+  ],
+  "user_proposals": []
+}

@@ -1,0 +1,197 @@
+{
+  "round": 1,
+  "critiques": [
+    {
+      "proposal_id": "p1",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "『復旧の公式発表は確認できていない』は古い。出典に挙げた運営のスレッドの1件目が 2026-12-30 15:36 UTC に更新され、『本番データベースの全部の成果物を手元の写しとチェックサムで照合し、破損や改ざんの証拠は見つからなかった』『ダウンロードは再開、アップロードは停止のまま』と書いている。提案はこのスレッドの2ページ目だけを見ている。『入れ直してよいか』には運営の見解が既に出ており、記事の前提と why_now の書き直しが要る。逆に、本物の Galaxy でオンラインの verify を試せる可能性も出た（提案は『本物では試していないと明記』で止めている）。",
+          "evidence": "https://forum.ansible.com/t/47041.json の1件目（cooked と updated_at を 12-31 に curl で確認）"
+        },
+        {
+          "aspect": "事実",
+          "problem": "HN の出典が違う。656点・193コメントは id=51090466（Lava の第一報 /blog/ansible-galaxy-compromise）。提案が挙げた id=51079983 は停止を扱う別の投稿で 249点・95コメント。同じ段落の Lava の URL（ansible-galaxy-zero-day-breach）は後から出た技術詳細で、第一報ではなく、HN でも4〜5点。collect/global_platforms.json の URL の組み違いを引き継いだとみられる。",
+          "evidence": "https://hn.algolia.com/api/v1/search?query=ansible%20registry と https://hacker-news.firebaseio.com/v0/item/51079983.json を 12-31 に確認"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "結論の大部分は既に書かれている。Lava の技術詳細は『オンラインの verify は Galaxy 自身の写しと比べるので、ファイルとチェックサムの両方を替えられると通る』『元の書庫の SHA-256 を比べる』『署名は信頼する鍵で確かめる』まで述べる。safeguard.sh の2026年10月の2本は、verify がサーバーの写しを基準にすること、既定の必要数、+ の意味を説明する。提案の novelty はこの3本に触れていない。残る新しさは『全部の組の実際の出力』だけ。",
+          "evidence": "https://lava.security/blog/ansible-galaxy-zero-day-breach 、https://safeguard.sh/resources/blog/ansible-galaxy-collection-verify-what-it-checks 、https://safeguard.sh/resources/blog/ansible-signed-collections-keyring-required-signature-count"
+        },
+        {
+          "aspect": "価値",
+          "problem": "足す分の中心の『署名の3条件』は、題名の Ansible Galaxy を使う読者の多くに当てはまらない。StepSecurity は調べたコレクションがどれも signatures: [] だったとし、署名はこの件では役に立たないと書く。提案も how の終わりで認めているが、題名と導入からは分からない。",
+          "evidence": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+        },
+        {
+          "aspect": "実行",
+          "problem": "鍵束の指定忘れの観察は、私も同じ版（ansible-core 2.22.1）と自作の模擬サーバーで再現した（署名あり、+all、--keyring なし → rc=0、署名の警告なし）。ただし次の2点が提案に無い。(1) ソースには警告の文があるが、判定が署名を取り直す（with_signatures_repopulated）前にあるため install では出ない、と読める。(2) 同じ条件でオンラインの verify を動かすと『Skipping signature verification』の警告が出る。『警告が出ない』は install に限った話で、そう書かないと誤りになる。",
+          "evidence": "ansible-core 2.22.1 の ansible/galaxy/collection/__init__.py 756〜768行と、12-31 の手元の実行"
+        },
+        {
+          "aspect": "方針",
+          "problem": "Rust の延長に d-20261225-5 の『順番待ちの1回だけの延長』は使えない。その metric が認めるのは『p4 か d-20261223-3 が後ろにずれて順番が回らなかった時』だけで、新しい題材の割り込みは含まない。一方、Rust を 01-03 に出すなら今の expires（01-03）と review_on（01-03）に収まるので、延長の必要も示されていない。割り込みで Rust の予備日はなくなる。",
+          "evidence": "data/meeting/decisions.jsonl の d-20261225-5 の metric、runs/2026-12-31/meeting/brief.json の agenda.items"
+        }
+      ],
+      "would_accept_if": "運営の 12-30 の更新を反映して why_now と『書かないこと』を直す。HN の URL を直す。Lava と safeguard.sh を既存の記事として挙げ、新しい点を『全部の組の実測』に絞る。署名が Galaxy の多くのコレクションには無いことを導入で書く。警告の有無を install と verify に分けて書く。Rust は 01-03 のまま動かすだけにするか、延長が要るなら規則の例外として承認者に明示して求める。"
+    },
+    {
+      "proposal_id": "p2",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "新規性",
+          "problem": "提案の核と同じ道具が既にある。guglielmo.io の McNemar 計算ツールは、同じ問題で2つの AI を比べる用途と明記し、『両方合格・A だけ合格・B だけ合格・両方不合格』の4つを入れると、正確な二項計算の p 値、差と95%区間、文章の結論を出す。提案が開いた同じサイトの必要数ツールから、このページへリンクがある。novelty の『A だけ正解・B だけ正解の数を入れる欄は確認できなかった』は、開いた2ページについては正しくても、結論を誤らせる。英語版（/en/）は特に新しさが薄い。",
+          "evidence": "https://guglielmo.io/tools/mcnemar-test-calculator （https://guglielmo.io/tools/llm-eval-sample-size-calculator からリンク）"
+        },
+        {
+          "aspect": "価値",
+          "problem": "残る違いは『日本語』と『あと何問』だけ。その『あと何問』は、観測した割合が続くと仮定して出すため、少ない問題数では大きく外れる。例の 4対0（50問）では、割合（8%が全部 A）をそのまま延ばすと、80%の見込みに約98問で足りると出る（6対0で初めて0.05を下回るため）。真の値が提案の模擬と同じ 15%対5% なら、4問が全部 A に寄ることは約32%の確率で起き、80%の見込みに要るのは約160〜170問（私の計算）。『小さな比較の読み違いを減らす』道具が、一番小さな比較で楽観的な数を出す。",
+          "evidence": "提案の how の(4)と【下見の計算】。二項計算は 12-31 に手元で実行"
+        },
+        {
+          "aspect": "事実",
+          "problem": "下見の計算は数え直して合っていた: 12対4＝0.077、4対0＝0.125、6対0＝0.031、9対1＝0.021（提案は 0.022。0.0215 の丸めの差）。模擬も 50問24%、100問56%、200問87%、50問での同点以上7%で一致した。ただし根拠に挙げた論文の4.2節は、差の標準誤差を使う方法で、McNemar の検定には私が読んだ範囲（末尾約2万字を除く）で触れていない。正確な二項計算の出典としては使えない。",
+          "evidence": "https://arxiv.org/html/2411.00640v1 、12-31 の手元の計算"
+        },
+        {
+          "aspect": "企画",
+          "problem": "mini-tools は試験中で、続けるか終えるかの評価日が 2027-01-05。この提案は評価の後の 01-07 を予約し、p3 も続けて 01-09 を mini-tools で埋める。評価の前に3本目と4本目を約束する形になる。",
+          "evidence": "config/series.json の mini-tools（status: trial、review_on: 2027-01-05）"
+        },
+        {
+          "aspect": "価値",
+          "problem": "demand の根拠は『比べた記事が2本あった』だけで、差が本物かを知りたいという疑問が検索・話題になっている証拠が無い。/explore-run の題材の条件は『多くの人が検索する・話題にしている疑問』と根拠の URL を求める。挙げた Zenn の記事は統計を使わないが、1回だけの実行であることや一部の差がはっきりしないことは自分で断っている。",
+          "evidence": "https://zenn.dev/mediiiiium/articles/open-weights-vs-claude-50-questions 、.claude/commands/explore-run.md の 1"
+        }
+      ],
+      "would_accept_if": "guglielmo.io の計算ツールを既存として挙げ、それでも作る理由を日英それぞれで書く。『あと何問』は1つの数ではなく幅で出すか、片方だけ正解が少ない時は出さない。二項計算の一次資料を今決める。mini-tools が 01-05 の評価で続くことを条件にする。"
+    },
+    {
+      "proposal_id": "p3",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "『go の5件に × は1つも無い』は発見ではなく、判定の決まりの言い換え。business-analyst は『× が1つでもあれば原則 no-go』と決めている。件数は数え直して合っていた（42件、go 5、no-go 37、『競合と差別化』の × 28件＝76%、× が1項目だけ17件、うち11件が同項目）。しかし『どこで止まったか』の分布は、当サイトの採点の決まりと AI の判定を映したもので、読者の技術が止まる場所の目安にはならない。",
+          "evidence": "runs/*/ideas/analysis/*.json の集計、.claude/agents/business-analyst.md 46行"
+        },
+        {
+          "aspect": "実行",
+          "problem": "質問と件数が対応しない。採点の項目に『発表元が既に売っている』『論文が用途を否定』『既存品の値段を知っている』は無く、質問3に一番近い『知財とライセンス』の × は42件中3件しかない。studentsim（データが非商用）と nec-vlm（コードが研究目的だけ）も、この項目は △。reason を読み直して数える作業は、p4 で読み方によって数が動いたのと同じ種類で、『件数の誤りの must が0件』を審査役が確かめる基準が無い。",
+          "evidence": "runs/2026-12-27/ideas/analysis/studentsim-ai-tutor-testbed.json と runs/2026-12-31/ideas/analysis/nec-vlm-small-damage-triage.json の checks"
+        },
+        {
+          "aspect": "価値",
+          "problem": "見る人が増える根拠が無い。why_now は当サイトの内部の事情（捨てた分析の再利用）だけで、検索や話題の URL が1つも無い。/explore-run は題材を『検索・話題になっている IT の疑問』とし、demand の URL を求めるので、このままでは explore_select を通らない。",
+          "evidence": "proposals.json の p3.why_now、.claude/commands/explore-run.md の 1"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "novelty の2つの URL は本文を読んでいないと自分で書いている。SMU のページを開くと、既存のものとの違い、TRL の段階、必要な開発、投資家が見る点を問う静的な案内で、件数との比較は無かった。sogyotecho.jp は robots.txt を取得できず確かめられなかった。日英で各1回検索した範囲では、実際の検討件数と比べる無料の診断は見つからなかった（網羅的ではない）。違いそのものは成り立つ見込みがある。",
+          "evidence": "https://smu.edu/provost/research/technologytransfer/transfercommercialization/commercialviability"
+        },
+        {
+          "aspect": "企画",
+          "problem": "p2 に続く mini-tools で、評価日（2027-01-05）より後の枠を2つ続けて予約する。題名『事業になる？』は判定を期待させるが、中身は判定も点数も出さず、期待と結果がずれる。",
+          "evidence": "config/series.json の mini-tools、proposals.json の p3.how"
+        }
+      ],
+      "would_accept_if": "検索か話題の根拠 URL を示す。件数は checks の項目と1対1で対応する質問だけに付け、× があれば no-go という決まりをページに書く。題名を『判定』ではなく『点検』と分かる形にする。mini-tools の 01-05 の評価を待つ。"
+    },
+    {
+      "proposal_id": "p4",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "22件の reason を全部読み直した。no-go 22件という母数は正しい。提案の10件は、どれも reason に該当する記述があるが、数は線の引き方で8〜11件に動く。actions の定義どおり（org_sells は『既に売っている・独占している』）に数えると8件: pnnl-red-mud、nec-vlm、studentsim、fools-gold、sparse-supervision、lazarus、flashprove、llm-jp-live。toshiba-atlas は『現場適用を進める』、ntt-doc-code は『サービス化も視野』で、まだ売っていないので外れる。逆に、提案に無い ibm-proginf（要件の漏れを検出できない、アダプタ未公開）を paper_limits に入れると、10件は11件になる。",
+          "evidence": "runs/2026-12-23〜31/ideas/analysis/*.json の reason、runs/2026-12-29/ideas/analysis/ntt-doc-code-traceability-ai-ready.md 16行"
+        },
+        {
+          "aspect": "価値",
+          "problem": "狙う原因がずれている。同じ22件のうち20件は『既存では足りずに払う顧客を示せない』が reason に入っている（入らないのは ibm-proginf と pnnl-red-mud だけ）。3種類の事実はその横に添えられたものが多く、studentsim と nec-vlm のライセンスは採点では △ で、× の理由ではない。先に見つけても、代わりに選ぶ研究が同じ理由で落ちるなら go は増えない。",
+          "evidence": "同じ analysis の reason と checks、runs/2026-12-31/meeting/brief.json の runs[].handover（12-25、12-27）"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "直近の go 2件にも blockers が付き、後回しになりうる。xrcmos は共同開発したソニーが同じ画素構造のセンサーを IMX711 として商品化済みで、org_sells に当たりうる。pdd-kit は『研究プロトタイプ』と明記され、paper_limits の『試作段階だと書いている』に当たる。提案は no-go だけを数え、go に当てはめた時の誤検知を調べていない。",
+          "evidence": "runs/2026-12-29/ideas/analysis/xrcmos-3d-stacked-element-imaging.md 14行、pdd-kit-proof-driven-development.md 13行"
+        },
+        {
+          "aspect": "実行",
+          "problem": "『手順2で開いたページに書いてあるので WebFetch は増えない』は多くの例で成り立たない。分析が使った出典は、pnnl は energy.gov と州の発表、ntt は cloud.watch の記事、nec のライセンスは GitHub の LICENSE、studentsim は EF と Hugging Face の規約、llm-jp-live は Hugging Face のモデルカード、fools-gold と sparse-supervision は論文本文で、scout の primary_url とは別のページ（fools-gold と sparse-supervision は paper_url）。10件のうち、分析がこの事実の出典に primary_url を挙げているのは toshiba-atlas と flashprove だけ（primary_url の側に同じ記述があるかまでは開いて確かめていない）。書いていなければ scout は not_stated とし、見落としは減らない。",
+          "evidence": "各 analysis の source と、runs/*/ideas/scout/*.json の primary_url の比較"
+        },
+        {
+          "aspect": "実行",
+          "problem": "scout の notes には既に書かれていて、それでも選ばれた例がある。flashprove は『独立したセキュリティ監査なし』、lazarus は『誤検出率9.7%は実運用では高め』『差分がないと確実な検出はできない』。欄を足すより、idea_select が notes をどう使うかの問題かもしれないが、提案はそこを分けて調べていない。",
+          "evidence": "runs/2026-12-23/ideas/scout/us_corporate.json、runs/2026-12-27/ideas/scout/us_corporate.json の notes"
+        },
+        {
+          "aspect": "指標",
+          "problem": "(2) の基準45%は比べられない。blockers の欄が無かった時期の10件を全部『見落とし』と数えているので、欄に少しでも書けば必ず下がる。さらに分子は読み手で8〜11件に動き、線の25%は3回分の no-go が10件程度なら1件の差で合否が変わる。また d-20261227-4（demand）、d-20261225-2（unmet_need）、p5 と同じ scout・同じ 01-05 で評価するので、効果を分けられない。",
+          "evidence": "proposals.json の p4.metric、data/meeting/decisions.jsonl の d-20261227-4"
+        }
+      ],
+      "would_accept_if": "基準を actions の定義で数え直す（8件）。go の5件にも当てはめ、誤って後回しになる件数を示す。論文本文・LICENSE・モデルカードを curl で読む手順を入れるか、primary_url で分かる範囲に目的を狭める。『試作段階』だけでは後回しにしない線を決める。(2) を、変更前の scout の notes も含めて数えた基準に替える。"
+    },
+    {
+      "proposal_id": "p5",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "指標",
+          "problem": "『3回とも past.tsv がある』は、後の会議では確かめられないおそれがある。idea_select のコミットは selected.json だけで、publisher の許可一覧の ideas/ 以下にも past.tsv は無い。p6 が直そうとしているのと同じ漏れを新しく作り、p6 の actions にも past.tsv は入っていない。",
+          "evidence": "actions（idea-run.md）、.claude/commands/idea-run.md の 2の手順4、.claude/agents/publisher.md の手順1"
+        },
+        {
+          "aspect": "事実",
+          "problem": "数え直した結果: 134行、再登場 6件（12-27 に4件、12-29 に0件、12-31 に2件）、候補54件（19＋15＋20）は正しい。違うのは2点。大きさは約14KBではなく 18,053バイト。『134件』は行数で、12-19〜12-23 の行には1行に2〜3件の研究をまとめたものがある（例: ntt-toshiba-cloud-plc-900km / open-apn-… / ntt-programmable-…）ので、研究の数ではない。",
+          "evidence": "提案のコマンドを 12-31 の時点で実行した出力、runs/2026-12-19/ideas/selected.json の rejected"
+        },
+        {
+          "aspect": "実行",
+          "problem": "『外した』の行には発表元も URL も無く、多くは scout が付けた slug と理由だけ。提案は『slug が違っても発表元と中身が同じなら同じ研究』と判定させるが、その材料が一覧に無い行が多い。例: 12-25 の ntt-mmwave-rotating-blade-inspection と 12-27 の ntt-wind-blade-mmwave-drone は、理由の文から推測するしかない。",
+          "evidence": "past.tsv の『外した』の行、runs/2026-12-25 と 2026-12-27 の ideas/selected.json"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "『新しい材料が出た時だけ出し直してよい』は、12-27 のように次点だった研究（canos、12-29 の toshiba-realtime-blackbox-sbm）も締め出す。落ちた理由が研究の弱さか枠の不足かを一覧から区別しない。候補が少ない回（平均12件の下限）に効く。",
+          "evidence": "runs/2026-12-27 と 2026-12-29 の ideas/selected.json の rejected（『large の次点』）"
+        }
+      ],
+      "would_accept_if": "past.tsv を残す方法を決める（コミットの対象に入れるか、指標を『scout.note に past=<行数> がある』のように progress.json から読める形に替える）。次点は出し直してよいと書く。数字を 18KB・134行に直す。"
+    },
+    {
+      "proposal_id": "p6",
+      "severity": "minor",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "漏れ2回の主張は確かめた。fd9fb13 は controls/ と layout-synthetic/ の6ファイル、aff23a1 は verify の raw/ と explore/measure/ を後から足している。置き換える文も publisher.md に1か所だけで、適用できる。",
+          "evidence": "git show --stat fd9fb13、aff23a1"
+        },
+        {
+          "aspect": "指標",
+          "problem": "気づかれない漏れを数えられない。12-29 の log.md は『計測に使った matrix.sh と bench.py は /tmp にあり、リポジトリには入れていない』と書くが、申し送りには無い。基準の『直近3回で2件』はこれを含まず、変更後に同じことが起きても『申し送り0件、後からのコミット0件』で達成になる。why_now の害（数字を後から確かめられない）がそのまま残る。",
+          "evidence": "runs/2026-12-29/verify/openssh-10-7-default-key-post-quantum/log.md 217行、runs/2026-12-29/SUMMARY.md"
+        },
+        {
+          "aspect": "実行",
+          "problem": "名前で許可しても、置き場所の決まりが無い。.claude/ の中に raw/ や measure/ に置くという指示は無く、過去の回は results.csv・timev.txt（12-25）や results-*.jsonl（12-23）のように verify の直下に置いている。新しい文はフォルダーだけを許し、直下のファイルは対象外のまま。",
+          "evidence": "git ls-files 'runs/*/verify/*'、.claude/ を grep した結果"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "『（計測のスクリプトと生データ。同じものは除く）』の『同じもの』が何と同じかは読み取れない。controls の除外（ビルド物・取得した書庫・実行ファイル）のことなら、そう書かないと publisher の判断が回ごとに変わる。",
+          "evidence": "proposals.json の p6.actions[0].new"
+        }
+      ],
+      "would_accept_if": "直下の生データ（csv・jsonl・txt）と計測スクリプトも対象に入れる。『同じものは除く』を具体的に書く。指標に『REPORT.md か log.md が挙げる計測スクリプトと生データが、コミットに全部ある』を足す。p5 を通すなら ideas/past.tsv の扱いも合わせる。"
+    }
+  ]
+}

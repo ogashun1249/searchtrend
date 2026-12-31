@@ -83,31 +83,31 @@
       "note": "987c32e。日英とも200"
     },
     "meeting_brief": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "meeting_propose": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "6件"
     },
     "meeting_critique": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "fatal 0, major 5, minor 1"
     },
     "meeting_rebut": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "revised 3, withdrawn 3。fatal なしのため2回目の批判は無し"
     },
     "meeting_decide": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "承認3・却下3、評価 keep 2・revert 1"
     },
     "meeting_apply": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "revert 95fdb2b、適用 45733db・a5045ba"
     },
     "meeting_publish": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     }
   },
@@ -411,7 +411,79 @@
       "stage": "explore_publish",
       "status": "done",
       "note": "987c32e。日英とも200"
+    },
+    {
+      "at": "2026-12-31T00:18:41+00:00",
+      "stage": "meeting_brief",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:18:41+00:00",
+      "stage": "meeting_brief",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:18:41+00:00",
+      "stage": "meeting_propose",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:24:29+00:00",
+      "stage": "meeting_propose",
+      "status": "done",
+      "note": "6件"
+    },
+    {
+      "at": "2026-12-31T00:24:29+00:00",
+      "stage": "meeting_critique",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:30:21+00:00",
+      "stage": "meeting_critique",
+      "status": "done",
+      "note": "fatal 0, major 5, minor 1"
+    },
+    {
+      "at": "2026-12-31T00:30:21+00:00",
+      "stage": "meeting_rebut",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:33:55+00:00",
+      "stage": "meeting_rebut",
+      "status": "done",
+      "note": "revised 3, withdrawn 3。fatal なしのため2回目の批判は無し"
+    },
+    {
+      "at": "2026-12-31T00:33:55+00:00",
+      "stage": "meeting_decide",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:37:43+00:00",
+      "stage": "meeting_decide",
+      "status": "done",
+      "note": "承認3・却下3、評価 keep 2・revert 1"
+    },
+    {
+      "at": "2026-12-31T00:37:43+00:00",
+      "stage": "meeting_apply",
+      "status": "done",
+      "note": "revert 95fdb2b、適用 45733db・a5045ba"
+    },
+    {
+      "at": "2026-12-31T00:37:43+00:00",
+      "stage": "meeting_publish",
+      "status": "done",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-31T00:18:38+00:00"
+  "updated_at": "2026-12-31T00:37:43+00:00"
 }
