@@ -43,13 +43,33 @@ model: sonnet
 3. 社会実装の状況を WebSearch で調べる（英語と日本語の両方。例: `<技術名> startup`、`<技術名> 製品化`、`<技術名> 商用`）。
    見つかった製品・企業は `existing_products` に URL つきで残す。
 4. 候補は 3〜6 個。条件を満たすものが少なければ少ないままでよい（数合わせをしない）。
-5. 過去に扱った研究と重複させない: `ls content/ideas/` と、直近の `runs/*/ideas/selected.json` を見る。
+5. 過去に扱った研究と重複させない。手順2で WebFetch を使う前に、`ls content/ideas/` と、次のコマンドが出す過去の候補の一覧（日付・id・発表元・一次情報の URL・扱い）を見る。
+```
+python3 - <<'E'
+import json,glob,os
+today='<日付>'; done={os.path.basename(f)[:-5] for f in glob.glob('runs/*/ideas/analysis/*.json')}
+rej=[x if isinstance(x,str) else json.dumps(x,ensure_ascii=False) for f in glob.glob('runs/*/ideas/selected.json') for x in json.load(open(f)).get('rejected') or []]
+n=0
+for f in sorted(glob.glob('runs/*/ideas/scout/*.json')):
+    day=f.split('/')[1]
+    if day>=today: continue
+    for x in json.load(open(f)).get('candidates') or []:
+        i=str(x.get('id')); s='分析済み' if i in done else '次点' if any(i in r and '次点' in r for r in rej) else '見送り'
+        n+=1; print(day,i,str(x.get('org'))[:24],x.get('primary_url'),s,sep='\t')
+print('past_rows',n)
+E
+```
+   URL が同じか、発表元と研究の中身が同じなら、id が違っても同じ研究とみなす。扱いが「分析済み」の研究は、前回の後に新しい材料（製品化、コードや重みの公開、新しい実証結果）が出た時だけ候補にし、`notes` に「再検討: 前回の日付と、新しい材料の URL」を書く。
+   「見送り」の研究は、その日の `runs/<前回の日付>/ideas/selected.json` の `rejected` で前回の理由を見る。理由が研究そのものの弱さなら「分析済み」と同じ扱いにする。枠の不足や同じ回の他の候補との重なりが理由に入っているか、理由が見つからなければ候補にしてよく、`notes` に「前回の見送り: 日付と理由」と書く。
+   「次点」の研究は、新しい材料が無くても候補にしてよい。`notes` に「前回の次点: 日付」と書く。迷う時は候補にして `notes` に「同じ研究の可能性: 日付と id」と書く。
+   出力の JSON には、最後の行の件数を `past_rows` に写す（動かなければ 0 にして、`errors` に理由を書き、続ける）。
 
 ## 出力: 依頼された出力パス（例 runs/<日付>/ideas/scout/<group>.json）
 ```json
 {
   "group": "us_corporate",
   "collected_at": "YYYY-MM-DD",
+  "past_rows": 0,
   "candidates": [
     {
       "id": "短い英小文字のスラッグ",
