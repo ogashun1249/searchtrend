@@ -1,10 +1,10 @@
 ---
-title: "ZJIT vs YJIT on Ruby 4.1: no clear difference in 3 workloads"
+title: "ZJIT vs YJIT: Ruby 4.1 speed-up features measured on 3 workloads"
 keyword: ZJIT vs YJIT
 slug: ruby-4-1-zjit-vs-yjit-warmup
 date: 2026-12-31
 level: Beginner
-description: ZJIT vs YJIT measured on Ruby 4.1.0 with three small workloads. Total time showed no clear difference, and both beat running without a JIT. Script included.
+description: "ZJIT vs YJIT on Ruby 4.1.0: no difference on three small workloads, and both beat no JIT. Learn how they work and how to measure your own code."
 category: devtools
 tags: [ruby, zjit, yjit, benchmarking]
 stack: [Ruby 4.1.0, ZJIT, YJIT, Liquid 5.14.1, Ubuntu 24.04]
@@ -13,37 +13,58 @@ sources:
   - https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/
   - https://speakerdeck.com/nao_072/20261030-lt
 verify_dir: runs/2026-12-31/verify/ruby-4-1-zjit-vs-yjit-warmup
-source_sha: ee605182f4b7
+source_sha: 8870a67f7aa3
 ---
 
 > **Key points**
-> - In Ruby 4.1, {{ZJIT|A new JIT introduced in Ruby 4.0, developed as the next generation of YJIT}}, which speeds up a program while it runs, is now ready for production use.
-> - On three small workloads on our machine, both ZJIT and the existing {{YJIT|The JIT that Ruby has long used in production. Enable it by passing --yjit at startup}} finished sooner than running without them. **ZJIT and YJIT showed "no difference" in all three workloads**.
-> - If you have Ruby programs that repeat the same work many times, such as aggregation or template rendering, you can compare the two by changing one startup argument.
+> - In version 4.1 of the Ruby programming language, a new speed-up feature called {{ZJIT|A new JIT introduced in Ruby 4.0, developed as the next generation of YJIT}} is now ready for production use.
+> - On three workloads on our machine, both ZJIT and the existing {{YJIT|The JIT that Ruby has long used in production. You enable it by passing --yjit at startup}} finished sooner than running without them. **Between ZJIT and YJIT, all three showed "no difference"**.
+> - If you have a Ruby program that repeats the same work, you can compare them by changing one startup option.
 
 ## Overview: why Ruby 4.1 calls for a ZJIT vs YJIT comparison
 
-Ruby 4.1.0 was released on December 25, 2026, and there are now more cases where you need to compare ZJIT and YJIT and pick one. The [official announcement](https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/) encourages YJIT users to try ZJIT too and use whichever is faster for their application.
+Ruby is a programming language used to build web services, among other things. Ruby 4.1.0 was released on December 25, 2026, and there are now more situations where you compare ZJIT and YJIT and choose between them.
 
-In the official measurements as of December 22, ZJIT was faster than YJIT in 30 of 49 benchmarks, excluding small microbenchmarks, but about 3% slower on average across 16 benchmarks closer to real applications. These are not our measurements, and the workloads and conditions differ from ours.
+### Why can Ruby be slow?
 
-Both are {{JIT|Short for Just-in-Time. A technique that speeds up a program by converting frequently used parts into machine code while it runs}} compilers. Their weak point is the length of {{warmup|The preparation period until the JIT has found and converted the frequently used parts and reaches its full speed}}.
+The CPU, the part of a computer that does the calculating, cannot read the Ruby code people write. Ruby turns the code into small instructions and reads them one by one as it runs them. When a program passes through the same place many times, that overhead adds up.
 
-According to [an article by Shopify's development team](https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/), in the company's app that serves storefront pages, warmup took 35 to 45 minutes with ZJIT and 5 to 10 minutes with YJIT. Once warmed up, their speed was roughly on par.
+So the frequently used parts are converted into a form the CPU can read directly. This is called {{JIT|Short for Just-in-Time. A technique that speeds up a program by converting frequently used parts into machine code while it runs}} compilation.
 
-In Japanese, there is an earlier [slide deck comparing warmup with no JIT, YJIT and ZJIT as of Ruby 4.0](https://speakerdeck.com/nao_072/20261030-lt). We used 4.1.0 and measured where the total time from the start crosses over.
+Think of a recipe in a foreign language. Ordinary Ruby is a cook who translates it line by line every time. A JIT writes down the translation of dishes that are cooked often. Writing it down takes time, but from then on you can cook without translating.
+
+Unlike in the analogy, the conversion is not done for a whole dish at once. It is done for each part that is called often.
+
+### How YJIT and ZJIT are related
+
+Both are JITs that come with Ruby. YJIT has been used in production for some time, and ZJIT is its next generation. The [official announcement](https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/) encourages YJIT users to try ZJIT too and use whichever is faster.
+
+However, on 16 performance tests close to real applications, ZJIT was about 3% slower on average on one date (December 22, official announcement) and about 2% faster on another (the 25th, [developers' article](https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/)).
 
 ## How it works: conversion takes time before things get faster
 
-![How Ruby code first runs one instruction at a time, then gets faster once ZJIT converts frequently called parts into machine code](fig:how-it-works)
+![How Ruby code runs one instruction at a time, and ZJIT turns frequently called parts into machine code](fig:how-it-works)
 
-Ruby normally turns your code into internal instructions and runs them with an {{interpreter|A mechanism that reads a program's instructions one by one and executes them on the spot}}. When a JIT is enabled, the parts that are called many times are converted into {{machine code|A sequence of instructions the CPU can read and execute directly, produced by converting code written by people}}.
+Without a JIT, everything stays on the upper path in the figure. An {{interpreter|A mechanism that reads a program's instructions one by one and executes them on the spot}} runs the instructions one at a time.
 
-According to `ruby --help`, ZJIT by default starts converting after 30 calls. Conversion also takes time, so it can lose to no JIT at the beginning.
+With a JIT, code also starts on the upper path. Only the parts called many times move to the lower path, where they become {{machine code|A sequence of instructions the CPU can read and execute directly, produced by converting code written by people}}. According to `ruby --help`, ZJIT by default starts converting after 30 calls.
 
-ZJIT in 4.1 can now inline small methods and the {{block|A chunk of processing passed to a method. In loops such as each, it describes what to do for each item}} passed to them into the caller. The official announcement gives the example of merging `each` and its block into a single loop.
+### Warmup: the preparation before full speed
 
-If you start `ruby` with no options, the JIT is disabled. In the 4.1.0 build on our machine, `--jit` means the same as `--yjit`, so write `--zjit` to use ZJIT.
+Conversion takes time too, so a JIT can lose at the start. The period until conversion has progressed and full speed is reached is called "warmup".
+
+In the developers' article, for Shopify's app that serves storefront pages, warmup took 35 to 45 minutes with ZJIT and 5 to 10 minutes with YJIT.
+
+### Cumulative time: compare the total from the start
+
+Cumulative time is the total from the start of the first run to the end of a given run. The numbers below are made up for explanation.
+
+| Method | Cumulative to run 3 | Cumulative to run 10 |
+|---|---|---|
+| No preparation. 5 s every run | 15 s | 50 s |
+| With preparation. 20 s first, then 1 s | 22 s | 29 s |
+
+For the speed of one run, "1 s" wins. But if the job ends after three runs, the method with no preparation finishes first. That is why we compared cumulative time.
 
 ## Hands-on: measuring cumulative time on three workloads
 
@@ -51,57 +72,78 @@ If you start `ruby` with no options, the JIT is disabled. In the 4.1.0 build on 
 
 | Item | Version / details |
 |---|---|
-| OS | Ubuntu 24.04.5 LTS (virtual machine, x86_64) |
+| OS | Ubuntu 24.04.5 LTS (x86_64) |
 | CPU / memory | Intel Xeon 2.30GHz, 4 cores / 15GiB |
 | Ruby | 4.1.0 (built from the official source) |
-| Build tools | gcc 13.3.0, {{Rust|A programming language focused on safety and speed. Used to build Ruby including ZJIT}} 1.100.1 (ZJIT requires 1.85.0 or later), libssl-dev, libyaml-dev, zlib1g-dev |
+| gcc | 13.3.0. A tool that turns C code into a runnable form |
+| {{Rust|A programming language focused on safety and speed. Used to build Ruby including ZJIT}} | 1.100.1. Including ZJIT requires 1.85.0 or later |
+| libssl-dev, libyaml-dev, zlib1g-dev | Components for, in order, encrypted communication, reading and writing YAML (a format used for configuration files and more), and compression |
 | Additional library | {{Liquid|A Ruby library for filling data into templates such as HTML}} 5.14.1 |
+
+Assembling source (the original code) into a runnable form is called a build. The three rows starting with gcc are the tools for that.
 
 ### Steps
 
-1. Create a working directory and move into it. Everything from here starts at `~/jittry`.
+1. Install the build tools. Type this in a terminal (a screen where you enter commands as text). `sudo` means run as an administrator. It succeeded if it finishes without any line starting with `E:`.
+
+```bash
+sudo apt-get update && sudo apt-get install -y build-essential curl libssl-dev libyaml-dev zlib1g-dev
+```
+
+gcc is included in `build-essential`. We ran this as an administrator without `sudo`. We have not checked it on a clean Ubuntu install.
+
+Install Rust by following [the official installation page](https://www.rust-lang.org/tools/install). The default Rust on Ubuntu 24.04 is 1.75, which is too old for ZJIT. After installing, reopen the terminal. It succeeded if `rustc --version` shows 1.85.0 or later.
+
+2. Create a working folder (directory) for the files and move into it. It succeeded if nothing is printed.
 
 ```bash
 mkdir -p ~/jittry && cd ~/jittry
 ```
 
-2. Download the official source.
+3. In `~/jittry`, download the Ruby 4.1.0 source. It succeeded if you have `ruby-4.1.0.tar.gz`.
 
 ```bash
 curl -fLO https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz
 ```
 
-3. Check it against the {{SHA-256|A 256-bit value computed from a file's contents. If it matches the official value, you know it is the same file}} value in the official announcement. Continue if it prints `OK`.
+4. To make sure it is the right file, check it against the {{SHA-256|A 256-bit value computed from a file's contents. If it matches the official value, you know it is the same file}} value in the official announcement. It succeeded if it prints `OK`. If not, go back to step 3.
 
 ```bash
 echo "26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3  ruby-4.1.0.tar.gz" | sha256sum -c
 ```
 
-4. Extract it and move inside.
+5. Unpack the compressed file and move inside. It succeeded if nothing is printed.
 
 ```bash
 tar xzf ruby-4.1.0.tar.gz && cd ruby-4.1.0
 ```
 
-5. Configure the build (run in `~/jittry/ruby-4.1.0`). In the summary at the end, check that `YJIT support` and `ZJIT support` are `yes`. If ZJIT is not `yes`, check with `rustc --version` that Rust is 1.85.0 or later, fix that and start over.
+6. In `~/jittry/ruby-4.1.0`, configure the build. `--prefix` sets where to install. It succeeded if `YJIT support` and `ZJIT support` show `yes` at the end. If not, check Rust from step 1. If it is missing or old, install it again and rerun the configuration.
 
 ```bash
 ./configure --prefix=$HOME/jittry/ruby --disable-install-doc
 ```
 
-6. Build and install. On our machine it took 3 minutes 11 seconds from configuration to finish.
+7. Build and install in the same place. On our machine it took 3 minutes 11 seconds including configuration. It succeeded if `ruby` appears in `~/jittry/ruby/bin`.
 
 ```bash
 make -j4 && make install
 ```
 
-7. Go back to `~/jittry` and install Liquid.
+8. Go back to `~/jittry` and install Liquid, used by one of the workloads. It succeeded if it prints `Successfully installed liquid-5.14.1`.
 
 ```bash
 cd ~/jittry && ./ruby/bin/gem install liquid -v 5.14.1 --no-document
 ```
 
-8. Save the measurement script. It measures no JIT, YJIT and ZJIT, starting a fresh process each time while rotating the order. We ran it with Japanese output labels, which are left as they are.
+9. Save the measurement program as `~/jittry/race.rb`. It does four things.
+
+- Starts a fresh Ruby for each of no JIT, YJIT and ZJIT
+- Repeats the same work and records the cumulative time after each run
+- Measures 10 times while changing the order, and reports the middle value and the range
+- Looks for the run where ZJIT overtakes the others
+
+The `JITS` line defines how each one is started, and the `COUNT.times` line records cumulative time. The program prints its labels in Japanese, and they are left as they are.
 
 ```{ .ruby title="~/jittry/race.rb" }
 # Usage: ruby race.rb work_fib.rb [rounds=10] [raw-data-output.jsonl]
@@ -160,7 +202,9 @@ end
 end
 ```
 
-9. Save three workloads. The first is a computation that calls itself repeatedly.
+10. Save three workloads of different kinds in `~/jittry`. `COUNT` is the number of repetitions and `WORK` is one run of the work.
+
+The first is a calculation that calls itself many times.
 
 ```{ .ruby title="~/jittry/work_fib.rb" }
 def fib(n) = n < 2 ? n : fib(n - 1) + fib(n - 2)
@@ -168,7 +212,7 @@ COUNT = 2_000
 WORK = -> { fib(20) }
 ```
 
-The second processes an array using many blocks.
+The second converts, filters and sums 5,000 numbers. The `{ |x| ... }` part is called a {{block|A chunk of processing passed to a method. In loops such as each, it describes what to do for each item}}.
 
 ```{ .ruby title="~/jittry/work_blocks.rb" }
 NUMS = (1..5_000).to_a
@@ -194,7 +238,7 @@ COUNT = 2_000
 WORK = -> { TEMPLATE.render("rows" => ROWS) }
 ```
 
-10. Run it in `~/jittry`. Run the other two the same way by changing the file name.
+11. Run the measurement in `~/jittry`. It succeeded if you see output like the one under Results. For the other two, change the file name.
 
 ```bash
 ./ruby/bin/ruby race.rb work_fib.rb
@@ -202,7 +246,7 @@ WORK = -> { TEMPLATE.render("rows" => ROWS) }
 
 ### Results
 
-This is the output for `work_fib.rb`.
+This is the output for `work_fib.rb`. `none` means no JIT. First, look at the `累積` (cumulative) values in the top three lines.
 
 ```text
 == work_fib.rb ==
@@ -213,13 +257,15 @@ none→zjit: 最後の累積は ZJIT が短い。入れ替わり 10/10 回、2 �
 yjit→zjit: 最後の累積は 差なし(幅が重なる)。入れ替わり 6/10 回、46.5 回目 (1-1717)、0.0059 秒 (0.0005-0.1116)
 ```
 
-In the labels, `累積` (`秒`) is cumulative time in seconds, `最大メモリ` is peak memory, `差なし(幅が重なる)` means no difference (ranges overlap), `ZJIT が短い` means ZJIT is shorter, and `入れ替わり` with `回目` is the number of sets with a crossover and the run where it happened.
+In these labels, `累積` is cumulative time, `秒` is seconds, `最大メモリ` is peak memory, `差なし(幅が重なる)` means no difference (ranges overlap), `ZJIT が短い` means ZJIT is shorter, `入れ替わり` is the number of sets in which ZJIT overtook the other, and `回目` marks the run where it did.
 
-Cumulative time was measured from just before the first run of the workload. It does not include Ruby's startup, library loading or data preparation.
-
-The figures below are the {{median|The value in the middle when measurements are sorted from smallest to largest. It is less affected by extreme values}} of 10 rounds, with the minimum to maximum in parentheses. When these ranges overlapped, we called it "no difference".
+Time is measured from just before the first run of the work. It does not include starting Ruby or preparation.
 
 #### Cumulative time to the end
+
+Times vary a little with each measurement, so we measured 10 times and took the {{median|The value in the middle when measurements are sorted from smallest to largest. It is less affected by extreme values}}. The parentheses show minimum to maximum.
+
+If the ranges overlap, the ranking could change, so we call it "no difference". Read the table across.
 
 | Workload | No JIT | YJIT | ZJIT |
 |---|---|---|---|
@@ -227,60 +273,44 @@ The figures below are the {{median|The value in the middle when measurements are
 | Blocks, 1,000 times | 0.625 s (0.535–0.913) | 0.344 s (0.298–0.450) | 0.323 s (0.282–0.506) |
 | Liquid, 2,000 times | 5.019 s (4.201–5.727) | 1.394 s (1.205–1.734) | 1.339 s (1.193–1.668) |
 
-In exchange, peak memory was slightly higher than without a JIT. The difference in medians was about 0.5 to 2 MB for fib and Liquid, and about 6 to 9 MB for blocks.
+In short, the effect of a JIT showed up in all three. We cannot say that either YJIT or ZJIT is faster. A second set of measurements led to the same conclusion. The numbers shown, including those in the figure, are from the first set.
 
-#### Run number and seconds at the crossover
+#### At which run does ZJIT overtake?
 
-This is the first run at which ZJIT's cumulative time dropped below the other's and was never overtaken again. One set is one measurement of each of the three configurations, and we compared 10 sets.
+This is the run where ZJIT's cumulative time became shorter than with no JIT and stayed that way. It is the point where the time spent converting has been won back.
 
-| Workload | No JIT to ZJIT | YJIT to ZJIT | What to pick (results in this environment) |
-|---|---|---|---|
-| fib | Run 2 (2–5), 0.0008 s (0.0006–0.0020). 10/10 sets | No difference (crossover in 6/10 sets) | Enable a JIT. Nothing decides between YJIT and ZJIT |
-| Blocks | Run 38 (2–266), 0.020 s (0.002–0.147). 10/10 sets | No difference (7/10 sets) | Same as above |
-| Liquid | Run 14.5 (8–55), 0.031 s (0.026–0.124). 10/10 sets | No difference (8/10 sets) | Same as above |
+The median was run 2 for fib (0.0008 s), run 38 for blocks (0.020 s) and run 14.5 for Liquid (0.031 s). The 14.5 is the average of the two middle values.
 
-No JIT and ZJIT crossed over in every set in a second batch of measurements too. The medians were almost the same: run 2, run 36 and run 14.5.
+Between YJIT and ZJIT, the run is not stable. When we compared two recordings of YJIT with each other, or of ZJIT with each other, an "overtake" appeared in 3 to 6 of 10 pairs. It happens from variation alone, so it cannot be used as a basis for choosing.
 
-The crossover between YJIT and ZJIT, on the other hand, was not stable. The median for fib was run 46.5 in the first batch and run 663 in the second.
+#### With Liquid, no JIT is shorter for a single run
 
-Even when comparing a JIT with itself, a "crossover" appeared in 3 to 6 of 10 sets. This run number cannot be used as a criterion for choosing a JIT.
+![Cumulative time of the Liquid workload compared across no JIT, YJIT and ZJIT](fig:liquid-warmup)
 
-#### A case where no JIT is shorter for a single run
+Compare "up to run 1" with "up to run 100". Up to run 1, it was 2.3 ms with no JIT, 12.7 ms with YJIT and 20.3 ms with ZJIT. Up to run 100, it was 239, 95 and 120 ms, so the JIT versions are shorter.
 
-![Cumulative time of the Liquid workload up to run 1, 10, 100 and 2,000 with no JIT, YJIT and ZJIT](fig:liquid-warmup)
+In other words, **if you run the Liquid work only once and exit, no JIT was shorter**. For the first run of fib, the three ranges overlap, so there is "no difference".
 
-Up to the first run, it was 2.3 ms with no JIT, 12.7 ms with YJIT and 20.3 ms with ZJIT. **If you render only once and exit, no JIT was shorter** (excluding startup time).
-
-Up to run 100, it was 239, 95 and 120 ms, so the JIT versions are shorter. YJIT and ZJIT show "no difference" here too.
-
-#### Limits of these results
-
-- This is a shared virtual machine, so the variation is fairly large. "No difference" is not proof that the difference is zero.
-- The seconds at the crossover depend on the workload and environment. They do not apply to Shopify's app, where warmup took minutes.
-- The earlier slide deck used a different version, machine and workload. The difference in results cannot be called an improvement in 4.1.
+We measured on a shared virtual machine, so the variation is fairly large. "No difference" is not proof that the difference is zero, and the number of seconds before overtaking also changes with the workload and environment.
 
 ## Summary
 
-- If your program repeats the same work, comparing with and without a JIT first will likely make the difference easier to see.
-- If YJIT is not causing you trouble, our three workloads gave no reason to switch in a hurry.
-- Next, write a file with the run count in `COUNT` and your own workload in `WORK`, and pass it to `race.rb`. Keeping at least the default 10 rounds makes you less likely to be misled by chance differences.
+- Comparing with and without a JIT first will likely make the difference easy to see.
+- If YJIT is not causing you trouble, there seems to be no reason to switch in a hurry.
+- Next, make a file with the number of runs in `COUNT` and your own work in `WORK`, and pass it to `race.rb`.
 
 ### Where to apply it
 
-| Change | Products and operations it helps | Output checked on our machine |
-|---|---|---|
-| Start with `--zjit` | Aggregation and conversion with many repetitions | Yes (three small workloads) |
-| Compare `--yjit` and `--zjit` | Jobs that generate emails or HTML in bulk | Yes (Liquid table only) |
-| Enable ZJIT partway through startup | {{Rails|A standard set of components that serves as the base for building web services in Ruby}} apps | No (from the official announcement only) |
+If you start `ruby` with no options, the JIT is disabled. Use ZJIT with `ruby --zjit filename`. `--jit` means YJIT.
 
-For Rails, the official announcement recommends setting `config.yjit = false` and calling `RubyVM::ZJIT.enable` in a configuration file read at startup (an initializer). This reduces the conversion of code used only at startup. We did not measure Rails.
+It looks usable for aggregation with many repetitions, or for generating HTML in bulk (not verified in real work).
 
-As a seed for a small tool, you could run `race.rb` automatically on each code change and get notified when it is time to choose a JIT again (untested).
+We did not measure apps built with {{Rails|A standard set of components that serves as the base for building web services in Ruby}}. The official announcement recommends setting `config.yjit = false` and calling `RubyVM::ZJIT.enable` in a configuration file read at startup.
 
-[bun compile in Bun 1.5](/articles/bun-1-5-compile-aot-benchmark), which finishes conversion before execution, does it at the opposite time. With ZJIT, the next generation after YJIT, there is now one more option for speeding up Ruby without rewriting code.
+[bun compile in Bun 1.5](/articles/bun-1-5-compile-aot-benchmark), which converts before execution, does the conversion at the opposite time.
 
 ## References
 
 - [Ruby 4.1.0 Released (official announcement)](https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/)
 - [Is ZJIT as Fast as YJIT Yet? (Rails at Scale)](https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/)
-- [Earlier slide deck comparing JITs on Ruby 4.0 (Speaker Deck, Japanese)](https://speakerdeck.com/nao_072/20261030-lt)
+- [Earlier slide deck on Ruby 4.0 (Speaker Deck, Japanese)](https://speakerdeck.com/nao_072/20261030-lt)

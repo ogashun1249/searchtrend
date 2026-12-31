@@ -61,7 +61,7 @@
 <rect x="440" y="384" width="258" height="60" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
 <text x="452" y="407" font-size="16" fill="#14181f" font-weight="700">ここが新しい</text>
 <text x="452" y="430" font-size="15" fill="#14181f">Ruby 4.1 で本番に使える段階に</text>
-<text x="16" y="482" font-size="16" fill="#14181f" font-weight="700">どの道を通るかは、起動時の引数で決まる</text>
+<text x="16" y="482" font-size="16" fill="#14181f" font-weight="700">下の道を使うかは、起動時の引数で決まる</text>
 <rect x="16" y="496" width="248" height="72" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
 <rect x="28" y="508" width="82" height="26" rx="4" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
 <text x="69" y="526" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">引数なし</text>

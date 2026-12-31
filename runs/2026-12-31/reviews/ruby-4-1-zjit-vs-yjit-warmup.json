@@ -1,41 +1,14 @@
 {
   "verdict": "pass",
-  "scores": {
-    "accuracy": 5,
-    "verification": 5,
-    "sources": 4,
-    "originality": 5,
-    "safety": 5,
-    "usefulness": 4,
-    "beginner_friendly": 4,
-    "human_voice": 4
-  },
+  "scores": {"accuracy": 5, "verification": 5, "sources": 5, "originality": 5, "safety": 4, "usefulness": 4, "beginner_friendly": 4, "human_voice": 4},
   "issues": [
     {
       "severity": "should",
-      "where": "解説「公式発表は YJIT の利用者に、ZJIT も試して、自分のアプリで速いほうを使うよう勧めています」",
-      "problem": "同じ公式発表は、実アプリに近い16ベンチマークで ZJIT が YJIT より平均約3%遅いとも書いている。読者の選択に直接関わる不利な数字が抜けている。",
-      "fix": "「公式の比較では、マイクロベンチマークを除く49件中30件で ZJIT が速い一方、実アプリに近い16件では平均で約3%遅い」と1文足す。手元の「差なし」とは指標も条件も違うことを添える。",
-      "evidence": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/"
-    },
-    {
-      "severity": "should",
-      "where": "実践 > 環境と依存関係、手順5",
-      "problem": "Rust、gcc、libssl-dev などは表に名前があるだけで、入れる手順がない。Rust が無いか 1.85.0 より古いと ZJIT 入りでビルドできないが、手順5で yes にならなかったときの対処も書かれていない。",
-      "fix": "手順の前に依存の導入を1ステップ足すか、手順5に「ZJIT support が yes でなければ rustc --version を確かめ、1.85.0 以降を入れて configure をやり直す」と書く。検証ログに導入コマンドの記録はないので、足すコマンドは実行して確かめてから載せる。",
-      "evidence": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/ （Rust 1.85.0 以降が必要）、log.md 2. ビルド（導入の記録なし）"
-    },
-    {
-      "severity": "should",
-      "where": "frontmatter の sources",
-      "problem": "本文と参考リンクで使っている先行のスライドが sources に入っていない。",
-      "fix": "sources に https://speakerdeck.com/nao_072/20261030-lt を足す。",
-      "evidence": "https://speakerdeck.com/nao_072/20261030-lt"
+      "where": "手順1「Rust は公式の導入ページの案内で入れます。…`rustc --version` で 1.85.0 以降と出れば成功です」",
+      "problem": "Rust を入れた直後は、ターミナルを開き直すまで rustc が見つからないことがある。初めての人は導入に失敗したと思って止まりやすい。また apt と Rust の導入という2つの操作が1つの手順に入っている。",
+      "fix": "「入れた後はターミナルを開き直します」を `rustc --version` の前に足す。できれば Rust の導入を手順2として分ける。分ける場合は、後の手順番号と本文の参照（「手順3に戻ります」「手順1の Rust を確かめます」）も直す。",
+      "evidence": "https://www.rust-lang.org/tools/install の PATH の説明（変更は端末を再起動するまで効かないことがあり、rustc --version が失敗する主な原因とされる）"
     }
   ],
-  "checked_urls": [
-    "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
-    "https://railsatscale.com/2026-12-22-is-zjit-as-fast-as-yjit-yet/",
-    "https://speakerdeck.com/nao_072/20261030-lt"
-  ]
+  "checked_urls": ["https://www.rust-lang.org/tools/install"]
 }
