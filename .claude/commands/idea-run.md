@@ -58,8 +58,6 @@ scout の候補を読み、`runs/<日付>/ideas/selected.json` を書く。
    scout の demand.json の候補は、編集方針を満たし、○ の数が選ぶ候補の最下位と同じ以上なら、1件を先にしてよい（必須の枠ではない）。選んだら `demand_doc` を写し、`scout_file` を demand.json にする。
 2. 過去と重複させない: `ls content/ideas/` と直近の `runs/*/ideas/selected.json` を見る。
 3. 選んだ時点で small と large が両方入るとよい（片方しかなければそれでよい）。
-   value の ○ の数が同じくらいの候補どうしでは、scout の `unmet_need` に製品名と根拠の URL があるものを先にしてよい（必須の枠ではない。AI・Confidential Computing・基盤 OSS を優先する方針が先）。
-   選んだ候補に `unmet_need` があれば、`value` に `"unmet_need": "製品名: 足りない点 https://…"` を写す。
 4. 選んだらすぐ `git add runs/<日付>/ideas/selected.json && git commit -m "ideas(<日付>): select" && git push origin main` で
    題材を確保する（並行して別の実行があっても重複しないように）。push できなければ note に書いて続ける。
 
