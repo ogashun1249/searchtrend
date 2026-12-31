@@ -1,0 +1,405 @@
+{
+  "week": "2026-12-31",
+  "created_at": "2026-12-30T23:08:40+00:00",
+  "stages": {
+    "collect": {
+      "status": "done",
+      "note": "6グループすべて取得（126件）。GitHub API・releases は403、Reddit RSS は取れず HN などで補った"
+    },
+    "select": {
+      "status": "done",
+      "note": "ruby-4-1-zjit-vs-yjit-warmup official_claims=0"
+    },
+    "verify": {
+      "status": "done",
+      "note": "ruby-4-1-zjit-vs-yjit-warmup: success"
+    },
+    "draft": {
+      "status": "done",
+      "note": "claims_table=na"
+    },
+    "review": {
+      "status": "done",
+      "note": "ruby-4-1-zjit-vs-yjit-warmup: 1回目で pass"
+    },
+    "seo": {
+      "status": "done",
+      "note": "nextjs-16-5-go-support に内部リンク1本。Search Console は認証情報なしで skipped"
+    },
+    "build": {
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=2 ideas=0 explore=1、修正2件、表示の問題は残り0件)"
+    },
+    "publish": {
+      "status": "in_progress",
+      "note": ""
+    },
+    "scout": {
+      "status": "done",
+      "note": "candidates=20 webfetch_limit=0 webfetch_failed=0"
+    },
+    "idea_select": {
+      "status": "done",
+      "note": "5件（small 3, large 2）。アジェンダに事業アイデアの項目なし"
+    },
+    "analyze": {
+      "status": "done",
+      "note": "5件すべて no-go（mram: 差別化と資金、nec: 差別化、fools-gold: 差別化・成熟度・リスク、bulk-metal: 収益性、iso18957: 差別化） demand_analyzed=0 demand_moat_x=0"
+    },
+    "idea_draft": {
+      "status": "skipped",
+      "note": "go の研究が無いため"
+    },
+    "idea_review": {
+      "status": "skipped",
+      "note": "go の研究が無いため"
+    },
+    "idea_build": {
+      "status": "skipped",
+      "note": "go の研究が無いため"
+    },
+    "idea_publish": {
+      "status": "skipped",
+      "note": "go の研究が無いため"
+    },
+    "explore_select": {
+      "status": "done",
+      "note": "mini-tools 2本目 container-cpu-limit-latency-calculator（d-20261227-2）"
+    },
+    "explore_make": {
+      "status": "done",
+      "note": ""
+    },
+    "explore_review": {
+      "status": "done",
+      "note": "container-cpu-limit-latency-calculator: 2回目で pass"
+    },
+    "explore_build": {
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=2 ideas=0 explore=1、修正2件、表示の問題は残り0件)"
+    },
+    "explore_publish": {
+      "status": "in_progress",
+      "note": ""
+    },
+    "meeting_brief": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_propose": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_critique": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_rebut": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_decide": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_apply": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_publish": {
+      "status": "pending",
+      "note": ""
+    }
+  },
+  "topics": {
+    "tohoku-aisin-sttmram-instant-on-ai-soc": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "nec-vlm-small-damage-triage": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "fools-gold-decoy-defense-open-weights": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "tohoku-bulk-metal-auto-experiment": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "aist-iso18957-marine-biodeg-accelerated": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "ruby-4-1-zjit-vs-yjit-warmup": {
+      "verify": {
+        "status": "done",
+        "note": ""
+      },
+      "draft": {
+        "status": "done",
+        "note": ""
+      },
+      "review": {
+        "status": "done",
+        "note": ""
+      }
+    }
+  },
+  "log": [
+    {
+      "at": "2026-12-30T23:13:33+00:00",
+      "stage": "scout",
+      "status": "done",
+      "note": "candidates=20 webfetch_limit=0 webfetch_failed=0"
+    },
+    {
+      "at": "2026-12-30T23:13:33+00:00",
+      "stage": "idea_select",
+      "status": "done",
+      "note": "5件（small 3, large 2）。アジェンダに事業アイデアの項目なし"
+    },
+    {
+      "at": "2026-12-30T23:13:33+00:00",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:13:33+00:00",
+      "stage": "collect",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:25:47+00:00",
+      "stage": "collect",
+      "status": "done",
+      "note": "6グループすべて取得（126件）。GitHub API・releases は403、Reddit RSS は取れず HN などで補った"
+    },
+    {
+      "at": "2026-12-30T23:25:47+00:00",
+      "topic": "tohoku-aisin-sttmram-instant-on-ai-soc",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:25:47+00:00",
+      "topic": "nec-vlm-small-damage-triage",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:25:47+00:00",
+      "topic": "fools-gold-decoy-defense-open-weights",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:25:47+00:00",
+      "topic": "tohoku-bulk-metal-auto-experiment",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:25:58+00:00",
+      "topic": "aist-iso18957-marine-biodeg-accelerated",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:25:58+00:00",
+      "stage": "analyze",
+      "status": "done",
+      "note": "5件すべて no-go（mram: 差別化と資金、nec: 差別化、fools-gold: 差別化・成熟度・リスク、bulk-metal: 収益性、iso18957: 差別化） demand_analyzed=0 demand_moat_x=0"
+    },
+    {
+      "at": "2026-12-30T23:25:58+00:00",
+      "stage": "idea_draft",
+      "status": "skipped",
+      "note": "go の研究が無いため"
+    },
+    {
+      "at": "2026-12-30T23:25:58+00:00",
+      "stage": "idea_review",
+      "status": "skipped",
+      "note": "go の研究が無いため"
+    },
+    {
+      "at": "2026-12-30T23:25:58+00:00",
+      "stage": "idea_build",
+      "status": "skipped",
+      "note": "go の研究が無いため"
+    },
+    {
+      "at": "2026-12-30T23:25:58+00:00",
+      "stage": "idea_publish",
+      "status": "skipped",
+      "note": "go の研究が無いため"
+    },
+    {
+      "at": "2026-12-30T23:25:58+00:00",
+      "stage": "select",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:26:30+00:00",
+      "stage": "select",
+      "status": "done",
+      "note": "ruby-4-1-zjit-vs-yjit-warmup official_claims=0"
+    },
+    {
+      "at": "2026-12-30T23:26:30+00:00",
+      "stage": "verify",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:26:47+00:00",
+      "stage": "explore_select",
+      "status": "done",
+      "note": "mini-tools 2本目 container-cpu-limit-latency-calculator（d-20261227-2）"
+    },
+    {
+      "at": "2026-12-30T23:36:52+00:00",
+      "topic": "ruby-4-1-zjit-vs-yjit-warmup",
+      "stage": "verify",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:36:52+00:00",
+      "stage": "verify",
+      "status": "done",
+      "note": "ruby-4-1-zjit-vs-yjit-warmup: success"
+    },
+    {
+      "at": "2026-12-30T23:36:52+00:00",
+      "stage": "draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-30T23:36:52+00:00",
+      "stage": "explore_make",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:04:02+00:00",
+      "stage": "explore_make",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:04:03+00:00",
+      "stage": "explore_review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:08:08+00:00",
+      "topic": "ruby-4-1-zjit-vs-yjit-warmup",
+      "stage": "draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:08:08+00:00",
+      "stage": "draft",
+      "status": "done",
+      "note": "claims_table=na"
+    },
+    {
+      "at": "2026-12-31T00:08:08+00:00",
+      "stage": "review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:10:03+00:00",
+      "topic": "ruby-4-1-zjit-vs-yjit-warmup",
+      "stage": "review",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:10:03+00:00",
+      "stage": "review",
+      "status": "done",
+      "note": "ruby-4-1-zjit-vs-yjit-warmup: 1回目で pass"
+    },
+    {
+      "at": "2026-12-31T00:11:18+00:00",
+      "stage": "explore_review",
+      "status": "done",
+      "note": "container-cpu-limit-latency-calculator: 2回目で pass"
+    },
+    {
+      "at": "2026-12-31T00:11:18+00:00",
+      "stage": "seo",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:12:13+00:00",
+      "stage": "seo",
+      "status": "done",
+      "note": "nextjs-16-5-go-support に内部リンク1本。Search Console は認証情報なしで skipped"
+    },
+    {
+      "at": "2026-12-31T00:12:13+00:00",
+      "stage": "build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:12:13+00:00",
+      "stage": "explore_build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:15:04+00:00",
+      "stage": "build",
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=2 ideas=0 explore=1、修正2件、表示の問題は残り0件)"
+    },
+    {
+      "at": "2026-12-31T00:15:04+00:00",
+      "stage": "explore_build",
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=2 ideas=0 explore=1、修正2件、表示の問題は残り0件)"
+    },
+    {
+      "at": "2026-12-31T00:15:04+00:00",
+      "stage": "publish",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T00:15:04+00:00",
+      "stage": "explore_publish",
+      "status": "in_progress",
+      "note": ""
+    }
+  ],
+  "updated_at": "2026-12-31T00:15:04+00:00"
+}

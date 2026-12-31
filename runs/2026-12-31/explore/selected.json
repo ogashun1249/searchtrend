@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-31",
+  "selected": {
+    "series": "mini-tools",
+    "slug": "container-cpu-limit-latency-calculator",
+    "title_idea": "コンテナの CPU 上限で応答は何ミリ秒遅くなる？ 計算ツール",
+    "question": "平均の CPU 使用率は低いのに応答が遅い。CPU の上限で、1件の応答はどのくらい待たされるのか",
+    "demand": [
+      "https://access.redhat.com/node/6041381",
+      "https://www.ibm.com/think/topics/kubernetes-cpu-throttling-identification",
+      "https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/kubernetes-monitoring/triage-your-infrastructure/cpu-throttling/"
+    ],
+    "existing": [
+      {
+        "url": "https://devtoollab.com/tools/kubernetes-pod-calculator",
+        "gap": "Pod やノードの数・合計量の見積もりで、応答時間は出ない"
+      },
+      {
+        "url": "https://cloudcostkit.com/calculators/kubernetes-requests-limits-calculator/",
+        "gap": "同上"
+      },
+      {
+        "url": "https://labs.iximiuz.com/courses/kubelings-dbd840c8/module-02/incident-cpu-throttling",
+        "gap": "同じ割り算の説明はあるが、並列数と開始位置を入れて試せる道具ではない"
+      }
+    ],
+    "sources": [
+      "https://docs.kernel.org/scheduler/sched-bwc.html",
+      "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+    ],
+    "how": "12-31 の explore-run で作る（12-29 は error-finder）。slug の案は container-cpu-limit-latency-calculator。\n入力4つ: CPU の上限（例 1）、並列に動くスレッド数（例 4。ノードの空きコア数を超えない前提）、1リクエストの CPU 仕事量（例 200ms）、周期（既定 100ms）。\n出力: 上限なしの時間、上限ありの「計算上の目安（早い時）」「計算上の目安（遅い時）」、待たされた時間、周期ごとの帯の図。2つに分けるのは、リクエストが周期のどこで始まるかで変わるため。「最短」「最長」「最大」という言葉は画面にも本文にも使わない。\n結果のすぐ横（部品の w-note。結果と同じ画面に入る位置）に、次の2つをいつも出す（文は案。数字は測り直した値に替える）:\n・「これは上限ではありません。手元の実測では、2並列の計算が100〜150ms のところ、25回中2回は195msと200msでした」\n・「同じコンテナで1件だけ処理している時の目安です。重なると配分を分け合うので、もっと遅くなります。手元では、1件なら200ms の仕事が、2件同時で315〜350ms、3件同時で467〜578ms でした」\n計算: 1周期に使える量 = 上限 × 周期。使い切ると次の周期まで止まる。この規則を開始位置をずらして進め、最小と最大を出す。出典はカーネルの文書（周期の既定値 100ms、使い切ると次の周期まで動けない、配分の単位 5ms。https://docs.kernel.org/scheduler/sched-bwc.html ）と Kubernetes の公式文書（CPU の上限は抑制で守られる。https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ ）。\n下見（2026-12-26、この環境の cgroup v1、上限1 CPU、仕事量200ms、各25回）:\n- 1並列: 計算 200ms、実測 200〜203ms\n- 2並列: 計算 100〜150ms、実測 101〜151ms が23回、195ms と200ms が1回ずつ\n- 4並列: 計算 50〜125ms、実測 51〜127ms\n計算はほぼ合うが、2並列で外れが2回あった。explore-maker が測り直し、外れも載せる。\n追加の下見（2026-12-27、同じ上限。1並列200msの仕事を同時に k 件、全部終わるまでの時間、各15回）: 1件 200〜201ms、2件 315〜350ms、3件 467〜578ms。\n書くこと: 配分の端数・ほかの処理・ごみ集めは計算に入れないこと、cgroup v1 で測ったこと、Kubernetes 上では測っていないこと。「上限を外せばよい」と勧めず、判断の材料を両方書く。\ncpu.stat の見方は v1 と v2 を並べた表にする。止められた回数はどちらも nr_throttled、周期の数はどちらも nr_periods。止められた時間は、v1 が throttled_time（ナノ秒。https://docs.kernel.org/scheduler/sched-bwc.html ）、v2 が throttled_usec（マイクロ秒。https://docs.kernel.org/admin-guide/cgroup-v2.html ）。v2 を先に置く（上の実習は、今の kind・EKS・GKE のノードは v2 だと書く）。手元の出力は v1 だけで、v2 は文書の説明だと明記する。\nリンク: 既存の Kubernetes の記事へ張る。逆向きのリンクは記事の本文が上限に近い（4,982文字）ので seo-editor が入れられる時だけにする。",
+    "conditions": "proposals_v2.json の p2.how に従う。『最短』『最長』『最大』を使わない。計算を超えた実測と、同時に処理すると遅くなることの2つを、結果と同じ画面に入る位置に常に出す。下見の数値は測り直した値に替え、外れも載せる。cgroup v1 で測り、v2 と Kubernetes 上では測っていないと書く。『上限を外せばよい』と勧めない。同じ計算が実習に既にあることを踏まえ、『ほかに無い』と書かない。",
+    "related_pages": [
+      "/articles/kubernetes-1-38-dra-partitionable-devices"
+    ]
+  },
+  "agenda_used": [
+    {
+      "id": "d-20261227-2",
+      "used": true,
+      "note": "12-31 の題材として採用。作り方は p2.how と会議の条件をそのまま写した"
+    },
+    {
+      "id": "d-20261227-3",
+      "used": false,
+      "note": "2027-01-01 より前には使わない決まりのため"
+    },
+    {
+      "id": "d-20261229-2",
+      "used": false,
+      "note": "mini-tools と quiz の後の順番"
+    },
+    {
+      "id": "d-20261229-3",
+      "used": false,
+      "note": "さらに後の順番"
+    }
+  ],
+  "runner_up": [
+    {
+      "series": "quiz",
+      "title_idea": "Confidential Computing の5問",
+      "note": "次の回（01-01）の最有力"
+    }
+  ]
+}

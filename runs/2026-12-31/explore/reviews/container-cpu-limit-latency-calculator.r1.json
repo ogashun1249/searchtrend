@@ -1,0 +1,122 @@
+{
+ "verdict": "revise",
+ "scores": {
+  "correctness": 3,
+  "works": 4,
+  "usability": 4,
+  "usefulness": 5,
+  "honesty": 3,
+  "fun": 4
+ },
+ "recomputed": [
+  {
+   "input": "上限1.5, 6並列, 730ms, 周期100",
+   "expected": "346.67〜421.67（自作の総当たり計算）",
+   "shown": "346.7〜421.7 ms",
+   "ok": true
+  },
+  {
+   "input": "0.25, 3, 60, 50",
+   "expected": "157.50〜203.33",
+   "shown": "157.5〜203.3 ms",
+   "ok": true
+  },
+  {
+   "input": "2.5, 3, 900, 100",
+   "expected": "333.33〜350.00",
+   "shown": "333.3〜350 ms",
+   "ok": true
+  },
+  {
+   "input": "750m, 2, 300, 100",
+   "expected": "275.00〜337.50",
+   "shown": "275〜337.5 ms",
+   "ok": true
+  },
+  {
+   "input": "1, 8, 101, 100",
+   "expected": "12.63〜100.13",
+   "shown": "12.6〜100.1 ms",
+   "ok": true
+  },
+  {
+   "input": "3, 8, 299, 100",
+   "expected": "37.38（止まらない）",
+   "shown": "37.4 ms",
+   "ok": true
+  },
+  {
+   "input": "100m, 4, 505, 100 の注意文",
+   "expected": "配分10msの50.5倍なので、整数倍の注意は出ない",
+   "shown": "「配分（10 ms）のほぼ整数倍です」",
+   "ok": false
+  },
+  {
+   "input": "200m, 2, 1010, 100 の注意文",
+   "expected": "配分20msの50.5倍なので、整数倍の注意は出ない",
+   "shown": "「配分（20 ms）のほぼ整数倍です」",
+   "ok": false
+  },
+  {
+   "input": "raw/l1-t4.csv の再集計",
+   "expected": "100回、50.2〜198.7ms、超過19回はすべて抑制2回、合計11,019ms",
+   "shown": "本文: 50〜199、19/100、どれも2回、約11秒",
+   "ok": true
+  },
+  {
+   "input": "審査側の再計測: 上限1・4並列・200ms、40回",
+   "expected": "計算50〜125ms、原稿の実測は19%が超過",
+   "shown": "50.4〜191.0ms、130ms超は8/40（20%）。原稿と整合",
+   "ok": true
+  },
+  {
+   "input": "審査側の再計測: 上限1・3並列・250ms、40回",
+   "expected": "計算150〜216.7ms",
+   "shown": "149.3〜223.1ms、5msを超える超過は2/40",
+   "ok": true
+  },
+  {
+   "input": "審査側の再計測: 1並列200msを2件同時、30回",
+   "expected": "計算300〜350ms",
+   "shown": "299.0〜363.3ms、超過1/30",
+   "ok": true
+  }
+ ],
+ "issues": [
+  {
+   "severity": "must",
+   "where": "calculator.html の solve() の edge と T.edge",
+   "problem": "整数倍かどうかを「仕事量の2%以内」で判定するため、配分の回数が多いと整数倍から遠くても「ほぼ整数倍です」と出る。50回分以上では、ほぼいつも出る。上限100mのようなよくある設定で、画面が誤った説明を表示する。",
+   "fix": "不足分を仕事量ではなく1周期の配分と比べる（例: 配分の2〜4%以内）。または回数が多い時は「ほぼ整数倍」と言わない別の文にする。変えたら本文の「2% 以内」の説明と checks.md も合わせ、50.5倍のような入力を確認に足す。",
+   "evidence": "操作の記録: 100m, 4並列, 505ms, 100ms で「配分（10 ms）のほぼ整数倍」（実際は50.5倍）。100m, 4並列, 655ms（65.5倍）、200m, 2並列, 1010ms（50.5倍）、1, 4並列, 1050ms, 周期20ms（52.5倍）でも同じ"
+  },
+  {
+   "severity": "must",
+   "where": "本文「計算のしかた」の末尾「上のツールは、そこに並列数と始まる位置を足したものです」",
+   "problem": "実習には並列数の計算もある。並列数を自分が足したと読め、出典の内容と違う。",
+   "fix": "実習にも並列数で早く使い切る例があると書き、このツールで足したのは「始まる位置による幅」と「数値を入れて試せること」だと直す。",
+   "evidence": "https://labs.iximiuz.com/courses/kubelings-dbd840c8/module-02/incident-cpu-throttling の記述: \"a 400m limit across 4 busy threads burns the whole window's quota in 10ms\""
+  },
+  {
+   "severity": "should",
+   "where": "本文の実測の表と、その下の説明",
+   "problem": "周期20ms（上限1・4並列・200ms）は50回中7回が目安±5msの外だったのに、本文に無い。配分のちょうど10回分で、外れが2回分以外でも出ることを示す結果。selected.json の条件「外れも載せる」に照らすと載せるべき。",
+   "fix": "表に行を足し（計算170〜185、実測167〜199、7/50）、「ちょうど2回分の条件」を「ちょうど整数回分の条件」に直す。表に無い条件（180・190・198・205ms など）もあると一言書く。",
+   "evidence": "measure/summary.txt の l1-t4-p20、raw/l1-t4-p20.csv を再集計して一致"
+  },
+  {
+   "severity": "should",
+   "where": "calculator.html の T.over「これは上限ではありません」",
+   "problem": "この部品では「上限」が CPU の上限を指すので、何の上限か分かりにくい。",
+   "fix": "「実際はこの時間より遅くなることもあります」のように書く。",
+   "evidence": "表示の確認（1280px と 390px）。同じ画面に「CPU の上限」「上限なしなら」「上限で待たされる」がある"
+  }
+ ],
+ "checked_urls": [
+  "https://docs.kernel.org/scheduler/sched-bwc.html",
+  "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+  "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+  "https://kubernetes.io/docs/concepts/architecture/cgroups/",
+  "https://labs.iximiuz.com/courses/kubelings-dbd840c8/module-02/incident-cpu-throttling"
+ ]
+}

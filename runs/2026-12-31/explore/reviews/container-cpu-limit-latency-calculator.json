@@ -1,0 +1,78 @@
+{
+ "verdict": "pass",
+ "scores": {
+  "correctness": 5,
+  "works": 5,
+  "usability": 4,
+  "usefulness": 5,
+  "honesty": 5,
+  "fun": 4
+ },
+ "recomputed": [
+  {
+   "input": "1.3, 5, 777, 100",
+   "expected": "451.40〜525.40、5.98倍で注意あり",
+   "shown": "451.4〜525.4 ms、注意あり",
+   "ok": true
+  },
+  {
+   "input": "0.35, 2, 410, 100",
+   "expected": "1030.00〜1112.50、11.71倍で注意なし",
+   "shown": "1,030〜1,112.5 ms、注意なし",
+   "ok": true
+  },
+  {
+   "input": "0.7, 6, 139, 50",
+   "expected": "111.50〜155.67、3.97倍で注意あり",
+   "shown": "111.5〜155.7 ms、注意あり",
+   "ok": true
+  },
+  {
+   "input": "2.2, 7, 1540, 100",
+   "expected": "562.86〜631.43、7倍で注意あり",
+   "shown": "562.9〜631.4 ms、注意あり",
+   "ok": true
+  },
+  {
+   "input": "前回の誤表示の4組: 0.1,4,505,100 / 0.1,4,655,100 / 0.2,2,1010,100 / 1,4,1050,20",
+   "expected": "50.5・65.5・50.5・52.5倍なので注意なし",
+   "shown": "4組とも注意なし",
+   "ok": true
+  },
+  {
+   "input": "境目: 1,4,196,100 と 1,4,195,100",
+   "expected": "不足4%は注意あり、5%は注意なし",
+   "shown": "そのとおり",
+   "ok": true
+  },
+  {
+   "input": "境目: 0.3,3,899,100 と 0.3,3,898,100",
+   "expected": "不足3.3%は注意あり、6.7%は注意なし",
+   "shown": "そのとおり",
+   "ok": true
+  },
+  {
+   "input": "並列数が上限以下: 4,4,400,100 と 1,1,200,100",
+   "expected": "止まらないので注意なし",
+   "shown": "100 ms と 200 ms、注意なし",
+   "ok": true
+  },
+  {
+   "input": "raw/l1-t4-p20.csv の再集計",
+   "expected": "50回、166.8〜198.7ms、超過7、早すぎ0",
+   "shown": "本文: 167〜199、7/50",
+   "ok": true
+  },
+  {
+   "input": "raw の11条件の再集計（実測の表と同時件数の表のすべての行）",
+   "expected": "超過 3,14,19,1,0,0,14,7 と 1,13,29、早い側の外れ0",
+   "shown": "本文の表と一致",
+   "ok": true
+  }
+ ],
+ "issues": [],
+ "checked_urls": [
+  "https://labs.iximiuz.com/courses/kubelings-dbd840c8/module-02/incident-cpu-throttling",
+  "https://docs.kernel.org/scheduler/sched-bwc.html"
+ ]
+}

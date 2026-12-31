@@ -1,0 +1,201 @@
+<div class="w-row">
+  <div>
+    <label for="cll-limit">CPU limit (500m also works)</label>
+    <input id="cll-limit" type="text" autocomplete="off" value="1">
+  </div>
+  <div>
+    <label for="cll-threads">Threads running in parallel</label>
+    <input id="cll-threads" type="text" inputmode="numeric" autocomplete="off" value="4">
+  </div>
+  <div>
+    <label for="cll-work">CPU work per request (ms)</label>
+    <input id="cll-work" type="text" inputmode="decimal" autocomplete="off" value="200">
+  </div>
+  <div>
+    <label for="cll-period">Period (ms, default 100)</label>
+    <input id="cll-period" type="text" inputmode="decimal" autocomplete="off" value="100">
+  </div>
+</div>
+<div class="w-result" aria-live="polite">
+  <span id="cll-lead"></span>
+  <strong class="w-value" id="cll-value"></strong>
+  <span id="cll-detail"></span>
+  <strong id="cll-edge"></strong>
+</div>
+<p class="w-note" id="cll-note-over"></p>
+<p class="w-note" id="cll-note-same"></p>
+<div id="cll-chart"></div>
+<noscript><p class="w-note">This calculator needs JavaScript. The formulas are under "How the calculation works" below.</p></noscript>
+<script>
+(() => {
+  "use strict";
+  var LOCALE = "en-US";
+  var T = {
+    lead: "Calculated estimate (fast case to slow case)",
+    leadFree: "Calculated estimate",
+    one: (a) => { return a + " ms"; },
+    range: (a, b) => { return a + " to " + b + " ms"; },
+    detail: (r) => { return "Without a limit: " + r.free + " ms. Waiting caused by the limit: " + r.waitFast + " ms in the fast case, " + r.waitSlow + " ms in the slow case."; },
+    freeThreads: "Same as without a limit. The threads do not exceed the limit, so one period's quota is never used up.",
+    freeWork: (q) => { return "Same as without a limit. The work fits in one period's quota of " + q + " ms."; },
+    edge: (q, ms) => { return "The work is close to a whole multiple of one period's quota (" + q + " ms). If it spills over slightly, the slow case becomes about " + ms + " ms."; },
+    over: "Real runs can be slower than this. In our tests of the first example (limit 1, 4 threads, 200 ms), calculated at 50 to 125 ms, 19 of 100 runs took 135 to 199 ms.",
+    same: "This estimate is for a single request in the container. Overlapping requests share the quota and get slower. In our tests, a job (1 thread) that took 200 to 209 ms alone took 298 to 398 ms with 2 at once and 469 to 604 ms with 3 at once.",
+    fast: (s, ms) => { return "Fast case: starts " + s + " ms into a period (" + ms + " ms)"; },
+    slow: (ms) => { return "Slow case: starts at the beginning of a period (" + ms + " ms)"; },
+    free: (ms) => { return "Finishes without stopping (" + ms + " ms)"; },
+    run: (ms) => { return "run " + ms; },
+    stop: (ms) => { return "stop " + ms; },
+    arrow: " → ",
+    unit: " (in ms)",
+    more: " → the same pattern repeats (chart is cut off)",
+    legend: "Reading the bars: thick bars are running time, thin lines are throttled time, and vertical lines are period boundaries.",
+    errLead: "Cannot calculate",
+    errValue: "Please fix the input",
+    names: { limit: "CPU limit", threads: "threads", work: "work", period: "period" },
+    errNumber: (n) => { return "Enter a number greater than 0 for " + n + "."; },
+    errInt: (n) => { return "Enter a whole number of 1 or more for " + n + "."; },
+    errRange: (n, a, b) => { return "Enter a value from " + a + " to " + b + " for " + n + "."; },
+    errQuota: "Limit × period is less than 1 ms. The kernel accepts a quota of 1 ms or more, so increase the limit or the period."
+  };
+  var RANGE = { limit: [0.001, 1024], threads: [1, 1024], work: [0.1, 600000], period: [1, 1000] };
+  var MIN_QUOTA = 1;       // ms
+  var EDGE = 0.04;         // treat a shortfall within 4% of one period's quota as a near whole multiple
+  var DRAW_PERIODS = 6;
+  var EPS = 1e-9;
+  var SVG = "http://www.w3.org/2000/svg";
+
+  function $(id) { return document.getElementById(id); }
+  function ms(n) { return n.toLocaleString(LOCALE, { maximumFractionDigits: 1 }); }
+
+  function read(key) {
+    var el = $("cll-" + key);
+    var s = el.value.normalize("NFKC").replace(/[,\s]/g, "");
+    var name = T.names[key], scale = 1, n, error = "";
+    if (key === "limit" && /m$/.test(s)) { s = s.slice(0, -1); scale = 1000; }
+    n = /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) / scale : NaN;
+    if (key === "threads" && !(Number.isInteger(n) && n >= 1)) error = T.errInt(name);
+    else if (!(n > 0)) error = T.errNumber(name);
+    else if (n < RANGE[key][0] || n > RANGE[key][1]) {
+      error = T.errRange(name, RANGE[key][0].toLocaleString(LOCALE), RANGE[key][1].toLocaleString(LOCALE));
+    }
+    el.setAttribute("aria-invalid", error ? "true" : "false");
+    return { n: n, error: error };
+  }
+
+  function solve(limit, threads, work, period) {
+    var quota = limit * period;
+    var free = work / threads;
+    var burst = quota / threads;               // time until the quota is used up
+    var stop = Math.max(0, period - burst);    // time stopped each time
+    var need = Math.max(1, Math.ceil(work / quota - EPS));  // number of quotas needed
+    var limited = threads > limit + EPS;
+    var throttled = limited && need > 1;
+    return {
+      quota: quota, free: free, burst: burst, stop: stop, limited: limited, throttled: throttled,
+      fast: throttled ? free + (need - 2) * stop : free,
+      slow: throttled ? free + (need - 1) * stop : free,
+      edge: limited && need * quota - work <= quota * EDGE + EPS ? free + need * stop : 0
+    };
+  }
+
+  // lay out run and stop segments, starting start ms into a period
+  function timeline(r, period, start) {
+    var left = r.free, segs = [], t = start, end = period, i, run;
+    for (i = 0; i < DRAW_PERIODS && left > EPS; i++) {
+      run = r.throttled ? Math.min(r.burst, end - t, left) : left;
+      if (segs.length && segs[segs.length - 1].on) segs[segs.length - 1].len += run;
+      else segs.push({ on: true, len: run });
+      left -= run;
+      if (left > EPS && end - t - run > EPS) segs.push({ on: false, len: end - t - run });
+      t = end;
+      end += period;
+    }
+    return { segs: segs, cut: left > EPS };
+  }
+
+  function make(tag, text) {
+    var el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+  }
+  function shape(svg, x, y, w, h, color) {
+    var el = document.createElementNS(SVG, "rect");
+    el.setAttribute("x", x); el.setAttribute("y", y);
+    el.setAttribute("width", w); el.setAttribute("height", h);
+    el.style.fill = color;
+    svg.appendChild(el);
+  }
+
+  function draw(box, title, line, period, start, width) {
+    var svg = document.createElementNS(SVG, "svg");
+    var x = 0, g, p;
+    svg.setAttribute("viewBox", "0 0 1000 40");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.display = "block";
+    svg.style.width = "100%";
+    svg.style.height = "36px";
+    line.segs.forEach((s) => {
+      var w = s.len / width * 1000;
+      shape(svg, x, s.on ? 8 : 18, w, s.on ? 24 : 4, s.on ? "var(--accent)" : "var(--ink-2)");
+      x += w;
+    });
+    for (g = period - start; g < width - EPS && g / period < DRAW_PERIODS + 1; g += period) {
+      shape(svg, g / width * 1000 - 1, 0, 2, 40, "var(--ink)");
+    }
+    p = make("p", title);
+    p.style.fontWeight = "700";
+    p.style.margin = "0";
+    box.appendChild(p);
+    box.appendChild(svg);
+    p = make("p", line.segs.map((s) => { return s.on ? T.run(ms(s.len)) : T.stop(ms(s.len)); }).join(T.arrow) + (line.cut ? T.more : "") + T.unit);
+    p.className = "w-note";
+    box.appendChild(p);
+  }
+
+  function chart(r, period) {
+    var box = $("cll-chart"), rows = [], total = 0, p;
+    box.textContent = "";
+    if (r.throttled) {
+      rows.push([T.fast(ms(r.stop), ms(r.fast)), timeline(r, period, r.stop), r.stop]);
+      rows.push([T.slow(ms(r.slow)), timeline(r, period, 0), 0]);
+    } else {
+      rows.push([T.free(ms(r.free)), timeline(r, period, 0), 0]);
+    }
+    rows.forEach((row) => { total = Math.max(total, row[1].segs.reduce((a, s) => { return a + s.len; }, 0)); });
+    rows.forEach((row) => { draw(box, row[0], row[1], period, row[2], total); });
+    p = make("p", T.legend);
+    p.className = "w-note";
+    box.appendChild(p);
+  }
+
+  function update() {
+    var v = { limit: read("limit"), threads: read("threads"), work: read("work"), period: read("period") };
+    var errors = Object.keys(v).map((k) => { return v[k].error; }).filter(Boolean);
+    var r;
+    if (!errors.length && v.limit.n * v.period.n < MIN_QUOTA - EPS) errors.push(T.errQuota);
+    $("cll-chart").hidden = errors.length > 0;
+    $("cll-edge").textContent = "";
+    if (errors.length) {
+      $("cll-lead").textContent = T.errLead;
+      $("cll-value").textContent = T.errValue;
+      $("cll-detail").textContent = errors.join(" ");
+      return;
+    }
+    r = solve(v.limit.n, v.threads.n, v.work.n, v.period.n);
+    $("cll-lead").textContent = r.throttled ? T.lead : T.leadFree;
+    $("cll-value").textContent = r.throttled ? T.range(ms(r.fast), ms(r.slow)) : T.one(ms(r.free));
+    $("cll-detail").textContent = r.throttled
+      ? T.detail({ free: ms(r.free), waitFast: ms(r.fast - r.free), waitSlow: ms(r.slow - r.free) })
+      : (r.limited ? T.freeWork(ms(r.quota)) : T.freeThreads);
+    $("cll-edge").textContent = r.edge ? T.edge(ms(r.quota), ms(r.edge)) : "";
+    chart(r, v.period.n);
+  }
+
+  $("cll-note-over").textContent = T.over;
+  $("cll-note-same").textContent = T.same;
+  ["limit", "threads", "work", "period"].forEach((k) => { $("cll-" + k).addEventListener("input", update); });
+  update();
+})();
+</script>

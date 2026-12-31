@@ -1,0 +1,201 @@
+<div class="w-row">
+  <div>
+    <label for="cll-limit">CPU の上限（500m も可）</label>
+    <input id="cll-limit" type="text" autocomplete="off" value="1">
+  </div>
+  <div>
+    <label for="cll-threads">並列に動くスレッド数</label>
+    <input id="cll-threads" type="text" inputmode="numeric" autocomplete="off" value="4">
+  </div>
+  <div>
+    <label for="cll-work">1 件の CPU 仕事量（ms）</label>
+    <input id="cll-work" type="text" inputmode="decimal" autocomplete="off" value="200">
+  </div>
+  <div>
+    <label for="cll-period">周期（ms、既定は 100）</label>
+    <input id="cll-period" type="text" inputmode="decimal" autocomplete="off" value="100">
+  </div>
+</div>
+<div class="w-result" aria-live="polite">
+  <span id="cll-lead"></span>
+  <strong class="w-value" id="cll-value"></strong>
+  <span id="cll-detail"></span>
+  <strong id="cll-edge"></strong>
+</div>
+<p class="w-note" id="cll-note-over"></p>
+<p class="w-note" id="cll-note-same"></p>
+<div id="cll-chart"></div>
+<noscript><p class="w-note">この計算ツールは JavaScript で動きます。式は下の「計算のしかた」にあります。</p></noscript>
+<script>
+(() => {
+  "use strict";
+  var LOCALE = "ja-JP";
+  var T = {
+    lead: "計算上の目安（早い時〜遅い時）",
+    leadFree: "計算上の目安",
+    one: (a) => { return a + " ms"; },
+    range: (a, b) => { return a + "〜" + b + " ms"; },
+    detail: (r) => { return "上限なしなら " + r.free + " ms。上限で待たされる時間は、早い時 " + r.waitFast + " ms、遅い時 " + r.waitSlow + " ms です。"; },
+    freeThreads: "上限なしの時間と同じです。並列数が上限以下なので、1 周期の配分を使い切りません。",
+    freeWork: (q) => { return "上限なしの時間と同じです。1 周期の配分 " + q + " ms に仕事量が収まります。"; },
+    edge: (q, ms) => { return "仕事量が 1 周期の配分（" + q + " ms）のほぼ整数倍です。少しはみ出すと、遅い時は " + ms + " ms ほどになります。"; },
+    over: "実際は、この時間より遅くなることもあります。手元の実測では、最初の例（上限 1、4 並列、200 ms）の計算が 50〜125 ms のところ、100 回中 19 回は 135〜199 ms でした。",
+    same: "同じコンテナで 1 件だけ処理している時の目安です。重なると配分を分け合うので、もっと遅くなります。手元では、1 件なら 200〜209 ms の仕事（1 並列）が、2 件同時で 298〜398 ms、3 件同時で 469〜604 ms でした。",
+    fast: (s, ms) => { return "早い時: 周期の " + s + " ms 目に始まる（" + ms + " ms）"; },
+    slow: (ms) => { return "遅い時: 周期の頭で始まる（" + ms + " ms）"; },
+    free: (ms) => { return "止まらずに終わる（" + ms + " ms）"; },
+    run: (ms) => { return "動く " + ms; },
+    stop: (ms) => { return "止まる " + ms; },
+    arrow: " → ",
+    unit: "（単位 ms）",
+    more: " → 以降も同じくり返し（図は途中まで）",
+    legend: "帯の見方: 太い帯は動いている時間、細い線は止められている時間、縦線は周期の境目です。",
+    errLead: "計算できません",
+    errValue: "入力を直してください",
+    names: { limit: "CPU の上限", threads: "スレッド数", work: "仕事量", period: "周期" },
+    errNumber: (n) => { return n + "に、0 より大きい数を入れてください。"; },
+    errInt: (n) => { return n + "に、1 以上の整数を入れてください。"; },
+    errRange: (n, a, b) => { return n + "は " + a + "〜" + b + " の範囲で入れてください。"; },
+    errQuota: "上限 × 周期が 1 ms より小さくなっています。カーネルが受け付ける配分は 1 ms からなので、上限か周期を大きくしてください。"
+  };
+  var RANGE = { limit: [0.001, 1024], threads: [1, 1024], work: [0.1, 600000], period: [1, 1000] };
+  var MIN_QUOTA = 1;       // ms
+  var EDGE = 0.04;         // 整数倍までの不足が、1 周期の配分の 4% 以内なら「ほぼ整数倍」とみなす
+  var DRAW_PERIODS = 6;
+  var EPS = 1e-9;
+  var SVG = "http://www.w3.org/2000/svg";
+
+  function $(id) { return document.getElementById(id); }
+  function ms(n) { return n.toLocaleString(LOCALE, { maximumFractionDigits: 1 }); }
+
+  function read(key) {
+    var el = $("cll-" + key);
+    var s = el.value.normalize("NFKC").replace(/[,\s]/g, "");
+    var name = T.names[key], scale = 1, n, error = "";
+    if (key === "limit" && /m$/.test(s)) { s = s.slice(0, -1); scale = 1000; }
+    n = /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) / scale : NaN;
+    if (key === "threads" && !(Number.isInteger(n) && n >= 1)) error = T.errInt(name);
+    else if (!(n > 0)) error = T.errNumber(name);
+    else if (n < RANGE[key][0] || n > RANGE[key][1]) {
+      error = T.errRange(name, RANGE[key][0].toLocaleString(LOCALE), RANGE[key][1].toLocaleString(LOCALE));
+    }
+    el.setAttribute("aria-invalid", error ? "true" : "false");
+    return { n: n, error: error };
+  }
+
+  function solve(limit, threads, work, period) {
+    var quota = limit * period;
+    var free = work / threads;
+    var burst = quota / threads;               // 配分を使い切るまでの時間
+    var stop = Math.max(0, period - burst);    // 1 回に止められる時間
+    var need = Math.max(1, Math.ceil(work / quota - EPS));  // 必要な配分の回数
+    var limited = threads > limit + EPS;
+    var throttled = limited && need > 1;
+    return {
+      quota: quota, free: free, burst: burst, stop: stop, limited: limited, throttled: throttled,
+      fast: throttled ? free + (need - 2) * stop : free,
+      slow: throttled ? free + (need - 1) * stop : free,
+      edge: limited && need * quota - work <= quota * EDGE + EPS ? free + need * stop : 0
+    };
+  }
+
+  // 周期の start ms 目から始めて、動く・止まるの区間を並べる
+  function timeline(r, period, start) {
+    var left = r.free, segs = [], t = start, end = period, i, run;
+    for (i = 0; i < DRAW_PERIODS && left > EPS; i++) {
+      run = r.throttled ? Math.min(r.burst, end - t, left) : left;
+      if (segs.length && segs[segs.length - 1].on) segs[segs.length - 1].len += run;
+      else segs.push({ on: true, len: run });
+      left -= run;
+      if (left > EPS && end - t - run > EPS) segs.push({ on: false, len: end - t - run });
+      t = end;
+      end += period;
+    }
+    return { segs: segs, cut: left > EPS };
+  }
+
+  function make(tag, text) {
+    var el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+  }
+  function shape(svg, x, y, w, h, color) {
+    var el = document.createElementNS(SVG, "rect");
+    el.setAttribute("x", x); el.setAttribute("y", y);
+    el.setAttribute("width", w); el.setAttribute("height", h);
+    el.style.fill = color;
+    svg.appendChild(el);
+  }
+
+  function draw(box, title, line, period, start, width) {
+    var svg = document.createElementNS(SVG, "svg");
+    var x = 0, g, p;
+    svg.setAttribute("viewBox", "0 0 1000 40");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.display = "block";
+    svg.style.width = "100%";
+    svg.style.height = "36px";
+    line.segs.forEach((s) => {
+      var w = s.len / width * 1000;
+      shape(svg, x, s.on ? 8 : 18, w, s.on ? 24 : 4, s.on ? "var(--accent)" : "var(--ink-2)");
+      x += w;
+    });
+    for (g = period - start; g < width - EPS && g / period < DRAW_PERIODS + 1; g += period) {
+      shape(svg, g / width * 1000 - 1, 0, 2, 40, "var(--ink)");
+    }
+    p = make("p", title);
+    p.style.fontWeight = "700";
+    p.style.margin = "0";
+    box.appendChild(p);
+    box.appendChild(svg);
+    p = make("p", line.segs.map((s) => { return s.on ? T.run(ms(s.len)) : T.stop(ms(s.len)); }).join(T.arrow) + (line.cut ? T.more : "") + T.unit);
+    p.className = "w-note";
+    box.appendChild(p);
+  }
+
+  function chart(r, period) {
+    var box = $("cll-chart"), rows = [], total = 0, p;
+    box.textContent = "";
+    if (r.throttled) {
+      rows.push([T.fast(ms(r.stop), ms(r.fast)), timeline(r, period, r.stop), r.stop]);
+      rows.push([T.slow(ms(r.slow)), timeline(r, period, 0), 0]);
+    } else {
+      rows.push([T.free(ms(r.free)), timeline(r, period, 0), 0]);
+    }
+    rows.forEach((row) => { total = Math.max(total, row[1].segs.reduce((a, s) => { return a + s.len; }, 0)); });
+    rows.forEach((row) => { draw(box, row[0], row[1], period, row[2], total); });
+    p = make("p", T.legend);
+    p.className = "w-note";
+    box.appendChild(p);
+  }
+
+  function update() {
+    var v = { limit: read("limit"), threads: read("threads"), work: read("work"), period: read("period") };
+    var errors = Object.keys(v).map((k) => { return v[k].error; }).filter(Boolean);
+    var r;
+    if (!errors.length && v.limit.n * v.period.n < MIN_QUOTA - EPS) errors.push(T.errQuota);
+    $("cll-chart").hidden = errors.length > 0;
+    $("cll-edge").textContent = "";
+    if (errors.length) {
+      $("cll-lead").textContent = T.errLead;
+      $("cll-value").textContent = T.errValue;
+      $("cll-detail").textContent = errors.join(" ");
+      return;
+    }
+    r = solve(v.limit.n, v.threads.n, v.work.n, v.period.n);
+    $("cll-lead").textContent = r.throttled ? T.lead : T.leadFree;
+    $("cll-value").textContent = r.throttled ? T.range(ms(r.fast), ms(r.slow)) : T.one(ms(r.free));
+    $("cll-detail").textContent = r.throttled
+      ? T.detail({ free: ms(r.free), waitFast: ms(r.fast - r.free), waitSlow: ms(r.slow - r.free) })
+      : (r.limited ? T.freeWork(ms(r.quota)) : T.freeThreads);
+    $("cll-edge").textContent = r.edge ? T.edge(ms(r.quota), ms(r.edge)) : "";
+    chart(r, v.period.n);
+  }
+
+  $("cll-note-over").textContent = T.over;
+  $("cll-note-same").textContent = T.same;
+  ["limit", "threads", "work", "period"].forEach((k) => { $("cll-" + k).addEventListener("input", update); });
+  update();
+})();
+</script>
