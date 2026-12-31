@@ -1,0 +1,195 @@
+{
+  "id": "tohoku-aisin-sttmram-instant-on-ai-soc",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "電源投入から65.7msでOSが起動する実チップの成果は確かだが、比較対象は起動に約2.5秒かかる外付けメモリの構成である。市販品には100ms起動のカメラ用SoCや1推論9.4mJのマイコンがあり、16nm・MRAM・NPUを組み合わせた車載マイコンも発表済みだ。既存品では足りない顧客を出典で示せず、開発費も数千万ドル規模の目安になるため no-go とする。",
+  "evidence_tasks": [
+    {
+      "name": "電源投入から最初の物体検出までの時間（評価ボードでの比較、2026年11月発表）",
+      "input_output": "電源を入れてからカーネルが起動するまでの時間と、Tiny YOLOv3 で物体の種類と位置を答えるAI処理の時間を測る",
+      "compared": "従来方式は、電源投入後にDRAMを初期化し、SSDからU-BootとAIモデル（重み12MB）をDRAMへ転送する。新方式は、OSの起動データと重みを内蔵STT-MRAMに置いて直接読む。カーネル起動は2,535.3msと65.7ms、AI処理は594.6msと58.5ms。重みは8/16ビット混在で17.7MBから9.36MBに減らし、mAPは0.325から0.316。従来方式のチップ・OS・演算器が新方式と同じかは発表に書かれていない",
+      "quote": "従来方式では電源投入からカーネル起動まで 2,535.3 ミリ秒を要していたのに対し、今回の方式では 65.7 ミリ秒まで短縮されました",
+      "fit": "partial",
+      "gap": "普段は電源を切り必要な時に起動して検出する用途に近いが、カメラの初期化・露光を含む時間か、車載の温度条件や電源の入切の繰り返しでどうなるかは示されていない。",
+      "source": "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv_press20261102_web03_emram.pdf"
+    },
+    {
+      "name": "電源投入から最初のAI処理完了までのエネルギー（NEDOの実証システム、2025年7月発表）",
+      "input_output": "電源ONからOS起動を経て最初のAI処理が終わるまでの消費エネルギーを測る",
+      "compared": "従来技術は起動用メモリとメインメモリ（DRAM）をチップの外に付けた構成、開発技術はMRAMを内蔵した実証チップ。4.7624Jと0.0942J。コンパクトOSも同時に開発しており、MRAMだけの効果を分けた測定は示されていない",
+      "quote": "従来技術4.7624Jに対し開発技術は0.0942Jと50倍以上の改善効果を確認しました",
+      "fit": "partial",
+      "gap": "1回の起動と検出だけの測定で、1日の起動回数や待機、通信を含む機器全体の電池寿命は測っていない。",
+      "source": "https://www.nedo.go.jp/news/press/AA5_101864.html"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2025年 約3億ドルから2031年 40億ドル超。うちMRAMは2031年に約11億ドル",
+      "scope": "組込み新型不揮発メモリ（RRAM・MRAM・PCM）の世界市場。AI SoCの市場ではない（Yole、2026年版）",
+      "source": "https://www.yolegroup.com/product/report/emerging-non-volatile-memory-2026/"
+    },
+    {
+      "figure": "2023年 3,200万ドルから2029年 26億ドル、年平均成長率109%",
+      "scope": "同じ区分の旧版の予測（Yole、2024年版）",
+      "source": "https://www.storagenewsletter.com/?p=277787"
+    },
+    {
+      "figure": "2025年 27億ドルから2032年 82億ドル、年平均成長率17%。出荷は1億5,500万個から4億600万個",
+      "scope": "産業・企業向けエッジAIチップセット（IoT Analytics、2026年12月）",
+      "source": "https://iot-analytics.com/edge-ai-chipset-market/"
+    },
+    {
+      "figure": "2025年 36.7億ドルから2031年 115.4億ドル、年平均成長率21.05%（2026〜2031年）",
+      "scope": "エッジAIチップ全体、消費者向け機器を含む（Mordor Intelligence）",
+      "source": "https://www.mordorintelligence.com/industry-reports/edge-artificia-intelligence-chips-market"
+    },
+    {
+      "figure": "2025年 261.4億ドルから2030年 589.0億ドル、年平均成長率17.6%",
+      "scope": "エッジAIハードウェア。スマートフォン用CPUなどを含む広い範囲（MarketsandMarkets）",
+      "source": "https://www.marketsandmarkets.com/Market-Reports/edge-ai-hardware-market-158498281.html"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "NXP S32K5",
+      "url": "https://www.nxp.com/company/about-nxp/newsroom/NW-NEW-S32K5-MICROCONTROLLER",
+      "difference": "16nm FinFET・MRAM・NPUを組み合わせた車載マイコンで、2025年第3四半期に主要顧客へサンプル出荷予定と発表済み。研究の違いは、Cortex-A53とGPUを持ち、32MBのMRAMに画像検出の重みとOSを置く点"
+    },
+    {
+      "name": "Renesas RA8P1",
+      "url": "https://www.renesas.com/en/about/newsroom/renesas-sets-new-mcu-performance-bar-1-ghz-ra8p1-devices-ai-acceleration",
+      "difference": "MRAM 1MBとNPU（256GOPS）を持つマイコン。大きいモデルは外付けメモリを使うため、9.36MBの重みを内蔵できる点が研究の違い"
+    },
+    {
+      "name": "STMicroelectronics STM32N6",
+      "url": "https://ultralytics.com/customers/embedded-vision-ai-with-ultralytics-yolo-and-stmicroelectronics-mcu",
+      "difference": "YOLOv8n（256×256）を1推論9.4mJ・約29msで動かし、量産向けに提供中。内蔵フラッシュを持たないので、重みを内蔵して電源断から起動できる点が研究の違い。1推論の電力で研究が優れるという根拠はない"
+    },
+    {
+      "name": "OmniVision OA805",
+      "url": "https://www.cnx-software.com/2020/01/08/omnivision-oa805-4k-video-camera-soc-supports-100-ms-boot-time-4k-hevc-encoding/",
+      "difference": "電源を完全に切った状態から100msで起動する電池カメラ向けSoCを2020年に発表。研究の違いはOS起動後にAIの重みの転送も要らない点"
+    },
+    {
+      "name": "Rockchip RV1126",
+      "url": "https://cnx-software.com/2021/01/22/rockchip-rv1126-ai-camera-soc-features-2-0-tops-npu-promises-250ms-fast-boot",
+      "difference": "2.0TOPSのNPUを持つカメラ向けSoCで、公称250msの高速起動（同じ記事のコメント欄に、起動ログでは約3秒だったという指摘あり）。研究は実測65.7ms"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "カスタムSoCの設計受託（開発費＋量産品の販売）",
+      "example": "ソシオネクスト",
+      "url": "https://eetimes.itmedia.co.jp/ee/articles/2508/01/news053_2.html"
+    },
+    {
+      "name": "汎用チップと評価ボードの販売",
+      "example": "STMicroelectronics STM32N6（評価ボードは185ドルと56.25ドル）",
+      "url": "https://www.cnx-software.com/2024/12/13/stmicro-releases-stm32n6-cortex-m55-mcu-series-with-in-house-npu-and-dedicated-computer-vision-pipeline/"
+    },
+    {
+      "name": "設計・試作サービス",
+      "example": "東北大学がAIアクセラレータとMRAMの設計・試作サービスの提供を検討",
+      "url": "https://www.nedo.go.jp/media/focusnedo/20261112_spin.html"
+    }
+  ],
+  "delivery": [
+    "車載部品メーカー向けの組み込みチップ（駐車中は電源を切り、乗員が近づいた時に起動して周囲を認識する装置）",
+    "電池駆動カメラのメーカー向けのカメラモジュール（人感センサーで電源を入れ、1回だけ検出してまた切る）",
+    "設備点検機器のメーカー向けの評価ボードと、既存モデルをMRAMに収める変換ツール"
+  ],
+  "stack": [
+    "TSMC 16nm FinFET（MRAM混載）",
+    "Arm Cortex-A53 デュアルコア、Mali-G31、AIアクセラレータ、STT-MRAM 32MB（重み20MB＋内部メモリ12MB）、SRAM",
+    "8/16ビット混在の量子化と重み共有、Tiny YOLOv3相当の小型検出モデル",
+    "チップ内に収まるコンパクトOSとブートローダー",
+    "高位合成（C言語の動作モデルからRTL）",
+    "カメラ、人感センサーなどの起動信号、電源制御回路"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "車載の暗電流とOSの起動時間は、発表元が課題として挙げている。ただし、65.7msでなければ困る顧客を示す第三者の出典は見つからなかった。米国の後方カメラの基準は後退開始から2.0秒以内の表示で、65.7msは求めていない",
+      "source": "https://www.law.cornell.edu/cfr/text/49/571.111"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "○",
+      "why": "産業・企業向けエッジAIチップセットは2025年27億ドルから2032年82億ドルの予測。ただし瞬時起動の市場だけを切り出した数字はない",
+      "source": "https://iot-analytics.com/edge-ai-chipset-market/"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "瞬時起動は100msのカメラ用SoCが2020年に、16nm・MRAM・NPUの組み合わせは車載マイコンが2025年に発表済み。研究だけの強み（約10MBの重みも内蔵）がないと困る顧客と用途を、出典で示せない",
+      "source": "https://www.cnx-software.com/2020/01/08/omnivision-oa805-4k-video-camera-soc-supports-100-ms-boot-time-4k-hevc-encoding/"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "△",
+      "why": "実チップと評価ボードで動作を確認しており、TRLは5〜6程度と見る（筆者の推定）。車載の認定や量産時の歩留まりは公表されていない",
+      "source": "https://www.nedo.go.jp/news/press/AA5_101864.html"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "×",
+      "why": "16/14nm世代のSoC開発費は、既存IPを使っても一般に2,000万〜5,000万ドルとされる（2014年の記事）。最新の金額と量産までの期間は確かめられなかった",
+      "source": "https://semiengineering.com/how-much-will-that-chip-cost"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "車載では機能安全への対応が要る（競合のS32K5はASIL-Dまでをうたう）。16/14nm以下のロジックICは米国の輸出規則で推定規制の対象になり得るため、個別の確認が必要。カメラ画像を扱うなら個人情報への配慮も要る",
+      "source": "https://www.afslaw.com/perspectives/alerts/bis-implements-additional-due-diligence-measures-front-end-fabricators-and"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "アイシンと東北大学の共同成果で、特許の範囲と第三者への提供条件は公表資料で確認できない。Arm、TSMCのMRAMなど第三者の技術も必要",
+      "source": "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv_press20261102_web03_emram.pdf"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "アイシンには車載機器への応用という自社の出口がある。外部の新規参入者は、車載・カメラメーカーの採用をゼロから取る必要がある",
+      "source": "https://www.nedo.go.jp/news/press/AA5_101864.html"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "設計受託なら開発費と量産品の売上が見込めるが、このチップの単価・原価・歩留まりは非公表。32MBのMRAMを載せる費用が、外付けメモリを省く分に見合うかは不明",
+      "source": "https://eetimes.itmedia.co.jp/ee/articles/2508/01/news053_2.html"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "主なリスクは、既存チップで足りること、対応モデルが限られること、比較対象の条件が不明なこと。開発の前に、市販チップで同じ用途を測り、差が残るかを確かめる",
+      "source": "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv_press20261102_web03_emram.pdf"
+    }
+  ],
+  "sources": [
+    "https://www.tohoku.ac.jp/japanese/2026/11/press20261102-03-emram.html",
+    "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv_press20261102_web03_emram.pdf",
+    "https://www.nedo.go.jp/news/press/AA5_101864.html",
+    "https://www.nedo.go.jp/media/focusnedo/20261112_spin.html",
+    "https://www.nxp.com/company/about-nxp/newsroom/NW-NEW-S32K5-MICROCONTROLLER",
+    "https://www.eejournal.com/industry_news/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform/",
+    "https://www.renesas.com/en/about/newsroom/renesas-sets-new-mcu-performance-bar-1-ghz-ra8p1-devices-ai-acceleration",
+    "https://www.cnx-software.com/2020/01/08/omnivision-oa805-4k-video-camera-soc-supports-100-ms-boot-time-4k-hevc-encoding/",
+    "https://cnx-software.com/2021/01/22/rockchip-rv1126-ai-camera-soc-features-2-0-tops-npu-promises-250ms-fast-boot",
+    "https://ultralytics.com/customers/embedded-vision-ai-with-ultralytics-yolo-and-stmicroelectronics-mcu",
+    "https://newsroom.st.com/media-center/press-item.html/p4665.html",
+    "https://www.cnx-software.com/2024/12/13/stmicro-releases-stm32n6-cortex-m55-mcu-series-with-in-house-npu-and-dedicated-computer-vision-pipeline/",
+    "https://www.yolegroup.com/product/report/emerging-non-volatile-memory-2026/",
+    "https://www.storagenewsletter.com/?p=277787",
+    "https://iot-analytics.com/edge-ai-chipset-market/",
+    "https://www.mordorintelligence.com/industry-reports/edge-artificia-intelligence-chips-market",
+    "https://www.marketsandmarkets.com/Market-Reports/edge-ai-hardware-market-158498281.html",
+    "https://semiengineering.com/how-much-will-that-chip-cost",
+    "https://www.law.cornell.edu/cfr/text/49/571.111",
+    "https://www.afslaw.com/perspectives/alerts/bis-implements-additional-due-diligence-measures-front-end-fabricators-and",
+    "https://eetimes.itmedia.co.jp/ee/articles/2508/01/news053_2.html"
+  ]
+}

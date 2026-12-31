@@ -1,0 +1,88 @@
+{
+  "group": "papers",
+  "collected_at": "2026-12-30",
+  "candidates": [
+    {
+      "id": "breathing-antidepressant-adherence",
+      "research_title": "Non-invasive AI biomarker for detecting antidepressant exposure and supporting remote adherence monitoring",
+      "org": "MIT CSAIL ほか（Massachusetts General Hospital 等）。Nature Biomedical Engineering 掲載",
+      "country": "US",
+      "published": "2026-12-01",
+      "primary_url": "https://www.nature.com/articles/s41551-026-01830-4",
+      "paper_url": "https://www.nature.com/articles/s41551-026-01830-4",
+      "what_is_new": "一晩の睡眠中の呼吸波形だけから、抗うつ薬の服用の有無を推定する Transformer モデル。非接触の電波センサーや市販ウェアラブルで取れる呼吸を入力にし、学習時は脳波の再構成を補助課題にする。",
+      "evidence_of_usefulness": "6データセット、20,013人（抗うつ薬使用者1,842人）、62,606夜で AUROC 0.84、用量に応じてスコアが上がる（論文の要旨）。MIT News によると未知のデータセットでは約87%、SSRI は約90%、SNRI は約95%。後ろ向き研究で、服薬の記録は主に自己申告（https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209）",
+      "existing_products": [
+        {"name": "Abilify MyCite（センサー入り錠剤）", "url": "https://ajmc.com/view/fda-approves-first-pill-that-tracks-if-youve-swallowed-it", "note": "服薬そのものを記録するFDA承認品。専用の錠剤（アリピプラゾール）が必要で、呼吸からの推定ではない"},
+        {"name": "Emerald Innovations（非接触の電波センサー）", "url": "https://www.nature.com/articles/s41551-026-01830-4", "note": "論文で使ったセンサー。責任著者が共同創業者（利益相反の欄）。抗うつ薬の服用検知が製品機能になっているかは未確認"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "抗うつ薬の治験を行う製薬会社や精神科の遠隔診療で、患者の記録の手間なしに服薬の中断に気づけるようにする。",
+      "unmet_need": {"product": "Abilify MyCite", "gap": "服薬の遵守を改善する効果は示されておらず、リアルタイムの服薬確認にも使えない", "who": "服薬の中断に早く気づきたい医療者と患者", "url": "https://ajmc.com/view/fda-approves-first-pill-that-tracks-if-youve-swallowed-it", "quote": "the abilty of the product to improve patient compliance has not been shown"},
+      "scale_guess": "small（ソフトウェア中心。ただし医療機器の承認と前向き試験が要る）",
+      "notes": "コードは非商用の学術利用のみで利用契約が必要、MITのデータは非公開。特許の有無は未確認。健康情報の推定になるため本人の明示の同意が必須。MyCite の記述は FDA の声明を報じた記事から（FDAの添付文書PDFは取得できなかった）。MyCite は対象薬が違うため、足りない点は近い手段の参考。"
+    },
+    {
+      "id": "is-man-llm-robotic-ultrasound",
+      "research_title": "Large-scale clinical validation of a large language model-driven embodied intelligence system for autonomous robotic ultrasound",
+      "org": "中山大学附属第一病院ほか。Nature Biomedical Engineering 掲載",
+      "country": "other",
+      "published": "2026-12-22",
+      "primary_url": "https://www.nature.com/articles/s41551-026-01856-8",
+      "paper_url": "https://www.nature.com/articles/s41551-026-01856-8",
+      "what_is_new": "力制御と視覚サーボでプローブを動かすロボットに、LLM のマルチエージェント（受付の振り分け、走査計画、読影、報告書、方針の提案）を組み合わせ、監督付きで検査の流れ全体を自律化した。",
+      "evidence_of_usefulness": "2施設の前向きランダム化クロスオーバー試験301人で、走査の成功率91.7%、甲状腺結節のリスク層別 AUC 0.849、参加者の98.7%が安全と感じた。走査の完全性と画質は若手の放射線科医より改善（要旨）。LLM を使わない規則ベースの処理との比較で走査時間 291秒 対 333秒（本文）",
+      "existing_products": [
+        {"name": "ROPCA ARTHUR / DIANA", "url": "https://www.itnonline.com/content/danish-firm-receives-fda-clearance-ultrasound-robot-ai-software", "note": "自律走査の超音波ロボットと解析AI。FDA 510(k) と CE を取得。対象は指・手・手首の関節で、甲状腺や頸動脈ではない"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "超音波検査の担い手が足りない健診施設や地域の病院で、甲状腺などのスクリーニングを監督者のもとでロボットに任せる。",
+      "scale_guess": "large（ロボット腕と超音波装置、医療機器の承認が要る）",
+      "notes": "コードは Apache 2.0 で公開（https://github.com/MedAI-UAIX/IS-MAN、中身は未確認）。患者データは非公開。中国の施設の研究（グループ対象の日米外だが査読誌）。AUC は取得条件に依存すると要旨にある。日本の製品化は日本語検索1回では見つからなかった。"
+    },
+    {
+      "id": "memristor-cim-rag-retrieval",
+      "research_title": "A fully integrated memristor compute-in-memory for parallel retrieval augmentation in large language models",
+      "org": "清華大学ほか（China Mobile Research Institute、Beijing Elemem Technology 等）。Nature Electronics 掲載",
+      "country": "other",
+      "published": "2026-12-21",
+      "primary_url": "https://www.nature.com/articles/s41928-026-01763-5",
+      "paper_url": "https://www.nature.com/articles/s41928-026-01763-5",
+      "what_is_new": "RAG のベクトル検索を、データベースを動かさずメモリスタのメモリ内で並列にアナログ計算する。コア間の集約の詰まりを解く方式と距離の分解能を高める2段の方式を入れ、28nm・36Mb の SoC で検索を端から端まで実行した。",
+      "evidence_of_usefulness": "生物医学の RAG で、4種類の課題の回答品質が全精度の GPU と同等。実測で面積あたり処理量3.1倍、エネルギー効率137倍。面積あたり174倍は予測値（要旨）",
+      "existing_products": [
+        {"name": "TetraMem MX100（22nm RRAM アナログ演算 SoC）", "url": "https://www.businesswire.com/news/home/20260516556464/en/TetraMem-Announces-22nm-Multi-Level-RRAM-Analog-In-Memory-Computing-SoC-Milestone", "note": "RRAM のメモリ内演算チップの取り組み。RAG の検索向けかは未確認（検索結果の題名まで確認、本文は403）"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "社外に出せない文書を手元の機器で検索したい医療機関や工場向けに、低消費電力の RAG 検索用の部品を提供する。",
+      "scale_guess": "large（半導体の設計と製造が要る）",
+      "notes": "36Mb と小容量で、大きなデータベースへの拡張性は要確認。共著に Beijing Elemem Technology があり、企業側で製品化が進む可能性がある（未確認）。コードとデータは Zenodo（https://zenodo.org/records/16930481）。"
+    },
+    {
+      "id": "food-omni-sensing-patch",
+      "research_title": "Machine learning-assisted multimodal sensing enables decentralized food quality assessment",
+      "org": "California Institute of Technology（Wei Gao 研究室）、成均館大学。Nature Food 掲載",
+      "country": "US",
+      "published": "2026-12-08",
+      "primary_url": "https://www.nature.com/articles/s43016-026-01479-x",
+      "paper_url": "https://www.nature.com/articles/s43016-026-01479-x",
+      "what_is_new": "食品に直接当て、ポンプも試料の破壊的な前処理も使わずに液を取り込むマイクロ流路、電気化学の生体分子センサー、片持ち梁の粘度計測を1枚の柔らかい装置にまとめた（FOOD）。機械学習と組み合わせて食品の状態を判定する。",
+      "evidence_of_usefulness": "食品の識別、分類、魚介の真偽判定、時間とともに進む腐敗の評価ができると要旨にある。精度などの数値は要旨に無く、本文は有料で未確認。公開コードの README ではブリとサーモンの保存日数（1・3・5日）の分類と飲料の分類を行う（https://github.com/RLiuJ/Artificial-Tongue）",
+      "existing_products": [
+        {"name": "電子舌の分析装置（Astree、味認識装置など）", "url": "https://www.ift.org/food-technology-magazine/electronic-tongue-a-new-dimension-in-sensory-analysis", "note": "液体の味を分析する研究室向け装置の解説（検索結果で確認、本文は未読）。食品に直接当てる携帯型ではない"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "水産の仕入れや飲食の現場で、検査機関に送らずに鮮度や魚種の偽りをその場で確かめられるようにする。",
+      "scale_guess": "small（印刷系の柔らかいセンサーと小型回路。量産と使い捨て部の原価は未確認）",
+      "notes": "数値が確認できないため、4件の中で根拠が一番弱い。病原菌の検出は示していないという報道がある（https://interestingengineering.com/ai-robotics/smart-patch-checks-food-quality-on-contact）。試作段階。同研究室の特許は未確認。"
+    }
+  ],
+  "lists_read": [{"url": "https://www.nature.com/nature/research-articles", "method": "curl", "latest": "2026-12-23"}],
+  "errors": [
+    {"url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/207202s003lbl.pdf", "code": "other", "reason": "curl で 404。報道記事の FDA 声明で代替"},
+    {"url": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260190.pdf", "code": "other", "reason": "curl で 404。ARTHUR の使用目的の原文は未確認"},
+    {"url": "https://www.businesswire.com/news/home/20260516556464/en/", "code": "curl_403", "reason": "TetraMem の発表本文は未確認"},
+    {"url": "https://www.eurekalert.org/news-releases/1156019", "code": "curl_403", "reason": "FOOD の大学発表は未確認"},
+    {"url": "runs/2026-12-31/ideas/scout/tmp/", "code": "other", "reason": "作業の途中で tmp ディレクトリごと消えた（並行する別の処理の後片付けと推測）。取り直して続行した"}
+  ]
+}

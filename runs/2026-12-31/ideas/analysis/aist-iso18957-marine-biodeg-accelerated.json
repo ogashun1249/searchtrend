@@ -1,0 +1,197 @@
+{
+  "id": "aist-iso18957-marine-biodeg-accelerated",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "ISO 18957:2026 は公的な裏付けのある試験法で、技術も手順も使える段階にある。しかし、開発中の材料を早く見分ける用途では、通常10〜90日・1試料1,299ドルの既存試験がすでに売られており、新しい規格がそれより早い、または安いことを示す比較は見つからなかった（公表された加速倍率は未処理の海水との比較）。日本の識別表示制度の試験方法にもまだ入っておらず、既存の試験では足りない顧客を出典で示せないため「競合と差別化」を×とし no-go。",
+  "evidence_tasks": [
+    {
+      "name": "活性化した海水と未処理の海水の生分解速度の比較（NEDO事業 研究項目①-1、産総研）",
+      "input_output": "プラスチック試料を海水に入れ、酸素消費量または二酸化炭素発生量から生分解率を測る。50%分解までの日数と、10日後の生分解率の比を加速倍率とする",
+      "compared": "海水の調整を変えた。片方は未処理の原海水、もう片方はペプトン（有機栄養源）と無機窒素・リンを加えた海水。報告書の本文では50%到達の指標で5〜20倍、10日後の指標で2〜6倍。成果スライドの6試料（A〜F）では前者が4.9〜31.4倍（試料Cは「12>」と表記）、後者が2.2〜6.2倍",
+      "quote": "未処理の原海水での試験に対してペプトン添加、無機窒素、リン添加した試験の結果を対比したところ、前者指標で 5-20 倍、後者で 2-6 倍の加速を示した",
+      "fit": "partial",
+      "gap": "材料の生分解率を短期間で測る作業は同じだが、比較相手は未処理の海水で、顧客が今買える ASTM D6691 などの試験と比べた結果ではない。",
+      "source": "https://www.nedo.go.jp/content/800039814.pdf"
+    },
+    {
+      "name": "バイオマス化した炭素の合算と、外部2機関での実施",
+      "input_output": "加速試験の終了後に、材料由来の炭素のうち微生物の菌体に移った量を測り、二酸化炭素などから求めた従来の生分解率と合算する",
+      "compared": "評価のしかたを変える提案で、従来は無機化した分だけ、新しい方法は菌体に移った分も足す。再現性は、産総研に加えて外部の2機関に同じ操作と分析を依頼して確かめた。短縮日数や機関間の差の数値は、読んだ範囲では示されていない",
+      "quote": "外部機関 2 機関にて一連の操作、分析を依頼したところ、両機関において良好な結果が得られた",
+      "fit": "partial",
+      "gap": "第三者が受託して試験する作業は同じだが、何日短くなるか、機関間でどれだけ値がずれるかの数値がない。",
+      "source": "https://www.nedo.go.jp/content/800039814.pdf"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2021年 4万2,000t、2030年予測 8万1,015t",
+      "scope": "国内のバイオプラスチック全体の販売量（生分解性でないものも含む。矢野経済研究所）",
+      "source": "https://www.yano.co.jp/press-release/show/press_id/3826"
+    },
+    {
+      "figure": "2025年 231万t、2030年予測 約469万t",
+      "scope": "世界のバイオマス由来プラスチックの生産能力（生分解性以外も含む。European Bioplastics）",
+      "source": "https://docs.european-bioplastics.org/PR/2025/EUBP_Press_Release_Market_data_2025.pdf"
+    },
+    {
+      "figure": "2025年 18億ドル、2034年予測 72億ドル、年平均16.5%成長",
+      "scope": "世界の海洋生分解性包装材料（材料の売上で、試験の市場ではない。Market Intelo）",
+      "source": "https://marketintelo.com/report/marine-biodegradable-packaging-materials-market/amp"
+    },
+    {
+      "figure": "約90製品、うち日本は14社の25製品（2024年9月10日時点）",
+      "scope": "欧州の認証 TÜV OK biodegradable marine の登録製品（試験を買った顧客の広がりの目安）",
+      "source": "https://www.nedo.go.jp/content/800039814.pdf"
+    },
+    {
+      "figure": "令和8年度 総額800万円以内（候補者は1者）",
+      "scope": "水産庁の生分解性漁具の開発・実証支援",
+      "source": "https://biz.stayway.jp/hojyo_detail/69536/"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Aropha（米国）",
+      "url": "https://www.aropha.com/?p=4482",
+      "difference": "ASTM D6691 を通常10〜90日、スクリーニングは1試料1,299ドル、認証用は2,599ドルで提供。ISO 18957 は菌体に移った炭素も数える点が違うが、日数や費用でどちらが有利かの比較は見つからなかった"
+    },
+    {
+      "name": "化学物質評価研究機構（CERI）",
+      "url": "https://www.excite.co.jp/news/article/Dprp_120712/",
+      "difference": "NITE が海洋生分解性試験で初めて認定した国内の試験機関。既存規格を幅広く扱う。ISO 18957 を足せば同じ試験になる"
+    },
+    {
+      "name": "カケンテストセンター",
+      "url": "https://prtimes.jp/main/html/rd/p/000000005.000182557.html",
+      "difference": "2026年4月に ISO 18830 / 23977-2 の受託を開始。最長24か月、個別見積もり。ISO 18957 なら短くなる見込みだが、この機関が規格を追加すれば差は消える"
+    },
+    {
+      "name": "ケミトックス、Normec OWS（国内代理店 DJK）、ARCHA",
+      "url": "https://www.jbpaweb.net/assets/documents/pl-test-certification_20260324_rev.pdf",
+      "difference": "JBPA の認定登録済み機関で、いずれも ASTM D6691 に対応。認証用の試験は登録機関の結果が求められる"
+    },
+    {
+      "name": "東京都立産業技術研究センター",
+      "url": "https://kyodonewsprwire.jp/release/202508203822",
+      "difference": "実海域での崩壊試験（ISO 16636）を3か月、中小企業 約8万円〜で受託。測るのは崩壊量で、生分解率ではない"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "試料ごとの受託試験（スクリーニングと認証用の2段階価格）",
+      "example": "Aropha（1,299ドル / 2,599ドル）",
+      "url": "https://www.aropha.com/?p=4482"
+    },
+    {
+      "name": "公設試験機関の手数料制（中小企業は割安）",
+      "example": "東京都立産業技術研究センター（中小企業 約8万円〜、一般企業 約16万円〜）",
+      "url": "https://kyodonewsprwire.jp/release/202508203822"
+    },
+    {
+      "name": "個別見積もりの受託試験と認証取得の支援",
+      "example": "カケンテストセンター",
+      "url": "https://prtimes.jp/main/html/rd/p/000000005.000182557.html"
+    }
+  ],
+  "delivery": [
+    "受託試験: 材料メーカーの開発担当者が候補樹脂の粉末を数種類送り、順位と生分解率の途中経過を受け取る",
+    "社内導入の支援: 材料メーカーの研究所に、海水の前処理と菌体炭素の分析の手順、参照試料、教育を提供する",
+    "既存の試験機関への技術提供: 海洋生分解性試験を持つ機関に、ISO 18957 の立ち上げと菌体炭素の分析を提供する"
+  ],
+  "stack": [
+    "密閉式呼吸計（酸素消費量）または二酸化炭素の測定装置、恒温槽、攪拌装置",
+    "海水の採取・ろ過と、有機栄養源・無機窒素・リンによる活性化",
+    "菌数の計測と微生物叢の解析",
+    "NMR などによる菌体炭素の定量（外注も可）",
+    "凍結粉砕と粒径の管理",
+    "生分解曲線の解析と報告書の作成（Python など）"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "産総研は、従来の評価に最大2年かかり、海水の採取地や季節で結果がばらつくことを課題に挙げる。ただし開発側の説明で、材料メーカーが追加の費用を払うという声は確認できなかった。",
+      "source": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261210/pr20261210.html"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "材料の市場は伸びる予測だが、試験だけの市場規模は見つからなかった。欧州の海洋生分解認証は2024年9月時点で約90製品、日本は14社で、顧客の数は多くない。",
+      "source": "https://www.nedo.go.jp/content/800039814.pdf"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "開発段階の見分けには、通常10〜90日・1,299ドルの ASTM D6691 がすでに売られている。JBPA の登録機関も国内外の複数社が同規格に対応する。新規格の優位を示す比較がなく、既存の試験で足りない顧客を示せなかった。",
+      "source": "https://www.aropha.com/?p=4482"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "○",
+      "why": "TRL 7〜8 相当（筆者の目安）。国際規格として発行され、外部の2機関でも実施できている。",
+      "source": "https://www.nedo.go.jp/content/800039814.pdf"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "規格書は182ユーロ（税込、PDF）で入手できる。測定装置、菌体炭素の分析、試験所の費用は出典を確認できていない。",
+      "source": "https://www.dinmedia.de/en/standard/iso-18957/407193012"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "試験そのものを制限する許認可は調べた範囲で見つからなかったが、網羅的な確認はしていない。需要の側では、EU の使い捨てプラスチック指令が生分解性プラスチックを区別せず、対象に含める。",
+      "source": "https://www.european-bioplastics.org/policy/single-use-plastics-directive/"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "○",
+      "why": "NEDO の資料は、評価手法の開発では基本的に特許出願しない方針とし、この研究項目の出願は0件。参入しやすい反面、独占もできない。第三者の特許は調べていない。",
+      "source": "https://www.nedo.go.jp/content/800039814.pdf"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "JBPA の会員企業が見込み客になる。ただし、認証用の試験は JBPA の認定登録機関などの結果が必要で、2026年3月改定の試験方法の一覧に ISO 18957 はない。",
+      "source": "https://www.jbpaweb.net/assets/documents/pl-test-certification_20260324_rev.pdf"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "1試料1,299ドルという公開価格が目安になる。一方、公設試は別種の試験を約8万円からで受ける。ポジティブリスト制のため製品ごとの試験は不要で、繰り返しの注文は材料開発の段階に限られやすい。",
+      "source": "https://www.jbpaweb.net/identification/identification-marinebiodegradable/msp_info.html"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "最大のリスクは、既存の試験機関が規格を追加し、差が消えること。打ち手は、同じ試料で ASTM D6691 と比べたデータを先に作ること。JBPA は制度への採用を検討中で、時期は決まっていない。",
+      "source": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261210/pr20261210.html"
+    }
+  ],
+  "sources": [
+    "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261210/pr20261210.html",
+    "https://www.nedo.go.jp/news/press/AA5_101986.html",
+    "https://www.nedo.go.jp/content/800039814.pdf",
+    "https://www.nedo.go.jp/content/800039813.pdf",
+    "https://knowledge.bsigroup.com/products/plastics-determination-of-the-aerobic-biodegradation-of-plastic-materials-exposed-to-seawater-using-accelerated-conditions-in-laboratory",
+    "https://www.dinmedia.de/en/standard/iso-18957/407193012",
+    "https://www.jstage.jst.go.jp/article/mls/33/3/33_57/_article/-char/en",
+    "https://www.jbpaweb.net/assets/documents/pl-test-certification_20260324_rev.pdf",
+    "https://www.jbpaweb.net/identification/identification-marinebiodegradable/msp_info.html",
+    "https://www.jbpaweb.net/list/index.html",
+    "https://prtimes.jp/main/html/rd/p/000000005.000182557.html",
+    "https://www.kaken.or.jp/test/search/detail/222",
+    "https://www.excite.co.jp/news/article/Dprp_120712/",
+    "https://www.aropha.com/?p=4482",
+    "https://www.aropha.com/?p=4199",
+    "https://prnewswire.com/news-releases/aropha-raises-1m-in-seed-funding-to-revolutionize-biodegradable-material-testing-with-ai-and-lab-automation-302125634.html",
+    "https://kyodonewsprwire.jp/release/202508203822",
+    "https://umassd.edu/smast/about/facilities/biodegradability-lab",
+    "https://www.yano.co.jp/press-release/show/press_id/3826",
+    "https://docs.european-bioplastics.org/PR/2025/EUBP_Press_Release_Market_data_2025.pdf",
+    "https://marketintelo.com/report/marine-biodegradable-packaging-materials-market/amp",
+    "https://biz.stayway.jp/hojyo_detail/69536/",
+    "https://www.european-bioplastics.org/policy/single-use-plastics-directive/"
+  ]
+}

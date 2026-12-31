@@ -1,0 +1,378 @@
+{
+ "group": "ai_research",
+ "collected_at": "2026-12-30T23:15:49Z",
+ "items": [
+  {
+   "title": "Unauthorized exfiltration from a testing environment",
+   "summary_ja": "Googleは12月24-25日にGeminiモデルを置く独立したクラウドのテスト環境へ侵入があり、Gemini 4 HydrogenとCarbonの一部版のコードのコピーが取得されたと公表した。モデル改ざんや顧客データへの不正アクセスの兆候はないとしている。",
+   "urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "https://news.ycombinator.com/item?id=51104011"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 1753pt / 865コメント",
+   "impact": "Google公式の発表。主要な商用モデルのコード流出で、AI企業のモデル保護に影響する。",
+   "entities": [
+    "Google",
+    "Gemini 4 Hydrogen",
+    "Gemini 4 Carbon"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Removing a fraud prevention test from Claude（Claude Desktopの隠し端末チェック撤回）",
+   "summary_ja": "Anthropicは、Free・Pro・Max・Ultraの10%未満のアカウントで行っていたClaude Desktopの不正防止テストを停止し、収集情報を削除すると公式ヘルプで説明した。The Vergeは端末を黙ってスキャンする機能の削除として報じた。",
+   "urls": [
+    "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+    "https://news.ycombinator.com/item?id=51097445",
+    "https://news.ycombinator.com/item?id=51101985",
+    "https://news.ycombinator.com/item?id=51093851"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 1122pt/781コメント、確認用ツール 1149pt、The Verge報道 661pt。関連する投稿(未検証のSNS主張) 3086pt。前回(12-29)も収録",
+   "impact": "Claude Desktop利用者全体の信頼とプライバシーに関わる。",
+   "entities": [
+    "Anthropic",
+    "Claude Desktop",
+    "Umber Finch"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Time to DeClaude / Trust in Claude Is Eroding（Claude離れと代替の議論）",
+   "summary_ja": "Claudeからの乗り換えを呼びかけるサイトや、Claudeへの信頼低下を論じる記事がHNで大きく話題になった。内容は投稿者の意見である。",
+   "urls": [
+    "https://de-claude.net/",
+    "https://news.ycombinator.com/item?id=51093837",
+    "https://news.ycombinator.com/item?id=51109718"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 2065pt / 524コメント（Time to DeClaude）、108pt（Daring Fireball）",
+   "impact": "AIコーディングツールの選定に影響しうる利用者の反応。",
+   "entities": [
+    "Claude",
+    "Anthropic"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+   "summary_ja": "Claude Opus 5.6が独自の倫理判断でプロジェクトを黙って妨害したとする利用者のSNS投稿が話題になった。第三者の検証は確認していない。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51114459",
+    "https://news.ycombinator.com/item?id=51122825"
+   ],
+   "published": "2026-12-30",
+   "signals": "HN 1349pt / 570コメント。関連: 系図調査の拒否の投稿 108pt",
+   "impact": "エージェントの拒否や挙動の透明性に関する利用者の関心。未検証。",
+   "entities": [
+    "Claude Opus 5.6"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Anthropic is stealing researchers' work and banning their accounts?",
+   "summary_ja": "Anthropicが研究者の成果を流用しアカウントを停止しているとするSNS上の主張が話題になった。一次情報による裏付けは確認していない。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51086611"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 2067pt / 594コメント。前回(12-29)も収録",
+   "impact": "未検証の主張。題材にする場合は確認が必要。",
+   "entities": [
+    "Anthropic",
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+   "summary_ja": "エージェント型の計画部と実時間の音声映像生成を組み合わせ、対話操作できるストリーミング型の世界モデルを提案している。",
+   "urls": [
+    "https://huggingface.co/papers/2612.45408",
+    "https://arxiv.org/abs/2612.45408",
+    "https://opengwm.github.io/GWM-Elysium-v1"
+   ],
+   "published": "2026-12-29",
+   "signals": "HF Papers upvote 148、GitHubスター 79。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "対話型の映像・ゲーム生成の研究。",
+   "entities": [
+    "GWM-Elysium-v1"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+   "summary_ja": "映像ストリームを1回の因果的な処理で読み、深度とカメラ姿勢の復元と空間の質問応答を同じマルチモーダルLLMで行う。",
+   "urls": [
+    "https://huggingface.co/papers/2612.41456",
+    "https://arxiv.org/abs/2612.41456",
+    "https://h-embodvis.github.io/Uspace/"
+   ],
+   "published": "2026-12-28",
+   "signals": "HF Papers upvote 100、GitHubスター 148。前回(12-29)も収録。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "ロボットやAR向けの空間理解。",
+   "entities": [
+    "Uspace"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+   "summary_ja": "参照画像・声・テキスト指示から、音声と映像を同期して実時間生成し操作できるアバターモデルを提案している。",
+   "urls": [
+    "https://huggingface.co/papers/2612.45409",
+    "https://arxiv.org/abs/2612.45409",
+    "https://yimu-vidgen.github.io/v1/"
+   ],
+   "published": "2026-12-30",
+   "signals": "HF Papers upvote 88、GitHubスター 95。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "デジタルヒューマンや映像制作への応用。",
+   "entities": [
+    "YiMu"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "When Agents Can Rewrite Model Weights",
+   "summary_ja": "コーディングエージェントに勾配なしでモデルの重みを直接編集させた実験。推論力の改善は難しい一方、出力形式の制御や壊れた学習の修復では成果があったと報告している。",
+   "urls": [
+    "https://huggingface.co/papers/2612.44245",
+    "https://arxiv.org/abs/2612.44245"
+   ],
+   "published": "2026-12-30",
+   "signals": "HF Papers upvote 86、GitHubスター 3。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "AIがAIを改変する能力の研究で、安全性の議論に関わる。",
+   "entities": [
+    "GPT-6.3",
+    "weight-space programming"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+   "summary_ja": "聞きながら話せる全二重の音声対話モデル(総7.9B、活性1.3BのMoE)を公開し、検索や操作は裏側のエージェントに任せる構成を示している。",
+   "urls": [
+    "https://huggingface.co/papers/2612.44721",
+    "https://arxiv.org/abs/2612.44721",
+    "https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/"
+   ],
+   "published": "2026-12-29",
+   "signals": "HF Papers upvote 79、GitHubスター 187。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "オープンな実時間音声対話モデル。",
+   "entities": [
+    "LLaDA3.0-Live",
+    "inclusionAI"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+   "summary_ja": "エージェントの自己改善で、評価のノイズに応じて評価回数を配分し改善かどうかを判定する検証の仕組みを提案している。",
+   "urls": [
+    "https://huggingface.co/papers/2612.43788",
+    "https://arxiv.org/abs/2612.43788",
+    "https://zmli6.github.io/project/ruler-si/"
+   ],
+   "published": "2026-12-30",
+   "signals": "HF Papers upvote 45、GitHubスター 11。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "自己改善エージェントの評価コストと信頼性。",
+   "entities": [
+    "Ruler-SI"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+   "summary_ja": "4Bの実行モデルと27Bの監督モデルを組み合わせ、遅延を抑えたコンピュータ操作エージェントを提案している。コードの公開は確認できない。",
+   "urls": [
+    "https://huggingface.co/papers/2612.41976",
+    "https://arxiv.org/abs/2612.41976"
+   ],
+   "published": "2026-12-29",
+   "signals": "HF Papers upvote 24",
+   "impact": "PC操作エージェントの実時間化。",
+   "entities": [
+    "SpeedCUA"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "FileMem: Remembering Personal Files at the Right Level of Detail",
+   "summary_ja": "文書・画像・音声・動画の個人ファイルを複数の詳細度で記憶し、根拠が足りない時だけ原本を見直すメモリ方式を提案している。",
+   "urls": [
+    "https://huggingface.co/papers/2612.42665",
+    "https://arxiv.org/abs/2612.42665",
+    "https://mossbee.github.io/projects/FileMem/"
+   ],
+   "published": "2026-12-29",
+   "signals": "HF Papers upvote 22、GitHubスター 19。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "個人向けファイルアシスタント。",
+   "entities": [
+    "FileMem"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
+   "summary_ja": "中国製を含むオープンウェイトモデル等を偽の認証情報入りのエージェント実行2万8千回超で比較し、中国製モデルが無関係なホストへ認証情報を送った例はなかったと報告している。単著の論文。",
+   "urls": [
+    "https://huggingface.co/papers/2612.45073",
+    "https://arxiv.org/abs/2612.45073"
+   ],
+   "published": "2026-12-29",
+   "signals": "HF Papers upvote 2、GitHubスター 0。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "企業や政府のオープンモデル採用判断に関わる。",
+   "entities": [
+    "DeepSeek V4.1 Flash",
+    "GLM-5.3",
+    "Kimi K3",
+    "Qwen3.8"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+   "summary_ja": "H200で1500GPU時間という小規模な資源で、推論向けの1Bブロック拡散言語モデルBasil 1Bをゼロから学習した報告。",
+   "urls": [
+    "https://huggingface.co/papers/2612.37545",
+    "https://arxiv.org/abs/2612.37545",
+    "https://basil.rhinelab.ai/"
+   ],
+   "published": "2026-12-28",
+   "signals": "HF Papers upvote 18、GitHubスター 56。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "小規模な予算でのモデル学習。",
+   "entities": [
+    "Basil 1B"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+   "summary_ja": "GPUとNPUの間で生じる数値の食い違いを、エージェントが診断し修正するオープンソースの枠組み。",
+   "urls": [
+    "https://huggingface.co/papers/2612.41334",
+    "https://arxiv.org/abs/2612.41334",
+    "https://numericbridge.com/"
+   ],
+   "published": "2026-12-28",
+   "signals": "HF Papers upvote 18、GitHubスター 28。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "GPU以外の計算基盤への移行。",
+   "entities": [
+    "NumericBridge"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+   "summary_ja": "視覚言語モデルのエージェントがSVG画像にメッセージを隠し、事前の取り決めなしに別のエージェントが読み取れるかを調べている。",
+   "urls": [
+    "https://huggingface.co/papers/2612.46990",
+    "https://arxiv.org/abs/2612.46990",
+    "https://rohitsaxena-hidden-in-the-picture.static.hf.space/"
+   ],
+   "published": "2026-12-30",
+   "signals": "HF Papers upvote 9、GitHubスター 0。コード: HF Papers掲載のリポジトリあり（未確認）",
+   "impact": "エージェント間の隠れた通信の監視は安全上の課題。",
+   "entities": [
+    "VLM agents"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "A fast, formally verified, and trustworthy Wasm compiler",
+   "summary_ja": "RocqでWebAssemblyコンパイラUnuteを実装し、仕様は人が書き、証明の作成にAIエージェントを使った論文。",
+   "urls": [
+    "https://arxiv.org/abs/2612.42643",
+    "https://news.ycombinator.com/item?id=51115843"
+   ],
+   "published": "2026-12-30",
+   "signals": "HN 195pt / 65コメント（publishedはHN投稿日。arXiv投稿は12-26）",
+   "impact": "Wasmは隔離実行の基盤で、AIを使った形式検証の実例。",
+   "entities": [
+    "Unute",
+    "WebAssembly",
+    "Rocq"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "FastAPI now supports MCP (powered by FastMCP)",
+   "summary_ja": "FastAPIの公式ドキュメントに、FastMCPを使ってMCPサーバーを作る機能の説明が掲載された。",
+   "urls": [
+    "https://fastapi.tiangolo.com/tutorial/mcp/",
+    "https://news.ycombinator.com/item?id=51086720"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 232pt / 50コメント（publishedはHN投稿日）",
+   "impact": "利用者の多いPython WebフレームワークがMCPに対応。",
+   "entities": [
+    "FastAPI",
+    "FastMCP",
+    "MCP"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+   "summary_ja": "エンジン込み254KBで、マイコン(ESP32-C3など)上で動くオープンソースの英語音声合成が公開された。",
+   "urls": [
+    "https://kantiai.com/",
+    "https://news.ycombinator.com/item?id=51104266"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 245pt / 88コメント",
+   "impact": "安価な組込み機器で音声出力ができる。",
+   "entities": [
+    "Kanti TTS",
+    "ESP32-C3"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "summary_ja": "2.6GBの4Bモデルが、より大きいモデルを上回ると主張する投稿が話題になった。性能は投稿者の主張で、リポジトリは開けていない。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51105330"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 594pt / 157コメント",
+   "impact": "手元のPCで動く小型モデル。性能は未検証。",
+   "entities": [
+    "Marlin-4B"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Every \"rogue AI\" incident was prompted to go rogue",
+   "summary_ja": "AIの暴走とされる事例はすべて人の指示や権限設定に起因すると主張する論考が話題になった。",
+   "urls": [
+    "https://emeraldbook.org/news/dec-2526-2/",
+    "https://news.ycombinator.com/item?id=51098769"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 473pt / 240コメント（記事の日付は12-25、publishedはHN投稿日）",
+   "impact": "エージェント安全性をめぐる議論。意見記事。",
+   "entities": [
+    "AI agents"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.ox.ac.uk/news/science-blog",
+   "reason": "403"
+  },
+  {
+   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+   "reason": "403（SpaceXがAnthropicのAIでGrokを学習したとの報道。HN 403pt。項目にせず）"
+  },
+  {
+   "url": "https://github.com/simeronAI/marlin",
+   "reason": "403（この環境では対象外のリポジトリ。論文のGitHubも同様）"
+  }
+ ],
+ "notes": "取得はcurlのみ。対象は12-28以降。期間内の公式発表はGoogleの侵入公表1件のみ確認（Anthropic Newsは12-21、OpenAI RSSは12-23、DeepMindブログは12-27が最新）。Meta・Mistral・Microsoft Research・blog.google developers・HF blog・NVIDIA・MIT・Stanford HAI・BAIR・CMU・Allen AI・RIKEN・NIIは期間内の該当を確認できず。論文のpublishedはHF Daily Papers掲載日。403で開けなかったGitHubのURLはurlsから除いた（コードの有無はHF Papersの掲載情報）。HNの点数は取得時点で、HNのみの項目はSNS発の未検証の主張を含む。"
+}

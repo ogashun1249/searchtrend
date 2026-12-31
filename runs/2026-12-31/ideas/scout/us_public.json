@@ -1,0 +1,156 @@
+{
+ "group": "us_public",
+ "collected_at": "2026-12-30",
+ "candidates": [
+  {
+   "id": "single-image-3d-inspection",
+   "research_title": "Deep learning enables 3D manufacturing inspection from a single image",
+   "org": "University of Illinois Urbana-Champaign (Grainger College of Engineering, William P. King ら)",
+   "country": "US",
+   "published": "2026-11-20",
+   "primary_url": "https://www.nature.com/articles/s44334-026-00123-7",
+   "paper_url": "https://www.nature.com/articles/s44334-026-00123-7",
+   "what_is_new": "深層学習モデルが入力画像から3D復元の精度を予測し、その予測を使って画像を選び、1枚の画像から実寸の正確な3Dメッシュを作る。CADモデル3700個からレンダリングした合成画像で学習し、実物50個の測定で評価した。",
+   "evidence_of_usefulness": "論文要旨: 小物（約3cm、デジタルカメラ撮影）で測定誤差71μm、大物（10cm超、スマートフォンの写真または動画）で164μm、数秒で結果。大学発表 https://www.eurekalert.org/news-releases/1155969 は「0.1mm以内・10秒未満」と書いており、大物の164μmとは一致しないので記事では論文の数値を使うこと。",
+   "existing_products": [
+    {
+     "name": "Polycam（スマートフォンの3Dスキャンアプリ）",
+     "url": "https://learn.poly.cam/hc/en-us/articles/50434745985556-How-Accurate-Are-Polycam-Scans",
+     "note": "スマホで3D化する汎用アプリ。製造検査向けではないと推測されるが、精度の説明ページは403で中身未確認"
+    },
+    {
+     "name": "オムロンの検査装置（コロンビア大の Micro Phase Shifting をライセンス）",
+     "url": "https://www.engineering.columbia.edu/about/news/columbias-3d-vision-technology-powers-factory-automation",
+     "note": "パターン光を投影する専用の3D検査装置。スマホ1枚の方式とは違う"
+    }
+   ],
+   "implementation_level": "none",
+   "business_hint": "高価な3D測定機を持たない町工場や受け入れ検査の担当者が、部品をスマホで撮るだけで寸法の一次確認をできるようにする。",
+   "unmet_need": {},
+   "scale_guess": "small",
+   "notes": "発明者4人（King, Kabir, Bimrose, Conway）がイリノイ大の米国特許出願 19/815,225（2026年9月、画像選択モデル）に関わる。事業化にはライセンス確認が必要。論文ページにコード公開の記載は見つからなかった。測定誤差はμm級の公差が要る検査には足りない可能性がある。"
+  },
+  {
+   "id": "tta-ai-text-detector",
+   "research_title": "Hitting a Moving Target: Test-Time Adaptation for AI Text Detection under Continual Distribution Shift",
+   "org": "MIT（Manish Raghavan）、Cornell Tech",
+   "country": "US",
+   "published": "2026-11-18",
+   "primary_url": "https://news.mit.edu/2026/helping-ai-text-detectors-keep-up-with-changing-conditions-1118",
+   "paper_url": "https://arxiv.org/abs/2606.25152",
+   "what_is_new": "運用中に入ってくるラベルなしの文章を使い、AI文章検出器をその場で適応させる（test-time adaptation）。AI生成文がまとまって似る性質を手がかりにする。",
+   "evidence_of_usefulness": "arXiv要旨: 検出逃れ加工をしたAI文章で、商用の Pangram の検出率27.0%に対し提案手法93.3%（研究者自身の評価データ）。MIT News: 時間変化を模した実験で85%対73%。NeurIPS 2026。",
+   "existing_products": [
+    {
+     "name": "Pangram",
+     "url": "https://www.pangram.com/ja/blog/best-ai-detector-tools",
+     "note": "商用のAI文章検出。論文の比較対象"
+    },
+    {
+     "name": "GPTZero",
+     "url": "https://support.gptzero.me/articles/1787085022-what-are-the-limitations-of-gptzeros-ai-classifier",
+     "note": "商用のAI文章検出"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "出版社・コンテスト運営・採用担当が、言い換えツールで検出を逃れたAI文章を見つけ続けられるようにする。",
+   "unmet_need": {
+    "product": "GPTZero",
+    "gap": "大きく手を入れた文章は、モデルの出力そのままより判定が難しい",
+    "who": "教員など提出物の書き手を確かめる人",
+    "url": "https://support.gptzero.me/articles/1787085022-what-are-the-limitations-of-gptzeros-ai-classifier",
+    "quote": "Heavily edited text is still harder to classify than text taken straight from a model"
+   },
+   "scale_guess": "small",
+   "notes": "検出器の市場は製品が多く、新しいのは適応の仕組みだけ（implementation_level は方式についての推測）。コードは https://github.com/kkr36/llm_detection（リポジトリ全体のライセンスは未確認）。README の数値（24.1% / 90.5%）は arXiv 版と異なる旧版。誤判定の害が大きいので用途に注意。日本語では未検証。プレプリントは2026年6月。"
+  },
+  {
+   "id": "network-of-theseus-edge-model",
+   "research_title": "Network of Theseus (Like the ship)",
+   "org": "MIT CSAIL ほか（UCSF、Amazon などの研究者が参加）",
+   "country": "US",
+   "published": "2026-12-09",
+   "primary_url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
+   "paper_url": "https://arxiv.org/abs/2512.04198",
+   "what_is_new": "案内役のネットワークを部品ごとに別の構造へ置き換え、表現の類似度で合わせることで、学習しにくかった軽い構造に性能を移す。案内役は未学習でもよい。",
+   "evidence_of_usefulness": "MIT News: 層をランダムに置き換える場合に比べ対象ネットワークの性能が約22%向上し、小さいネットワークが Transformer や CNN に並んだ。実際のエッジ機器での実験は今後の課題と同記事にある。NeurIPS 2026。",
+   "existing_products": [],
+   "implementation_level": "none",
+   "business_hint": "計算力と電池の限られる医療機器やセンサーの開発会社が、判定をクラウドに送らず機器の中で動かせる小さなモデルを作れるようにする。",
+   "unmet_need": {},
+   "scale_guess": "small",
+   "notes": "実機での省メモリ・省電力の効果は示されていない。比較の基準が「ランダム置換」である点に注意。プレプリントの初版は2025年12月。コードの公開先は未確認。製品は英語の WebSearch 1回で見つからなかったという範囲の判断（日本語では未確認）。"
+  },
+  {
+   "id": "uq-daaam-robot-memory",
+   "research_title": "Remember with Confidence: Uncertainty Quantification for Spatio-temporal Memory with Probabilistic Guarantees",
+   "org": "MIT（LIDS、SPARK Lab、Luca Carlone ら）",
+   "country": "US",
+   "published": "2026-11-05",
+   "primary_url": "https://news.mit.edu/2026/clearing-up-robot-fuzzy-memory-1105",
+   "paper_url": "https://arxiv.org/abs/2606.08277",
+   "what_is_new": "ロボットの3D地図に保存した物体の説明文を複数の視点で比べて不確かさを数値にし、怪しい物体だけ別の視点の画像で書き直す。",
+   "evidence_of_usefulness": "MIT News: 物体あたり追加2件の説明で環境中の約92%の物体の曖昧さを解消し、説明の正確さが最新手法より5%向上。論文 https://arxiv.org/html/2606.08277 : RTX 4090 1枚で 13.5Hz で動作（センサーの10Hzを超える）。NeurIPS 2026。",
+   "existing_products": [],
+   "implementation_level": "none",
+   "business_hint": "施設や倉庫を巡回するロボット・カメラの利用者が、「どこに何があったか」を誤りを直しながら後から聞けるようにする。",
+   "unmet_need": {},
+   "scale_guess": "small",
+   "notes": "改善幅（5%）は大きくない。前身の DAAAM に依存する。コードとライセンスは未確認。製品は英語の WebSearch 1回で見つからなかったという範囲の判断（日本語では未確認）。"
+  }
+ ],
+ "lists_read": [
+  {
+   "url": "https://www.nist.gov/news-events/news",
+   "method": "curl",
+   "latest": "2026-12-30"
+  },
+  {
+   "url": "https://www.darpa.mil/rss.xml",
+   "method": "curl",
+   "latest": "2026-12-16"
+  },
+  {
+   "url": "https://www.energy.gov/science/listings/science-highlights",
+   "method": "curl",
+   "latest": "2026-12-17"
+  },
+  {
+   "url": "https://www.nsf.gov/news",
+   "method": "curl",
+   "latest": "2026-12-18"
+  },
+  {
+   "url": "https://news.mit.edu/topic/research",
+   "method": "curl",
+   "latest": "2026-12-24"
+  },
+  {
+   "url": "https://www.berkeley.edu/news/",
+   "method": "curl",
+   "latest": "2026-12-29"
+  },
+  {
+   "url": "https://www.cmu.edu/news/",
+   "method": "curl",
+   "latest": "2026-12-22"
+  },
+  {
+   "url": "https://hai.stanford.edu/news",
+   "method": "curl",
+   "latest": "2026-12-14"
+  }
+ ],
+ "errors": [
+  {
+   "url": "https://www.nih.gov/news-events/news-releases",
+   "code": "curl_403",
+   "reason": "403。site:nih.gov の WebSearch で代替した"
+  },
+  {
+   "url": "https://news.stanford.edu/",
+   "code": "curl_403",
+   "reason": "403。site:news.stanford.edu の WebSearch で代替した"
+  }
+ ]
+}

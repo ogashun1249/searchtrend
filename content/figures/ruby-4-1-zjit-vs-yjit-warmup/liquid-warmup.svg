@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 482" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>Liquid の処理の累積時間を JIT なし・YJIT・ZJIT で比べた図</title>
+<desc>1回目までは JIT なし 2.3、YJIT 12.7、ZJIT 20.3 ミリ秒で、JIT なしが短い。10回目までは3つとも差なし。100回目までは 239、95、120 ミリ秒、2,000回目までは 5.019、1.394、1.339 秒で、JIT ありが短く、YJIT と ZJIT は差なし。</desc>
+<defs><marker id="liquid-warmup-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
+<rect width="800" height="482" fill="#ffffff"/>
+<text x="16" y="28" font-size="17" fill="#14181f" font-weight="700">Liquid で描画した累積時間（棒が短いほど早く終わる）</text>
+<rect x="16" y="120" width="183" height="262" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="28" y="146" font-size="17" fill="#14181f" font-weight="700">1回目まで</text>
+<text x="30" y="180" font-size="15" fill="#14181f">JIT なし</text>
+<text x="185" y="180" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">2.3<tspan font-size="14.5" font-weight="400"> ミリ秒</tspan></text>
+<rect x="30" y="188" width="17.5" height="18" rx="0" fill="#AEB8C6" stroke="#14181f" stroke-width="1"/>
+<text x="30" y="238" font-size="15" fill="#14181f">YJIT</text>
+<text x="185" y="238" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">12.7<tspan font-size="14.5" font-weight="400"> ミリ秒</tspan></text>
+<rect x="30" y="246" width="97.0" height="18" rx="0" fill="#0b57d0" stroke="#14181f" stroke-width="1"/>
+<text x="30" y="296" font-size="15" fill="#14181f">ZJIT</text>
+<text x="185" y="296" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">20.3<tspan font-size="14.5" font-weight="400"> ミリ秒</tspan></text>
+<rect x="30" y="304" width="155.0" height="18" rx="0" fill="#0f7b4f" stroke="#14181f" stroke-width="1"/>
+<text x="30" y="361" font-size="14.5" fill="#14181f">YJIT と ZJIT</text>
+<rect x="129" y="343" width="56" height="26" rx="4" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="157" y="361" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">差なし</text>
+<rect x="211" y="120" width="183" height="262" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="223" y="146" font-size="17" fill="#14181f" font-weight="700">10回目まで</text>
+<text x="225" y="180" font-size="15" fill="#14181f">JIT なし</text>
+<text x="380" y="180" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">21.6<tspan font-size="14.5" font-weight="400"> ミリ秒</tspan></text>
+<rect x="225" y="188" width="124.1" height="18" rx="0" fill="#AEB8C6" stroke="#14181f" stroke-width="1"/>
+<text x="225" y="238" font-size="15" fill="#14181f">YJIT</text>
+<text x="380" y="238" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">21.0<tspan font-size="14.5" font-weight="400"> ミリ秒</tspan></text>
+<rect x="225" y="246" width="120.6" height="18" rx="0" fill="#0b57d0" stroke="#14181f" stroke-width="1"/>
+<text x="225" y="296" font-size="15" fill="#14181f">ZJIT</text>
+<text x="380" y="296" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">27.0<tspan font-size="14.5" font-weight="400"> ミリ秒</tspan></text>
+<rect x="225" y="304" width="155.0" height="18" rx="0" fill="#0f7b4f" stroke="#14181f" stroke-width="1"/>
+<text x="225" y="361" font-size="14.5" fill="#14181f">3つとも</text>
+<rect x="324" y="343" width="56" height="26" rx="4" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="352" y="361" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">差なし</text>
+<rect x="406" y="120" width="183" height="262" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="418" y="146" font-size="17" fill="#14181f" font-weight="700">100回目まで</text>
+<text x="420" y="180" font-size="15" fill="#14181f">JIT なし</text>
+<text x="575" y="180" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">239<tspan font-size="14.5" font-weight="400"> ミリ秒</tspan></text>
+<rect x="420" y="188" width="155.0" height="18" rx="0" fill="#AEB8C6" stroke="#14181f" stroke-width="1"/>
+<text x="420" y="238" font-size="15" fill="#14181f">YJIT</text>
+<text x="575" y="238" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">95<tspan font-size="14.5" font-weight="400"> ミリ秒</tspan></text>
+<rect x="420" y="246" width="62.0" height="18" rx="0" fill="#0b57d0" stroke="#14181f" stroke-width="1"/>
+<text x="420" y="296" font-size="15" fill="#14181f">ZJIT</text>
+<text x="575" y="296" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">120<tspan font-size="14.5" font-weight="400"> ミリ秒</tspan></text>
+<rect x="420" y="304" width="78.0" height="18" rx="0" fill="#0f7b4f" stroke="#14181f" stroke-width="1"/>
+<text x="420" y="361" font-size="14.5" fill="#14181f">YJIT と ZJIT</text>
+<rect x="519" y="343" width="56" height="26" rx="4" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="547" y="361" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">差なし</text>
+<rect x="601" y="120" width="183" height="262" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="613" y="146" font-size="17" fill="#14181f" font-weight="700">2,000回目まで</text>
+<text x="615" y="180" font-size="15" fill="#14181f">JIT なし</text>
+<text x="770" y="180" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">5.019<tspan font-size="14.5" font-weight="400"> 秒</tspan></text>
+<rect x="615" y="188" width="155.0" height="18" rx="0" fill="#AEB8C6" stroke="#14181f" stroke-width="1"/>
+<text x="615" y="238" font-size="15" fill="#14181f">YJIT</text>
+<text x="770" y="238" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">1.394<tspan font-size="14.5" font-weight="400"> 秒</tspan></text>
+<rect x="615" y="246" width="43.1" height="18" rx="0" fill="#0b57d0" stroke="#14181f" stroke-width="1"/>
+<text x="615" y="296" font-size="15" fill="#14181f">ZJIT</text>
+<text x="770" y="296" font-size="18" font-weight="700" fill="#14181f" text-anchor="end">1.339<tspan font-size="14.5" font-weight="400"> 秒</tspan></text>
+<rect x="615" y="304" width="41.4" height="18" rx="0" fill="#0f7b4f" stroke="#14181f" stroke-width="1"/>
+<text x="615" y="361" font-size="14.5" fill="#14181f">YJIT と ZJIT</text>
+<rect x="714" y="343" width="56" height="26" rx="4" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="742" y="361" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">差なし</text>
+<rect x="22" y="158" width="171" height="54" rx="6" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="412" y="216" width="171" height="160" rx="6" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="16" y="42" width="236" height="58" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="28" y="65" font-size="16" fill="#14181f" font-weight="700">ポイント</text>
+<text x="28" y="88" font-size="15" fill="#14181f">出だしは JIT なしが短い</text>
+<path d="M160,100 V156" fill="none" stroke="#14181f" stroke-width="2"/>
+<circle cx="160" cy="158" r="4" fill="#14181f"/>
+<rect x="406" y="402" width="236" height="58" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="418" y="425" font-size="16" fill="#14181f" font-weight="700">ポイント</text>
+<text x="418" y="448" font-size="15" fill="#14181f">ここでは JIT ありが短い</text>
+<path d="M498,402 V378" fill="none" stroke="#14181f" stroke-width="2"/>
+<circle cx="498" cy="376" r="4" fill="#14181f"/>
+<text x="272" y="66" font-size="15" fill="#14181f">棒の長さは区切りごとの目盛り。</text>
+<text x="272" y="88" font-size="15" fill="#14181f">となりの枠とは長さを比べられない。</text>
+<text x="16" y="420" font-size="15" fill="#14181f">1セット目、10回の中央値。</text>
+<text x="16" y="442" font-size="15" fill="#14181f">Ruby の起動と準備の時間は含まない。</text>
+<text x="16" y="464" font-size="15" fill="#14181f">差なし = 10回の最小〜最大が重なる。</text>
+</svg>

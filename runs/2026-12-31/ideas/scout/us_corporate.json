@@ -1,0 +1,156 @@
+{
+ "group": "us_corporate",
+ "collected_at": "2026-12-30",
+ "candidates": [
+  {
+   "id": "vflash-primitive-decoding-robot-planning",
+   "research_title": "VFlash: Fast, Accurate Visual Planning via Flash Primitive Decoding",
+   "org": "NVIDIA Research ほか共著者",
+   "country": "US",
+   "published": "2026-11-05",
+   "primary_url": "https://arxiv.org/abs/2611.08449",
+   "paper_url": "https://arxiv.org/abs/2611.08449",
+   "what_is_new": "ロボットや自動運転向けの視覚言語モデルが出す点・矩形・軌道を、座標1トークンずつではなく、軽量な下書きモデルが図形単位で一度に予測する復号方式。出力トークンの完全一致を求めず、構造として正しい予測を受け入れる。",
+   "evidence_of_usefulness": "arXiv 要旨: 3D点の動き予測の生成が約25倍速い（予備的な1回の計測と明記）、MolmoSpaces の4課題群で平均成功率70.2%（基準62.6%）。プロジェクトページ https://research.nvidia.com/labs/lpr/vflash : Jetson Thor と DGX Spark でロボット推論が5倍、NAVSIM の運転推論が3倍超速い、3D軌道の点の誤差が最大61%低い。",
+   "existing_products": [
+    {
+     "name": "NVIDIA TensorRT-Edge-LLM（投機的復号）",
+     "url": "https://nvidia.github.io/TensorRT-Edge-LLM/latest/user_guide/examples/speculative-decoding.html",
+     "note": "端末向けの投機的復号の実行環境。読んだページに VFlash の記載は無い。VFlash の計測は改造版を使っている"
+    },
+    {
+     "name": "NVlabs/Eagle（研究コード）",
+     "url": "https://github.com/NVlabs/Eagle/tree/main/Embodied",
+     "note": "学習と評価のコードを公開。README は、ターゲットと下書きの重みは今後公開としている。製品ではない"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "ロボットや搬送車を端末上のAIで動かす事業者の、動作計画の推論が遅い問題を、機体を替えずに復号部分の入れ替えで軽くする。",
+   "unmet_need": {},
+   "scale_guess": "small",
+   "notes": "コードは Apache 2.0、モデルは NVIDIA License（Eagle の README の表示）。VFlash の重みは読んだ時点で未公開。25倍は予備的な計測。成功率の改善はシミュレーション環境。NVIDIA が自社の実行環境に取り込む可能性がある。日英の WebSearch で専業の製品は見つからなかった。"
+  },
+  {
+   "id": "fools-gold-decoy-defense-open-weights",
+   "research_title": "Fool's Gold: Defensive Deception Against Safety-Removal Attacks on Open-Weight Models",
+   "org": "Microsoft（Mark Russinovich。紹介記事は Microsoft Azure の研究者）",
+   "country": "US",
+   "published": "2026-12-14",
+   "primary_url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+   "paper_url": "https://arxiv.org/abs/2608.17202",
+   "what_is_new": "公開重みモデルの拒否機能が取り除かれることを前提に、取り除かれた状態でだけ、危険な手順の要所を偽った回答を出すように公開前に学習する防御。通常状態の挙動は予算内に保つ。紹介記事では、AIエージェントによる重みの0.04〜0.39%の編集で拒否を外しても防御が残ることを示した。",
+   "evidence_of_usefulness": "紹介記事: Qwen3-14B と Qwen3.5-27B で、拒否を外した後も役立ちそうに見える回答の53〜96%に重大な誤りが残った（防御なしは0〜32%）。論文要旨: 5系統7モデル（9B〜122B）のうち、事前に定めた有効性の基準を通った6モデルで、攻撃状態の回答の0.51〜0.90が偽の回答。",
+   "existing_products": [
+    {
+     "name": "gpt-oss（OpenAI の公開重みモデル）",
+     "url": "https://arxiv.org/abs/2508.10925",
+     "note": "公開重みモデルの例。モデルカードは、公開後は追加の対策ができないと記載"
+    },
+    {
+     "name": "abliteration.ai",
+     "url": "https://techcrunch.com/2026/09/03/abliteration-ai-is-making-a-business-out-of-removing-ai-guardrails/",
+     "note": "防御ではなく、逆に安全策を外すことを事業にするサービスの報道（検索結果の見出し。本文は未確認）"
+    }
+   ],
+   "implementation_level": "none",
+   "business_hint": "自社で調整した公開重みモデルを配布・納品する企業が、拒否機能を外されて危険な用途に使われる心配を、公開前の追加学習と検査の受託で減らす。",
+   "unmet_need": {
+    "product": "gpt-oss",
+    "gap": "公開後は、拒否を外す再学習に対して提供元が追加の対策をしたり利用を止めたりできない",
+    "who": "公開重みモデルを使う開発者と企業（追加の安全策が必要になる場合がある）",
+    "url": "https://arxiv.org/html/2508.10925v1",
+    "quote": "Once they are released, determined attackers could fine-tune them to bypass safety refusals"
+   },
+   "scale_guess": "small",
+   "notes": "論文の初版は2026-08-17で120日より前。published は紹介記事の日付。論文は化学・生物の危険情報で評価し、文脈内の脱獄は対象外、守れるのは最初に配布した重みだけと明記。わざと誤った回答を返す方式のため、責任や正当な専門利用者への影響の確認が要る。紹介記事の攻撃ツール Sparbliterate は公開されているが、候補の対象は防御側。コードの公開は防御側について未確認。以前選んだ lazarus の重み監査と顧客が近い。"
+  },
+  {
+   "id": "looped-prediction-transformer-shared-memory",
+   "research_title": "The Surprising Effectiveness of Shared Memory in Looped Transformers",
+   "org": "IBM Research、Cornell University",
+   "country": "US",
+   "published": "2026-10-01",
+   "primary_url": "https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter",
+   "paper_url": "https://arxiv.org/abs/2610.02383",
+   "what_is_new": "同じ層を繰り返し使うループ型 Transformer で、1回目の繰り返しだけが KV キャッシュを書き、以降はそれを読む構造で事前学習する（Looped Prediction Transformer）。共有しても品質は落ちず、むしろ良くなったと報告している。",
+   "evidence_of_usefulness": "IBM ブログ: 標準のループ型より文脈メモリが2倍から5倍近く少なく、論文の実験で処理量が最大90%増。論文要旨: 1.5億〜10億パラメーター、5回繰り返しのハイブリッド版は、同じ大きさの標準モデルより文脈メモリが76〜79%少なく、FineWeb-Edu の検証 perplexity が1.12〜1.82低い。",
+   "existing_products": [
+    {
+     "name": "NVIDIA Nemotron-Labs Dory2.0-4B",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+     "note": "公開済みのループ型モデル。最後のループのキャッシュだけを持つ方式（再学習なし）で、KV メモリを1ループ分に抑えられる"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "限られた GPU や端末で長い文脈の AI を多数同時に動かしたい事業者の、KV キャッシュのメモリ不足を、この構造で学習した小型モデルの提供で軽くする。",
+   "unmet_need": {
+    "product": "NVIDIA Nemotron-Labs Dory2.0-4B の last-loop KV caching",
+    "gap": "4ループ時、メモリを抑える方式で保てるのは、ループによる精度向上の大部分で、全部ではない",
+    "who": "メモリを抑えてループ型モデルを動かしたい利用者",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "quote": "At K=4, last-loop caching retains most of the accuracy gains from looping."
+   },
+   "scale_guess": "large",
+   "notes": "事前学習の段階で組み込む方式なので、既存モデルには後付けできない。評価は10億パラメーターまで。IBM の記事は ICLR 2027 採択と記載。コードとモデルの公開は未確認。似た研究（Memory-Efficient Looped Transformer など）も出ている。"
+  }
+ ],
+ "lists_read": [
+  {
+   "url": "https://research.google/blog/",
+   "method": "curl",
+   "latest": "2026-12-23"
+  },
+  {
+   "url": "https://www.microsoft.com/en-us/research/blog/",
+   "method": "curl",
+   "latest": "2026-12-14"
+  },
+  {
+   "url": "https://ai.meta.com/blog/",
+   "method": "curl",
+   "latest": "2026-07-27"
+  },
+  {
+   "url": "https://www.anthropic.com/research",
+   "method": "curl",
+   "latest": "2026-12-23"
+  },
+  {
+   "url": "https://openai.com/research/",
+   "method": "curl",
+   "latest": "2026-12-11"
+  },
+  {
+   "url": "https://research.ibm.com/blog",
+   "method": "curl",
+   "latest": "2026-12-21"
+  },
+  {
+   "url": "https://blogs.nvidia.com/blog/tag/nvidia-research/",
+   "method": "curl",
+   "latest": "2026-11-09"
+  },
+  {
+   "url": "https://www.amazon.science/blog",
+   "method": "curl",
+   "latest": "2026-12-28"
+  },
+  {
+   "url": "https://confidentialcomputing.io/blog/",
+   "method": "curl",
+   "latest": "2026-12-15"
+  },
+  {
+   "url": "https://developer.nvidia.com/blog/",
+   "method": "curl",
+   "latest": "2026-12-18"
+  }
+ ],
+ "errors": [
+  {
+   "url": "https://deepmind.google/discover/blog/",
+   "code": "other",
+   "reason": "curl は 200 で見出しは取れたが、日付が月（December 2026）までで日が取れない"
+  }
+ ]
+}

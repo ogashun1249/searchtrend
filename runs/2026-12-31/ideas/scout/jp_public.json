@@ -1,0 +1,164 @@
+{
+  "group": "jp_public",
+  "collected_at": "2026-12-30",
+  "candidates": [
+    {
+      "id": "tohoku-bulk-metal-auto-experiment",
+      "research_title": "Development of an automated evaluation system for the process-structure-property relationship of structural metallic materials towards autonomous exploration（プレスリリース: 構造用金属材料の実験を一気通貫で自動化）",
+      "org": "東北大学 金属材料研究所、物質・材料研究機構（NIMS）、LaboRobo ほか",
+      "country": "JP",
+      "published": "2026-10-02",
+      "primary_url": "https://www.tohoku.ac.jp/japanese/2026/10/press20261002-03-AI.html",
+      "paper_url": "https://doi.org/10.1080/27660400.2026.2735657",
+      "what_is_new": "高周波誘導加熱炉、X線回折装置、微小衝撃試験機をロボットアームで統合し、板状のバルク金属試料の熱処理・構造解析・力学特性評価を連続して自動で行うシステムを開発した。研究チームは世界的にも先駆的としている。",
+      "evidence_of_usefulness": "従来の人による実験に比べ10倍以上の速度で処理・評価し、同等の精度で力学特性を評価した（試料は40×4×1.5 mm3の板状）。プレスリリースの概要に記載。AIによる次条件提案との閉ループ化は今後の課題。",
+      "existing_products": [
+        {
+          "name": "TsubameLab（研究チームの稲川氏が現在所属）",
+          "url": "https://tsubame-lab-website.pages.dev/",
+          "note": "検索で出た東京科学大学認定ベンチャーのページ。この金属向けシステムを製品として売っているかは未確認"
+        },
+        {
+          "name": "Texas A&M の金属向け自律実験施設（ARM-MIP）",
+          "url": "https://news.engineering.tamu.edu/news/2026/08/03/texas-am-to-build-first-national-self-driving-laboratory-for-metals-open-to-researchers-nationwide/",
+          "note": "全米の研究者に開く公的施設を建設する発表。製品ではない"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "鉄鋼・金属部品メーカーが熱処理条件を探す時の人手と日数を、自動実験の受託やシステム構築で減らす。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "装置は高額になる見込み（推測）。小さく始めるなら受託やデータ整理側。10倍の数え方に炉の加熱・冷却時間が含まれるかは、プレスリリース本文（PDF）か論文で要確認。2026-09-18 に論文オンライン掲載。特許は未確認。"
+    },
+    {
+      "id": "aist-iso18957-marine-biodeg-accelerated",
+      "research_title": "海水中でのプラスチックの生分解性を実験室で加速評価（ISO 18957:2026）",
+      "org": "産業技術総合研究所（日本バイオプラスチック協会と原案作成、NEDO委託事業）",
+      "country": "JP",
+      "published": "2026-12-10",
+      "primary_url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261210/pr20261210.html",
+      "paper_url": "",
+      "what_is_new": "海水中の微生物数・微生物叢を強化し、微生物の体に取り込まれた材料由来の炭素も生分解率に合算する試験方法が、国際規格 ISO 18957:2026 として発行された。",
+      "evidence_of_usefulness": "従来は最大2年間かかっていた評価期間を短縮でき、地域や季節による結果のばらつきを抑えるとしている（概要に記載）。短縮後の日数の数値はプレスリリースに無い。",
+      "existing_products": [
+        {
+          "name": "カケンテストセンター 海洋生分解性試験（ISO 18830 / 23977-2 / 24304）",
+          "url": "https://www.kaken.or.jp/test/search/detail/222",
+          "note": "海洋生分解性の受託試験は既にある。ISO 18957 の受託は同ページの題名に含まれていない"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "海洋生分解性プラスチックを開発する素材・製品メーカーが、長い試験を待たずに配合を選べるようにする受託試験・開発支援。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "研究の基礎は2020〜2024年度の事業で、新しいのは規格の発行。受託には微生物培養とNMR等の分析設備が要る（外部利用なら小資本も可、推測）。JBPAの認証への活用は検討中で未決定。"
+    },
+    {
+      "id": "tohoku-aisin-sttmram-instant-on-ai-soc",
+      "research_title": "A 65.7ms Quick-instant-on and 50.7mJ/frame Tiny YOLOv3-based Object-d（プレスリリース: 世界初、STT-MRAMを搭載した16nm AI SoCを開発）",
+      "org": "東北大学 国際集積エレクトロニクス研究開発センター、アイシン",
+      "country": "JP",
+      "published": "2026-11-02",
+      "primary_url": "https://www.tohoku.ac.jp/japanese/2026/11/press20261102-03-emram.html",
+      "paper_url": "",
+      "what_is_new": "32MBの組込みSTT-MRAMを搭載した16nm FinFET AI SoCを開発し、AIモデルの重みとOSの起動データをチップ内に持つことで、DRAMやSSDなどの外部メモリを使わないAI処理システムを実現した。",
+      "evidence_of_usefulness": "電源投入からOS起動まで65.7ミリ秒（従来比約39倍）、システム全体で約25倍の高速化、消費エネルギーは従来比1/50の50.7 mJ/frame（Tiny YOLOv3の物体検出）。発表のポイントと概要に記載。A-SSCC 2026で発表。",
+      "existing_products": [
+        {
+          "name": "Renesas RA8P1（MRAM内蔵のエッジAIマイコン）",
+          "url": "https://www.renesas.com/en/about/newsroom/renesas-sets-new-mcu-performance-bar-1-ghz-ra8p1-devices-ai-acceleration",
+          "note": "MRAMとNPUを持つマイコンは製品化済み。32MBのMRAMを持つ16nm AI SoCとは規模が違う"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "車載機器や電池駆動カメラの開発者が、普段は電源を切り、必要な瞬間にすぐ起動して認識する装置を作れる。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "チップ自体の事業化は大規模投資が必要。評価はTiny YOLOv3という小さなモデル。比較対象の「従来方式」の条件は要確認。アイシンとの共同研究で、ライセンス条件は不明。paper_urlは未確認。題名はプレスリリースの表示が途中で切れたまま。"
+    },
+    {
+      "id": "utokyo-second-skin-electrochromic-display",
+      "research_title": "An Electrochromic Second Skin: A Skin-Conformable, Stretchable and Breathable Display",
+      "org": "東京大学 生産技術研究所・先端科学技術研究センター（松久研究室）",
+      "country": "JP",
+      "published": "2026-12-23",
+      "primary_url": "https://www.iis.u-tokyo.ac.jp/ja/news/5228/",
+      "paper_url": "https://doi.org/10.1038/s41528-026-00675-w",
+      "what_is_new": "伸び縮みする導電性高分子と電解質だけで、全体の厚さ約6マイクロメートル以下のエレクトロクロミック表示を作った。粘着剤なしで皮膚のしわに沿って貼り付き、水分を通す。",
+      "evidence_of_usefulness": "2Vの低電圧で色が変わり、水分の透過は医療用の貼付フィルムと同程度。腕の上で4×4の16画素を個別に動かし、文字や図形を表示した（概要と発表内容に記載）。",
+      "existing_products": [],
+      "implementation_level": "none",
+      "business_hint": "イベント・美容・ファッションの事業者が、電気で模様が変わる貼る化粧や、肌の上の簡単な状態表示を提供できる。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "研究段階。色の鮮やかさと汗をかく環境での長時間の安定性は今後の課題とされる。肌に使う材料（イオン液体を含む）の安全性確認と量産工程が必要（推測）。製品は英語と日本語の検索1回で見つからなかった範囲の判断。"
+    },
+    {
+      "id": "tsukuba-aist-musclejockey-ems-onset",
+      "research_title": "MuscleJockey: Motor Initiation via Electrical Muscle Stimulation While Preserving User Control",
+      "org": "筑波大学（落合研究室）、産業技術総合研究所",
+      "country": "JP",
+      "published": "2026-11-05",
+      "primary_url": "https://www.tsukuba.ac.jp/journal/technology-materials/20261105141500.html",
+      "paper_url": "https://doi.org/10.1145/3830398.3830685",
+      "what_is_new": "筋電気刺激で肩の筋肉だけを刺激して動き出しのタイミングを機械が担い、動く方向は人が決める役割分担のインターフェースを提案・実装した（UIST '26）。",
+      "evidence_of_usefulness": "12名の実験で、合図から動き出すまでが刺激なしより63ミリ秒短くなり、方向の誤り率は全体で1.4%（産総研・筑波大の発表本文に記載）。",
+      "existing_products": [
+        {
+          "name": "H2L UnlimitedHand（筋変位センサと電気刺激を持つゲーム向けコントローラ）",
+          "url": "https://thebridge.jp/2015/09/h2l-develop-unlimitedhand",
+          "note": "電気刺激の装着型ゲーム機器は2015年に発表されている。肩の刺激で動き出しだけを早める機能ではない"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "ゲーム・スポーツ練習・合奏の場で、合図への反応の出だしを早めたい人向けの体験装置を作れる。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "被験者12名の実験室評価で、練習効果や長期利用、競技での公正性は未検証。EMSの安全性と薬機法上の扱いの確認が必要（推測）。特許は未確認。"
+    }
+  ],
+  "lists_read": [
+    {
+      "url": "https://www.riken.jp/press/",
+      "method": "curl",
+      "latest": "2026-12-28"
+    },
+    {
+      "url": "https://www.nii.ac.jp/news/release/",
+      "method": "curl",
+      "latest": "2026-12-25"
+    },
+    {
+      "url": "https://www.nict.go.jp/press/",
+      "method": "curl",
+      "latest": "2026-12-17"
+    },
+    {
+      "url": "https://www.u-tokyo.ac.jp/focus/ja/press/",
+      "method": "curl",
+      "latest": "2026-12-29"
+    },
+    {
+      "url": "https://www.kyoto-u.ac.jp/ja/research-news",
+      "method": "curl",
+      "latest": "2026-12-25"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://www.nedo.go.jp/news/press/",
+      "code": "curl_403",
+      "reason": "curl が 403。回避せず、WebSearch で補った"
+    },
+    {
+      "url": "https://www.titech.ac.jp/news",
+      "code": "other",
+      "reason": "200 だが見出しと日付が読み込み中の表示で取れない（旧東工大サイト）"
+    },
+    {
+      "url": "https://www.osaka-u.ac.jp/ja/news/topics",
+      "code": "other",
+      "reason": "200 だが見出しと日付が HTML に無い"
+    }
+  ]
+}

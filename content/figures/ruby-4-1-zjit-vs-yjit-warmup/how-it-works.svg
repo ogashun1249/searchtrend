@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 584" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>Ruby のコードが実行され、ZJIT で機械語に変わるまで</title>
+<desc>Ruby のコードは内部用の命令になり、最初はインタープリターが1つずつ実行する。何度も呼ばれた所は回数を数えて ZJIT が機械語に変換し、CPU が直接実行する。引数なしは JIT なし、--yjit は YJIT、--zjit は ZJIT で動く。</desc>
+<defs><marker id="how-it-works-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
+<rect width="800" height="584" fill="#ffffff"/>
+<rect x="16" y="146" width="130" height="108" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="81" y="170" font-size="16" fill="#0b57d0" font-weight="700" text-anchor="middle">Ruby のコード</text>
+<text x="28" y="196" font-size="14.5" fill="#14181f">def fib(n)</text>
+<text x="40" y="216" font-size="14.5" fill="#14181f">...</text>
+<text x="28" y="236" font-size="14.5" fill="#14181f">end</text>
+<text x="81" y="276" font-size="14.5" fill="#14181f" text-anchor="middle">.rb ファイル</text>
+<path d="M148,200 H176" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-k)"/>
+<rect x="180" y="146" width="126" height="108" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="243" y="170" font-size="16" fill="#0b57d0" font-weight="700" text-anchor="middle">内部用の命令</text>
+<rect x="200" y="179" width="86" height="21" rx="3" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="243" y="195" font-size="14.5" fill="#14181f" text-anchor="middle">命令 1</text>
+<rect x="200" y="203" width="86" height="21" rx="3" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="243" y="219" font-size="14.5" fill="#14181f" text-anchor="middle">命令 2</text>
+<rect x="200" y="227" width="86" height="21" rx="3" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="243" y="243" font-size="14.5" fill="#14181f" text-anchor="middle">命令 3</text>
+<path d="M306,200 H326" fill="none" stroke="#14181f" stroke-width="2"/>
+<path d="M326,200 V97 H350" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-k)"/>
+<path d="M326,200 V301 H350" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-k)"/>
+<text x="354" y="44" font-size="16" fill="#0b57d0" font-weight="700">最初のうち</text>
+<rect x="354" y="56" width="190" height="82" rx="8" fill="#ECF0F5" stroke="#0b57d0" stroke-width="2"/>
+<text x="449" y="90" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">インタープリター</text>
+<text x="449" y="116" font-size="15" fill="#14181f" text-anchor="middle">命令を1つずつ実行</text>
+<path d="M546,97 H580" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-k)"/>
+<rect x="584" y="72" width="56" height="50" rx="4" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="612" y="92" font-size="14.5" fill="#14181f" text-anchor="middle">命令 1</text>
+<text x="612" y="112" font-size="14.5" fill="#14181f" text-anchor="middle">実行</text>
+<path d="M640,97 H652" fill="none" stroke="#14181f" stroke-width="1.5" marker-end="url(#how-it-works-k)"/>
+<rect x="654" y="72" width="56" height="50" rx="4" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="682" y="92" font-size="14.5" fill="#14181f" text-anchor="middle">命令 2</text>
+<text x="682" y="112" font-size="14.5" fill="#14181f" text-anchor="middle">実行</text>
+<path d="M710,97 H722" fill="none" stroke="#14181f" stroke-width="1.5" marker-end="url(#how-it-works-k)"/>
+<rect x="724" y="72" width="56" height="50" rx="4" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="752" y="92" font-size="14.5" fill="#14181f" text-anchor="middle">命令 3</text>
+<text x="752" y="112" font-size="14.5" fill="#14181f" text-anchor="middle">実行</text>
+<text x="354" y="184" font-size="16" fill="#0f7b4f" font-weight="700">何度も呼ばれた所</text>
+<text x="354" y="210" font-size="15" fill="#14181f">既定では30回呼ばれてから変換（ZJIT）</text>
+<path d="M483,218 V294" fill="none" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="483" cy="301" r="4" fill="#14181f"/>
+<rect x="354" y="252" width="104" height="98" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="406" y="280" font-size="16" fill="#14181f" font-weight="700" text-anchor="middle">回数を</text>
+<text x="406" y="302" font-size="16" fill="#14181f" font-weight="700" text-anchor="middle">数える</text>
+<text x="406" y="332" font-size="14.5" fill="#14181f" text-anchor="middle">1, 2 … 30回</text>
+<path d="M460,301 H500" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-k)"/>
+<rect x="506" y="252" width="126" height="98" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="569" y="282" font-size="20" fill="#0f7b4f" font-weight="700" text-anchor="middle">ZJIT</text>
+<text x="569" y="307" font-size="15" fill="#14181f" text-anchor="middle">機械語に変換</text>
+<text x="569" y="332" font-size="14.5" fill="#14181f" text-anchor="middle">時間を使う</text>
+<rect x="498" y="244" width="142" height="114" rx="6" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M640,301 H668" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-k)"/>
+<rect x="672" y="252" width="112" height="98" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="728" y="282" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">機械語</text>
+<text x="728" y="307" font-size="15" fill="#14181f" text-anchor="middle">CPU が</text>
+<text x="728" y="329" font-size="15" fill="#14181f" text-anchor="middle">直接実行</text>
+<path d="M569,384 V360" fill="none" stroke="#14181f" stroke-width="2"/>
+<circle cx="569" cy="358" r="4" fill="#14181f"/>
+<rect x="440" y="384" width="258" height="60" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="452" y="407" font-size="16" fill="#14181f" font-weight="700">ここが新しい</text>
+<text x="452" y="430" font-size="15" fill="#14181f">Ruby 4.1 で本番に使える段階に</text>
+<text x="16" y="482" font-size="16" fill="#14181f" font-weight="700">どの道を通るかは、起動時の引数で決まる</text>
+<rect x="16" y="496" width="248" height="72" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<rect x="28" y="508" width="82" height="26" rx="4" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="69" y="526" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">引数なし</text>
+<path d="M114,521 H140" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-k)"/>
+<text x="148" y="527" font-size="17" fill="#14181f" font-weight="700">JIT なし</text>
+<text x="28" y="556" font-size="15" fill="#14181f">上の道だけで実行</text>
+<rect x="276" y="496" width="248" height="72" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<rect x="288" y="508" width="82" height="26" rx="4" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="329" y="526" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">--yjit</text>
+<path d="M374,521 H400" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-k)"/>
+<text x="408" y="527" font-size="17" fill="#0b57d0" font-weight="700">YJIT</text>
+<text x="288" y="556" font-size="15" fill="#14181f">変換役が YJIT になる</text>
+<rect x="536" y="496" width="248" height="72" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<rect x="548" y="508" width="82" height="26" rx="4" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<text x="589" y="526" font-size="15" fill="#14181f" font-weight="700" text-anchor="middle">--zjit</text>
+<path d="M634,521 H660" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#how-it-works-k)"/>
+<text x="668" y="527" font-size="17" fill="#0f7b4f" font-weight="700">ZJIT</text>
+<text x="548" y="556" font-size="15" fill="#14181f">変換役が ZJIT（この図）</text>
+</svg>

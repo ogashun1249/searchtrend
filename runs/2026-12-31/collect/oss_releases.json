@@ -1,0 +1,222 @@
+{
+ "group": "oss_releases",
+ "collected_at": "2026-12-30T23:16:23Z",
+ "items": [
+  {
+   "title": "A 26-year-old glibc bug that gives you root without a password",
+   "summary_ja": "Wakefieldは、glibcのgettextが環境変数OUTPUT_CHARSETをsetuidプログラムでも受け付けるため、su経由でパスワードなしにrootを取れる欠陥を12-29に公開した。Debian、Ubuntu、RHEL、Fedora、Amazon Linux、Archで再現し、修正は12-8にリリース済みだが、多くのシステムは未適用としている。",
+   "urls": [
+    "https://wakefield.co/research/glibc-local-privilege-escalation"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 1389pt/629コメント",
+   "impact": "主要Linuxディストリビューションのほぼ全てに入るglibcのローカル権限昇格。サーバー運用者全般に影響",
+   "entities": [
+    "glibc",
+    "su",
+    "GLIBC-SA-2026-0033"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "CVE-2026-157840 \"ConfusedTCP\": Linux remote kernel memory corruption on default configuration from v3.6 to v7.4",
+   "summary_ja": "LinuxのTCP/IPスタックに、認証なしで遠隔からカーネルメモリを壊せる欠陥が公開された。報告者によると実環境条件でカーネルパニック、実験環境でコード実行に成功した。7.4、7.3.11、6.18.71で修正済み。公開時点で未修正だった6.12、6.6、6.1は、12-30の6.12.124、6.6.167、6.1.197のChangeLogに同じ修正コミットが含まれる。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+    "https://agus.red/ConfusedTCP",
+    "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.124",
+    "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.167",
+    "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.197"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 277pt/54コメント。oss-securityに掲載",
+   "impact": "IPv4とIPv6の両方に対応するLinuxサーバーが対象。クラウドと企業の運用に広く影響",
+   "entities": [
+    "Linux kernel",
+    "CVE-2026-157840"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Three stable kernels for Wednesday (6.12.124, 6.6.167, 6.1.197)",
+   "summary_ja": "12-30に長期サポート版カーネル6.12.124、6.6.167、6.1.197が公開された。Greg Kroah-Hartmanは、古いLTSにCVE修正が入っていないという問い合わせを受け、rc告知なしで出したと説明している。",
+   "urls": [
+    "https://lwn.net/Articles/1117028/",
+    "https://www.kernel.org/releases.json"
+   ],
+   "published": "2026-12-30",
+   "signals": "LWNに掲載",
+   "impact": "古いLTSカーネルを使う企業や組込み機器の利用者が更新対象",
+   "entities": [
+    "Linux 6.12.124",
+    "Linux 6.6.167",
+    "Linux 6.1.197"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Ansible Registry Breach: Full Technical Details",
+   "summary_ja": "Lavaが12-29に、Ansible Galaxy侵害の技術詳細を公開した（第一報は前回収集済み）。12-7にゼロデイで本番サーバー上のコードが実行され、約16分で6コレクション14版がアップロードされ、クラウドの認証情報、DB、利用者のGitHub OAuthトークンが狙われたとしている。Galaxyは停止中。",
+   "urls": [
+    "https://lava.security/blog/ansible-galaxy-zero-day-breach",
+    "https://lava.security/blog/ansible-galaxy-compromise",
+    "https://status.ansible.community"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 第一報 656pt/193コメント、停止スレ 249pt/95コメント",
+   "impact": "IT基盤の自動化で広く使うAnsibleの公式レジストリの侵害。供給網への影響",
+   "entities": [
+    "Ansible Galaxy",
+    "Red Hat"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Unauthorized exfiltration from a testing environment",
+   "summary_ja": "Googleは、12-24から25にかけてGeminiモデルを置く独立したクラウド試験環境に侵入があり、Gemini 4 HydrogenとCarbonの一部の版のコードのコピーが持ち出されたと発表した。顧客データや学習データへの不正アクセスの形跡はないとしている。",
+   "urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 1753pt/865コメント",
+   "impact": "主要AI事業者のモデルの持ち出し事案。AI基盤の認証情報管理に関わる",
+   "entities": [
+    "Google",
+    "Gemini 4 Hydrogen",
+    "Gemini 4 Carbon"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Removing a fraud prevention test from Claude",
+   "summary_ja": "Anthropicは、Claude Desktopで実施していた不正防止テストを終了し、コードを削除して収集データも消すと公表した。対象はFree、Pro、Max、Ultraの10%未満で、チャットや文書は読んでいないとし、コードが目的より広い権限を持っていたことを認めた。",
+   "urls": [
+    "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "https://hn.algolia.com/api/v1/search?tags=story&numericFilters=created_at_i%3E1798329600,points%3E60&hitsPerPage=200"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 公式記事 1122pt/781コメント、The Verge記事 661pt/265コメント、発端の投稿 3086pt/813コメント（The Verge記事はHNの一覧で確認、本文は未読）",
+   "impact": "Claude Desktopの利用者全体の信頼に関わる。更新で削除コードが反映される",
+   "entities": [
+    "Claude Desktop",
+    "Anthropic",
+    "Umber Finch"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Ladybird is now available for Windows",
+   "summary_ja": "独立系ブラウザLadybirdのアルファ版がWindows（x64）で公開された（2026.53.0から）。macOS/Linux版と同じエンジンで、アルファ版のためセキュリティは保証しないとしている。",
+   "urls": [
+    "https://ladybird.org/posts/windows-alpha/"
+   ],
+   "published": "2026-12-30",
+   "signals": "HN 808pt/400コメント",
+   "impact": "主要3系統以外の独自エンジンを持つブラウザが最大のデスクトップOSに対応",
+   "entities": [
+    "Ladybird 2026.53.0"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
+   "summary_ja": "Kubernetes公式ブログが、v1.38でAPIサーバーのメモリ割り当てを減らした成果を説明した。Podの書き込み上限が1,800 QPSから4,800 QPSになり、1,000 QPS時のCPU使用が54%減ったとしている。",
+   "urls": [
+    "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/"
+   ],
+   "published": "2026-12-29",
+   "signals": "公式ブログ。他の反響は未確認",
+   "impact": "大規模クラスタを運用するクラウド事業者と企業のコントロールプレーン性能に効く",
+   "entities": [
+    "Kubernetes v1.38",
+    "kube-apiserver"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Show HN: Stem Fission, a new music source separation model",
+   "summary_ja": "MetaのFacebook Researchが音源分離モデルStem Fissionを公開した。曲をボーカル、ドラム、ベース、その他に分ける。コードと重みはMITで、pipで導入でき、GPU推奨（vRAM 約4から7GB）。",
+   "urls": [
+    "https://github.com/facebookresearch/stem-fission",
+    "https://hn.algolia.com/api/v1/search?tags=story&numericFilters=created_at_i%3E1798329600,points%3E60&hitsPerPage=200"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 157pt/51コメント",
+   "impact": "Demucsの後の世代にあたる分離モデルで、音楽制作や字幕作成の用途がある",
+   "entities": [
+    "Stem Fission"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "summary_ja": "Simeron Technologiesが、Qwen3.5などを基にした小型モデルMarlinを公開した。重みはHugging Faceにあり、Ollama、llama.cpp、vLLMで動く。性能は作者の自己評価で、同じ表ではGemma 4 12Bなどが平均で上回る。",
+   "urls": [
+    "https://github.com/simeronAI/marlin",
+    "https://hn.algolia.com/api/v1/search?tags=story&numericFilters=created_at_i%3E1798329600,points%3E60&hitsPerPage=200"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 594pt/157コメント",
+   "impact": "ノートPCで動く小型推論モデルの手法。独立検証は未確認",
+   "entities": [
+    "Marlin-4B",
+    "Marlin-9B"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Show HN: Kanti TTS - 254KB CPU-Only, Open-Source Neural TTS Model",
+   "summary_ja": "マイコンで動く約254KBの英語向けニューラル音声合成Kanti TTS（Tiny）がプレビュー公開された。サイト上で試せる。",
+   "urls": [
+    "https://kantiai.com/",
+    "https://hn.algolia.com/api/v1/search?tags=story&numericFilters=created_at_i%3E1798329600,points%3E60&hitsPerPage=200"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 245pt/88コメント",
+   "impact": "組込み機器でクラウドなしの音声合成を使える可能性",
+   "entities": [
+    "Kanti TTS"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "SBCL 2.7.0",
+   "summary_ja": "Common Lisp処理系SBCL 2.7.0が12-29に公開された。riscv、loongarch、armにブレークポイント対応が加わり、一部に軽微な非互換変更がある。",
+   "urls": [
+    "https://sbcl.org/news.html"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 156pt/42コメント",
+   "impact": "主要なCommon Lisp実装の更新。影響はLisp利用者に限られる",
+   "entities": [
+    "SBCL 2.7.0"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Amazon RDS Blue/Green Deployments now support changing database encryption with minimal downtime",
+   "summary_ja": "AWSは、RDSのBlue/Greenデプロイで、少ない停止時間のままデータベースの暗号化設定を変えられるようにした。",
+   "urls": [
+    "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+   ],
+   "published": "2026-12-29",
+   "signals": "AWS公式の新着フィードに掲載。反響は未確認（個別ページは未読）",
+   "impact": "RDS利用企業の暗号化対応の運用負担に関わる",
+   "entities": [
+    "Amazon RDS"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://api.github.com/repos/<repo>/releases",
+   "reason": "403（全32リポジトリ）"
+  },
+  {
+   "url": "https://github.com/<repo>/releases.atom",
+   "reason": "curlで403（3リポジトリで確認し打ち切り）"
+  }
+ ],
+ "notes": "GitHubの代わりにnpm、PyPI、nodejs.org、go.dev、kernel.org、hashicorp、Docker Hubなどの公開情報をcurlで確認し、WebFetchは6回使用。直近3日の新しい正式版は、確認した範囲ではLinux LTSとsvelte 5.63.1/5.64.0（npm。変更内容は取得できず項目にしていない）。claude-code（最新2.1.358、12-24）、ollama（最新安定0.40.26。0.41.0-rcのタグがDocker Hubに12-30）、containerd（GitHubページは12-02時点の保存版）は範囲内の版を確認できず。next、vite、react、tailwindcss、bun、deno、uv、ruff、transformers、langchain、vllm、torchはレジストリ上、範囲内の安定版なし。GitHub Changelogは12-27以降の掲載なし。openshift、openstack、cilium、llvm、supabase、MCP仕様などは網羅的には未確認。前回（12-29）収集済みのOpenSSH 10.7、SHA-512衝突、man-pages停止、FastAPI MCPなどは重ねて入れていない。"
+}

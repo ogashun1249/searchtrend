@@ -1,0 +1,157 @@
+{
+  "group": "jp_corporate",
+  "collected_at": "2026-12-30",
+  "candidates": [
+    {
+      "id": "nec-vlm-small-damage-triage",
+      "research_title": "NEC、現場画像に小さく写る被害を高精度に把握し、新たな被災事象にも対応できるVLM技術を開発",
+      "org": "NEC（東北大学 岡谷研究室との共同研究）",
+      "country": "JP",
+      "published": "2026-10-14",
+      "primary_url": "https://jpn.nec.com/press/202610/20261014_01.html",
+      "paper_url": "",
+      "what_is_new": "画像内の対象物の領域情報をVLMの特徴抽出に反映して小さな被害を捉える技術と、追加学習前のVLMが生成した説明文を併せて学習させ、過去の大量の学習データなしで検索事象を後から追加できる継続学習技術。局所領域理解はECCV 2024、継続学習はECCV 2026で発表されたと記載。",
+      "evidence_of_usefulness": "東日本大震災の記録映像から抽出した車載カメラ画像5,035枚・12種類の被災事象で、人の最終確認が必要な画像を平均544枚（約1/9）に絞り込み、確認時間は1枚5秒換算の約7時間が約45分。画像面積10%以下の小さな被害を、従来VLMが対応できる30-40%程度の大きさと同等の精度で把握（発表元プレスリリース本文）。",
+      "existing_products": [
+        {
+          "name": "日立 災害検知AIシステム",
+          "url": "https://www.hitachi.co.jp/Prod/comp/app/disaster_detection/index.html",
+          "note": "定点カメラやドローンの映像から災害状況をAIで認識する製品。VLMによる事象の後追加とは別の方式とみられる（詳細な比較は未確認）"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "災害直後に大量の車載・現場画像を人が1枚ずつ確認している自治体や道路・インフラ事業者向けに、被害が写る画像だけを絞り込むサービス。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "NECは2027年度中の実用化を目指すと記載。検証は過去の震災映像で、実運用の実証ではない。NEC独自技術のため、事業化は公開VLMで同等手法を組む前提になる（特許の有無は未確認）。不足点の出典は見つからず。"
+    },
+    {
+      "id": "ntt-algae-dic-soft-sensor",
+      "research_title": "藻類が「いつ、どれだけCO₂を吸収したか」を正確に捉える計測技術を確立",
+      "org": "NTT",
+      "country": "JP",
+      "published": "2026-09-15",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/09/15/260915a.html",
+      "paper_url": "",
+      "what_is_new": "培養液を採取せず、CO2センサなどの測定値から溶存無機炭素（DIC）濃度を算出し、培養で起きるpH上昇（約8.4から約10.0）に応じて補正する式を構築した。",
+      "evidence_of_usefulness": "滴定法の測定値に対する相対誤差が、補正前の最大約3300%から最大約8%に低減。明暗周期の培養で炭素量の時間変化を捉えた（プレスリリース「技術のポイント」）。成果は2026年8月12日に Algal Research に掲載。",
+      "existing_products": [
+        {
+          "name": "Endress+Hauser の藻類培養施設向け計測事例（Jongerius ecoduna）",
+          "url": "https://www.ch.endress.com/en/endress-hauser-group/Case-studies-application-notes/jongerius-ecoduna",
+          "note": "藻類培養に汎用の液体分析・流量などの計測機器を使う事例ページ。本文の詳細は読めておらず、DICの連続算出をするかは未確認"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "微細藻類の培養事業者が、サンプリングと滴定をせずにCO2吸収の時間変化を見て培養条件を調整できる、センサ値の補正ソフトや計測サービス。",
+      "unmet_need": {},
+      "scale_guess": "small",
+      "notes": "補正式は5L培養瓶、25度、pH8-10の実験室環境でのみ有効性を確認（本文に明記）。藻類種や実生産条件は未検証。論文の発表（8月12日）は120日より前だが、プレスリリースは120日以内。論文URLは未確認。国内の藻類培養市場は小さい可能性がある。"
+    },
+    {
+      "id": "toshiba-flexchess-multi-asset-flexibility",
+      "research_title": "デジタルツインを活用し、電力需給の調整に活用できる設備を統合制御する技術を開発",
+      "org": "東芝（EU Horizon Europe の FlexCHESS プロジェクト）",
+      "country": "JP",
+      "published": "2026-12-09",
+      "primary_url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2612-01.html",
+      "paper_url": "",
+      "what_is_new": "EV充電設備・蓄電池・空調・太陽光などをメーカーの違いを超えて標準APIとデジタルツインで接続し、特定の設備を固定せずに束ねて需給調整力を予測・制御する。AASとUUDEXを採用。",
+      "evidence_of_usefulness": "イタリア・トリノの実証サイトで、100kW・2時間のピークカットに従来約200kWhの大型蓄電池が必要なところ、30kWhの蓄電池とEV充電の出力抑制（約170kWh相当）で同等の調整ができ、サイト全体のエネルギー運用のコスト効率を約20%改善（発表本文）。",
+      "existing_products": [
+        {
+          "name": "Enel X VPP Connect",
+          "url": "https://www.enelx.com/au/en/demand-response/vpp-connect",
+          "note": "設備を束ねて需要応答に参加させるサービス。機能の細部は未比較"
+        },
+        {
+          "name": "Kraken の住宅向けVPP",
+          "url": "https://www.kraken.tech/press-releases/residential-vpp-hits-2gw",
+          "note": "EV・蓄電池などを束ねる大規模VPP（見出しで確認）"
+        },
+        {
+          "name": "ev.energy LoadSync",
+          "url": "https://www.ev.energy/en-ca/platform/bundles/loadsync",
+          "note": "EV充電の負荷制御（見出しで確認）"
+        }
+      ],
+      "implementation_level": "many",
+      "business_hint": "EV充電器と小型蓄電池を持つ事業所が、大型蓄電池を買い足さずにピーク電力を抑えるためのエネルギー管理サービス。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "VPP・EMSの製品は多く、条件4（社会実装が少ない）は弱い。差は異メーカー接続と設備を固定しない制御に限られる。日本の市場制度への適用は未検証。"
+    },
+    {
+      "id": "fujitsu-underwater-construction-digital-twin",
+      "research_title": "見えない水中をデジタル化し、施工判断を支援する（水中デジタルツイン技術）",
+      "org": "富士通（コマツと適用を検証中）",
+      "country": "JP",
+      "published": "2026-12-02",
+      "primary_url": "https://global.fujitsu/ja-JP/technology/research/article/topics/202612-ocean-digital-twin-construction",
+      "paper_url": "",
+      "what_is_new": "水中ドローンの自動航行、カメラやソナーなどの異種データの統合・3D再構成、施工判断向けの可視化・時系列比較を組み合わせ、河川の浚渫・床掘などの水中施工に使う。",
+      "evidence_of_usefulness": "水中ドローンの航行・計測は設定経路に対して位置精度±50cm、映像ノイズは従来技術比80%削減（発表元の技術記事）。河川などの施工現場環境を想定して検証中で、測定条件の詳細や工数削減の数値は記載なし。",
+      "existing_products": [
+        {
+          "name": "Zupt 3D Recon（観測級ROV向け水中3D撮像）",
+          "url": "https://www.worldoil.com/news/2026/12/3/zupt-brings-3d-recon-subsea-imaging-to-observation-class-rovs/",
+          "note": "ROVで水中の3D形状を取る製品（業界ニュースの見出しで確認）。海洋向けで、河川施工の判断支援までかは未確認"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "濁った河川で潜水士や経験に頼って出来形を確認している水中施工の現場に、3Dで進捗を見せる計測サービス。",
+      "unmet_need": {},
+      "scale_guess": "large",
+      "notes": "プレスリリースではなく研究所の技術記事で、実証は進行中。実用化時期の記載なし。根拠となる数値が少なく、候補の中では弱め。"
+    }
+  ],
+  "lists_read": [
+    {
+      "url": "https://group.ntt/jp/newsrelease/",
+      "method": "curl",
+      "latest": "2026-12-25"
+    },
+    {
+      "url": "https://www.hitachi.co.jp/New/cnews/",
+      "method": "curl",
+      "latest": "2026-12-11"
+    },
+    {
+      "url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics.html",
+      "method": "curl",
+      "latest": "2026-12-17"
+    },
+    {
+      "url": "https://www.preferred.jp/ja/news/",
+      "method": "curl",
+      "latest": "2026-12-21"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://jpn.nec.com/press/",
+      "code": "curl_403",
+      "reason": "curl が 403。site: の WebSearch と個別ページの WebFetch で代替した"
+    },
+    {
+      "url": "https://www.sony.com/ja/SonyInfo/News/",
+      "code": "curl_403",
+      "reason": "curl が 403。WebSearch で代替したが候補は無し"
+    },
+    {
+      "url": "https://sakana.ai/",
+      "code": "other",
+      "reason": "200 だがトップページから日付つきの見出し一覧が取れない"
+    },
+    {
+      "url": "https://rd.hitachi.co.jp/_tags/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9",
+      "code": "curl_403",
+      "reason": "sites 外の日立研究開発のニュース一覧。403"
+    },
+    {
+      "url": "https://research.csiro.au/carbonlock/accounting-for-photobioreactors",
+      "code": "curl_403",
+      "reason": "社会実装の調査で開こうとしたが 403。出典に使っていない"
+    }
+  ]
+}

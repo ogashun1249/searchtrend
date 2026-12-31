@@ -1,0 +1,219 @@
+{
+  "id": "tohoku-bulk-metal-auto-experiment",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "バルク金属の熱処理・X線回折・衝撃試験を無人でつなぎ週150条件以上を処理した点は新しく、国内で同じ一貫自動化を売る企業は見つからなかった。しかし、鉄鋼業の社外支出研究費は2025年度で41億円と小さく、公的機関の試験単価を当てはめると装置1台が満杯でも週100万円程度(自前の試算)にとどまり、近い先行企業の Deep Material は受託型から離れている。第三者に対価を払う国内の顧客を出典で確かめられず、採算の筋道を示せないため「収益性」を×とし no-go。",
+  "evidence_tasks": [
+    {
+      "name": "自動実験と人手の実験の比較(処理速度と力学特性の精度)",
+      "input_output": "40×4×1.5 mm³の金属の板を入力し、熱処理、X線回折、微小衝撃試験を行って、相の割合、回折ピーク幅、荷重-変位曲線(曲げ強度、破壊吸収エネルギー)を測る。速度は1週間に処理できる条件数で比べる。",
+      "compared": "実験のやり方を変えた。人手は速くても15条件/週(研究チームが示す従来の速度)、自動システムは150条件/週以上。精度は、人が測った硬さと、自動システムが測った曲げ強度の相関を見た(R²=0.975)。同じ物性を同じ試験で測り比べたものではない。",
+      "quote": "人が測定した硬さと本システムによる自動実験で得られる曲げ強度は、高い直線相関（R²=0.975）を示し",
+      "fit": "partial",
+      "gap": "小片の熱処理条件を多数評価する作業は同じだが、顧客が合否判定に使う規格の引張試験やシャルピー試験の値との一致は示されていない。大学の発表資料(PDF)で確認し、論文本文は開けていない。",
+      "source": "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20261002_03web_AI.pdf"
+    },
+    {
+      "name": "低合金鋼の1段焼戻しと2段焼戻しの探索",
+      "input_output": "低合金鋼の小片に焼戻し条件を与え、得られた強度を測って条件どうしを比べる。",
+      "compared": "焼戻しの手順を変えた。従来型の1段焼戻しと、非従来型の2段焼戻し。温度・時間の範囲、試料数は発表資料に書かれていない。",
+      "quote": "非従来型 2 段焼戻しでは 1 段焼戻しを上回る高い強度が見られ",
+      "fit": "partial",
+      "gap": "熱処理条件を探す作業は同じだが、低合金鋼の小片だけの結果で、AI が次の条件を選ぶ閉ループも、実部品や量産炉での再現も試していない。大学の発表資料(PDF)で確認し、論文本文は開けていない。",
+      "source": "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20261002_03web_AI.pdf"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2025年度 1257億円(前年度比10.5%減)",
+      "scope": "国内の鉄鋼業の企業が社内で使った研究費(熱処理以外もすべて含む)",
+      "source": "https://www.stat.go.jp/data/kagaku/kekka/kekkagai/pdf/2026ke_gai.pdf"
+    },
+    {
+      "figure": "2025年度 鉄鋼業41億円、非鉄金属製造業89億円、金属製品製造業53億円",
+      "scope": "国内企業の社外支出研究費(分野を問わない総額)",
+      "source": "https://www.stat.go.jp/data/kagaku/kekka/kekkagai/pdf/2026ke_gai.pdf"
+    },
+    {
+      "figure": "2026年 639.9億ドル、2031年予測 903.4億ドル、年平均7.14%成長",
+      "scope": "世界の材料試験(装置とサービス、金属以外も含む。Mordor Intelligence)",
+      "source": "https://www.mordorintelligence.com/industry-reports/material-testing-market"
+    },
+    {
+      "figure": "2032年予測 398億ドル、2026〜2032年に年平均8.8%成長",
+      "scope": "世界の金属材料試験サービス(機械・化学・組織・非破壊などを含む。GlobalInfoResearch)",
+      "source": "https://www.marketresearch.com/GlobalInfoResearch-v4117/Global-Metal-Material-Testing-Service-43313092"
+    },
+    {
+      "figure": "2026年 66.0億ドル、2031年予測 86.2億ドル、年平均6.6%成長",
+      "scope": "世界のラボ自動化(創薬・診断が主な需要。MarketsandMarkets)",
+      "source": "https://www.marketsandmarkets.com/Market-Reports/lab-automation-market-1158.html"
+    },
+    {
+      "figure": "2025年 60億ドル、2035年予測 200億ドル、年平均12.8%成長",
+      "scope": "世界のラボ自動化と自律実験室(最大の用途は創薬。Astute Analytica)",
+      "source": "https://www.astuteanalytica.com/industry-report/lab-automation-and-self-driving-lab-market"
+    },
+    {
+      "figure": "2037年予測 6.05億ドル、2027年比で年平均5.3%成長",
+      "scope": "世界の外部提供マテリアルズ・インフォマティクス(IDTechEx)",
+      "source": "https://www.idtechex.com/ja/research-report/materials-informatics/1183"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "JFEテクノリサーチ(日本)",
+      "url": "https://www.jfe-tec.co.jp/download/pdf/3S4J-037-00.pdf",
+      "difference": "小さな試験片で実工程の熱履歴を再現し、熱処理条件の最適化を支援する受託。高周波加熱とガス冷却も共通する。資料には多数条件の無人処理や衝撃試験までの一貫自動化の記載がなく、研究の違いは条件数の多さと工程のつながり。"
+    },
+    {
+      "name": "FAST Center(Scot Forge、米国)",
+      "url": "https://www.scotforge.com/fast",
+      "difference": "熱処理と、ASTM 規格の引張・シャルピー・硬さ試験を大量に回す自動化ラボ。規格試験に対応する点では研究より実用に近い。米国の産業基盤と国防総省の研究を支えるための施設で、X線回折を一連の自動工程に含むという記載は見当たらない。"
+    },
+    {
+      "name": "Deep Material(創材深造、中国)",
+      "url": "https://eu.36kr.com/en/p/3985466314587140",
+      "difference": "金属向けの自動ハイスループット実験室 M-Lab と AI を持ち、実験室の一式を大学や研究機関に販売する。2026年9月に約1億元を調達した。材料の量産まで手がけ、研究より事業化が進んでいる。"
+    },
+    {
+      "name": "Texas A&M ARM-MIP(米国)",
+      "url": "https://news.engineering.tamu.edu/news/2026/08/03/texas-am-to-build-first-national-self-driving-laboratory-for-metals-open-to-researchers-nationwide/",
+      "difference": "NSF の2490万ドルで作る金属の自律実験施設。学術利用は無料、企業は商用条件で使える。合金の探索が中心で、日本国内の拠点ではない。"
+    },
+    {
+      "name": "TsubameLab(日本)",
+      "url": "https://tsubame-lab-website.pages.dev/",
+      "difference": "研究の共著者の稲川氏が CAIO を務めるラボ自動化の企業。数百万円からの導入支援を行うが、公開ページの対応操作は分注・秤量など製薬・化学向けが中心。研究の知見に最も近く、後発が優位を取りにくい。"
+    },
+    {
+      "name": "ZwickRoell roboTest(ドイツ)",
+      "url": "https://zwickroell.com/products/automated-testing-systems/robotest-i-robotic-testing-system",
+      "difference": "衝撃試験や引張試験を自動化する市販装置。1〜2年で投資を回収できるのが一般的と説明する。熱処理とX線回折は含まず、研究はその前工程までつなぐ。"
+    },
+    {
+      "name": "Radical AI(米国)",
+      "url": "https://pulse2.com/radical-ai-55-million-series-seed-raised-for-advancing-materials-research",
+      "difference": "AI と自動実験で新材料を開発する企業で、5500万ドルを調達した。研究は新組成ではなく、既存の鋼の熱処理条件に向く。"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "受託の試験・条件最適化",
+      "example": "JFEテクノリサーチの熱処理工程の最適化支援",
+      "url": "https://www.jfe-tec.co.jp/download/pdf/3S4J-037-00.pdf"
+    },
+    {
+      "name": "自動実験室の販売と、材料そのものの供給・ライセンス",
+      "example": "Deep Material",
+      "url": "https://eu.36kr.com/en/p/3985466314587140"
+    },
+    {
+      "name": "導入支援と、月額制のクラウドラボ(提供予定)",
+      "example": "TsubameLab",
+      "url": "https://tsubame-lab-website.pages.dev/"
+    }
+  ],
+  "delivery": [
+    "受託の自動実験: 鋼材・自動車部品メーカーの材料開発者が素材を送り、熱処理条件と構造・力学特性の対応表を受け取る。",
+    "装置の設置: メーカーの研究所に約2 m²の自動実験セルを置き、保守と条件提案ソフトを継続契約で提供する。",
+    "既存装置へのソフト提供: 手持ちの炉や試験機のデータを集めて次の条件を提案する。装置を持たずに始められるが、この研究の強みであるハードの統合は使わない。"
+  ],
+  "stack": [
+    "高周波誘導加熱炉(ガス冷却つき)と PID 制御",
+    "6軸ロボットアーム、試料の自動供給・回収",
+    "X線回折装置と自動解析",
+    "微小衝撃試験機(荷重-変位曲線)",
+    "NIMO / PHYSBO によるベイズ最適化(Python)",
+    "工程・構造・特性を階層で持つデータベース",
+    "規格試験(引張・シャルピー)との換算モデル"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "JFEテクノリサーチは、熱処理条件の決定には実工程での繰り返し試験が必要で、時間と費用がかかると説明する。ただし売り手と研究者の説明であり、週150条件もの探索に対価を払う顧客の声は見つからなかった。",
+      "source": "https://www.jfe-tec.co.jp/download/pdf/3S4J-037-00.pdf"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "材料試験の世界市場は伸びる予測だが、国内の鉄鋼業の研究費は2025年度に10.5%減った。熱処理条件の探索だけを切り出した金額は見つからなかった。",
+      "source": "https://www.stat.go.jp/data/kagaku/kekka/kekkagai/pdf/2026ke_gai.pdf"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "国内で熱処理から構造解析、力学試験までの一貫自動化を売る企業は見つからず、余地はありうる。一方で米国と中国には近い自動化ラボがあり、国内には同じ目的の受託がある。",
+      "source": "https://www.scotforge.com/fast"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "△",
+      "why": "一体の試作機が動いた段階で、TRL は4〜5程度と見る(筆者の判断)。AI が次の条件を選ぶ閉ループ、組織写真の自動取得は今後の課題。",
+      "source": "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20261002_03web_AI.pdf"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "装置の価格は公表されていない。近い例では ARM-MIP が6年で2490万ドル、Deep Material が約1億元を調達しており、大きな先行投資が前提になる。",
+      "source": "https://news.engineering.tamu.edu/news/2026/08/03/texas-am-to-build-first-national-self-driving-laboratory-for-metals-open-to-researchers-nationwide/"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "X線装置の使用にはエックス線作業主任者の選任が原則必要(外側に管理区域が生じない構造なら不要な場合がある)。50Wを超える高周波利用設備は許可の対象だが、2026年11月に制度が改正されており、最新の区分の確認が要る。",
+      "source": "https://www.mhlw.go.jp/content/11201250/001280684.pdf"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "論文は CC BY 4.0、NIMO は MIT License。装置の設計や制御ソフトの提供条件、特許の有無は確認できなかった。",
+      "source": "https://api.crossref.org/works/10.1080/27660400.2026.2735657"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "材料メーカーの研究所や試験会社への直販が考えられるが、鉄鋼業の社外支出研究費は41億円で、外に出る予算が小さい。",
+      "source": "https://www.stat.go.jp/data/kagaku/kekka/kekkagai/pdf/2026ke_gai.pdf"
+    },
+    {
+      "item": "収益性",
+      "grade": "×",
+      "why": "公的機関の単価(衝撃試験2350円、X線回折1時間4400円)を週150条件に当てはめても週約101万円で、装置・人件費・保守をまかなえる根拠がない。成果に応じた高い単価を払う国内の顧客も確かめられず、Deep Material は2023年以降、受託型の開発から離れた。",
+      "source": "https://36kr.jp/373962/"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "小片の結果が規格試験や量産炉と合わないリスクが大きい。装置を作る前に、1社の過去データと規格試験で換算の精度を確かめ、有償の試行契約を取る必要がある。",
+      "source": "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20261002_03web_AI.pdf"
+    }
+  ],
+  "sources": [
+    "https://www.tohoku.ac.jp/japanese/2026/10/press20261002-03-AI.html",
+    "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20261002_03web_AI.pdf",
+    "https://api.crossref.org/works/10.1080/27660400.2026.2735657",
+    "https://www.selectscience.net/article/automated-platform-accelerates-research-on-metallic-materials",
+    "https://www.stat.go.jp/data/kagaku/kekka/kekkagai/pdf/2026ke_gai.pdf",
+    "https://www.mordorintelligence.com/industry-reports/material-testing-market",
+    "https://www.marketresearch.com/GlobalInfoResearch-v4117/Global-Metal-Material-Testing-Service-43313092",
+    "https://www.marketsandmarkets.com/Market-Reports/lab-automation-market-1158.html",
+    "https://www.astuteanalytica.com/industry-report/lab-automation-and-self-driving-lab-market",
+    "https://www.idtechex.com/ja/research-report/materials-informatics/1183",
+    "https://www.jfe-tec.co.jp/download/pdf/3S4J-037-00.pdf",
+    "https://www.scotforge.com/fast",
+    "https://news.engineering.tamu.edu/news/2026/08/03/texas-am-to-build-first-national-self-driving-laboratory-for-metals-open-to-researchers-nationwide/",
+    "https://36kr.jp/373962/",
+    "https://eu.36kr.com/en/p/3985466314587140",
+    "https://zwickroell.com/products/automated-testing-systems/robotest-i-robotic-testing-system",
+    "https://tsubame-lab-website.pages.dev/",
+    "https://www.nims.go.jp/eng/press/2025/07/202507070.html",
+    "https://pulse2.com/radical-ai-55-million-series-seed-raised-for-advancing-materials-research",
+    "https://www.pref.kochi.lg.jp/_files/00138819/R7seisan_iraishiken.pdf",
+    "https://www.cints.tohoku.ac.jp/wp-content/uploads/2023/09/分析コア料金表202304.pdf",
+    "https://github.com/NIMS-DA/nimo",
+    "https://www.soumu.go.jp/soutsu/kyushu/other/high.html",
+    "https://www.mhlw.go.jp/content/11201250/001280684.pdf"
+  ]
+}

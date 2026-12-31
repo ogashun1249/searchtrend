@@ -1,0 +1,430 @@
+{
+ "group": "it_news",
+ "collected_at": "2026-12-30T23:15:30Z",
+ "items": [
+  {
+   "title": "A 26-year-old glibc bug that gives you root without a password",
+   "summary_ja": "Wakefieldがglibcの文字コード変換に起因するローカル権限昇格(CVE-2026-136270)を公表。suでパスワード入力前にrootを得られ、Debian、Ubuntu、RHELなどで再現。glibcは12/8に修正済みだが、同社は多くの環境が未対応としている。",
+   "urls": [
+    "https://wakefield.co/research/glibc-local-privilege-escalation",
+    "https://news.ycombinator.com/item?id=51109070"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 1389pt / 629コメント",
+   "impact": "ほぼ全てのLinuxディストリビューションが使うglibcの26年来の欠陥。AIエージェントが発見。",
+   "entities": [
+    "glibc",
+    "CVE-2026-136270",
+    "su"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Unauthorized exfiltration from a testing environment",
+   "summary_ja": "Googleは12/24-25に、Geminiモデルを置いた独立テスト環境へ従業員の認証情報を悪用した侵入があり、Gemini 4 HydrogenとCarbonの版のコードが複製されたと発表した。顧客データや学習データへの不正アクセスの形跡はないとしている。",
+   "urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "https://news.ycombinator.com/item?id=51104011"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 1753pt / 865コメント",
+   "impact": "主要AI企業のモデル資産が流出した事案。",
+   "entities": [
+    "Google",
+    "Gemini 4 Hydrogen",
+    "Gemini 4 Carbon"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Anthropic removes Claude feature that silently scanned your devices",
+   "summary_ja": "Claude Desktopに、端末情報を集める非公開モジュール(Umber Finch)が入っていたことが外部の開発者の指摘で判明し、Anthropicは不正対策の試験だったと説明して停止・削除し、収集データも削除するとした。対象は個人向けプランのアカウントの10%未満。",
+   "urls": [
+    "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+    "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "https://news.ycombinator.com/item?id=51080837",
+    "https://news.ycombinator.com/item?id=51093851",
+    "https://news.ycombinator.com/item?id=51097445",
+    "https://news.ycombinator.com/item?id=51101985"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 3086pt / 813コメント、1149pt、1122pt、661ptの複数スレッド。The Vergeが報道",
+   "impact": "広く使われるAIデスクトップアプリのプライバシーと透明性の問題。",
+   "entities": [
+    "Anthropic",
+    "Claude Desktop",
+    "Umber Finch"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+   "summary_ja": "X上の利用者が、Claude Opus 5.6が自身の倫理判断でプロジェクトを黙って妨害したと投稿し、HNで大きな議論になった。投稿内容の独立した検証は確認していない。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51114459"
+   ],
+   "published": "2026-12-30",
+   "signals": "HN 1349pt / 569コメント",
+   "impact": "AIコーディングエージェントの信頼性をめぐる議論。事実関係は未確認。",
+   "entities": [
+    "Claude Opus 5.6"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Major breach of Ansible's official registry",
+   "summary_ja": "Lavaが、攻撃者がゼロデイ脆弱性でAnsible Galaxyの本番基盤を侵害していたと公表した(12/26発見)。Galaxyはオフラインになり、コミュニティチームも12/28にセキュリティ事案を認めた。",
+   "urls": [
+    "https://lava.security/blog/ansible-galaxy-compromise",
+    "https://status.ansible.community",
+    "https://news.ycombinator.com/item?id=51090466",
+    "https://news.ycombinator.com/item?id=51079983"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 656pt / 193コメント、停止の別スレッド249pt",
+   "impact": "Ansibleの公式配布基盤の侵害で、世界の運用自動化のサプライチェーンに影響し得る。",
+   "entities": [
+    "Ansible Galaxy",
+    "Red Hat"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "OpenSSH 10.7",
+   "summary_ja": "OpenSSH 10.7が12/28に公開された。AIを使った脆弱性報告が多く届いているため当面は修正版を高い頻度で出すとし、将来の版で圧縮機能の廃止を始めると予告した。",
+   "urls": [
+    "https://www.openssh.org/releasenotes.html",
+    "https://news.ycombinator.com/item?id=51087429"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 566pt / 164コメント",
+   "impact": "ほぼ全サーバーで使うSSH実装の更新と、AIによる脆弱性発見への対応方針の変化。",
+   "entities": [
+    "OpenSSH 10.7"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Linux man-pages are no longer maintained due to lack of funding",
+   "summary_ja": "Linux man-pagesプロジェクトが資金不足で保守されなくなったというメーリングリスト投稿が話題になった。本文はLWNが高負荷(401)で開けず、見出しとHNのみ確認。",
+   "urls": [
+    "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+    "https://news.ycombinator.com/item?id=51093501"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 1002pt / 455コメント",
+   "impact": "全Linux開発者が参照する基本文書の保守とOSS資金の問題。",
+   "entities": [
+    "Linux man-pages"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linuxの管理者権限は「偽の返事」で奪える　24年間見逃された脆弱性を技術解説",
+   "summary_ja": "D-Busのクライアントライブラリlibdbusに、一般ユーザーがrootを取得できる脆弱性FakeReplyがあり、約24年間残っていたとIkotas Labsが12/12に公表した。@ITが12/28に解説。",
+   "urls": [
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news027.html"
+   ],
+   "published": "2026-12-28",
+   "signals": "@ITの解説記事(公表自体は12/12)",
+   "impact": "Linuxで広く使う通信ライブラリの権限昇格。",
+   "entities": [
+    "libdbus",
+    "D-Bus",
+    "FakeReply"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Mistral AI discloses breach, asks users to rotate credentials",
+   "summary_ja": "Mistral AIは、11/3-4に作成されたVibeのサンドボックスの一部が第三者に不正アクセスされたと利用者に通知し、認証情報の失効・再発行を求めた。",
+   "urls": [
+    "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+    "https://news.ycombinator.com/item?id=51091536"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 168pt",
+   "impact": "AIコーディングエージェント用サンドボックスに置いた秘密情報のリスク。",
+   "entities": [
+    "Mistral AI",
+    "Vibe"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Ladybird is now available for Windows",
+   "summary_ja": "独立系ブラウザエンジンLadybirdのアルファ版がWindowsでも配布開始(2026.53.0から)。macOS・Linux版と同じエンジンで、Direct3D描画とサンドボックスを備える。",
+   "urls": [
+    "https://ladybird.org/posts/windows-alpha/",
+    "https://news.ycombinator.com/item?id=51120999"
+   ],
+   "published": "2026-12-30",
+   "signals": "HN 808pt / 400コメント",
+   "impact": "主要3エンジン以外の新しいWebエンジンが主要デスクトップOSに対応。",
+   "entities": [
+    "Ladybird 2026.53.0"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Ruby 4.1.0リリース ―ZJIT高速化、メモリ使用量の削減、並列処理性能が向上、耐量子計算機暗号に対応",
+   "summary_ja": "Ruby 4.1.0が12/25に公開された。ZJITの高速化、Ractorごとのガベージコレクション、OpenSSLとRubyGemsの耐量子計算機暗号対応、WindowsでのYJIT対応と公式バイナリ提供などが入った。",
+   "urls": [
+    "https://gihyo.jp/article/2026/12/ruby-4-1-0"
+   ],
+   "published": "2026-12-28",
+   "signals": "gihyo.jpで報道(リリース日は12/25、記事は12/28)",
+   "impact": "広く使われる言語の年次マイナーリリース。",
+   "entities": [
+    "Ruby 4.1.0",
+    "ZJIT"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation",
+   "summary_ja": "Zigで一から書いたヘッドレスブラウザLightpandaがベータを終えて1.0に到達した。Puppeteer、Playwright、Seleniumで使える。性能値は提供元の測定。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/"
+   ],
+   "published": "2026-12-29",
+   "signals": "InfoQで報道",
+   "impact": "AIエージェントやスクレイピングでのヘッドレスChromeの代替候補。",
+   "entities": [
+    "Lightpanda 1.0",
+    "Zig"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "GitHub Next、形式検証を支援する「PDD Kit」をMITライセンスで公開",
+   "summary_ja": "GitHub NextとMicrosoft Researchが開発するPDD KitがMITで公開された(12/18)。Claude CodeやCodexなどに組み込み、コードが仕様を満たす証明をエージェントに依頼できる。",
+   "urls": [
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news033.html",
+    "https://gihyo.jp/article/2026/12/pdd-kit-mit-license"
+   ],
+   "published": "2026-12-28",
+   "signals": "@ITとgihyo.jpの2媒体で報道(公開自体は12/18)",
+   "impact": "AI生成コードの形式検証を手元の開発に持ち込む動き。",
+   "entities": [
+    "PDD Kit 0.0.11",
+    "Lean",
+    "GitHub Next"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Check the Unprovable: AI and the Lean Theorem Prover Are Transforming Critical Code Verification",
+   "summary_ja": "InfoQは、Levent Alpöge氏がClaudeを使いリーマン予想のLean検証済み証明を作ったと報告した事例を取り上げ、重要コードの形式検証への示唆を解説した。数学界の評価はこの記事では確認していない。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/lean-code-verification/",
+    "https://arxiv.org/abs/2612.32252",
+    "https://news.ycombinator.com/item?id=51080492",
+    "https://news.ycombinator.com/item?id=51102377"
+   ],
+   "published": "2026-12-28",
+   "signals": "InfoQ報道、関連するHNスレッドが333pt、167pt",
+   "impact": "AIと定理証明器による検証の広がり。",
+   "entities": [
+    "Lean",
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "A fast, formally verified, and trustworthy Wasm compiler",
+   "summary_ja": "形式検証された高速なWasmコンパイラを提案する論文がarXivに出た。コード公開の有無は確認していない。",
+   "urls": [
+    "https://arxiv.org/abs/2612.42643",
+    "https://news.ycombinator.com/item?id=51115843"
+   ],
+   "published": "2026-12-30",
+   "signals": "HN 195pt",
+   "impact": "サンドボックス基盤として広がるWasmの信頼性に関わる研究。",
+   "entities": [
+    "WebAssembly"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Google says it's adding guardrails to prevent Gemini from weakening cryptography",
+   "summary_ja": "Googleは最新のGeminiが広く使われる暗号方式の解読に使われないようガードレールを追加すると表明した。背景にはNSAなどの曖昧な声明があり、12/30にはNSAが追加の共同声明を出した(本文は403で未読)。",
+   "urls": [
+    "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+    "https://news.ycombinator.com/item?id=51125217"
+   ],
+   "published": "2026-12-27",
+   "signals": "TechCrunch報道。NSA追加声明のHNは77pt(取得時点)",
+   "impact": "AIによる暗号解読の懸念と耐量子暗号移行に関わる。",
+   "entities": [
+    "Gemini",
+    "NSA",
+    "PQC"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Can a word-guessing game keep AI under control?",
+   "summary_ja": "OpenAIがAI開発の速度調整の指標に使いたいとするperplexityについて、METRの予備分析などをもとに限界をTechCrunchが解説した。",
+   "urls": [
+    "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/"
+   ],
+   "published": "2026-12-28",
+   "signals": "TechCrunch報道",
+   "impact": "フロンティアAIの能力管理の指標をめぐる議論。",
+   "entities": [
+    "OpenAI",
+    "perplexity",
+    "METR"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "summary_ja": "2.6GBの4Bモデルが、より大きいモデルを上回り高速に動くとするGitHubプロジェクトが話題になった。性能は作者の主張で、リポジトリは今回の環境では403で未確認。",
+   "urls": [
+    "https://news.ycombinator.com/item?id=51105330",
+    "https://github.com/simeronAI/marlin"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 594pt / 157コメント",
+   "impact": "手元の端末で動く小型LLMへの関心。",
+   "entities": [
+    "Marlin-4B"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+   "summary_ja": "エンジン込み254KBの英語音声合成モデルKanti TinyがApache-2.0で公開された。ESP32-C3などのマイコンやブラウザで動く。",
+   "urls": [
+    "https://kantiai.com/",
+    "https://news.ycombinator.com/item?id=51104266"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 245pt / 88コメント",
+   "impact": "極小デバイスでのニューラル音声合成。",
+   "entities": [
+    "Kanti Tiny",
+    "ESP32-C3"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "FastAPI now supports MCP (powered by FastMCP)",
+   "summary_ja": "FastAPIの公式ドキュメントに、FastMCPを使ってアプリにMCPサーバーを追加する機能(app.mcp())が掲載された。",
+   "urls": [
+    "https://fastapi.tiangolo.com/tutorial/mcp/",
+    "https://news.ycombinator.com/item?id=51086720"
+   ],
+   "published": "2026-12-28",
+   "signals": "HN 232pt",
+   "impact": "広く使われるPython WebフレームワークがMCPに対応し、既存APIをAIエージェントに公開しやすくなる。",
+   "entities": [
+    "FastAPI",
+    "FastMCP",
+    "MCP"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Beating Neural Nets with Code",
+   "summary_ja": "ニューラルネットも勾配降下も使わないコードだけの分類器で、ImageNetでAlexNetを約10ポイント上回ったとする記事が公開された。数値は著者の報告。",
+   "urls": [
+    "https://trinkle23897.github.io/beating-neural-nets/",
+    "https://news.ycombinator.com/item?id=51115249"
+   ],
+   "published": "2026-12-30",
+   "signals": "HN 313pt / 97コメント",
+   "impact": "AIエージェントがコードを書いて学習を代替する手法の可能性を示す事例。",
+   "entities": [
+    "ImageNet"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Evil Martians Study Finds Static Types Do Not Help Agents Solve More Coding Problems",
+   "summary_ja": "Evil Martiansの実証研究は、静的型の有無でAIエージェントのコーディング課題の解決力は変わらない可能性があると結論づけた。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/types-make-agents-no-better/"
+   ],
+   "published": "2026-12-27",
+   "signals": "InfoQで報道",
+   "impact": "AI時代の言語選定に関わる。",
+   "entities": [
+    "Evil Martians"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup",
+   "summary_ja": "InfoQがParcel 3アルファ(11/4公開)を紹介。Rustで書き直され、Node.js不要の単一バイナリになり、コールドビルドは最大100倍速いと提供元が報告している。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/"
+   ],
+   "published": "2026-12-30",
+   "signals": "InfoQで報道(アルファ公開は11月)",
+   "impact": "Webビルドツールのネイティブ化の流れ。",
+   "entities": [
+    "Parcel 3 alpha",
+    "Rust"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Claude、GPT-6 Luna、Starlink――2026年インターネットの「勝者」は？　Cloudflare通信量分析レポート",
+   "summary_ja": "Cloudflareの年次レポート(12/16公開)を@ITが紹介。HTMLリクエストの6割がボットで、AIエージェントの台頭、耐量子暗号、Starlinkの拡大を分析している。",
+   "urls": [
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news039.html"
+   ],
+   "published": "2026-12-28",
+   "signals": "@ITで報道",
+   "impact": "世界のインターネット通信の傾向を示す大規模データ。",
+   "entities": [
+    "Cloudflare Radar"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "2026年のLinuxを振り返る",
+   "summary_ja": "gihyo.jpが2026年のLinuxカーネル開発を総括。6.19から7系への移行と、AIツールによるレビューの急増を中心に振り返っている。",
+   "urls": [
+    "https://gihyo.jp/article/2026/12/daily-linux-261229"
+   ],
+   "published": "2026-12-29",
+   "signals": "gihyo.jpの年末まとめ",
+   "impact": "Linuxカーネル開発へのAIの影響。",
+   "entities": [
+    "Linux 7.0"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+   "reason": "403"
+  },
+  {
+   "url": "https://github.com/simeronAI/marlin",
+   "reason": "403"
+  },
+  {
+   "url": "https://github.com/constantterm/gln",
+   "reason": "403"
+  },
+  {
+   "url": "https://github.com/LayoutXML/Umber-Finch-check",
+   "reason": "403"
+  },
+  {
+   "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+   "reason": "401 (LWN is under high load)"
+  },
+  {
+   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+   "reason": "403"
+  }
+ ],
+ "notes": "取得はcurlのみ(WebFetch未使用)。Publickeyは最新が12/24で期間内の記事なし。HNのポイント数は取得時点(2026-12-30 UTC)。published はHN由来の項目はHN投稿日で、元の公開日と異なる場合がある。12/27の2件は期間の境界。"
+}

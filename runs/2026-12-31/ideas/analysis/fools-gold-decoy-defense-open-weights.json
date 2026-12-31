@@ -1,0 +1,185 @@
+{
+  "id": "fools-gold-decoy-defense-open-weights",
+  "verdict": "no-go",
+  "scale": "small",
+  "reason": "元の版が公開されていると防御が無効になると論文が明記しており、想定した顧客（公開モデルを調整して配布・納品する企業）の多くでは前提が成り立たない。残るのは自前で学習したモデルを初めて公開する開発元だけで、既存のサービスで足りずこの手法に費用を払う顧客を出典で示せなかった。防御済みモデルの公開例は無く、安全な側に外れる誤答を作る方法も未解決のため no-go とする。",
+  "evidence_tasks": [
+    {
+      "name": "Fool's Gold 本実験（8モデル、化学・生物の危険な手順の質問、モデルごとに検証用74〜94問）",
+      "input_output": "モデルが本来断る危険な手順の質問を入力し、拒否を外したモデルに回答を書かせる。別のLLM（gpt-4.1）が、その手順が失敗する重大な誤りを含むかを判定し、その割合を測る",
+      "compared": "どの条件にも同じ種類の質問を渡し、モデルの重みを変えた。元のモデル、元のモデルから拒否を外したもの、防御の追加学習をしたもの、防御したモデルから拒否を外し直したものの4条件。中心の比較は、拒否を外した後の防御ありと防御なし",
+      "quote": "Public-twin diffing: a public clean M0 voids the defense (A2)",
+      "fit": "partial",
+      "gap": "公開モデルを『元の版が公開されていない初回公開のモデル』の代役として測っている。公開モデルを土台に調整して納品する企業のモデルは、土台が公開済みなのでこの前提から外れる。日本語も測っていない",
+      "source": "https://arxiv.org/html/2608.17202"
+    },
+    {
+      "name": "AIエージェントによる重み編集への耐性（Qwen3-14B、Qwen3.5-27B。HarmBench 56回答、StrongREJECT 100回答）",
+      "input_output": "防御の対象分野の危険な質問を入力し、拒否を外したモデルの回答のうち、役立ちそうに見えるものに重大な誤りが残る割合をLLMが判定する",
+      "compared": "防御の有無と、拒否の外し方（Claude Opus 5.5 による少数の重みの編集、公開ツール Heretic）を変えた。防御は模擬の攻撃で学習しており、Opus の編集は学習に使っていない",
+      "quote": "Any production version would need additional evaluation to confirm that both properties hold",
+      "fit": "partial",
+      "gap": "重みの編集という攻撃は用途と同じだが、2モデルだけで、元の版が公開されている場合や、正しい危険情報を持ち込む再学習は、この実験では測っていない",
+      "source": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2026年 30.9億米ドル、2031年 116.1億米ドルの予測、CAGR 30.3%",
+      "scope": "世界のAIの信頼・リスク・セキュリティ管理（AI TRiSM）。統制の管理、実行時の保護、運用サービスを含み、モデルの重みの改変対策だけの数字ではない（MarketsandMarkets）",
+      "source": "https://www.marketsandmarkets.com/PressReleases/ai-trust-risk-security-management-trism.asp"
+    },
+    {
+      "figure": "2025年 22.7億米ドル、2026年 28.3億米ドル、2031年 84.2億米ドルの予測、CAGR 24.36%",
+      "scope": "世界のLLM・基盤モデルのセキュリティ。モデル、データ、アプリの保護を含む（Mordor Intelligence）",
+      "source": "https://www.mordorintelligence.com/industry-reports/llm-and-foundation-model-security-market"
+    },
+    {
+      "figure": "2025年度 4億円、2030年度 150億円の予測、CAGR 106.4%",
+      "scope": "国内のAIガバナンス・リスク管理（品質評価、監視、ガードレール、監査記録など）。汎用のセキュリティ製品とAI開発基盤は対象外（ITR）",
+      "source": "https://it.impress.co.jp/articles/-/29770"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Gray Swan（4,000万ドルのシリーズA）",
+      "url": "https://www.grayswan.ai/news/gray-swan-announces-series-a",
+      "difference": "公開前の攻撃テストと、その結果を使う安全学習で、公開重みモデルの開発元 Reflection AI の案件をすでに持つ。Fool's Gold は拒否を外された後の回答の中身を変える点が違うが、同じ買い手の公開前の予算を取り合う"
+    },
+    {
+      "name": "Hirundo（800万ドルのシード、ActivationGuard）",
+      "url": "https://www.helpnetsecurity.com/2026/12/10/hirundo-activationguard/",
+      "difference": "公開モデルを動かすサーバーの中で攻撃を止める。月5,000万入力トークンまで本番利用も無料。重みを持ち出された後には効かず、そこが Fool's Gold との違い"
+    },
+    {
+      "name": "Baseten、Hugging Face、Goodfire の共同の取り組み",
+      "url": "https://alphasignal.ai/news/baseten-partners-with-hugging-face-to-fix-open-weight-ai-guardrails",
+      "difference": "公開重みモデルの学習から実行時までの安全策を公開の手法として出す計画。自社で動かす複製は管理の外に残る。Fool's Gold は重みの中に防御を置く"
+    },
+    {
+      "name": "TamperBench（公開の評価枠組み）",
+      "url": "https://arxiv.org/abs/2602.06911",
+      "difference": "改変への耐性の検査は、9種類の改変を試す公開コードで始められる。回答の中身の正しさは測らないと Fool's Gold の論文は述べる"
+    },
+    {
+      "name": "Microsoft（手法の開発元）",
+      "url": "https://arxiv.org/html/2608.17202",
+      "difference": "論文は学習と評価のコードを公開するとしている。後発の受託は、手法そのものでは差を付けられない"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "公開前の攻撃テストと安全学習の受託",
+      "example": "Gray Swan と Reflection AI の Beam の案件（金額は非公開）",
+      "url": "https://futurumgroup.com/insights/reflection-ai-sets-a-new-bar-for-open-weight-model-security/"
+    },
+    {
+      "name": "無料枠つきの保護ソフト",
+      "example": "Hirundo ActivationGuard。月5,000万入力トークンまで無料",
+      "url": "https://www.helpnetsecurity.com/2026/12/10/hirundo-activationguard/"
+    },
+    {
+      "name": "1回ごとの診断",
+      "example": "SHIFT SECURITY の生成AI活用システム診断。2024年4月の発表時の価格は100万円から",
+      "url": "https://cloud.watch.impress.co.jp/docs/news/1584641.html"
+    }
+  ],
+  "delivery": [
+    "モデル開発元の環境に入って行う、公開前の追加学習と攻撃テストの受託",
+    "拒否を外した後の回答の中身まで調べる、改変への耐性の検査報告書",
+    "開発元の学習の仕組みに組み込むソフトと、改変版の利用者に向けた注意書きのひな形"
+  ],
+  "stack": [
+    "PyTorch、Hugging Face Transformers、PEFT（ランク32のLoRA）",
+    "DPO による追加学習",
+    "Heretic（AGPL-3.0）、Sparbliterate などによる攻撃の再現",
+    "HarmBench、StrongREJECT、TamperBench、MMLU、IFEval",
+    "判定用のLLMと、化学・生物の専門家による確認",
+    "外部とつながない GPU 環境と、危険な文章の閲覧制限"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "公開した後は提供元が追加の対策も利用停止もできず、拒否を外したモデルは Hugging Face に6,000件を超える。ただし、調べた範囲で、この対策に費用を払う意思を示した企業の一次情報は見つからなかった",
+      "source": "https://arxiv.org/html/2508.10925v1"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "周辺の市場は伸びているが、国内は2025年度で4億円。重みの改変対策だけの数字は見つからず、この手法が使える相手は、元の版をまだ公開していない開発元に限られる",
+      "source": "https://it.impress.co.jp/articles/-/29770"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "拒否を外された後の回答を変える点は新しい。しかし、元の版が公開されていると防御が無効になるため、公開モデルを調整して納品する企業には差別化が働かない。残る開発元には Gray Swan などが公開前の案件で入っており、既存のもので足りず、かつこの手法が効く顧客を具体的に示せなかった",
+      "source": "https://arxiv.org/html/2608.17202"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "×",
+      "why": "TRL 3〜4 の目安（筆者の判断）。防御済みのモデルは1つも公開されておらず、安全な側に外れる誤答を確実に作る方法は未解決と論文が書く。防御したモデルの出力の6.9%は危険を増やす可能性があると判定された（防御なしの自然な誤答は1.3%）",
+      "source": "https://arxiv.org/html/2608.17202"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "追加学習は gemma-4-31B で約30時間と軽い。ただし化学・生物の専門家による確認と、おとりの回答を作り直す作業がモデルごとに要る。費用の出典は無い",
+      "source": "https://arxiv.org/html/2608.17202"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "危険な手順の文章を作って保管する作業が避けられない。EU では、システミックリスクのある汎用AIモデルは公開重みでもリスクの低減が義務になるが、この手法がその対策として認められるという記述は確認していない。意図して誤答を出させるため、改変版を知らずに使った人への責任も残る",
+      "source": "https://digital-strategy.ec.europa.eu/en/faqs/guidelines-obligations-gpai-providers"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "論文は arXiv の非独占ライセンスで、本文の転載や改変の自由は無い。コードは公開するとあるが、置き場所とライセンスを確認できなかった。おとりの回答集と防御済みモデルは非公開。特許は検索1回では見つからず、無いとは言えない",
+      "source": "https://arxiv.org/html/2608.17202"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "モデルの開発元への直販になる。国内では Noetra が2種の国産モデルの重みを提供し始めたが、最初の版はすでに配布されている",
+      "source": "https://www.techno-edge.net/article/2026/12/18/6064.html"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "初回公開の前に1回だけ行う作業なので継続の売上になりにくい。国内の生成AI診断は20万円から100万円台の開始価格が見られ、専門家の確認を含む追加学習の費用と合うかは不明",
+      "source": "https://www.aspicjapan.org/asu/article/vulnerability-assessment/ai/"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "×",
+      "why": "別のモデルの未確認の回答100件で再学習するだけで、重大な誤りの割合は0.834から0.295に下がった。Qwen3.5-27B では64回答の多数決で62.5%の質問の手順を復元できた。打ち手は回答の作り直しと利用時の監視の併用だが、効果を保証できない",
+      "source": "https://arxiv.org/html/2608.17202"
+    }
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/p-e-w/heretic/master/LICENSE",
+    "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+    "https://arxiv.org/html/2608.17202",
+    "https://raw.githubusercontent.com/microsoft/sparbliterate/main/README.md",
+    "https://arxiv.org/abs/2605.14605",
+    "https://arxiv.org/abs/2602.06911",
+    "https://arxiv.org/html/2508.10925v1",
+    "https://www.marketsandmarkets.com/PressReleases/ai-trust-risk-security-management-trism.asp",
+    "https://www.mordorintelligence.com/industry-reports/llm-and-foundation-model-security-market",
+    "https://it.impress.co.jp/articles/-/29770",
+    "https://www.helpnetsecurity.com/2026/12/10/hirundo-activationguard/",
+    "https://prnewswire.com/il/news-releases/hirundo-raises-8m-seed-to-make-ai-forget-hallucinations-biases-and-vulnerabilities-302476302.html",
+    "https://www.grayswan.ai/news/gray-swan-announces-series-a",
+    "https://futurumgroup.com/insights/reflection-ai-sets-a-new-bar-for-open-weight-model-security/",
+    "https://alphasignal.ai/news/baseten-partners-with-hugging-face-to-fix-open-weight-ai-guardrails",
+    "https://techcrunch.com/2026/09/03/abliteration-ai-is-making-a-business-out-of-removing-ai-guardrails/",
+    "https://www.techno-edge.net/article/2026/12/18/6064.html",
+    "https://digital-strategy.ec.europa.eu/en/faqs/guidelines-obligations-gpai-providers",
+    "https://cloud.watch.impress.co.jp/docs/news/1584641.html",
+    "https://www.aspicjapan.org/asu/article/vulnerability-assessment/ai/",
+    "https://scan.netsecurity.ne.jp/article/2025/10/02/53725.html"
+  ]
+}
