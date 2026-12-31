@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 610" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>スクナヨミの予測画面（設計案の例）</title>
+<desc>候補分子の表に予測値、不確かさの帯、適用範囲の判定が並ぶPC画面。CheMeleon と Random Forest を併走させ、範囲外の2分子に赤い警告が付く。分子と数値はすべて架空。</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
+<rect x="0" y="0" width="800" height="610" fill="#ffffff"/>
+<rect x="12" y="10" width="776" height="560" rx="12" fill="#ffffff" stroke="#14181f" stroke-width="2.5"/>
+<path d="M13,52 V22 Q13,11 24,11 H776 Q787,11 787,22 V52 z" fill="#0f7b4f"/>
+<text x="28" y="38" font-size="18" font-weight="700" fill="#ffffff">スクナヨミ</text>
+<text x="140" y="37" font-size="15" fill="#ffffff">プロジェクト: 化合物シリーズ B（架空）</text>
+<text x="772" y="37" font-size="15" font-weight="700" text-anchor="end" fill="#ffffff">学習データ 182件</text>
+<rect x="28" y="68" width="220" height="62" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="40" y="92" font-size="16" font-weight="700" fill="#14181f">CheMeleon</text>
+<text x="40" y="116" font-size="14" fill="#14181f">交差検証済み</text>
+<rect x="172" y="80" width="64" height="26" rx="13" fill="#0f7b4f" stroke="#0f7b4f" stroke-width="1"/>
+<text x="204" y="98" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">使用中</text>
+<rect x="260" y="68" width="220" height="62" rx="8" fill="#ffffff" stroke="#AEB8C6" stroke-width="2"/>
+<text x="272" y="92" font-size="16" font-weight="700" fill="#14181f">Random Forest</text>
+<text x="272" y="116" font-size="14" fill="#14181f">交差検証済み</text>
+<rect x="404" y="80" width="64" height="26" rx="13" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1"/>
+<text x="436" y="98" font-size="14" font-weight="700" text-anchor="middle" fill="#14181f">併走中</text>
+<text x="28" y="154" font-size="15" fill="#14181f">良かった方を既定にしています</text>
+<rect x="510" y="64" width="264" height="82" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M510,92 L484,103 L510,114" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="510" y1="92" x2="510" y2="114" stroke="#fff1a8" stroke-width="4"/>
+<text x="522" y="88" font-size="16" font-weight="700" fill="#14181f">ポイント：いつも2つを比べる</text>
+<text x="522" y="110" font-size="15" fill="#14181f"><tspan x="522" y="110">深層学習が負けたデータでは</tspan><tspan x="522" y="131">Random Forest を使う</tspan></text>
+<rect x="28" y="168" width="506" height="328" rx="6" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<rect x="29" y="169" width="504" height="32" fill="#ECF0F5"/>
+<text x="40" y="190" font-size="14" font-weight="700" fill="#14181f">構造（SMILES）</text>
+<text x="196" y="190" font-size="14" font-weight="700" fill="#14181f">予測値</text>
+<text x="268" y="190" font-size="14" font-weight="700" fill="#14181f">不確かさ（帯）</text>
+<text x="414" y="190" font-size="14" font-weight="700" fill="#14181f">適用範囲</text>
+<rect x="29" y="201" width="504" height="46" fill="#ECF0F5"/><rect x="29" y="201" width="5" height="46" fill="#0b57d0"/>
+<text x="40" y="230" font-size="15" fill="#14181f">CCOc1ccccc1N</text>
+<text x="204" y="231" font-size="17" font-weight="700" fill="#14181f">7.1</text>
+<line x1="268" y1="225" x2="396" y2="225" stroke="#AEB8C6" stroke-width="1.5"/>
+<rect x="313" y="218" width="34" height="14" rx="3" fill="#c2410c"/>
+<line x1="330.0" y1="213" x2="330.0" y2="237" stroke="#14181f" stroke-width="2"/>
+<text x="414" y="230" font-size="15" fill="#0f7b4f">範囲の中</text>
+<line x1="28" y1="247" x2="534" y2="247" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="40" y="276" font-size="15" fill="#14181f">COc1ccccc1N</text>
+<text x="204" y="277" font-size="17" font-weight="700" fill="#14181f">6.8</text>
+<line x1="268" y1="271" x2="396" y2="271" stroke="#AEB8C6" stroke-width="1.5"/>
+<rect x="298" y="264" width="40" height="14" rx="3" fill="#c2410c"/>
+<line x1="318.0" y1="259" x2="318.0" y2="283" stroke="#14181f" stroke-width="2"/>
+<text x="414" y="276" font-size="15" fill="#0f7b4f">範囲の中</text>
+<line x1="28" y1="293" x2="534" y2="293" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="40" y="322" font-size="15" fill="#14181f">OB(O)c1ccccc1</text>
+<text x="204" y="323" font-size="17" font-weight="700" fill="#14181f">6.6</text>
+<line x1="268" y1="317" x2="396" y2="317" stroke="#AEB8C6" stroke-width="1.5"/>
+<rect x="270" y="310" width="96" height="14" rx="3" fill="#b91c1c"/>
+<line x1="318.0" y1="305" x2="318.0" y2="329" stroke="#14181f" stroke-width="2"/>
+<path d="M422,306 l11,20 h-22 z" fill="#b91c1c"/>
+<text x="422" y="324" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">!</text>
+<text x="438" y="322" font-size="15" font-weight="700" fill="#b91c1c">範囲の外</text>
+<text x="272" y="352" font-size="14" fill="#b91c1c">学習データに似た分子がありません</text>
+<line x1="28" y1="365" x2="534" y2="365" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="40" y="394" font-size="15" fill="#14181f">CCOc1ccccc1Cl</text>
+<text x="204" y="395" font-size="17" font-weight="700" fill="#14181f">6.3</text>
+<line x1="268" y1="389" x2="396" y2="389" stroke="#AEB8C6" stroke-width="1.5"/>
+<rect x="284" y="382" width="44" height="14" rx="3" fill="#c2410c"/>
+<line x1="306.0" y1="377" x2="306.0" y2="401" stroke="#14181f" stroke-width="2"/>
+<text x="414" y="394" font-size="15" fill="#0f7b4f">範囲の中</text>
+<line x1="28" y1="411" x2="534" y2="411" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="40" y="440" font-size="15" fill="#14181f">C1CCNCC1</text>
+<text x="204" y="441" font-size="17" font-weight="700" fill="#14181f">5.9</text>
+<line x1="268" y1="435" x2="396" y2="435" stroke="#AEB8C6" stroke-width="1.5"/>
+<rect x="270" y="428" width="100" height="14" rx="3" fill="#b91c1c"/>
+<line x1="320.0" y1="423" x2="320.0" y2="447" stroke="#14181f" stroke-width="2"/>
+<path d="M422,424 l11,20 h-22 z" fill="#b91c1c"/>
+<text x="422" y="442" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">!</text>
+<text x="438" y="440" font-size="15" font-weight="700" fill="#b91c1c">範囲の外</text>
+<text x="272" y="470" font-size="14" fill="#b91c1c">学習データに似た分子がありません</text>
+<rect x="262" y="172" width="266" height="320" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="550" y="168" width="224" height="184" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="562" y="192" font-size="16" font-weight="700" fill="#14181f">選んだ分子の根拠</text>
+<text x="562" y="216" font-size="15" fill="#14181f">CCOc1ccccc1N</text>
+<line x1="562" y1="226" x2="762" y2="226" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="562" y="248" font-size="15" font-weight="700" fill="#14181f">似ている既知分子 3件</text>
+<circle cx="570" cy="269" r="5" fill="#0b57d0" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="584" y="274" font-size="15" fill="#14181f">B-041（測定済み）</text>
+<circle cx="570" cy="294" r="5" fill="#0b57d0" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="584" y="299" font-size="15" fill="#14181f">B-017（測定済み）</text>
+<circle cx="570" cy="319" r="5" fill="#0b57d0" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="584" y="324" font-size="15" fill="#14181f">B-102（測定済み）</text>
+<rect x="556" y="372" width="218" height="104" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M556,406 L531,418 L556,430" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="556" y1="406" x2="556" y2="430" stroke="#fff1a8" stroke-width="4"/>
+<text x="568" y="396" font-size="16" font-weight="700" fill="#14181f">ここが新しい</text>
+<text x="568" y="418" font-size="15" fill="#14181f"><tspan x="568" y="418">実測が数百件でも、不確</tspan><tspan x="568" y="439">かさと範囲外の警告が</tspan><tspan x="568" y="460">必ず付く</tspan></text>
+<rect x="28" y="518" width="44" height="26" rx="13" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="2"/>
+<circle cx="41" cy="531" r="9" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="82" y="537" font-size="15" fill="#14181f">次に測ると情報が増える分子を上に並べる</text>
+<rect x="614" y="512" width="160" height="40" rx="6" fill="#0b57d0" stroke="#0b57d0" stroke-width="2"/>
+<text x="694" y="538" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">会議資料を出力</text>
+<text x="14" y="596" font-size="15" fill="#14181f">設計案の表示例。分子と数値はすべて架空</text>
+</svg>

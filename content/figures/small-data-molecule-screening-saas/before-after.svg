@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 658" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>これまでの事前学習と CheMeleon の違い</title>
+<desc>これまではばらつきのある実験値や偏りのある量子計算をお手本にした。CheMeleon は計算で確定する記述子1,613個を使う。同じ D-MPNN を事前学習なしで学習した Chemprop の勝率32%に対し75%。</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
+<rect x="0" y="0" width="800" height="658" fill="#ffffff"/>
+<rect x="15" y="12" width="770" height="142" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="30" y="38" font-size="17" font-weight="700" fill="#14181f">これまでの事前学習</text>
+<rect x="30" y="52" width="190" height="40" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="125" y="77" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">実験値：ばらつく</text>
+<rect x="30" y="102" width="190" height="40" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="125" y="127" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">量子計算：偏りがある</text>
+<path d="M220,72 H258 V90 H292" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M220,122 H258 V104 H292" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="296" y="62" width="180" height="70" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="386" y="92" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">ニューラル</text>
+<text x="386" y="114" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">ネットワーク</text>
+<path d="M476,97 H518" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="528" y="92" font-size="15" fill="#14181f"><tspan x="528" y="92">お手本に混ざった誤差が</tspan><tspan x="528" y="113">学習の土台に入りうる</tspan></text>
+<rect x="15" y="166" width="770" height="176" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="30" y="192" font-size="17" font-weight="700" fill="#0f7b4f">CheMeleon の事前学習</text>
+<rect x="36" y="212" width="186" height="62" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+<text x="129" y="238" font-size="17" font-weight="700" text-anchor="middle" fill="#14181f">記述子 1,613個</text>
+<text x="129" y="261" font-size="15" text-anchor="middle" fill="#14181f">計算式で決まる値</text>
+<rect x="29" y="205" width="200" height="76" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M231,243 H292" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="296" y="208" width="180" height="70" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="386" y="238" font-size="17" font-weight="700" text-anchor="middle" fill="#14181f">D-MPNN</text>
+<text x="386" y="261" font-size="15" text-anchor="middle" fill="#14181f">分子のつながりを読む</text>
+<path d="M476,243 H518" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="528" y="238" font-size="15" fill="#14181f"><tspan x="528" y="238">誰が計算しても同じ値を</tspan><tspan x="528" y="259">お手本に学べる</tspan></text>
+<rect x="262" y="290" width="508" height="44" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M262,302 L200,284 L262,322" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="262" y1="302" x2="262" y2="322" stroke="#fff1a8" stroke-width="4"/>
+<text x="274" y="314" font-size="16" font-weight="700" fill="#14181f">ここが新しい：お手本を「計算で確定する値」に変えた</text>
+<text x="274" y="336" font-size="15" fill="#14181f"></text>
+<text x="15" y="376" font-size="17" font-weight="700" fill="#14181f">結果：勝率（Polaris / TDC の28件）</text>
+<text x="222" y="409" font-size="16" font-weight="700" text-anchor="end" fill="#14181f">CheMeleon</text>
+<text x="222" y="428" font-size="14" text-anchor="end" fill="#14181f">事前学習あり</text>
+<rect x="232" y="396" width="232" height="30" fill="#0f7b4f" stroke="#14181f" stroke-width="1.5"/>
+<text x="472" y="419" font-size="22" font-weight="700" fill="#14181f">75%</text>
+<text x="522" y="418" font-size="15" fill="#14181f">21勝</text>
+<text x="222" y="461" font-size="16" font-weight="700" text-anchor="end" fill="#14181f">Chemprop</text>
+<text x="222" y="480" font-size="14" text-anchor="end" fill="#14181f">同じ D-MPNN・事前学習なし</text>
+<rect x="232" y="448" width="99" height="30" fill="#AEB8C6" stroke="#14181f" stroke-width="1.5"/>
+<text x="339" y="471" font-size="22" font-weight="700" fill="#14181f">32%</text>
+<text x="222" y="513" font-size="16" font-weight="700" text-anchor="end" fill="#14181f">minimol</text>
+<text x="222" y="532" font-size="14" text-anchor="end" fill="#14181f">別の学習済みモデル</text>
+<rect x="232" y="500" width="220" height="30" fill="#AEB8C6" stroke="#14181f" stroke-width="1.5"/>
+<text x="460" y="523" font-size="16" font-weight="700" fill="#14181f">71%</text>
+<text x="498" y="522" font-size="15" fill="#14181f">20勝</text>
+<text x="222" y="565" font-size="16" font-weight="700" text-anchor="end" fill="#14181f">Random Forest</text>
+<text x="222" y="584" font-size="14" text-anchor="end" fill="#14181f">古典的な手法</text>
+<rect x="232" y="552" width="211" height="30" fill="#AEB8C6" stroke="#14181f" stroke-width="1.5"/>
+<text x="450" y="575" font-size="16" font-weight="700" fill="#14181f">68%</text>
+<text x="488" y="574" font-size="15" fill="#14181f">19勝</text>
+<rect x="24" y="388" width="536" height="102" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="584" y="388" width="201" height="102" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M584,424 L562,435 L584,446" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="584" y1="424" x2="584" y2="446" stroke="#fff1a8" stroke-width="4"/>
+<text x="596" y="412" font-size="16" font-weight="700" fill="#14181f">ポイント</text>
+<text x="596" y="434" font-size="15" fill="#14181f"><tspan x="596" y="434">同じ D-MPNN でも</tspan><tspan x="596" y="455">事前学習の有無で</tspan><tspan x="596" y="476">32% → 75%</tspan></text>
+<rect x="584" y="504" width="201" height="92" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="596" y="527" font-size="15" font-weight="700" fill="#14181f">活性予測 30件では</text>
+<text x="596" y="549" font-size="15" font-weight="700" fill="#0f7b4f">CheMeleon 29勝 97%</text>
+<text x="596" y="569" font-size="15" fill="#14181f">Random Forest 50%</text>
+<text x="596" y="588" font-size="14" fill="#14181f">（MoleculeACE）</text>
+<text x="15" y="624" font-size="14" fill="#14181f"><tspan x="15" y="624">・どのモデルもハイパーパラメータ調整なし。5回の繰り返しと統計検定での勝率（区別できないものも勝ち）</tspan><tspan x="15" y="644">・評価は創薬寄りの物性。素材・化粧品の物性は含まれない</tspan></text>
+</svg>

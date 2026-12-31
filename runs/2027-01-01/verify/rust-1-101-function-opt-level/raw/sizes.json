@@ -1,0 +1,830 @@
+{
+ "native/3/none": {
+  "sum_squares": {
+   "instrs": 39,
+   "simd": 15,
+   "bytes": 131
+  },
+  "scale": {
+   "instrs": 35,
+   "simd": 13,
+   "bytes": 118
+  },
+  "lcg": {
+   "instrs": 43,
+   "simd": 0,
+   "bytes": 153
+  },
+  "classify": {
+   "instrs": 54,
+   "simd": 0,
+   "bytes": 173
+  },
+  "_file_bytes": 4648208
+ },
+ "native/3/speed": {
+  "sum_squares": {
+   "instrs": 39,
+   "simd": 15,
+   "bytes": 131
+  },
+  "scale": {
+   "instrs": 35,
+   "simd": 13,
+   "bytes": 118
+  },
+  "lcg": {
+   "instrs": 43,
+   "simd": 0,
+   "bytes": 153
+  },
+  "classify": {
+   "instrs": 54,
+   "simd": 0,
+   "bytes": 173
+  },
+  "_file_bytes": 4648208
+ },
+ "native/3/size": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 25
+  },
+  "scale": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 25
+  },
+  "lcg": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 30
+  },
+  "classify": {
+   "instrs": 53,
+   "simd": 0,
+   "bytes": 153
+  },
+  "_file_bytes": 4647840
+ },
+ "native/3/noopt": {
+  "sum_squares": {
+   "instrs": 21,
+   "simd": 0,
+   "bytes": 81
+  },
+  "scale": {
+   "instrs": 20,
+   "simd": 0,
+   "bytes": 71
+  },
+  "lcg": {
+   "instrs": 19,
+   "simd": 0,
+   "bytes": 73
+  },
+  "classify": {
+   "instrs": 101,
+   "simd": 0,
+   "bytes": 290
+  },
+  "_file_bytes": 4648240
+ },
+ "native/s/none": {
+  "sum_squares": {
+   "instrs": 11,
+   "simd": 0,
+   "bytes": 28
+  },
+  "scale": {
+   "instrs": 11,
+   "simd": 0,
+   "bytes": 28
+  },
+  "lcg": {
+   "instrs": 11,
+   "simd": 0,
+   "bytes": 32
+  },
+  "classify": {
+   "instrs": 52,
+   "simd": 0,
+   "bytes": 154
+  },
+  "_file_bytes": 4646600
+ },
+ "native/s/speed": {
+  "sum_squares": {
+   "instrs": 12,
+   "simd": 0,
+   "bytes": 35
+  },
+  "scale": {
+   "instrs": 13,
+   "simd": 0,
+   "bytes": 37
+  },
+  "lcg": {
+   "instrs": 13,
+   "simd": 0,
+   "bytes": 41
+  },
+  "classify": {
+   "instrs": 54,
+   "simd": 0,
+   "bytes": 173
+  },
+  "_file_bytes": 4646664
+ },
+ "native/s/size": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 25
+  },
+  "scale": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 25
+  },
+  "lcg": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 30
+  },
+  "classify": {
+   "instrs": 53,
+   "simd": 0,
+   "bytes": 153
+  },
+  "_file_bytes": 4646600
+ },
+ "native/s/noopt": {
+  "sum_squares": {
+   "instrs": 21,
+   "simd": 0,
+   "bytes": 81
+  },
+  "scale": {
+   "instrs": 20,
+   "simd": 0,
+   "bytes": 71
+  },
+  "lcg": {
+   "instrs": 19,
+   "simd": 0,
+   "bytes": 73
+  },
+  "classify": {
+   "instrs": 101,
+   "simd": 0,
+   "bytes": 290
+  },
+  "_file_bytes": 4646888
+ },
+ "native/z/none": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 25
+  },
+  "scale": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 25
+  },
+  "lcg": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 30
+  },
+  "classify": {
+   "instrs": 53,
+   "simd": 0,
+   "bytes": 153
+  },
+  "_file_bytes": 4647488
+ },
+ "native/z/speed": {
+  "sum_squares": {
+   "instrs": 12,
+   "simd": 0,
+   "bytes": 35
+  },
+  "scale": {
+   "instrs": 13,
+   "simd": 0,
+   "bytes": 37
+  },
+  "lcg": {
+   "instrs": 13,
+   "simd": 0,
+   "bytes": 41
+  },
+  "classify": {
+   "instrs": 54,
+   "simd": 0,
+   "bytes": 173
+  },
+  "_file_bytes": 4647552
+ },
+ "native/z/size": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 25
+  },
+  "scale": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 25
+  },
+  "lcg": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 30
+  },
+  "classify": {
+   "instrs": 53,
+   "simd": 0,
+   "bytes": 153
+  },
+  "_file_bytes": 4647488
+ },
+ "native/z/noopt": {
+  "sum_squares": {
+   "instrs": 21,
+   "simd": 0,
+   "bytes": 81
+  },
+  "scale": {
+   "instrs": 20,
+   "simd": 0,
+   "bytes": 71
+  },
+  "lcg": {
+   "instrs": 19,
+   "simd": 0,
+   "bytes": 73
+  },
+  "classify": {
+   "instrs": 101,
+   "simd": 0,
+   "bytes": 290
+  },
+  "_file_bytes": 4647776
+ },
+ "wasm_simd/3/none": {
+  "sum_squares": {
+   "instrs": 78,
+   "simd": 3,
+   "bytes": 146
+  },
+  "scale": {
+   "instrs": 58,
+   "simd": 4,
+   "bytes": 109
+  },
+  "lcg": {
+   "instrs": 70,
+   "simd": 0,
+   "bytes": 149
+  },
+  "classify": {
+   "instrs": 107,
+   "simd": 0,
+   "bytes": 193
+  },
+  "_file_bytes": 1208
+ },
+ "wasm_simd/3/speed": {
+  "sum_squares": {
+   "instrs": 78,
+   "simd": 3,
+   "bytes": 146
+  },
+  "scale": {
+   "instrs": 58,
+   "simd": 4,
+   "bytes": 109
+  },
+  "lcg": {
+   "instrs": 70,
+   "simd": 0,
+   "bytes": 149
+  },
+  "classify": {
+   "instrs": 107,
+   "simd": 0,
+   "bytes": 193
+  },
+  "_file_bytes": 1209
+ },
+ "wasm_simd/3/size": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 43,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 109,
+   "simd": 0,
+   "bytes": 196
+  },
+  "_file_bytes": 797
+ },
+ "wasm_simd/3/noopt": {
+  "sum_squares": {
+   "instrs": 13,
+   "simd": 0,
+   "bytes": 32
+  },
+  "scale": {
+   "instrs": 37,
+   "simd": 0,
+   "bytes": 74
+  },
+  "lcg": {
+   "instrs": 73,
+   "simd": 0,
+   "bytes": 152
+  },
+  "classify": {
+   "instrs": 180,
+   "simd": 0,
+   "bytes": 349
+  },
+  "_file_bytes": 1304
+ },
+ "wasm_simd/s/none": {
+  "sum_squares": {
+   "instrs": 9,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 44,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 107,
+   "simd": 0,
+   "bytes": 193
+  },
+  "_file_bytes": 798
+ },
+ "wasm_simd/s/speed": {
+  "sum_squares": {
+   "instrs": 9,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 44,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 107,
+   "simd": 0,
+   "bytes": 193
+  },
+  "_file_bytes": 799
+ },
+ "wasm_simd/s/size": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 43,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 109,
+   "simd": 0,
+   "bytes": 196
+  },
+  "_file_bytes": 797
+ },
+ "wasm_simd/s/noopt": {
+  "sum_squares": {
+   "instrs": 13,
+   "simd": 0,
+   "bytes": 32
+  },
+  "scale": {
+   "instrs": 37,
+   "simd": 0,
+   "bytes": 74
+  },
+  "lcg": {
+   "instrs": 73,
+   "simd": 0,
+   "bytes": 152
+  },
+  "classify": {
+   "instrs": 180,
+   "simd": 0,
+   "bytes": 349
+  },
+  "_file_bytes": 1304
+ },
+ "wasm_simd/z/none": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 43,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 109,
+   "simd": 0,
+   "bytes": 196
+  },
+  "_file_bytes": 797
+ },
+ "wasm_simd/z/speed": {
+  "sum_squares": {
+   "instrs": 9,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 44,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 107,
+   "simd": 0,
+   "bytes": 193
+  },
+  "_file_bytes": 799
+ },
+ "wasm_simd/z/size": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 43,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 109,
+   "simd": 0,
+   "bytes": 196
+  },
+  "_file_bytes": 797
+ },
+ "wasm_simd/z/noopt": {
+  "sum_squares": {
+   "instrs": 13,
+   "simd": 0,
+   "bytes": 32
+  },
+  "scale": {
+   "instrs": 37,
+   "simd": 0,
+   "bytes": 74
+  },
+  "lcg": {
+   "instrs": 73,
+   "simd": 0,
+   "bytes": 152
+  },
+  "classify": {
+   "instrs": 180,
+   "simd": 0,
+   "bytes": 349
+  },
+  "_file_bytes": 1304
+ },
+ "wasm_nosimd/3/none": {
+  "sum_squares": {
+   "instrs": 101,
+   "simd": 0,
+   "bytes": 179
+  },
+  "scale": {
+   "instrs": 108,
+   "simd": 0,
+   "bytes": 196
+  },
+  "lcg": {
+   "instrs": 70,
+   "simd": 0,
+   "bytes": 149
+  },
+  "classify": {
+   "instrs": 107,
+   "simd": 0,
+   "bytes": 193
+  },
+  "_file_bytes": 1229
+ },
+ "wasm_nosimd/3/speed": {
+  "sum_squares": {
+   "instrs": 101,
+   "simd": 0,
+   "bytes": 179
+  },
+  "scale": {
+   "instrs": 108,
+   "simd": 0,
+   "bytes": 196
+  },
+  "lcg": {
+   "instrs": 70,
+   "simd": 0,
+   "bytes": 149
+  },
+  "classify": {
+   "instrs": 107,
+   "simd": 0,
+   "bytes": 193
+  },
+  "_file_bytes": 1230
+ },
+ "wasm_nosimd/3/size": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 43,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 109,
+   "simd": 0,
+   "bytes": 196
+  },
+  "_file_bytes": 790
+ },
+ "wasm_nosimd/3/noopt": {
+  "sum_squares": {
+   "instrs": 13,
+   "simd": 0,
+   "bytes": 32
+  },
+  "scale": {
+   "instrs": 37,
+   "simd": 0,
+   "bytes": 74
+  },
+  "lcg": {
+   "instrs": 73,
+   "simd": 0,
+   "bytes": 152
+  },
+  "classify": {
+   "instrs": 180,
+   "simd": 0,
+   "bytes": 349
+  },
+  "_file_bytes": 1297
+ },
+ "wasm_nosimd/s/none": {
+  "sum_squares": {
+   "instrs": 9,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 44,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 107,
+   "simd": 0,
+   "bytes": 193
+  },
+  "_file_bytes": 791
+ },
+ "wasm_nosimd/s/speed": {
+  "sum_squares": {
+   "instrs": 9,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 44,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 107,
+   "simd": 0,
+   "bytes": 193
+  },
+  "_file_bytes": 792
+ },
+ "wasm_nosimd/s/size": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 43,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 109,
+   "simd": 0,
+   "bytes": 196
+  },
+  "_file_bytes": 790
+ },
+ "wasm_nosimd/s/noopt": {
+  "sum_squares": {
+   "instrs": 13,
+   "simd": 0,
+   "bytes": 32
+  },
+  "scale": {
+   "instrs": 37,
+   "simd": 0,
+   "bytes": 74
+  },
+  "lcg": {
+   "instrs": 73,
+   "simd": 0,
+   "bytes": 152
+  },
+  "classify": {
+   "instrs": 180,
+   "simd": 0,
+   "bytes": 349
+  },
+  "_file_bytes": 1297
+ },
+ "wasm_nosimd/z/none": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 43,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 109,
+   "simd": 0,
+   "bytes": 196
+  },
+  "_file_bytes": 790
+ },
+ "wasm_nosimd/z/speed": {
+  "sum_squares": {
+   "instrs": 9,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 44,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 107,
+   "simd": 0,
+   "bytes": 193
+  },
+  "_file_bytes": 792
+ },
+ "wasm_nosimd/z/size": {
+  "sum_squares": {
+   "instrs": 10,
+   "simd": 0,
+   "bytes": 18
+  },
+  "scale": {
+   "instrs": 25,
+   "simd": 0,
+   "bytes": 44
+  },
+  "lcg": {
+   "instrs": 43,
+   "simd": 0,
+   "bytes": 79
+  },
+  "classify": {
+   "instrs": 109,
+   "simd": 0,
+   "bytes": 196
+  },
+  "_file_bytes": 790
+ },
+ "wasm_nosimd/z/noopt": {
+  "sum_squares": {
+   "instrs": 13,
+   "simd": 0,
+   "bytes": 32
+  },
+  "scale": {
+   "instrs": 37,
+   "simd": 0,
+   "bytes": 74
+  },
+  "lcg": {
+   "instrs": 73,
+   "simd": 0,
+   "bytes": 152
+  },
+  "classify": {
+   "instrs": 180,
+   "simd": 0,
+   "bytes": 349
+  },
+  "_file_bytes": 1297
+ }
+}

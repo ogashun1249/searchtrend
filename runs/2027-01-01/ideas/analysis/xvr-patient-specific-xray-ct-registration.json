@@ -1,0 +1,213 @@
+{
+  "id": "xvr-patient-specific-xray-ct-registration",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "術前CTと術中X線の位置合わせは、Augmedics や Cydar などがすでに米国で認可を得て製品にしている。xvr は部位を限らず短時間で個別調整できる点が新しいが、市販品との比較がなく、既存のものでは足りない顧客と用途を出典で示せなかった。コードは誰でも使え、著者らも手術ロボット会社と協業中のため、後から入る側の優位を説明できない。",
+  "evidence_tasks": [
+    {
+      "name": "DeepFluoro（骨盤）での初期位置推定と位置合わせの比較",
+      "input_output": "遺体6体の骨盤CTと実際のX線362枚を使い、X線1枚と同じ体のCTから、撮影した時のCアームの位置と向きを答える。正解の位置との誤差（mTRE）と、誤差が1mm未満になった割合を測る",
+      "compared": "最初の位置の決め方を変え、その後に画像の一致度で位置を微調整した。(a) 基盤モデルをその体のCTで5分追加学習したモデル、(b) その体のCTだけで12時間学習したモデル、(c) 個別の追加学習をしない基盤モデル、(d) 全X線で同じ固定位置、(e) 人が目印を付けた他の5体で学習した目印検出モデル。(d)(e)は微調整の方法も従来ソフト xReg に変えた条件がある",
+      "quote": "iterative optimization initialized with either our finetuned or de novo networks, achieving SMSRs of 40.9% and 41.4%, respectively",
+      "fit": "partial",
+      "gap": "位置合わせという作業は同じだが、遺体の過去画像での評価で、生きた患者の手術中に使った結果でも、市販のナビ製品との比較でもない",
+      "source": "https://arxiv.org/html/2503.16309v2"
+    },
+    {
+      "name": "Brigham and Women's Hospital の脳神経外科データ（50人・122枚）",
+      "input_output": "患者のCT血管撮影と術中の血管造影の最初のフレームから、撮影装置の位置と向きを答える。医師が付けた対応点から求めた正解との誤差を測る",
+      "compared": "最初の位置を (a) 61件の頭部CTで学習した、患者ごとの調整をしないモデルで推定、(b) 画像ファイル（DICOM）のヘッダーにある装置の角度などから設定、の2通りで比べた。どちらも同じ種類の微調整をした",
+      "quote": "from neurosurgery patients at Brigham and Women’s Hospital without patient-specific adaptation",
+      "fit": "partial",
+      "gap": "実患者の画像だが手術後にまとめて処理した評価で、患者ごとの5分調整は使っておらず、手術の結果が良くなるかも測っていない",
+      "source": "https://arxiv.org/html/2503.16309v2"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2025年 14億ドル → 2035年 26億ドル（年6.5%成長）",
+      "scope": "世界の手術ナビゲーション装置（GMInsights）",
+      "source": "https://www.gminsights.com/industry-analysis/surgical-navigation-systems-market"
+    },
+    {
+      "figure": "2025年 25.5億ドル → 2030年 39.1億ドル（年9.0%成長）",
+      "scope": "世界の画像誘導ナビゲーション。ワークステーションとソフトを含む（MarketsandMarkets）",
+      "source": "https://www.marketsandmarkets.com/Market-Reports/image-guided-navigation-market-129650813.html"
+    },
+    {
+      "figure": "2026年 108.2億ドル、2027年 123.0億ドル → 2032年 232.9億ドル（年13.62%成長）",
+      "scope": "世界の手術ナビゲーション装置（Mordor Intelligence）",
+      "source": "https://www.mordorintelligence.com/industry-reports/surgical-navigation-systems-market"
+    },
+    {
+      "figure": "2024年 2,260億円（国内生産金額）",
+      "scope": "日本の医療用X線装置とX線管。接続先の装置の規模で、この事業の市場ではない（厚労省統計を薬事日報が報道）",
+      "source": "https://www.yakuji.co.jp/entry133486.html"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Augmedics（xvision Spine System）",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241481.pdf",
+      "difference": "術前CTと術中2D X線の位置合わせが2024年10月に認可済み。背骨・骨盤用で専用ヘッドセットと一体。xvr は部位を限らない設計だが、精度の直接比較はない"
+    },
+    {
+      "name": "Cydar（Cydar EV Maps）",
+      "url": "https://fda.innolitics.com/device/K212442",
+      "difference": "術前CTの血管の地図を透視画像に重ねるクラウドソフト。血管の変形にも対応し、xvr（硬い部分だけ）より用途に踏み込んでいる"
+    },
+    {
+      "name": "Brainlab（Automatic Registration）",
+      "url": "https://fda.innolitics.com/device/K234047",
+      "difference": "2D X線から椎骨を見つけるAIを備え、2024年3月に認可。自社ナビと組み合わせて使う。xvr は特定のナビに縛られない"
+    },
+    {
+      "name": "Philips の自動重ね合わせ（研究時点で未発売）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10363050",
+      "difference": "10人の評価で3人に手直しが必要だった。xvr の評価は骨盤・大腿骨・頭部・脳血管が中心で、椎骨を使った同じ条件の比較はない"
+    },
+    {
+      "name": "Provect AI（3D-Anywhere）",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253899.pdf",
+      "difference": "普通のCアームの画像から3D画像を作り、2026年7月に認可。術前CTがいらないため、xvr の前提そのものを省く代替手段"
+    },
+    {
+      "name": "See All AI",
+      "url": "https://radiologybusiness.com/topics/artificial-intelligence/ai-startup-seeking-eliminate-need-pre-op-imaging-raises-33m",
+      "difference": "Cアーム画像から3D画像を作る。3,300万ドルを調達。2025年5月の時点では未認可。術前CTがいらない"
+    },
+    {
+      "name": "Precision Imaging（日本）",
+      "url": "https://dealroom.co/news/172369-hirac-backs-japans-ai-hip-surgery-startup-precision-imaging/",
+      "difference": "人工股関節の手術向けに、既存のX線装置の画像からカップの位置を推定。日本でも同じ場面を狙う会社がすでにある"
+    },
+    {
+      "name": "ImFusion",
+      "url": "https://www.imfusion.com/",
+      "difference": "医療機器会社向けの画像処理SDKと開発・薬事支援。部品として売る場合の直接の競合。2D/3D位置合わせ機能の範囲は確かめられなかった"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "クラウド型ソフト（SaaS）",
+      "example": "Cydar EV Maps（料金は非公開か未確認）",
+      "url": "https://fda.innolitics.com/device/K212442"
+    },
+    {
+      "name": "SDKの提供＋受託開発・薬事支援",
+      "example": "ImFusion",
+      "url": "https://www.imfusion.com/"
+    },
+    {
+      "name": "既存のCアームに足す装置とソフト",
+      "example": "Provect AI 3D-Anywhere",
+      "url": "https://www.auntminnie.com/clinical-news/digital-x-ray/news/15830239/provect-ai-wins-fda-clearance-for-3d-imaging-software"
+    }
+  ],
+  "delivery": [
+    "手術ナビ・手術ロボットの会社が自社製品に組み込むSDK（開発者が使う）",
+    "既存の透視装置の映像出力につなぐ院内端末。術前にCTを読み込み、手術室で医師が重ね合わせ表示を見る",
+    "機器会社や大学が過去の画像で位置合わせの精度を測る研究用ツール（診療には使わない）"
+  ],
+  "stack": [
+    "xvr / DiffDRR（PyTorch、MITライセンス）",
+    "ResNet34 による位置推定と、微分可能なX線描画による微調整",
+    "NVIDIA GPU（論文の追加学習は RTX 6000 Ada、院内の推定と微調整は RTX 3060）",
+    "DICOM の入出力と、Cアームの映像取り込み・校正",
+    "IEC 62304 に沿ったソフト開発、失敗検出、監査記録"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "米国の脊椎外科医173人の調査で、68%がキャリアの中で手術する椎骨の位置を取り違えた経験があると答えた（手術中に直したものを含む）。ただし2014年の報道で、発生率そのものではない",
+      "source": "https://medicalxpress.com/news/2014-04-wrong-level-localization-spine-surgey-rare.pdf"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "○",
+      "why": "調査会社3社とも成長を見込む。ただし金額は約14億〜108億ドルと大きく割れ、位置合わせソフトだけの市場は出典で確かめられない",
+      "source": "https://www.gminsights.com/industry-analysis/surgical-navigation-systems-market"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "×",
+      "why": "術前CTと2DのX線の位置合わせは、Augmedics が2024年に、Cydar が遅くとも2021年に米国で製品として認可を得ている。既存製品では足りない顧客と用途を出典で特定できず、論文にも市販品との比較がない",
+      "source": "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241481.pdf"
+    },
+    {
+      "item": "技術の成熟度（TRL の目安）",
+      "grade": "△",
+      "why": "TRL 4〜5 程度（本分析の見立て）。実画像で動くが、著者は対象の少なさを限界に挙げ、骨などの硬い部分の位置合わせに限られる",
+      "source": "https://arxiv.org/html/2503.16309v2"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "近い会社は1,150万〜3,300万ドルを調達している。FDA の510(k)手数料は2027年度で28,653ドルだが、開発・試験・品質体制の費用は出典で確かめられなかった",
+      "source": "https://www.fda.gov/industry/fda-user-fee-programs/medical-device-user-fee-amendments-mdufa-fees"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "近い製品は米国でクラスIIの510(k)を通っており道筋はある。日本でも治療に使うプログラムは医療機器に当たりうるため、該当性の確認が要る",
+      "source": "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241481.pdf"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "コードと重みはMITライセンス。一方で同じ分野に Globus Medical などの特許がある。xvr 自体の特許出願と、学習データの一部の商用条件は確かめられなかった",
+      "source": "https://patents.google.com/patent/US12354263B2/en"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "手術機器会社への部品提供が現実的だが、著者らがすでに手術ロボット会社と協業している。病院へ直接売るなら透視装置ごとの接続確認も要る",
+      "source": "https://news.mit.edu/2026/new-ai-technique-could-make-minimally-invasive-surgeries-safer-more-precise-0916"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "日本の画像等手術支援加算はナビゲーションで2,000点で、対象の手術に限られる。位置合わせソフト単体の価格と粗利の実例は見つからなかった",
+      "source": "https://shirobon.net/medicalfee/latest/ika/r08_ika/r08i_ch2/r08i2_pa10/r08i2a_sec3/r08i2a3_K939.html"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "大きな位置ずれを見逃すと患者の害になる。失敗の自動検出、医師の確認画面、複数施設での前向き試験が打ち手だが、どれも時間がかかる",
+      "source": "https://arxiv.org/html/2503.16309v2"
+    }
+  ],
+  "sources": [
+    "https://news.mit.edu/2026/new-ai-technique-could-make-minimally-invasive-surgeries-safer-more-precise-0916",
+    "https://www.nature.com/articles/s41586-026-11045-x",
+    "https://arxiv.org/html/2503.16309v2",
+    "https://github.com/eigenvivek/xvr",
+    "https://raw.githubusercontent.com/eigenvivek/xvr/main/README.md",
+    "https://raw.githubusercontent.com/eigenvivek/xvr/main/LICENSE",
+    "https://huggingface.co/eigenvivek/xvr",
+    "https://www.cancerimagingarchive.net/collection/fdg-pet-ct-lesions/",
+    "https://www.mordorintelligence.com/industry-reports/surgical-navigation-systems-market",
+    "https://www.gminsights.com/industry-analysis/surgical-navigation-systems-market",
+    "https://www.marketsandmarkets.com/Market-Reports/image-guided-navigation-market-129650813.html",
+    "https://www.yakuji.co.jp/entry133486.html",
+    "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241481.pdf",
+    "https://www.massdevice.com/augmedics-fda-nod-ct-fluoro-registration/",
+    "https://fda.innolitics.com/device/K234047",
+    "https://fda.innolitics.com/device/K212442",
+    "https://www.medicaldevice-network.com/news/investors-inject-11-5m-into-cydars-augmented-reality-surgery-aid/",
+    "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253899.pdf",
+    "https://www.auntminnie.com/clinical-news/digital-x-ray/news/15830239/provect-ai-wins-fda-clearance-for-3d-imaging-software",
+    "https://radiologybusiness.com/topics/artificial-intelligence/ai-startup-seeking-eliminate-need-pre-op-imaging-raises-33m",
+    "https://dealroom.co/news/172369-hirac-backs-japans-ai-hip-surgery-startup-precision-imaging/",
+    "https://www.imfusion.com/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10363050",
+    "https://www.siemens-healthineers.com/en-us/clinical-specialities/surgery/surgical-disciplines/evar3d",
+    "https://medicalxpress.com/news/2014-04-wrong-level-localization-spine-surgey-rare.pdf",
+    "https://shirobon.net/medicalfee/latest/ika/r08_ika/r08i_ch2/r08i2_pa10/r08i2a_sec3/r08i2a3_K939.html",
+    "https://www.meti.go.jp/shingikai/mono_info_service/medical_equipment_healthcare/pdf/007_03_02.pdf",
+    "https://www.fda.gov/industry/fda-user-fee-programs/medical-device-user-fee-amendments-mdufa-fees",
+    "https://www.mhlw.go.jp/content/11120000/001082227.pdf",
+    "https://patents.google.com/patent/US12354263B2/en"
+  ]
+}

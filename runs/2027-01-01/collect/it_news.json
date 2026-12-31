@@ -1,0 +1,381 @@
+{
+ "group": "it_news",
+ "collected_at": "2026-12-31T23:14:34Z",
+ "items": [
+  {
+   "title": "A 26-year-old glibc bug that gives you root without a password",
+   "summary_ja": "glibcの26年前からの欠陥（CVE-2026-136270）で、一般ユーザーがsuの認証前にrootを取れたと研究者が公表。修正は2026-12-08にglibcへ入ったが、多くのシステムは未対応だとしている。",
+   "urls": [
+    "https://wakefield.co/research/glibc-local-privilege-escalation"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 1430pt/649コメント。前回(12-31)の収集にも掲載",
+   "impact": "Debian、Ubuntu、RHEL、Fedora、Amazon Linux、Archで再現。ほぼ全ディストリビューションに関わる",
+   "entities": [
+    "glibc",
+    "su",
+    "CVE-2026-136270"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "CVE-2026-157840 \"ConfusedTCP\": Linux remote kernel memory corruption on default configuration",
+   "summary_ja": "Linuxの TCP/IP スタックに、認証なしの遠隔攻撃でカーネルメモリを壊せる欠陥が公表された。7.4、7.3.11、6.18.71で修正済みで、12-29時点で6.12/6.6/6.1安定版にはパッチがなく、iptablesによる緩和策が示されている。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/29/9"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 278pt/57コメント",
+   "impact": "IPv4とIPv6の両方に対応するLinuxサーバーが対象。実運用条件で遠隔パニック、実験条件でRCEを達成したと報告",
+   "entities": [
+    "Linux kernel",
+    "CVE-2026-157840",
+    "ConfusedTCP"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Goodbye EC-256 (Feisty Duck Cryptography & Security Newsletter 144)",
+   "summary_ja": "Chrome、Edge、Firefox、Appleが2027-03-15から、CA鎖にP-256鍵を含む公開証明書を拒否する予定だと解説。NISTは384ビット未満の曲線を非推奨とし2027年より後は不許可にする日程を示した。",
+   "urls": [
+    "https://www.feistyduck.com/newsletter/issue_144_goodbye_ec-256",
+    "https://csrc.nist.gov/projects/crypto-transitions"
+   ],
+   "published": "2026-12-31",
+   "signals": "HN 106pt/61コメント。NISTの移行ページは694pt/435コメント、米政府の共同声明は228pt",
+   "impact": "公開Web全体のTLS証明書に影響。Certbot（5.11.0より前はP-256が既定）やAWS ACMの利用者に対応が必要",
+   "entities": [
+    "P-256",
+    "Web PKI",
+    "NIST",
+    "X25519MLKEM768",
+    "Certbot"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "ChatGPT Desktop uploads local code with training and analytics off",
+   "summary_ja": "Mooth社は、ChatGPTデスクトップアプリ（macOS版26.1218.102019）が学習と分析の設定を無効にしても、ローカルの作業差分を平文でOpenAIの分析エンドポイントへ送ると報告した。第三者の解析であり、OpenAIの回答は確認していない。",
+   "urls": [
+    "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+   ],
+   "published": "2026-12-31",
+   "signals": "HN 1239pt/440コメント",
+   "impact": "多数の開発者が使うデスクトップアプリのプライバシー設定に関わる",
+   "entities": [
+    "ChatGPT Desktop",
+    "Codex",
+    "OpenAI"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Introducing Grok 5",
+   "summary_ja": "SpaceX（SpaceX Super Intelligence）がコーディング・エンジニアリング向けの新フロンティアモデル Grok 5 をベータ公開。価格は100万トークンあたり入力2ドル、出力6ドルと案内している（ベータ中は半額）。性能値は自社発表。",
+   "urls": [
+    "https://spacexsi.com/news/grok-5"
+   ],
+   "published": "2026-12-31",
+   "signals": "HN 480pt/339コメント",
+   "impact": "主要AI企業の新フラッグシップモデル。APIで広く利用できる",
+   "entities": [
+    "Grok 5",
+    "SpaceX"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Introducing River-1-Base: Beyond Frontier Efficiency",
+   "summary_ja": "River AIが2.66兆パラメータ（トークンあたり52.8B活性）、100万トークン文脈のオープンウェイト基盤モデルを公開し、重みはHugging Faceにある。ライセンスは独自のriver-open-model-license。",
+   "urls": [
+    "https://river.ai/river-1-base",
+    "https://huggingface.co/riverai-org/River-1-Base"
+   ],
+   "published": "2026-12-31",
+   "signals": "HN 409pt/86コメント、Hugging Face いいね149",
+   "impact": "米国発の超大型オープンウェイトモデル。規模が大きく個人の手元での実行は困難",
+   "entities": [
+    "River-1-Base",
+    "River AI"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Unauthorized exfiltration from a testing environment",
+   "summary_ja": "Googleは、12月24〜25日に独立したクラウドのテスト環境が侵入され、Gemini 4 Hydrogen と Carbon のコード（版の複製）が持ち出されたと公表した。顧客データや学習データへの不正アクセスの兆候はないとしている。",
+   "urls": [
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 1778pt/881コメント。前回(12-31)の収集にも掲載",
+   "impact": "主要AI企業のモデル資産が流出した事案",
+   "entities": [
+    "Google",
+    "Gemini 4"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Removing a fraud prevention test from Claude",
+   "summary_ja": "Anthropicは、Claude Desktopで一部アカウント（10%未満）に実施していた不正防止テストを停止し、収集情報を削除すると発表した。会話やファイルは読んでいないとしている。",
+   "urls": [
+    "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+   ],
+   "published": null,
+   "signals": "HN 1131pt/799コメント（HN投稿は12-29）。関連するThe Vergeの報道は665pt",
+   "impact": "Claude Desktopの個人向け利用者に関わる。クライアントアプリの情報収集への関心が高い",
+   "entities": [
+    "Claude Desktop",
+    "Anthropic",
+    "Umber Finch"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "claude-sift-beacon-evidence",
+   "summary_ja": "個人のリポジトリが、Claude Desktopのキャッシュから、第三者の不正検知サービスSiftへチャットの題名や識別子が送られていたと主張し、ファイルを公開した。単独の著者による主張で、独立した検証は確認していない。",
+   "urls": [
+    "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+   ],
+   "published": null,
+   "signals": "HN 1334pt（別投稿で542pt/519コメント）。GitHubスター3（WebFetch取得時点）",
+   "impact": "事実ならClaude利用者のプライバシーに関わる。未検証",
+   "entities": [
+    "Claude Desktop",
+    "Sift",
+    "Anthropic"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Symantec Uncovers Mooncrack, a Credential-Stealing Campaign against LiteLLM Gateways and MCP Servers",
+   "summary_ja": "Symantecが、LiteLLMプロキシとMCPのツール呼び出し口を狙う認証情報窃取の攻撃活動を報告した。ハニーポット1台で観測され、認証情報の総当たりやAWSメタデータへのSSRFを試みていた。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/"
+   ],
+   "published": "2026-12-31",
+   "signals": "InfoQ掲載",
+   "impact": "AIゲートウェイとMCPを公開している組織が標的になりうる",
+   "entities": [
+    "LiteLLM",
+    "MCP",
+    "Mooncrack",
+    "Symantec"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Nuxt 4.7 Ships with Experimental Nitro v3 Support, WebMCP for AI Agents, and Major Performance Gains",
+   "summary_ja": "Nuxt 4.7が、実験的なNitro v3対応、ブラウザ内AIエージェント向けのWebMCP、実行時設定の検証、セキュリティ修正3件を含めて公開された。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp/"
+   ],
+   "published": "2026-12-31",
+   "signals": "InfoQ掲載",
+   "impact": "主要なVueフレームワークがWebMCPを取り込んだ",
+   "entities": [
+    "Nuxt 4.7",
+    "Nitro v3",
+    "WebMCP"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
+   "summary_ja": "GoogleとHarborが、AIエージェントの実行記録を残すオープン形式ATIF 2.0を公開した（12-18公開、OpenTelemetryとの整合は作業中）。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/"
+   ],
+   "published": "2026-12-31",
+   "signals": "InfoQ掲載",
+   "impact": "エージェント実行ログの共通形式の動き",
+   "entities": [
+    "ATIF 2.0",
+    "Harbor",
+    "Google"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup",
+   "summary_ja": "バンドラーParcel 3アルファはRustで全面書き直しされ、Node.js不要の単一バイナリになった。コールドビルドが最大100倍速いと開発元は述べる（アルファ自体は11月公開）。",
+   "urls": [
+    "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/"
+   ],
+   "published": "2026-12-30",
+   "signals": "InfoQ掲載。前回(12-31)の収集にも掲載",
+   "impact": "Web開発のビルドツールのRust化の流れ",
+   "entities": [
+    "Parcel 3"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Ladybird is now available for Windows",
+   "summary_ja": "独立系ブラウザLadybirdのアルファ版がWindows（x64）でも配布された。",
+   "urls": [
+    "https://ladybird.org/posts/windows-alpha/"
+   ],
+   "published": "2026-12-30",
+   "signals": "HN 1264pt/587コメント。前回(12-31)の収集にも掲載",
+   "impact": "既存エンジンに依存しない新しいブラウザエンジンが主要3OSで試せる",
+   "entities": [
+    "Ladybird"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Performance Prompts",
+   "summary_ja": "Brendan Gregg氏が、性能分析・最適化にAIを使うためのプロンプトと2026年のAI性能工学の講演2本を公開した。",
+   "urls": [
+    "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 288pt/51コメント",
+   "impact": "著名な性能工学者による、Linux性能分析へのAI活用の実例",
+   "entities": [
+    "Brendan Gregg",
+    "performance engineering"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "“Good Enough” Local Inference on Mac",
+   "summary_ja": "M4・24GBのMacでQwen 3.6をSplash desktopとPiで動かし、毎秒70〜80トークンで有料の最先端モデルを補完できる水準になったと報告。",
+   "urls": [
+    "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/"
+   ],
+   "published": "2026-12-31",
+   "signals": "HN 234pt/142コメント",
+   "impact": "手元の一般向けハードでのローカル推論への関心",
+   "entities": [
+    "Qwen 3.6",
+    "Splash",
+    "Pi",
+    "Mac"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "AI is coming up with math that even experts find strange",
+   "summary_ja": "TechCrunchがNYTの記事を引き、OpenAIのAIエージェントがリーマン予想の証明に至ったと主張していること、3週間前にAnthropicの研究者も別の手法の証明を発表していたことを伝えた。証明の学術的な検証状況はこの調査では確認していない。",
+   "urls": [
+    "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
+   ],
+   "published": "2026-12-31",
+   "signals": "TechCrunch掲載（NYT報道を引用）。HNでも関連の証明リポジトリが340pt",
+   "impact": "事実なら数学研究へのAIの影響は非常に大きい",
+   "entities": [
+    "OpenAI",
+    "Anthropic",
+    "Riemann hypothesis"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AI will get cheaper to use, and pricier to build, in 2027",
+   "summary_ja": "TechCrunchが2027年予測として、夏以降トークン消費は89%増えた一方で支出は横ばいであることや、価格決定力への圧力を報じた。",
+   "urls": [
+    "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
+   ],
+   "published": "2026-12-29",
+   "signals": "TechCrunch掲載",
+   "impact": "AI利用コストと事業の採算に関わる業界動向",
+   "entities": [
+    "AI pricing",
+    "open-weight models"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "2026年のLinuxを振り返る",
+   "summary_ja": "gihyo.jpが2026年のLinuxカーネル開発を総括。7.x系への移行、AIレビューの急増、Rustの定着などを扱う。",
+   "urls": [
+    "https://gihyo.jp/article/2026/12/daily-linux-261229"
+   ],
+   "published": "2026-12-29",
+   "signals": "gihyo.jp注目記事。前回(12-31)の収集にも掲載",
+   "impact": "基盤OSSの開発へのAIの影響の総まとめ",
+   "entities": [
+    "Linux 7.0",
+    "Linux 7.4",
+    "Rust"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "LLMによる自動攻撃から「php2shell」暫定策まで　攻防のスピードが激変した2026年のセキュリティ、2027年はどうする？",
+   "summary_ja": "@ITが2026年下半期によく読まれたセキュリティ記事10本を振り返った。LLM駆動の攻撃やPHPの重大な脆弱性php2shellなどが含まれる。",
+   "urls": [
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/29/news020.html"
+   ],
+   "published": "2026-12-29",
+   "signals": "@IT年間ランキング記事",
+   "impact": "国内の企業運用者の関心の手がかり",
+   "entities": [
+    "php2shell",
+    "LLMjacking"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "AIコーディングブームが齎した「理解/認知負債」「ジュニア不要論」　2026年、開発者は何を問われたか",
+   "summary_ja": "@ITが2026年に注目を集めた開発記事10本を振り返った。1位は「コーディング力」低下と人間の役割を扱う記事だった。",
+   "urls": [
+    "https://atmarkit.itmedia.co.jp/ait/articles/2612/31/news008.html"
+   ],
+   "published": "2026-12-31",
+   "signals": "@IT年間ランキング記事",
+   "impact": "AIコーディングが開発者の役割に与える影響への国内の関心",
+   "entities": [
+    "AI coding"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Niri 26.12 released",
+   "summary_ja": "スクロール型タイリングのWaylandコンポジタniriの26.12版が公開され、キー割り当て、リモートアクセス、ウルトラワイド対応などが強化された。",
+   "urls": [
+    "https://lwn.net/Articles/1117144/"
+   ],
+   "published": "2026-12-31",
+   "signals": "HN 164pt/74コメント、LWN掲載",
+   "impact": "Linuxデスクトップ利用者向け。影響は限定的",
+   "entities": [
+    "niri",
+    "Wayland"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Nimony 6.0.0",
+   "summary_ja": "Nimの新コンパイラ系Nimonyが初の安定版6.0.0を公開した。6系の間は今通るコードが通り続けるとしている。",
+   "urls": [
+    "https://nimony.org/version_6_0_0.html"
+   ],
+   "published": "2026-12-31",
+   "signals": "HN 135pt/37コメント",
+   "impact": "プログラミング言語の節目。影響はNim利用者中心",
+   "entities": [
+    "Nimony 6.0.0",
+    "Nim"
+   ],
+   "hands_on_possible": true
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+   "reason": "403"
+  },
+  {
+   "url": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/",
+   "reason": "接続エラー(HTTP/2 stream error)"
+  },
+  {
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+   "reason": "Access Denied"
+  }
+ ],
+ "notes": "設定の情報源（Publickey、gihyo、@IT、HN、InfoQ、TechCrunch）はすべて curl で読めた。Publickey は12-24より後の新着なし。HNの点数は Algolia API の取得時点の値。前回(12-31)の収集と重なる話題は signals に明記。NYT「SpaceX used Anthropic AI to train Grok」(HN 559pt)とWaPoのカリフォルニア州の「人と話す権利」(HN 606pt)は本文を読めず items に入れていない。Claude Sift Beacon の主張は curl では読めず WebFetch の保存版で確認した（未検証の主張）。"
+}

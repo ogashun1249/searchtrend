@@ -1,0 +1,186 @@
+{
+  "id": "kyoto-vhf-wisun-drone-live-video",
+  "verdict": "no-go",
+  "scale": "large",
+  "reason": "携帯の圏外で小型ドローンの映像を送りたいという公共の需要は国の実験報告で確かめられ、既存の公共ブロードバンド無線機は搭載物が重いという隙間もある。しかし、この無線（VHF-IoT）は商用で使うための制度がまだ整っておらず、目標は2026年度中、放送事業者は日程にこだわらない慎重な検討を求めている。飛行中の映像伝送も約50mでしか確かめられていないため、現時点では no-go とする。",
+  "evidence_tasks": [
+    {
+      "name": "京都大学のドローン飛行実験（2026年9月発表）",
+      "input_output": "飛行中のドローンのカメラ映像を入力し、VHF帯の無線で地上へ送り、HD・10fpsの映像が途切れず表示・録画できるかを確かめる",
+      "compared": "他方式との比較実験ではない。確かめた設定は、220MHz帯（1W、帯域幅400kHz、600kbps）と170MHz帯（250mW、1,200kHz、2,400kbps）の2つ。高度は25mと50m。圧縮やパケット集約を外した場合との比較、遅延、パケット誤り率は記載なし",
+      "quote": "今回の伝送距離は約 50 m でしたが、今後は VHF 帯の長距離伝送特性を活かし、数 km 規模の伝送距離を視野に入れ",
+      "fit": "partial",
+      "gap": "用途は数km先や見通し外の現場だが、実験は約50mで、遮蔽物や距離を変えた試験は今後の予定である。",
+      "source": "https://www.kyoto-u.ac.jp/sites/default/files/2026-09/web-2609-Harada-c51c3c3e2a52343c1154106684836754.pdf"
+    },
+    {
+      "name": "近畿地方整備局の狭帯域IoT通信によるドローン映像伝送（奈良県赤谷地区、2025年に報告）",
+      "input_output": "崩落現場を飛ぶドローンのカメラ映像を入力し、V-High帯の狭帯域無線で地上へ送り、河道・車両・崩落が見て分かるか、遅延、受信電界強度、パケット誤り率を測る",
+      "compared": "受信した低画質の映像と、同じ飛行で機体内に保存した元の映像を見比べた。距離は約100mから約1kmまで変えて電波の強さを測った。京都大学の今回の方式（OFDM、独自の映像制御）は使っていない",
+      "quote": "狭帯域IoT通信システムで実現が期待される長距離・目視外での伝送試験の実施は行わず、伝送映像の品質評価に特化した実験とした",
+      "fit": "partial",
+      "gap": "災害現場の映像把握という作業は同じだが、目視内・約1kmまでで、今回の研究とは別の無線装置を使っている。",
+      "source": "https://www.kkr.mlit.go.jp/plan/happyou/thesises/2025/phl330000001qylk-att/a1755497209223.pdf"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2024年度 291億円、2025年度見込 345億円、2030年度予測 880億円",
+      "scope": "国内のドローン活用サービス・ソリューション（点検、測量、監視、防災などを含む。無線機だけの市場ではない。矢野経済研究所）",
+      "source": "https://www.yano.co.jp/market_reports/C67118000"
+    },
+    {
+      "figure": "2024年度見込 4,371億円、2030年度予測 1兆195億円",
+      "scope": "国内のドローンビジネス全体（機体、サービス、周辺サービス。農業やショーも含む。インプレス総合研究所）",
+      "source": "https://www.logi-today.com/747536"
+    },
+    {
+      "figure": "2025年 26.7億ドル、2030年予測 40.9億ドル（年平均8.8%）",
+      "scope": "世界のドローン通信（指令・制御、測位、群制御など。地上網と衛星の両方。MarketsandMarkets）",
+      "source": "https://www.marketsandmarkets.com/PressReleases/drone-communication.asp"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "KDDI・KDDIスマートドローン（衛星直接通信対応のドローン通信、SmartDrone Charter）",
+      "url": "https://www.watch.impress.co.jp/docs/news/2161607.html",
+      "difference": "2027年春から圏外の遠隔運航を先行提供し、2027年内に次世代衛星への対応と映像のリアルタイム伝送を目指す。VHF-IoTは通信会社や衛星に頼らない自営網にできる点が違うが、地上局の設置が要る。"
+    },
+    {
+      "name": "公共ブロードバンド無線機（国際電気。旧・日立国際電気）",
+      "url": "https://www.soumu.go.jp/main_content/000956838.pdf",
+      "difference": "0.5〜3Mbps程度でHD、最大30km程度と性能は上で、制度も運用中。ただし資料に載る機器は約2.5〜7kg。VHF-IoTは帯域が狭く、小型機に載せられる可能性があるが、京都大学の無線機の重さは公表されていない。"
+    },
+    {
+      "name": "ハイテクインター RM5700（5.7GHz帯）",
+      "url": "https://businessnetwork.jp/article/39260",
+      "difference": "最大82.8Mbps、出力1Wで、小型の組み込み型もあり、すぐ買える。VHFは森林や地形の遮蔽に強いと期待されるが、同じ現場で比べた試験は見つからない。"
+    },
+    {
+      "name": "Maris-Tech Mars-RF-HD（イスラエル）",
+      "url": "https://briefglance.com/companies/maris-tech-ltd/pulses/51576",
+      "difference": "LoRaなどの狭い帯域でドローン映像を送る搭載品を2026年6月に発表。防衛向けが中心。日本のVHF-IoTへの対応は確認できず、画質や速度の数値も確認できなかった。"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "上空通信の月額・年額課金",
+      "example": "KDDIスマートドローンの上空モバイル通信（月額49,800円、年額480,000円、従量プランは3GBまで月24,800円。別に基本料金150,000円）",
+      "url": "https://www.drone.jp/?p=87876"
+    },
+    {
+      "name": "上空通信の従量課金",
+      "example": "NTTドコモ LTE上空利用プラン（120GBまで月49,800円、税込）",
+      "url": "https://www.docomo.ne.jp/charge/lte-joukuriyou-plan/"
+    },
+    {
+      "name": "機器の一括販売（公共調達）",
+      "example": "近畿地方整備局による公共ブロードバンド移動通信システムの購入（一般競争入札、2020年。落札額は未確認）",
+      "url": "https://www.kkr.mlit.go.jp/n_info/ad/buppin-ekimu/ol9a8v0000025an4-att/koukyouburoodobanndo.pdf"
+    }
+  ],
+  "delivery": [
+    "ドローン搭載無線機と可搬型の地上局のセット: 整備局や消防が、圏外の崩落現場や林野火災の上空映像を現地本部で見る",
+    "既存ドローンへの組み込みモジュール: 国産ドローンのメーカーが、圏外用の予備回線として載せる",
+    "地上局の保守つき貸し出し: ダム、送電線、河川の管理者が、点検や出水の時期だけ使う"
+  ],
+  "stack": [
+    "Wi-SUN FAN 1.1 対応の無線チップまたはソフトウェア無線（SUN OFDM）",
+    "220MHz帯の送信増幅器と、不要な電波を抑える狭帯域フィルタ",
+    "H.265 などの低ビットレート映像圧縮と、重要なフレームを優先する送信制御",
+    "小型のLinux基板、MAVLink によるドローンとの連携",
+    "モーター雑音の遮蔽、VHF用アンテナ、可搬型の地上局",
+    "IPv6 のマルチホップ網、暗号化、映像表示用のWebアプリ"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "○",
+      "why": "近畿地方整備局は、既存ドローンの通信は1〜2km程度で、災害時は携帯網も使えない可能性が高いとして、「全国で初めて」とする実証実験を行った。今治市の消防を扱う個人の意見にも、林野火災での自営の映像転送への期待がある。",
+      "source": "https://www.kkr.mlit.go.jp/plan/happyou/thesises/2025/phl330000001qylk-att/a1755497209223.pdf"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "△",
+      "why": "国内のドローン活用サービスは2025年度見込345億円で伸びているが、圏外の映像伝送だけの市場規模は見つからなかった。",
+      "source": "https://www.yano.co.jp/market_reports/C67118000"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "公共ブロードバンド搭載の中継ドローンは、搭載重量7.5kg、飛行15分が課題とされ、小型・軽量なら余地がある。ただし国は次世代の公共ブロードバンドを2027年度まで研究開発し、機器の小型化も対象になっている。KDDIも2027年内の映像伝送を目指す。",
+      "source": "https://www-1.kkr.mlit.go.jp/plan/happyou/thesises/2023/lbhrsn000000m79u-att/a1684914003643.pdf"
+    },
+    {
+      "item": "技術の成熟度",
+      "grade": "△",
+      "why": "TRL 5 前後（筆者の目安）。飛行中の映像伝送は約50mまでで、数kmや遮蔽物のある試験は今後の予定。約34kmの成功は、地上間・見通し内・5W・別の変調方式の結果である。",
+      "source": "https://www.kyoto-u.ac.jp/sites/default/files/2026-09/web-2609-Harada-c51c3c3e2a52343c1154106684836754.pdf"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "△",
+      "why": "無線機の開発、認証、現場試験が要る。規格を満たすフィルタは大型化と大幅なコスト増につながりうると、無線機メーカーのサーキットデザインが指摘している。費用を示す出典は見つからなかった。",
+      "source": "https://www.soumu.go.jp/main_content/001043670.pdf"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "×",
+      "why": "VHF-IoTの制度整備は2026年度中が目標で、2026年10月に意見募集の結果が公表された改正は公共ブロードバンド用である。商用の免許・登録の条件が決まっておらず、今は売っても顧客が運用できない。放送事業者は日程にこだわらない検討を求め、認証に必要な測定方法の確立も課題に残る。",
+      "source": "https://www.soumu.go.jp/main_content/001092440.pdf"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "映像圧縮と送信制御は大学独自の技術と説明されるが、特許、利用許諾、公開コードの記載はない。事業化には大学との交渉が要る。",
+      "source": "https://www.kyoto-u.ac.jp/sites/default/files/2026-09/web-2609-Harada-c51c3c3e2a52343c1154106684836754.pdf"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "整備局は無線機を一般競争入札で買っている。消防のドローンには2030年度まで緊急防災・減災事業債が使えるが、VHF-IoT無線機が対象になるかは確認できていない。",
+      "source": "https://www.fdma.go.jp/laws/tutatsu/items/20260331_shoubou110.pdf"
+    },
+    {
+      "item": "収益性",
+      "grade": "△",
+      "why": "上空のモバイル通信は月額49,800円の例がある。災害時だけの利用では継続収入になりにくい。VHF-IoTの製品価格や粗利を示す出典はない。",
+      "source": "https://www.drone.jp/?p=87876"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "災害時に公共ブロードバンドが近くで使われると、VHF-IoT側が干渉を許容する必要がある。機体のモーター雑音でも通信が悪化した。遮蔽、回線の併用、現場での干渉試験が先に要る。",
+      "source": "https://www.soumu.go.jp/main_content/001044323.pdf"
+    }
+  ],
+  "sources": [
+    "https://www.kyoto-u.ac.jp/ja/research-news/2026-09-28-1",
+    "https://www.kyoto-u.ac.jp/sites/default/files/2026-09/web-2609-Harada-c51c3c3e2a52343c1154106684836754.pdf",
+    "https://www.kyoto-u.ac.jp/sites/default/files/2026-05/web-2605-Harada-a4164bbfca80b2c193d7d9784186bae4.pdf",
+    "https://www.soumu.go.jp/main_content/001044323.pdf",
+    "https://www.soumu.go.jp/main_content/001044322.pdf",
+    "https://www.soumu.go.jp/main_content/001043670.pdf",
+    "https://www.soumu.go.jp/main_content/001043676.pdf",
+    "https://www.soumu.go.jp/main_content/001092440.pdf",
+    "https://www.soumu.go.jp/main_content/001106136.pdf",
+    "https://www.soumu.go.jp/menu_news/s-news/01kiban13_02000138.html",
+    "https://www.kkr.mlit.go.jp/plan/happyou/thesises/2025/phl330000001qylk-att/a1755497209223.pdf",
+    "https://www-1.kkr.mlit.go.jp/plan/happyou/thesises/2023/lbhrsn000000m79u-att/a1684914003643.pdf",
+    "https://www.soumu.go.jp/main_content/000956838.pdf",
+    "https://businessnetwork.jp/article/13539",
+    "https://www.watch.impress.co.jp/docs/news/2161607.html",
+    "https://businessnetwork.jp/article/39260",
+    "https://businessnetwork.jp/article/14230",
+    "https://briefglance.com/companies/maris-tech-ltd/pulses/51576",
+    "https://www.yano.co.jp/market_reports/C67118000",
+    "https://www.logi-today.com/906910",
+    "https://www.logi-today.com/747536",
+    "https://www.marketsandmarkets.com/PressReleases/drone-communication.asp",
+    "https://www.fdma.go.jp/publication/ugoki/items/rei_0402_14.pdf",
+    "https://www.fdma.go.jp/laws/tutatsu/items/20260331_shoubou110.pdf",
+    "https://www.drone.jp/?p=87876",
+    "https://www.docomo.ne.jp/charge/lte-joukuriyou-plan/",
+    "https://www.kkr.mlit.go.jp/n_info/ad/buppin-ekimu/ol9a8v0000025an4-att/koukyouburoodobanndo.pdf"
+  ]
+}

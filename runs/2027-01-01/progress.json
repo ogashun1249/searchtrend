@@ -1,0 +1,291 @@
+{
+  "week": "2027-01-01",
+  "created_at": "2026-12-31T23:08:35+00:00",
+  "stages": {
+    "collect": {
+      "status": "done",
+      "note": "6 group OK"
+    },
+    "select": {
+      "status": "done",
+      "note": "rust-1-101-function-opt-level を採用（d-20261225-5）。official_claims=0。d-20261231-1 は持ち越し"
+    },
+    "verify": {
+      "status": "in_progress",
+      "note": ""
+    },
+    "draft": {
+      "status": "done",
+      "note": "claims_table=na"
+    },
+    "review": {
+      "status": "in_progress",
+      "note": ""
+    },
+    "seo": {
+      "status": "pending",
+      "note": ""
+    },
+    "build": {
+      "status": "pending",
+      "note": ""
+    },
+    "publish": {
+      "status": "pending",
+      "note": ""
+    },
+    "scout": {
+      "status": "done",
+      "note": "candidates=16 webfetch_limit=0 webfetch_failed=2 demand=1"
+    },
+    "idea_select": {
+      "status": "done",
+      "note": "4件（large 3, small 1、うち demand 1）。アジェンダに ideas 向けの項目なし"
+    },
+    "analyze": {
+      "status": "done",
+      "note": "go 1 (chemeleon), no-go 3 (xvr: 競合と差別化, optics: 収益性, vhf: 規制・法務) demand_analyzed=1 demand_moat_x=0"
+    },
+    "idea_draft": {
+      "status": "done",
+      "note": ""
+    },
+    "idea_review": {
+      "status": "done",
+      "note": "small-data-molecule-screening-saas: 1回目で pass"
+    },
+    "idea_build": {
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=0 ideas=1)"
+    },
+    "idea_publish": {
+      "status": "in_progress",
+      "note": ""
+    },
+    "explore_select": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_make": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_review": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_build": {
+      "status": "pending",
+      "note": ""
+    },
+    "explore_publish": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_brief": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_propose": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_critique": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_rebut": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_decide": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_apply": {
+      "status": "pending",
+      "note": ""
+    },
+    "meeting_publish": {
+      "status": "pending",
+      "note": ""
+    }
+  },
+  "topics": {
+    "xvr-patient-specific-xray-ct-registration": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "robotic-optics-bench-assembly": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "kyoto-vhf-wisun-drone-live-video": {
+      "analyze": {
+        "status": "skipped",
+        "note": ""
+      }
+    },
+    "chemeleon-low-data-molecular-property": {
+      "analyze": {
+        "status": "done",
+        "note": ""
+      }
+    }
+  },
+  "log": [
+    {
+      "at": "2026-12-31T23:08:44+00:00",
+      "stage": "scout",
+      "status": "in_progress",
+      "note": "6 groups (demand 初回)"
+    },
+    {
+      "at": "2026-12-31T23:12:30+00:00",
+      "stage": "scout",
+      "status": "done",
+      "note": "candidates=16 webfetch_limit=0 webfetch_failed=2 demand=1"
+    },
+    {
+      "at": "2026-12-31T23:12:30+00:00",
+      "stage": "idea_select",
+      "status": "done",
+      "note": "4件（large 3, small 1、うち demand 1）。アジェンダに ideas 向けの項目なし"
+    },
+    {
+      "at": "2026-12-31T23:12:30+00:00",
+      "stage": "analyze",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:12:30+00:00",
+      "stage": "collect",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:21:18+00:00",
+      "topic": "xvr-patient-specific-xray-ct-registration",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:21:18+00:00",
+      "topic": "robotic-optics-bench-assembly",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:21:18+00:00",
+      "topic": "kyoto-vhf-wisun-drone-live-video",
+      "stage": "analyze",
+      "status": "skipped",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:21:18+00:00",
+      "topic": "chemeleon-low-data-molecular-property",
+      "stage": "analyze",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:21:18+00:00",
+      "stage": "analyze",
+      "status": "done",
+      "note": "go 1 (chemeleon), no-go 3 (xvr: 競合と差別化, optics: 収益性, vhf: 規制・法務) demand_analyzed=1 demand_moat_x=0"
+    },
+    {
+      "at": "2026-12-31T23:21:18+00:00",
+      "stage": "idea_draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:21:18+00:00",
+      "stage": "collect",
+      "status": "done",
+      "note": "6 group OK"
+    },
+    {
+      "at": "2026-12-31T23:21:18+00:00",
+      "stage": "select",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:33:24+00:00",
+      "stage": "select",
+      "status": "done",
+      "note": "rust-1-101-function-opt-level を採用（d-20261225-5）。official_claims=0。d-20261231-1 は持ち越し"
+    },
+    {
+      "at": "2026-12-31T23:33:24+00:00",
+      "stage": "verify",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:33:24+00:00",
+      "stage": "idea_review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:35:24+00:00",
+      "stage": "idea_review",
+      "status": "done",
+      "note": "small-data-molecule-screening-saas: 1回目で pass"
+    },
+    {
+      "at": "2026-12-31T23:35:24+00:00",
+      "stage": "idea_draft",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:35:24+00:00",
+      "stage": "idea_build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:53:19+00:00",
+      "stage": "idea_build",
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=0 ideas=1)"
+    },
+    {
+      "at": "2026-12-31T23:53:19+00:00",
+      "stage": "idea_publish",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:53:19+00:00",
+      "stage": "draft",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2026-12-31T23:57:19+00:00",
+      "stage": "draft",
+      "status": "done",
+      "note": "claims_table=na"
+    },
+    {
+      "at": "2026-12-31T23:57:19+00:00",
+      "stage": "review",
+      "status": "in_progress",
+      "note": ""
+    }
+  ],
+  "updated_at": "2026-12-31T23:57:19+00:00"
+}

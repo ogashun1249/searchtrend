@@ -1,0 +1,288 @@
+{
+  "group": "oss_releases",
+  "collected_at": "2026-12-31T23:30:00Z",
+  "items": [
+    {
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "summary_ja": "Wakefieldは、glibcのgettextが環境変数OUTPUT_CHARSETをsetuidプログラムでも受け付けるため、su経由でパスワードなしにrootを取れる欠陥を12-29に公開した。Debian、Ubuntu、RHEL、Fedora、Amazon Linux、Archで再現し、修正は12-8にリリース済みだが、多くのシステムは未適用としている。",
+      "urls": [
+        "https://wakefield.co/research/glibc-local-privilege-escalation"
+      ],
+      "published": "2026-12-29",
+      "signals": "HN 1430pt/649コメント（前回12-31の収集にもある項目）",
+      "impact": "主要Linuxディストリビューションのほぼ全てに入るglibcのローカル権限昇格。サーバー運用者全般に影響",
+      "entities": [
+        "glibc",
+        "su",
+        "GLIBC-SA-2026-0033"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Goodbye EC-256 (Cryptography & Security Newsletter 144)",
+      "summary_ja": "Feisty Duckの12-31号によると、12-30に米5機関がDSA、非推奨のDH群、ペアリング暗号を直ちに対処すべきとし、P-384とP-521を除く素体上の楕円曲線（P-256、Ed25519など）も速やかに移行すべきとした。Chrome、Edge、Firefox、AppleはP-256鍵のCA証明書を信頼しなくなる期日を12-10までに設定済みとしている。",
+      "urls": [
+        "https://www.feistyduck.com/newsletter/issue_144_goodbye_ec-256",
+        "https://csrc.nist.gov/projects/crypto-transitions"
+      ],
+      "published": "2026-12-31",
+      "signals": "HN 106pt/61コメント。同じ話題でNISTの移行ページがHN 694pt/435コメント、米政府の共同声明がHN 228pt/83コメント（声明本文は403で未読）",
+      "impact": "TLS、VPN、SSHなどで広く使う暗号方式の移行。Web全体と企業の運用に影響",
+      "entities": [
+        "P-256",
+        "Ed25519",
+        "P-384",
+        "NIST",
+        "post-quantum cryptography"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "CVE-2026-157840 \"ConfusedTCP\": Linux remote kernel memory corruption on default configuration from v3.6 to v7.4",
+      "summary_ja": "LinuxのTCP/IPスタックに、認証なしで遠隔からカーネルメモリを壊せる欠陥が公開された。報告者によると実環境条件でカーネルパニック、実験環境でコード実行に成功した。7.4、7.3.11、6.18.71で修正済み。公開時点で未修正だった6.12、6.6、6.1は、12-30の6.12.124、6.6.167、6.1.197のChangeLogに同じ修正コミットが含まれる。",
+      "urls": [
+        "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+        "https://agus.red/ConfusedTCP",
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.124",
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.167",
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.197"
+      ],
+      "published": "2026-12-29",
+      "signals": "HN 278pt/57コメント。oss-securityに掲載（前回12-31の収集にもある項目）",
+      "impact": "IPv4とIPv6の両方に対応するLinuxサーバーが対象。クラウドと企業の運用に広く影響",
+      "entities": [
+        "Linux kernel",
+        "CVE-2026-157840"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Announcing River-1-Base (2.66T-parameter open-weight model)",
+      "summary_ja": "Riverが、総パラメータ2.66兆でトークンごとに528億を使うオープンウェイトの基盤モデルRiver-1-Baseを公開した。コンテキスト100万トークンで、独自ライセンス（商用可、派生モデル名にRiverを残す条件）でHugging Faceに置くとしている。性能は自社の報告。",
+      "urls": [
+        "https://river.ai/river-1-base",
+        "https://huggingface.co/riverai-org/River-1-Base"
+      ],
+      "published": "2026-12-31",
+      "signals": "HN 409pt/86コメント",
+      "impact": "大型のオープンウェイト事前学習モデル。手元で全体を動かすには大規模な計算資源が要る",
+      "entities": [
+        "River-1-Base"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "Introducing Grok 5 Beta",
+      "summary_ja": "SpaceXのAI部門が、コーディングと知的作業向けのGrok 5をベータ公開した。価格は入力100万トークン2ドル、出力6ドルで、ベータ中のAPIは半額。ベンチマークの優位は自社の主張。",
+      "urls": [
+        "https://spacexsi.com/news/grok-5"
+      ],
+      "published": "2026-12-31",
+      "signals": "HN 482pt/340コメント",
+      "impact": "主要AI事業者の新しいフロンティアモデル。APIの価格と選択肢に影響",
+      "entities": [
+        "Grok 5"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
+      "summary_ja": "Kubernetes公式ブログが、v1.38でAPIサーバーのメモリ割り当てを減らした成果を説明した。Podの書き込み上限が1,800 QPSから4,800 QPSになり、1,000 QPS時のCPU使用が54%減ったとしている。",
+      "urls": [
+        "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/"
+      ],
+      "published": "2026-12-29",
+      "signals": "公式ブログ。HNでの反響は確認していない（前回12-31の収集にもある項目）",
+      "impact": "大規模クラスタを運用するクラウド事業者と企業のコントロールプレーン性能に効く",
+      "entities": [
+        "Kubernetes v1.38",
+        "kube-apiserver"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Kimi K3.2 Flash now available on Amazon Bedrock",
+      "summary_ja": "Moonshot AIのオープンウェイトモデルKimi K3.2 FlashがAmazon Bedrockで使えるようになった。画像と動画の入力に対応し、コンテキストは100万トークン。性能はMoonshot AIの報告。",
+      "urls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/"
+      ],
+      "published": "2026-12-30",
+      "signals": "HNでモデル自体の投稿（Kimi 3.2 Flash 332B）が137pt/63コメント",
+      "impact": "AWSの利用企業が管理された環境でオープンウェイトの高速モデルを使える",
+      "entities": [
+        "Kimi K3.2 Flash",
+        "Amazon Bedrock"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Three stable kernels for Wednesday (6.12.124, 6.6.167, 6.1.197)",
+      "summary_ja": "12-30に長期サポート版カーネル6.12.124、6.6.167、6.1.197が公開された。Greg Kroah-Hartmanは、古いLTSにCVE修正が入っていないという問い合わせを受け、rc告知なしで出したと説明している。",
+      "urls": [
+        "https://lwn.net/Articles/1117028/",
+        "https://www.kernel.org/releases.json"
+      ],
+      "published": "2026-12-30",
+      "signals": "LWNに掲載（前回12-31の収集にもある項目）",
+      "impact": "古いLTSカーネルを使う企業や組込み機器の利用者が更新対象",
+      "entities": [
+        "Linux 6.12.124",
+        "Linux 6.6.167",
+        "Linux 6.1.197"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Ladybird is now available for Windows",
+      "summary_ja": "独立系ブラウザLadybirdのアルファ版がWindows（x64）で公開された（2026.53.0から）。macOS/Linux版と同じエンジンで、アルファ版のためセキュリティは保証しないとしている。",
+      "urls": [
+        "https://ladybird.org/posts/windows-alpha/"
+      ],
+      "published": "2026-12-30",
+      "signals": "HN 1264pt/587コメント（前回12-31の収集にもある項目）",
+      "impact": "主要3系統以外の独自エンジンを持つブラウザが最大のデスクトップOSに対応",
+      "entities": [
+        "Ladybird 2026.53.0"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "svelte 5.64.0",
+      "summary_ja": "Svelte 5.64.0が12-30にnpmで公開された。`$derived.deep.by` が追加され、ハイドレーションやCSSのスコープ付けなどの不具合が直った。12-29には5.63.1も出ている。",
+      "urls": [
+        "https://registry.npmjs.org/svelte",
+        "https://raw.githubusercontent.com/sveltejs/svelte/main/packages/svelte/CHANGELOG.md"
+      ],
+      "published": "2026-12-30",
+      "signals": "話題の指標は未確認",
+      "impact": "主要なWebフロントエンドフレームワークのマイナー版。Svelte利用者に影響",
+      "entities": [
+        "Svelte 5.64.0",
+        "$derived.deep.by"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Nimony 6.0.0",
+      "summary_ja": "Nimの新しいコンパイラNimonyが、最初の安定版6.0.0を12-29に公開した。6系の間は6.0.0でコンパイルできるコードが引き続き通るとしている。",
+      "urls": [
+        "https://nimony.org/version_6_0_0.html"
+      ],
+      "published": "2026-12-29",
+      "signals": "HN 136pt/37コメント",
+      "impact": "Nim言語の次世代コンパイラの安定版。影響はNim利用者が中心",
+      "entities": [
+        "Nimony 6.0.0",
+        "Nim"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Niri 26.12 released",
+      "summary_ja": "Waylandのスクロール型タイル式コンポジタniri 26.12が公開された。ショートカット作成のキー割り当て機能、リモートアクセス、超ワイドモニター向けの改善などが入った。",
+      "urls": [
+        "https://lwn.net/Articles/1117144/"
+      ],
+      "published": "2026-12-31",
+      "signals": "HN 164pt/76コメント",
+      "impact": "Linuxデスクトップ利用者向け",
+      "entities": [
+        "niri 26.12"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "SBCL 2.7.0",
+      "summary_ja": "Common Lisp処理系SBCL 2.7.0が12-29に公開された。riscv、loongarch、armにブレークポイント対応が加わり、一部に軽微な非互換変更がある。",
+      "urls": [
+        "https://sbcl.org/news.html"
+      ],
+      "published": "2026-12-29",
+      "signals": "HN 157pt/42コメント（前回12-31の収集にもある項目）",
+      "impact": "主要なCommon Lisp実装の更新。影響はLisp利用者に限られる",
+      "entities": [
+        "SBCL 2.7.0"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Amazon RDS Blue/Green Deployments now support changing database encryption with minimal downtime",
+      "summary_ja": "RDSのBlue/Green Deploymentsで、green側を別のKMSキーで暗号化できるようになり、未暗号化DBの暗号化やキー変更を短い停止で行える。",
+      "urls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/"
+      ],
+      "published": "2026-12-29",
+      "signals": "AWS What's New。反響は未確認",
+      "impact": "RDS/Auroraを使う企業の運用。全リージョン対象",
+      "entities": [
+        "Amazon RDS",
+        "Amazon Aurora",
+        "AWS KMS"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Amazon EC2 supports Organizations and OUs in Allowed AMIs",
+      "summary_ja": "AMIに組織パスを付け、Allowed AMIsで組織やOU単位の許可を指定できるようになった。",
+      "urls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/"
+      ],
+      "published": "2026-12-29",
+      "signals": "AWS What's New。反響は未確認",
+      "impact": "複数アカウントを運用する企業のイメージ統制",
+      "entities": [
+        "Amazon EC2",
+        "Allowed AMIs"
+      ],
+      "hands_on_possible": false
+    },
+    {
+      "title": "AWS IoT Core now supports P-384 server certificates for custom domains",
+      "summary_ja": "AWS IoT Coreの独自ドメインで、ECDSA P-384鍵のサーバー証明書を使えるようになった。",
+      "urls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/"
+      ],
+      "published": "2026-12-28",
+      "signals": "AWS What's New。反響は未確認",
+      "impact": "IoT機器を運用する事業者のTLS構成。P-256からの移行の話題と関係",
+      "entities": [
+        "AWS IoT Core",
+        "ECDSA P-384"
+      ],
+      "hands_on_possible": true
+    },
+    {
+      "title": "Node.js v27.0.0-alpha.0.6.0",
+      "summary_ja": "Node.js 27のアルファ版ビルドが12-30に配布された。変更内容は読んでいない。",
+      "urls": [
+        "https://nodejs.org/dist/v27.0.0-alpha.0.6.0/"
+      ],
+      "published": "2026-12-30",
+      "signals": "話題の指標は未確認",
+      "impact": "次のメジャー版の先行ビルド。本番利用者への影響はまだない",
+      "entities": [
+        "Node.js 27 alpha"
+      ],
+      "hands_on_possible": true
+    }
+  ],
+  "unreachable": [
+    {
+      "url": "https://api.github.com/repos/<repo>/releases",
+      "reason": "403（全32リポジトリ）"
+    },
+    {
+      "url": "https://github.com/anthropics/claude-code/releases",
+      "reason": "403（このセッションでは未許可）。raw.githubusercontent.comのCHANGELOGは読めた"
+    },
+    {
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+      "reason": "403"
+    },
+    {
+      "url": "https://lwn.net/Articles/1113887/",
+      "reason": "403（購読者限定）"
+    }
+  ],
+  "notes": "GitHub APIとリリースページが使えないため、npm、PyPI、Docker Hub、kernel.org、公式ブログ、HN Algolia APIをcurlで確認した（WebFetchは未使用）。HNの数値はAlgolia APIの取得時点。claude-codeは2.1.358より新しい版なし。GitHub Changelogは12-26以降の掲載なし。ollamaは0.41.0-rc1（12-30）まで、langchain-coreは1.9.8（12-29、変更内容は未確認）で項目にしていない。next、vite、react、tailwindcss、bun、deno、uv、ruff、transformers、vllm、torchはレジストリ上、範囲内の安定版なし。openshift、openstack、cilium、containerd、llvm、supabase、MCP仕様などは網羅的には未確認。前回（12-31）の収集と重なる項目はsignalsに明記した。前回分の引き継ぎ項目のうち12-31の版のsummaryと出典はそのまま使い、今回は一部の出典だけ開き直した。"
+}

@@ -1,0 +1,381 @@
+{
+ "group": "global_platforms",
+ "collected_at": "2026-12-31T23:15:00Z",
+ "items": [
+  {
+   "title": "Cryptographic Algorithm Transitions / USG Follow-Up Joint Statement on Post Quantum Cryptography",
+   "summary_ja": "NISTは12月30日更新のページで、P-256やEd25519など384ビット未満の楕円曲線を即時非推奨、2027年末より後は禁止とし、RSAとP-384以上は2028年末より後に非推奨とする新日程を示した。米政府機関の追加声明はDSA、ペアリング暗号などの前倒し移行を勧告し、解説記事によれば主要ブラウザ・OSは2027年3月15日からCA鎖にP-256鍵がある公開証明書を拒否する。",
+   "urls": [
+    "https://csrc.nist.gov/projects/crypto-transitions",
+    "https://www.feistyduck.com/newsletter/issue_144_goodbye_ec-256",
+    "https://www.openwall.com/lists/oss-security/2026/12/31/6"
+   ],
+   "published": "2026-12-30",
+   "signals": "HN 694点/435コメント（NIST）、228点/83コメント（共同声明）、106点/61コメント（Feisty Duck）。oss-securityにも投稿",
+   "impact": "Web PKI、TLS、SSH、VPNなど全利用者の鍵と証明書に影響。Chrome・Edge・Firefox・Appleが期限を設定（Feisty Duckによる）。NSAのページは403で直接は未読",
+   "entities": [
+    "NIST PQC",
+    "ML-KEM",
+    "ML-DSA",
+    "P-256",
+    "Ed25519",
+    "Web PKI"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "A 26-year-old glibc bug that gives you root without a password (CVE-2026-136270)",
+   "summary_ja": "glibcの文字集合変換を悪用し、ローカルユーザーがsu経由でrootを得られる不具合をWakefield Researchが公開した。同社はDebian、Ubuntu、RHEL、Fedora、Amazon Linux、Archで再現し、多くのシステムは未対応としている（前回収集済みの話題の継続）。",
+   "urls": [
+    "https://wakefield.co/research/glibc-local-privilege-escalation"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 1430点/649コメント",
+   "impact": "ほぼ全ての主要Linuxディストリビューションに影響するglibcの権限昇格",
+   "entities": [
+    "glibc",
+    "CVE-2026-136270",
+    "su"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "CVE-2026-157840 \"ConfusedTCP\": Linux remote kernel memory corruption on default configuration from v3.6 to v7.4",
+   "summary_ja": "LinuxのIP/TCPスタックに、認証なしの遠隔攻撃でカーネルメモリを破壊し得る不具合が公開された。oss-securityではRed Hatの影響条件の記述への疑問など議論が続き、緩和策としてiptablesでの遮断が示されている。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+    "https://www.openwall.com/lists/oss-security/2026/12/30/5",
+    "https://www.openwall.com/lists/oss-security/2026/12/31/2",
+    "https://access.redhat.com/security/cve/cve-2026-157840"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 278点/57コメント。oss-securityで12/31まで返信が続く",
+   "impact": "v3.6以降の既定構成のLinuxサーバーが対象とされ、クラウドと企業の運用に直接影響",
+   "entities": [
+    "Linux kernel",
+    "ConfusedTCP",
+    "CVE-2026-157840"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Three stable kernels for Wednesday (6.12.124, 6.6.167, 6.1.197)",
+   "summary_ja": "Greg Kroah-Hartman氏が旧LTSカーネル3系列を公開した。新しい系列に入っていた修正の反映で、旧系列には未修正のCVEが数百残るとして、利用者に更新を勧めつつ古い系列への依存に注意を促した。",
+   "urls": [
+    "https://lwn.net/Articles/1117028/",
+    "https://www.kernel.org/"
+   ],
+   "published": "2026-12-30",
+   "signals": "LWN掲載、kernel.org公式",
+   "impact": "LTSカーネルを使うサーバー・組み込み機器が更新対象",
+   "entities": [
+    "Linux 6.12.124",
+    "Linux 6.6.167",
+    "Linux 6.1.197"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Qt 5.9 to 6.12.1: TLS certificate check can be bypassed for IPv6 addresses",
+   "summary_ja": "QtアプリがIPv6アドレスに接続する際、通信経路上の攻撃者がサーバーになりすませる不具合が投稿された。投稿時点で修正版とCVE番号はなく、パッチ案が添付されている。投稿者はAIエージェントが発見・検証したと述べている。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/31/17"
+   ],
+   "published": "2026-12-31",
+   "signals": "oss-security投稿（反応数は不明）",
+   "impact": "Qt 5.9から6.12.1を使うデスクトップ・組み込みアプリ全般に及ぶ",
+   "entities": [
+    "Qt",
+    "TLS",
+    "IPv6"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "lz4 1.12.0 released with security fixes",
+   "summary_ja": "圧縮ライブラリlz4の1.12.0が公開され、速度・メモリの改善と多数の防御的修正が入った。旧版（1.11.1以下）向けのセキュリティ勧告が数週間内に出る予定で、AI生成の報告・貢献の急増への対応だったと説明している。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/31/3",
+    "https://github.com/lz4/lz4/releases/tag/v1.12.0"
+   ],
+   "published": "2026-12-31",
+   "signals": "oss-security投稿。GitHubのリリースページは投稿内の引用で確認（直接は未読、公開日は投稿日）",
+   "impact": "カーネル、ファイルシステム、DBなど広く使われる圧縮ライブラリ",
+   "entities": [
+    "lz4 1.12.0",
+    "liblz4"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "rsyslog: 5 security advisories published 2026-12-29",
+   "summary_ja": "rsyslogが5件のセキュリティ勧告を公開した。確認した1件は、DTLS入力モジュールimdtlsで閉じたセッションが残りCPUを占有するサービス妨害。",
+   "urls": [
+    "https://www.openwall.com/lists/oss-security/2026/12/29/6"
+   ],
+   "published": "2026-12-29",
+   "signals": "oss-security投稿",
+   "impact": "多くのLinuxディストリビューションが使うログ基盤（該当モジュールの利用は限定的と勧告に記載）",
+   "entities": [
+    "rsyslog"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
+   "summary_ja": "Kubernetes v1.38ではAPIサーバーのメモリ割り当て削減により、要求あたりの割り当てが全体で30%、更新・パッチで40%、watchで73%減り、Podの書き込み上限が2.7倍に上がったと公式ブログが報告した。",
+   "urls": [
+    "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/"
+   ],
+   "published": "2026-12-29",
+   "signals": "Kubernetes公式ブログ。HN投稿は3点と2点",
+   "impact": "大規模クラスタを運用するクラウド事業者と企業に効くコントロールプレーンの性能改善",
+   "entities": [
+    "Kubernetes v1.38",
+    "kube-apiserver",
+    "etcd"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Pull once, serve every replica: faster vLLM model loading with MatrixHub",
+   "summary_ja": "CNCF SandboxのMatrixHub（Hugging Face Hub API互換のセルフホストモデルレジストリ）で、vLLMの各レプリカが内部キャッシュからモデルを取得する手順を解説した。",
+   "urls": [
+    "https://www.cncf.io/blog/2026/12/30/pull-once-serve-every-replica-faster-vllm-model-loading-with-matrixhub/"
+   ],
+   "published": "2026-12-30",
+   "signals": "CNCF公式ブログ",
+   "impact": "自社で推論基盤を運用する企業の起動時間と外部通信量の削減",
+   "entities": [
+    "MatrixHub",
+    "vLLM",
+    "CNCF"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, lease coordination, and guardrails",
+   "summary_ja": "コーディングエージェント向けの共有MCPメモリサーバーをKubernetesで冗長運用する設計（ステートレスなレプリカ、リースによる調整、ガードレール）を紹介した。",
+   "urls": [
+    "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/"
+   ],
+   "published": "2026-12-29",
+   "signals": "CNCF公式ブログ（前回収集済み）",
+   "impact": "チームでAIエージェントを使う企業の運用に関係",
+   "entities": [
+    "MCP",
+    "Kubernetes"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "In-place memory conversion for confidential VMs",
+   "summary_ja": "KVM Forum 2026で発表された、機密VMのメモリをその場で変換する取り組みをLWNが解説した。本文は購読者限定で、2027年1月14日に無料公開予定。",
+   "urls": [
+    "https://lwn.net/Articles/1113887/"
+   ],
+   "published": "2026-12-29",
+   "signals": "LWN購読者向け記事。KVM Forumの講演の約5分の1が機密計算とリード文にある",
+   "impact": "KVMを使うクラウドの機密VMのメモリ管理に関係",
+   "entities": [
+    "KVM",
+    "Confidential Computing",
+    "guest_memfd"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Linux 7.5 Shows Up To 4.2x Improvement From Scalability Enhancements For Dentry Refcounts",
+   "summary_ja": "Linux 7.5のマージウィンドウ終盤に、dentry参照カウントのスケーラビリティ改善が取り込まれ、最大4.2倍の向上が示されたとPhoronixが報じた。",
+   "urls": [
+    "https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts",
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-30",
+   "signals": "Phoronix掲載（RSSの要約で確認、前回収集済み）",
+   "impact": "多コアサーバーのファイルパス処理に効くカーネル7.5の改善",
+   "entities": [
+    "Linux 7.5",
+    "VFS"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Ceph Seeing As Much As 5x Read Bandwidth Improvement In Linux 7.5",
+   "summary_ja": "Linux 7.5に取り込まれたコードで、Cephの読み取り帯域が最大5倍になる改善があるとPhoronixが報じた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-30",
+   "signals": "Phoronix掲載（RSSの要約で確認、前回収集済み）",
+   "impact": "OpenStackやKubernetesの保存基盤として使われるCephの性能に関係",
+   "entities": [
+    "Linux 7.5",
+    "Ceph"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Claude AI Brought Linux On Late 1980s Sun Microsystems Workstations Back To Life",
+   "summary_ja": "1980年代後半のSun-3ワークステーションで、LLMの助けによりLinuxがある程度動く状態に戻ったとPhoronixが報じた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-31",
+   "signals": "Phoronix掲載（RSSの要約のみ、個別記事は読めず）",
+   "impact": "影響は限定的。LLMによるカーネル移植の事例",
+   "entities": [
+    "Linux",
+    "Sun-3",
+    "Claude"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Ladybird is now available for Windows",
+   "summary_ja": "独自エンジンのブラウザLadybirdがWindows x64向けアルファ版を公開した。Direct3D描画、GPU動画デコード、サンドボックスを備え、安全性は保証しないとしている。",
+   "urls": [
+    "https://ladybird.org/posts/windows-alpha/"
+   ],
+   "published": "2026-12-30",
+   "signals": "HN 1264点/587コメント",
+   "impact": "主要3エンジン以外の独立ブラウザエンジンがWindowsに対応（Web標準の実装の多様性）",
+   "entities": [
+    "Ladybird 2026.53.0"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "A fast, formally verified, and trustworthy Wasm compiler",
+   "summary_ja": "Rocqで検証したWebAssemblyコンパイラUnuteを提案する論文。AIエージェントで証明を作り、仕様は人が書いた。要旨ではAIによる脆弱性報告の急増を背景に挙げている。",
+   "urls": [
+    "https://arxiv.org/abs/2612.42643"
+   ],
+   "published": "2026-12-26",
+   "signals": "HN 216点/71コメント",
+   "impact": "Wasmを隔離に使うブラウザやサーバーレス基盤の信頼性に関係（コード公開の有無は未確認）",
+   "entities": [
+    "Unute",
+    "WebAssembly",
+    "Rocq"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Performance Prompts",
+   "summary_ja": "Brendan Gregg氏が性能分析のためのプロンプトに関する記事を公開した。",
+   "urls": [
+    "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"
+   ],
+   "published": "2026-12-29",
+   "signals": "HN 288点/51コメント",
+   "impact": "Linux性能分析の著名な実務者による、AIを使う調査方法の発信（本文は未確認）",
+   "entities": [
+    "Linux performance"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Niri 26.12 released",
+   "summary_ja": "スクロール型タイリングWaylandコンポジタNiriの26.12が公開され、ショートカット作成の新しいキー割り当て機能、遠隔アクセス機能、超横長モニター向け改善などが入った。",
+   "urls": [
+    "https://lwn.net/Articles/1117144/"
+   ],
+   "published": "2026-12-31",
+   "signals": "HN 164点/76コメント",
+   "impact": "影響はLinuxデスクトップ利用者の一部",
+   "entities": [
+    "Niri 26.12",
+    "Wayland"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "NVIDIA VA-API Driver \"Ultra Direct Edition\" Brings Zero-Copy Decoding, No CUDA / NVIDIA Develops Open-Source VA-API Driver Built Atop Vulkan Video",
+   "summary_ja": "NVIDIAがVulkan Video上のオープンソースVA-APIドライバを開発したのに続き、第三者のNVIDIA向けVA-APIドライバもCUDA不要のゼロコピー復号版を出した。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-31",
+   "signals": "Phoronix掲載2本（RSSの要約のみ）",
+   "impact": "LinuxでのNVIDIA GPUの動画再生支援（ブラウザ等）に関係",
+   "entities": [
+    "VA-API",
+    "Vulkan Video",
+    "NVIDIA"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "GNU Hurd Achieves Booting In UEFI",
+   "summary_ja": "GNU Hurdの四半期報告で、UEFI起動とNVMe SSDからの起動の初期対応が示された。前四半期の報告ではAIによる貢献が始まったことも述べられた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-30",
+   "signals": "Phoronix掲載（RSSの要約のみ）",
+   "impact": "利用規模は小さい",
+   "entities": [
+    "GNU Hurd",
+    "UEFI"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Security Vulnerabilities, Vibe Coding & Arch Linux Malware Topping 2026 Open-Source News",
+   "summary_ja": "Phoronixが2026年の人気記事を振り返り、AIによる脆弱性発見などが今年の中心だったとまとめた。",
+   "urls": [
+    "https://www.phoronix.com/rss.php"
+   ],
+   "published": "2026-12-31",
+   "signals": "Phoronix年末まとめ",
+   "impact": "年間の傾向を示す資料",
+   "entities": [
+    "Linux",
+    "open source"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "A pause for man-pages maintenance",
+   "summary_ja": "Linux man-pagesの保守者Alejandro Colomar氏が、支援が尽きたため保守を一時停止すると表明した。",
+   "urls": [
+    "https://lwn.net/Articles/1116771/"
+   ],
+   "published": "2026-12-28",
+   "signals": "LWN掲載（前回まで収集済み。期間の端）",
+   "impact": "全Linux利用者が参照する文書の保守体制の問題",
+   "entities": [
+    "man-pages"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [
+  {
+   "url": "https://www.amd.com/en/developer/sev.html",
+   "reason": "curlで接続失敗（HTTP/2エラー）"
+  },
+  {
+   "url": "https://github.com/confidential-containers/confidential-containers/releases",
+   "reason": "403。git ls-remoteのタグ確認のみで、公開日は未確認"
+  },
+  {
+   "url": "https://github.com/tc39/proposals",
+   "reason": "403。raw版のfinished-proposals.mdは取得できたが日付がなく、期間内の段階変更は未確認"
+  },
+  {
+   "url": "https://developer.nvidia.com/blog/tag/confidential-computing/",
+   "reason": "フィードに項目なし"
+  },
+  {
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+   "reason": "403（oss-securityの引用と解説記事で代替）"
+  },
+  {
+   "url": "https://www.phoronix.com/news/Linux-Sun-3-LLM-Resurrection",
+   "reason": "ボット確認画面。RSSの要約で代替"
+  }
+ ],
+ "notes": "対象は2026-12-28以降で、前回(12-31)の収集後の新着を優先した。前回収集済みの項目には摘要に印か signals に記載。最大の新着はNIST/米政府のPQC移行日程の前倒し（題材候補）。Kubernetes、CNCF、CCC、OpenStack、OpenShift(Red Hat blog は12-22まで)、Linux Foundation、Chrome、web.dev、WebKit、Mozilla Hacks、MDN、W3Cのフィードは上記以外に期間内の大きな新着を確認できず。Intel TDX、OpenShiftドキュメント、OpenStackのページは開けたが期間内の日付付き新着は確認できず。kernelnewbiesは項目化していない。HNの点数は取得時点。HN上位はClaude関連の話題が多く（本グループ外）、it_news/redditでの確認が必要。WebFetchは未使用。"
+}

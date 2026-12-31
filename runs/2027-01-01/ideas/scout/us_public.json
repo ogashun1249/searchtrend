@@ -1,0 +1,95 @@
+{
+  "group": "us_public",
+  "collected_at": "2027-01-01",
+  "past_rows": 144,
+  "candidates": [
+    {
+      "id": "xvr-patient-specific-xray-ct-registration",
+      "research_title": "Rapid patient-specific neural networks for X-ray to volume registration",
+      "org": "MIT（Vivek Gopalakrishnan、Polina Golland ら）",
+      "country": "US",
+      "published": "2026-09-16",
+      "primary_url": "https://news.mit.edu/2026/new-ai-technique-could-make-minimally-invasive-surgeries-safer-more-precise-0916",
+      "paper_url": "https://www.nature.com/articles/s41586-026-11045-x",
+      "what_is_new": "手術前の CT/MRI から物理シミュレーションで合成 X 線を大量に作り、事前学習済みの基盤モデルを約5分で患者ごとに調整する手法 xvr。手術中の X 線と術前の3D画像を数秒で位置合わせする。",
+      "evidence_of_usefulness": "MIT News によると、サブミリの精度で、患者・部位・手技をまたいで既存の AI 手法より1桁高い性能。患者ごとに一から学習すると約12時間かかる。事前学習は2,000人超の全身3D画像、評価は5病院の実データ（成人と小児）。掲載は Nature。",
+      "existing_products": [
+        {"name": "Augmedics CT-Fluoro registration", "url": "https://www.auntminnie.com/imaging-informatics/advanced-visualization/article/15708629/augmedics-gets-fda-nod-for-ctfluoro-registration-method", "note": "CT と透視画像の位置合わせで FDA の承認を受けた手術ナビの機能（検索結果の題名で確認、本文は未読）。用途は近いが、xvr の患者ごとに調整する方式とは別"},
+        {"name": "xvr（研究コード）", "url": "https://github.com/eigenvivek/xvr", "note": "MIT License（LICENSE ファイルで確認）。研究用で医療機器ではない"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "透視画像を見ながら低侵襲手術をする医師が、マーカーや高価な装置に頼らず器具の3D位置を知るための、手術ナビ企業向けの位置合わせソフト部品。",
+      "scale_guess": "large",
+      "notes": "医療機器の承認と臨床検証が必要。MIT News はリアルタイム化、動く部位への対応、信頼性の確認を今後の課題としている。コードの公開は MIT News には書かれていない（リポジトリは別途確認）。論文の先行版は arXiv 2503.16309（2025年）。"
+    },
+    {
+      "id": "soft-waveguide-shape-sensing-sheet",
+      "research_title": "Toward fully soft and multifunctional shape sensing via optical waveguide arrays",
+      "org": "MIT（Kaitlyn Becker 研究室: Qifan Yu、Nina Cao ら）",
+      "country": "US",
+      "published": "2026-10-08",
+      "primary_url": "https://news.mit.edu/2026/shape-sensing-sheet-digitally-tracks-movement-bends-twists-1008",
+      "paper_url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.70488",
+      "what_is_new": "伸び縮みするシリコーンのシートに柔らかい光導波路をジグザグに埋め込み、光の変化からシートの3D形状をほぼリアルタイムで復元する。芯の片面を粗くすることで曲げの向きを区別し、硬いセンサーを使わない。",
+      "evidence_of_usefulness": "MIT News で研究者が誤差0.4cm未満と述べ、硬いセンサーを使う既存設計は約1〜2cmとしている（指標の定義は記事に無い）。3Dプリントした型で誤差を測定し、数本の繊維を切っても形状を復元できた（Advanced Intelligent Systems 掲載）。",
+      "existing_products": [
+        {"name": "光ファイバー式の形状センサー（Measurand の特許ほか）", "url": "https://patents.google.com/patent/US6256090", "note": "テープや線状の形状計測は以前からある（特許と検索結果の題名で確認、製品ページは未確認）。全体が柔らかい面状シートの製品は今回の英語・日本語の検索では見つからなかった"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "理学療法士や患者が、カメラを使わずに関節の動く範囲を家庭でも記録できる装着型の計測シート。",
+      "scale_guess": "small",
+      "notes": "研究者は繊維を約1mmから数十マイクロメートルに細くし本数を増やすことを課題に挙げる。製造コスト、長期耐久性、コード公開は記事に無い。MIT の特許の有無は未確認。日本語では GIGAZINE が紹介（https://gigazine.net/news/20261020-optical-waveguide-arrays-shape-sensing/）。"
+    },
+    {
+      "id": "chemeleon-low-data-molecular-property",
+      "research_title": "Deep learning foundation models for low-data regimes from classical molecular descriptors",
+      "org": "MIT（William H. Green 研究室）と BASF の研究者",
+      "country": "US",
+      "published": "2026-09-14",
+      "primary_url": "https://news.mit.edu/2026/how-to-predict-molecule-behavior-with-scant-data-1106",
+      "paper_url": "https://pubs.acs.org/jcisd8/article/66/17/10692/5250516/Deep-Learning-Foundation-Models-for-Low-Data",
+      "what_is_new": "約100万分子を使い、実験値ではなく化学者が定義した約1,600の分子記述子を予測するよう事前学習した基盤モデル CheMeleon。少ないデータで溶解度・毒性・生理活性などに追加学習できる。",
+      "evidence_of_usefulness": "arXiv 版（https://arxiv.org/abs/2506.15792）の要旨で、58のベンチマークのうち Polaris の勝率75%（Random Forest 68%、Chemprop 32%）、MoleculeACE の勝率97%（Random Forest 50%）。MIT News は複数の製薬会社が利用し、OpenADMET の予測コンテストで上位20件中9件が使ったと書く。",
+      "existing_products": [
+        {"name": "ChemProp（CheMeleon を含むオープンソース）", "url": "https://github.com/JacksonBurns/chemeleon", "note": "MIT License（LICENSE ファイルで確認）。モデルは無料で使える。専門知識が要る"},
+        {"name": "Schrödinger LiveDesign ML", "url": "https://www.schrodinger.com/platform/products/livedesign-ml/", "note": "化学者向けの物性予測 ML の商用製品（検索結果で確認）。CheMeleon 採用は確認していない"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "実験データが数十〜数百件しかない化学・素材・化粧品の中小の開発部門が、次に試す分子を絞り込むための予測サービス。",
+      "scale_guess": "small",
+      "notes": "物性予測 SaaS や MI サービス全般は競合が多い（implementation_level は CheMeleon を前面に出したサービスが検索で見つからないという意味で few）。初出は2025年6月の arXiv で、論文掲載と MIT News が直近。コンテスト結果が出た時点では査読前だった。"
+    },
+    {
+      "id": "robotic-optics-bench-assembly",
+      "research_title": "A Framework for Closed-Loop Robotic Assembly, Alignment and Self-Recovery of Precision Optical Systems",
+      "org": "MIT（著者と研究室は論文で要確認）",
+      "country": "US",
+      "published": "2026-09-17",
+      "primary_url": "https://news.mit.edu/2026/robotic-lab-runs-optics-experiments-on-demand-0917",
+      "paper_url": "https://arxiv.org/abs/2603.21496",
+      "what_is_new": "7関節のロボットアーム、QRコードと磁石台座の付いた3Dプリント製の部品ホルダー、無線の調整工具、上方カメラ2台で、光学系の組み立て・調整・崩れた時の復旧を閉ループで自動化する。",
+      "evidence_of_usefulness": "MIT News によると、ロボットが50回の操作・30分以内で卓上レーザー共振器を組み立て、部品を動かすなどの外乱の後も再調整してレーザー強度を保った。実証は1種類の共振器。IROS で発表。",
+      "existing_products": [
+        {"name": "先行研究 AI-Driven Robotics for Optics", "url": "https://arxiv.org/abs/2505.17985", "note": "近い方向の研究（製品ではない）。組み立てと調整をするロボット実験台の製品は今回の英語・日本語の検索では見つからなかった"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "光学実験や光部品の試作で調整作業に時間を取られる研究室・メーカーに、夜間や遠隔で組み立てと再調整を任せられる自動実験台を提供する。",
+      "scale_guess": "large",
+      "notes": "arXiv の先行版は2026年3月で、直近なのは学会発表と MIT News。ハード費用とコード公開は記事に記載なし。遠隔利用のクラウド画面は開発中。自動調芯ステージなど部分的な自動化装置の市場は別途調査が必要。"
+    }
+  ],
+  "lists_read": [
+    {"url": "https://www.nist.gov/news-events/news", "method": "curl", "latest": "2026-12-30"},
+    {"url": "https://www.darpa.mil/rss.xml", "method": "curl", "latest": "2026-12-16"},
+    {"url": "https://www.energy.gov/science/listings/science-highlights", "method": "curl", "latest": "2026-12-17"},
+    {"url": "https://www.nsf.gov/news", "method": "curl", "latest": "2026-12-14"},
+    {"url": "https://news.mit.edu/topic/research", "method": "curl", "latest": "2026-12-31"},
+    {"url": "https://www.berkeley.edu/news/", "method": "curl", "latest": "2026-12-29"},
+    {"url": "https://www.cmu.edu/news/", "method": "curl", "latest": "2026-12-22"},
+    {"url": "https://hai.stanford.edu/news", "method": "curl", "latest": "2026-12-18"}
+  ],
+  "errors": [
+    {"url": "https://www.nih.gov/news-events/news-releases", "code": "curl_403", "reason": "robots.txt の取得が 403 のため一覧は読まず、site:nih.gov の WebSearch で代替した（候補なし）"},
+    {"url": "https://news.stanford.edu/", "code": "curl_403", "reason": "robots.txt の取得が 403 のため一覧は読まず、site:news.stanford.edu の WebSearch で代替した（新しい候補なし）"}
+  ]
+}

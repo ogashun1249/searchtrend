@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 704" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>スクナヨミのシステム構成（設計案）</title>
+<desc>ブラウザから入れたCSVを東京リージョンの本体で保管し、CheMeleon の微調整と Random Forest を併走させて予測を返す。重みは取り込んで固定し、同じ機能をコンテナで顧客環境にも配る。</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
+<rect x="0" y="0" width="800" height="704" fill="#ffffff"/>
+<rect x="300" y="12" width="190" height="54" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="395" y="35" font-size="17" font-weight="700" text-anchor="middle" fill="#14181f">Zenodo</text>
+<text x="395" y="56" font-size="14" text-anchor="middle" fill="#14181f">学習済み重みの公開元</text>
+<path d="M395,66 V156" fill="none" stroke="#14181f" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="382" y="90" font-size="14" font-weight="700" text-anchor="end" fill="#14181f">初回だけ Chemprop が取得</text>
+<text x="382" y="111" font-size="14" text-anchor="end" fill="#b91c1c">重みのライセンスは商用前に現物確認（未確認）</text>
+<rect x="530" y="12" width="255" height="102" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M548,114 L500,166 L574,114" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="548" y1="114" x2="574" y2="114" stroke="#fff1a8" stroke-width="4"/>
+<text x="542" y="36" font-size="16" font-weight="700" fill="#14181f">ポイント：重みを固定</text>
+<text x="542" y="58" font-size="15" fill="#14181f"><tspan x="542" y="58">社内に取り込んで固定し、</tspan><tspan x="542" y="79">外部通信のない環境でも</tspan><tspan x="542" y="100">動かせるようにする</tspan></text>
+<rect x="176" y="126" width="454" height="418" rx="10" fill="none" stroke="#0f7b4f" stroke-width="2"/>
+<text x="186" y="147" font-size="16" font-weight="700" fill="#0f7b4f">スクナヨミ本体</text>
+<text x="188" y="170" font-size="14" fill="#14181f">共用クラウド</text>
+<text x="188" y="190" font-size="14" fill="#14181f">東京リージョン</text>
+<rect x="312" y="160" width="176" height="56" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+<text x="400" y="183" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">モデル置き場</text>
+<text x="400" y="205" font-size="14" text-anchor="middle" fill="#14181f">取り込み済みの重み</text>
+<rect x="305" y="153" width="190" height="70" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M400,223 V246" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="410" y="242" font-size="14" fill="#14181f">重み</text>
+<rect x="306" y="248" width="188" height="190" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<rect x="316" y="274" width="168" height="84" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="400" y="297" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">学習ジョブ</text>
+<text x="400" y="319" font-size="14" text-anchor="middle" fill="#14181f">Chemprop + CheMeleon</text>
+<text x="400" y="341" font-size="14" text-anchor="middle" fill="#14181f">GPU 1枚（L4/A10）</text>
+<rect x="316" y="370" width="168" height="58" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="400" y="394" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">Random Forest</text>
+<text x="400" y="416" font-size="14" text-anchor="middle" fill="#14181f">併走・scikit-learn</text>
+<rect x="16" y="290" width="126" height="104" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="79" y="316" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">研究員の</text>
+<text x="79" y="338" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">ブラウザ</text>
+<text x="79" y="362" font-size="15" text-anchor="middle" fill="#14181f">CSV をドラッグ</text>
+<text x="79" y="383" font-size="15" text-anchor="middle" fill="#14181f">結果を見る</text>
+<path d="M146,342 H188" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<rect x="192" y="306" width="84" height="72" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="234" y="337" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">Web</text>
+<text x="234" y="359" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">アプリ</text>
+<path d="M276,342 H302" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M494,342 H526" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="530" y="306" width="86" height="72" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="573" y="348" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">予測 API</text>
+<rect x="312" y="464" width="176" height="56" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="400" y="487" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">顧客データ保管</text>
+<text x="400" y="509" font-size="14" text-anchor="middle" fill="#14181f">SMILES と測定値</text>
+<path d="M258,378 V492 H308" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="248" y="440" font-size="14" text-anchor="end" fill="#14181f">保存</text>
+<path d="M400,464 V442" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="410" y="457" font-size="14" fill="#14181f">学習データ</text>
+<path d="M573,378 V533 H212 V382" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="564" y="480" font-size="14" text-anchor="end" fill="#14181f">予測結果</text>
+<rect x="666" y="290" width="120" height="104" rx="8" fill="#ffffff" stroke="#AEB8C6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="726" y="316" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">ELN・化合物</text>
+<text x="726" y="338" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">登録システム</text>
+<text x="726" y="366" font-size="14" text-anchor="middle" fill="#14181f">外部連携</text>
+<text x="726" y="385" font-size="14" text-anchor="middle" fill="#14181f">（後の段階）</text>
+<path d="M620,342 H662" fill="none" stroke="#14181f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<path d="M234,544 V588" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="246" y="571" font-size="15" font-weight="700" fill="#14181f">同じ機能をコンテナにまとめて配る</text>
+<rect x="24" y="600" width="440" height="84" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="38" y="626" font-size="17" font-weight="700" fill="#c2410c">コンテナ配布版</text>
+<text x="38" y="649" font-size="15" fill="#14181f">顧客の社内、または顧客クラウドで実行</text>
+<text x="38" y="671" font-size="15" fill="#14181f">学習・予測・データ保管をすべて顧客側に置く</text>
+<rect x="17" y="593" width="454" height="98" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="506" y="592" width="278" height="98" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M506,628 L474,640 L506,652" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="506" y1="628" x2="506" y2="652" stroke="#fff1a8" stroke-width="4"/>
+<text x="518" y="616" font-size="16" font-weight="700" fill="#14181f">ポイント：構造を外に出さない</text>
+<text x="518" y="638" font-size="15" fill="#14181f"><tspan x="518" y="638">営業秘密の分子構造を、</tspan><tspan x="518" y="659">顧客の環境の中だけで扱う</tspan></text>
+</svg>

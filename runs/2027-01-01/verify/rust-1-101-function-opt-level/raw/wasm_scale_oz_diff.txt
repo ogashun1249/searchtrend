@@ -1,0 +1,27 @@
+# wasm k_scale: -Oz 属性なし と -Oz + #[optimize(speed)] の差（命令数・バイト数は同じ44Bだが中身が違う）
+```diff
+2d1
+< 03 40        	loop    	                        # label9:
+5,7c4,6
+< 0d 00        	br_if   	0                       # 0: down to label10
+< 0f           	return
+< 0b           	end
+---
+> 45           	i32.eqz
+> 0d 00        	br_if   	0                       # 0: down to label9
+> 03 40        	loop    	                        # label10:
+16,19d14
+< 20 01        	local.get	1
+< 41 7f        	i32.const	-1
+< 6a           	i32.add 
+< 21 01        	local.set	1
+24c19,24
+< 0c 00        	br      	0                       # 0: down to label10
+---
+> 20 01        	local.get	1
+> 41 7f        	i32.const	-1
+> 6a           	i32.add 
+> 22 01        	local.tee	1
+> 0d 00        	br_if   	0                       # 0: up to label10
+> 0b           	end
+```

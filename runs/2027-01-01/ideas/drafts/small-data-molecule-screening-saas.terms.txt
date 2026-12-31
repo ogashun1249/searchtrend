@@ -1,0 +1,18 @@
+本文に出る英字語・カタカナ語・略語の一覧（初出に {{}} を付けたかの確認）
+
+付けた（16語）
+機械学習 / 深層学習 / 事前学習 / 記述子 / グラフニューラルネット / パラメータ / SMILES / D-MPNN /
+微調整 / 適用範囲 / 交差検証 / Random Forest / ADMET / ELN / PoC / マテリアルズインフォマティクス
+
+付けていない（説明済み・文脈で分かる・一般語と判断）
+CheMeleon … 本文で「できあがったモデルの名前」と説明
+Chemprop / Mordred / RDKit / mordredcommunity / scikit-learn / minimol / MoLFormer / MolCLR … ソフト名・モデル名。
+  本文で役割を併記（比較相手、記述子計算など）
+PubChem / ChEMBL / ToxCast / Polaris / TDC / MoleculeACE / OpenADMET … データベース名・ベンチマーク名。文脈で説明
+MIT License / BSD-3 / OSS … 「無料・寛容ライセンス」と本文で説明
+CSV / Excel / PDF / API / SaaS / GPU / PC … 一般的な語
+MI-6 / miHub / Matlantis / Schrödinger LiveDesign ML / PFN / ENEOS / BASF / MIT / NIH / EPA … 企業・製品・機関名
+ベンチマーク … 「同じ条件で比べる試験一式」の意味で、表と本文から読み取れる
+不確かさ / アンサンブル / 分位点回帰 / フィンガープリント / 特徴ベクトル … 不確かさは本文で「どれくらい信じてよいか」と言い換え済み。
+  残りは表の中の技術名で、初心者が読み飛ばしても本文の理解に影響しない位置に置いた
+コンテナ / リージョン / ウェビナー / トグル … 一般的な IT・ビジネス語

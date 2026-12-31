@@ -1,0 +1,61 @@
+{
+  "group": "demand",
+  "collected_at": "2027-01-01",
+  "past_rows": 144,
+  "candidates": [
+    {
+      "id": "kyoto-vhf-wisun-drone-live-video",
+      "research_title": "VHF帯狭帯域IoT通信システムWi-SUN FANを用いた飛行中ドローンからの高解像度ライブ映像伝送に成功 ―狭帯域・長距離IoT通信で高品質なリアルタイム映像伝送を実現―",
+      "org": "京都大学大学院情報学研究科（原田博司研究室）",
+      "country": "JP",
+      "published": "2026-09-28",
+      "primary_url": "https://www.kyoto-u.ac.jp/ja/research-news/2026-09-28-1",
+      "paper_url": "",
+      "what_is_new": "170/220MHz帯の狭帯域IoT無線（VHF-IoT）に国際規格Wi-SUN FAN（OFDM）を適用した無線機を開発した。映像圧縮に、複数の映像パケットをまとめるパケットアグリゲーションと、重要な画像フレームを優先して送る独自の制御を組み合わせ、飛行中のドローンからHD映像を送った。",
+      "evidence_of_usefulness": "占有帯域400kHzで600kbit/s、1,200kHzで2,400kbit/s。実飛行のドローン（高度25mと50m）からHD(1280x720)・10fpsのライブ映像を10分以上安定して伝送。同研究室の2026年5月の実証（FSK、400kHzで150kbit/s）より高速。今回の伝送距離は約50mで、10km超は期待値、数kmの試験は今後。以上は大学の発表と詳細PDF https://www.kyoto-u.ac.jp/sites/default/files/2026-09/web-2609-Harada-c51c3c3e2a52343c1154106684836754.pdf （ポイント、2、3章）に記載。",
+      "existing_products": [
+        {
+          "name": "Maris-Tech Mars RF-HD（低帯域RF向けの映像伝送）",
+          "url": "https://www.unmannedsystemstechnology.com/2026/07/maris-techs-new-mars-rf-hd-for-low-bandwidth-rf-video-transmission/",
+          "note": "低帯域の無線で映像を送る製品。検索結果の見出しで確認しただけで、仕様と周波数帯は未確認"
+        },
+        {
+          "name": "Maris-Tech 弱いRF・LoRa信号で映像を送るドローン搭載品",
+          "url": "https://www.everythingrf.com/news/details/22340-maris-tech-introduces-new-drone-payload-that-enables-video-transmission-using-weak-rf-and-lora-signals",
+          "note": "狭帯域での映像伝送という点で近い。見出しのみ確認"
+        },
+        {
+          "name": "SkyHopper PRO V（ドローン向け映像データリンク）",
+          "url": "https://www.bhphotovideo.com/c/product/1502024-REG/skyhopper_0010_pva_0024_n_skyhopper_pro_v_video_processing.html/overview",
+          "note": "市販のドローン用映像伝送機。VHF狭帯域ではないとみられる（未確認）"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "携帯電話が届かない山間部や被災地でドローンを使う自治体・インフラ点検会社・物流事業者が、狭い帯域のまま上空の映像を見られるようにする。",
+      "scale_guess": "large",
+      "demand_doc": {
+        "issuer": "DARPA（米国防高等研究計画局）STTR SCOPE、トピック番号 DPA27TZ03-DV001",
+        "url": "https://www.darpa.mil/research/programs/scope",
+        "quote": "networks may waste scarce spectrum resources by transmitting raw video, complete sensor feeds or low-value telemetry",
+        "amount_and_deadline": "金額はトピックのページとFAQに記載なし（DoDの募集要領は取得できず未確認）。事前公開2026-12-02、受付開始2027-01-06、締切2027-02-03 12:00 ET",
+        "eligibility": "Direct to Phase IIのみ。意味通信(semantic communications)の査読済み論文（IEEE INFOCOMやTransactions級）と、AIタスクを組み込んだ実機・エミュレーターの実証の両方が必要（トピックのページとFAQ）。STTRのため小企業と研究機関の共同が必要（FAQ）。米国の小企業向け制度で、日本の企業は直接応募できないと考えられる（制度の一般的な要件。今回の文書では未確認）",
+        "solves": "帯域が限られ地上の通信網が無い状況で、ドローンの映像を届ける無線の部分（400kHz幅でHD 10fps）。",
+        "does_not_solve": "SCOPEが求める「指揮判断に必要な情報だけを選んで送る意味通信」ではない。SCOPEは汎用の圧縮や通常のネットワーク技術は対象外と明記しており、この研究でSCOPEに応募できるわけではない。妨害電波への耐性、不確かさの提示、AIタスクとの連携は扱っていない。長距離は未実証。"
+      },
+      "notes": "困りごとは米軍向けだが、事業として想定するのは災害・点検などの民生用途。VHF-IoTは2025年12月に情報通信審議会の一部答申が出た段階の帯域で、制度化の状況、利用者の範囲（公共・公益性の高い機関の自営網を想定）、免許の確認が必要。無線機の量産と認証が必要なためlargeとした。査読論文は発表に記載なし。特許・ライセンスの記載なし。研究の一部は総務省の研究開発（JPJ000254）の成果。過去候補の nr-sidelink-autonomous-relay-rsu は同じ研究室の別の研究。"
+    }
+  ],
+  "lists_read": [],
+  "errors": [
+    {
+      "url": "https://www.dodsbirsttr.mil/submissions/api/public/download/solicitationDocuments?solicitation=DOD_STTR_2027_P1_CTZ&documentType=INSTRUCTIONS&component=DARPA&release=3",
+      "code": "other",
+      "reason": "募集要領がPDFではなく短いHTMLで返り、金額と応募資格の原文を確認できなかった（回避はしていない）"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.05764v1",
+      "code": "webfetch_failed",
+      "reason": "WebFetchの利用上限。APIの要約だけを見て、候補にしなかった"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 608" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>How CheMeleon works: from pretraining to prediction on your data</title>
+<desc>Weights learned by predicting 1,613 descriptors of 1 million PubChem molecules initialize a D-MPNN, which is fine-tuned on customer measurements to output predictions. The business adds uncertainty and applicability domain warnings.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
+<rect x="0" y="0" width="800" height="608" fill="#ffffff"/>
+<text x="25" y="30" font-size="16" font-weight="700" fill="#6d28d9">1. Pretraining (public molecules)</text>
+<rect x="345" y="14" width="430" height="76" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M400,90 L300,122 L424,90" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="400" y1="90" x2="424" y2="90" stroke="#fff1a8" stroke-width="4"/>
+<text x="357" y="38" font-size="16" font-weight="700" fill="#14181f">What's new: computed targets</text>
+<text x="357" y="60" font-size="15" fill="#14181f">Descriptors fixed by calculation, not noisy data</text>
+<rect x="25" y="126" width="140" height="86" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="95" y="160" font-size="17" font-weight="700" text-anchor="middle" fill="#14181f">PubChem</text>
+<text x="95" y="186" font-size="16" text-anchor="middle" fill="#14181f">1M molecules</text>
+<path d="M165,169 H195" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="205" y="126" width="150" height="86" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+<text x="280" y="152" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">1,613 descriptors</text>
+<text x="280" y="176" font-size="15" text-anchor="middle" fill="#14181f">Via Mordred</text>
+<text x="280" y="199" font-size="14" text-anchor="middle" fill="#14181f">Weight, shape, etc.</text>
+<rect x="198" y="119" width="164" height="100" rx="10" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M364,169 H395" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="399" y="126" width="170" height="86" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+<text x="484" y="160" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">Practice predicting</text>
+<text x="484" y="184" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">the descriptors</text>
+<path d="M430,212 V296" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="442" y="250" font-size="15" font-weight="700" fill="#6d28d9">Passed on as initial weights</text>
+<text x="25" y="268" font-size="16" font-weight="700" fill="#0f7b4f">2. Fine-tune on your data and predict</text>
+<rect x="25" y="300" width="150" height="130" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="100" y="324" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">Customer data</text>
+<line x1="37" y1="334" x2="163" y2="334" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="100" y="356" font-size="15" text-anchor="middle" fill="#14181f">SMILES, e.g. CCO</text>
+<text x="100" y="380" font-size="15" text-anchor="middle" fill="#14181f">+ values in CSV</text>
+<text x="100" y="402" font-size="15" font-weight="700" text-anchor="middle" fill="#14181f">e.g. 170 rows</text>
+<text x="100" y="422" font-size="14" text-anchor="middle" fill="#14181f">(dozens to 1,000)</text>
+<path d="M175,365 H200" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="204" y="300" width="122" height="130" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="265" y="324" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">Mol. graph</text>
+<text x="265" y="346" font-size="15" text-anchor="middle" fill="#14181f">via RDKit</text>
+<line x1="228" y1="395" x2="265" y2="375" stroke="#14181f" stroke-width="2"/>
+<line x1="265" y1="375" x2="302" y2="395" stroke="#14181f" stroke-width="2"/>
+<circle cx="228" cy="395" r="12" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="228" y="400" font-size="14" font-weight="700" text-anchor="middle" fill="#14181f">C</text>
+<circle cx="265" cy="375" r="12" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="265" y="380" font-size="14" font-weight="700" text-anchor="middle" fill="#14181f">C</text>
+<circle cx="302" cy="395" r="12" fill="#ffffff" stroke="#14181f" stroke-width="1.5"/>
+<text x="302" y="400" font-size="14" font-weight="700" text-anchor="middle" fill="#14181f">O</text>
+<text x="265" y="422" font-size="14" text-anchor="middle" fill="#14181f">atoms, bonds</text>
+<path d="M326,365 H351" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="355" y="300" width="150" height="130" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="430" y="324" font-size="17" font-weight="700" text-anchor="middle" fill="#14181f">D-MPNN</text>
+<text x="430" y="346" font-size="15" text-anchor="middle" fill="#14181f">Atoms exchange</text>
+<text x="430" y="366" font-size="15" text-anchor="middle" fill="#14181f">info with neighbors</text>
+<path d="M402,397 H458" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<circle cx="390" cy="397" r="10" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<circle cx="470" cy="397" r="10" fill="#ECF0F5" stroke="#14181f" stroke-width="1.5"/>
+<path d="M505,365 H530" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="534" y="300" width="106" height="130" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="587" y="324" font-size="15" font-weight="700" text-anchor="middle" fill="#14181f">Features</text>
+<rect x="549" y="364" width="9" height="18" fill="#0f7b4f"/>
+<rect x="562" y="348" width="9" height="34" fill="#0f7b4f"/>
+<rect x="575" y="372" width="9" height="10" fill="#0f7b4f"/>
+<rect x="588" y="356" width="9" height="26" fill="#0f7b4f"/>
+<rect x="601" y="342" width="9" height="40" fill="#0f7b4f"/>
+<rect x="614" y="368" width="9" height="14" fill="#0f7b4f"/>
+<text x="587" y="404" font-size="14" text-anchor="middle" fill="#14181f">Numbers for</text>
+<text x="587" y="422" font-size="14" text-anchor="middle" fill="#14181f">one molecule</text>
+<path d="M640,365 H665" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="669" y="300" width="106" height="130" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="722" y="344" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">Dense</text>
+<text x="722" y="368" font-size="15" text-anchor="middle" fill="#14181f">New layers,</text>
+<text x="722" y="388" font-size="15" text-anchor="middle" fill="#14181f">then train</text>
+<path d="M722,430 V466" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="345" y="460" font-size="16" font-weight="700" fill="#c2410c">3. Output</text>
+<rect x="345" y="470" width="430" height="122" rx="8" fill="#ECF0F5" stroke="#c2410c" stroke-width="2"/>
+<rect x="357" y="484" width="110" height="50" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="412" y="515" font-size="17" font-weight="700" text-anchor="middle" fill="#14181f">Prediction</text>
+<rect x="479" y="484" width="110" height="50" rx="8" fill="#ffffff" stroke="#AEB8C6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="534" y="515" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">Uncertainty</text>
+<rect x="601" y="484" width="162" height="50" rx="8" fill="#ffffff" stroke="#AEB8C6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="682" y="515" font-size="16" font-weight="700" text-anchor="middle" fill="#14181f">Domain warning</text>
+<text x="479" y="558" font-size="14" fill="#14181f"><tspan x="479" y="558">Dashed: not evaluated in the paper.</tspan><tspan x="479" y="578">The business adds these itself</tspan></text>
+<rect x="25" y="480" width="290" height="98" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<path d="M250,480 L372,434 L276,480" fill="#fff1a8" stroke="#14181f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="250" y1="480" x2="276" y2="480" stroke="#fff1a8" stroke-width="4"/>
+<text x="37" y="504" font-size="16" font-weight="700" fill="#14181f">Key: a small model</text>
+<text x="37" y="526" font-size="15" fill="#14181f"><tspan x="37" y="526">About 10M parameters. Aims</tspan><tspan x="37" y="547">for accuracy on scarce data</tspan></text>
+</svg>

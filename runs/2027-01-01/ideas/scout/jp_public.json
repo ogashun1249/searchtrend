@@ -1,0 +1,105 @@
+{
+  "group": "jp_public",
+  "collected_at": "2027-01-01",
+  "past_rows": 144,
+  "candidates": [
+    {
+      "id": "kyoto-melco-stochastic-delay-remote-driving",
+      "research_title": "Stochastic Remote Control of Autonomous Vehicles under Random Communication Delays",
+      "org": "京都大学大学院工学研究科（細江陽平准教授ら）・三菱電機（JST共同発表）",
+      "country": "JP",
+      "published": "2026-12-16",
+      "primary_url": "https://www.jst.go.jp/pr/announce/20261216/index.html",
+      "paper_url": "https://doi.org/10.1016/j.automatica.2026.113365",
+      "what_is_new": "無線通信の遅延を上限のない時変の確率変数として扱い、確率制御理論で遠隔の自動車を制御する。実際のモバイル通信で取得した遅延データの統計から制御器を設計し、安定性と性能を数理的に保証できるとしている。",
+      "evidence_of_usefulness": "三菱電機モビリティ姫路工場赤穂試験場の実車実験で、遅延が変動しても安定走行した。遅延の平均値だけで設計した従来型の制御器は通信品質が著しく劣化した条件で安定化できなかったが、提案手法は安定走行できた（定性的な記述。三菱電機のPDF https://www.mitsubishielectric.co.jp/ja/pr/2026/pdf/1216_rd.pdf）。車速・遅延量・比較の数値は公表資料に無い。",
+      "existing_products": [
+        {
+          "name": "NTTモビリティ 自動運転レベル4対応の遠隔運行支援ソリューション",
+          "url": "https://monoist.itmedia.co.jp/mn/articles/2607/10/news038.html",
+          "note": "遠隔の運行支援サービス。この研究の確率制御による遅延対策を使うという情報は確認していない"
+        },
+        {
+          "name": "ソリトンシステムズ（低遅延の映像伝送を使う建設機械の遠隔操縦でARAVと協業）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000105.000019712.html",
+          "note": "通信側で遅延を減らす方式で、制御側の保証とは別"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "建機・構内搬送車・ロボットを公衆回線で遠隔操作する事業者が、通信が悪化しても不安定にならない制御器を自社の回線の遅延記録から設計・検証できる。",
+      "scale_guess": "small",
+      "notes": "三菱電機との共同研究で、特許や実施権は公表資料に記載なし（要確認）。論文は未読。製品化時期の記載なし。小資本で始める場合は低速の構内車両やロボット向けの制御設計支援が現実的という推測。"
+    },
+    {
+      "id": "osaka-aqueous-room-temp-sulfur-polymer",
+      "research_title": "Catalyst-Free Aqueous Polymerization of Elemental Sulfur-Derived Linear Sulfur Species with Epoxides at Room Temperature",
+      "org": "大阪大学・滋賀県立大学・東北大学（JST共同発表）",
+      "country": "JP",
+      "published": "2026-12-23",
+      "primary_url": "https://www.jst.go.jp/pr/announce/20261223/index.html",
+      "paper_url": "https://doi.org/10.1021/acssuschemeng.6c08771",
+      "what_is_new": "元素硫黄から調製した反応性の高い硫黄化合物とエポキシドを、水中・室温・無触媒で反応させて硫黄ポリマーを合成する。ポリマー中で硫黄原子が連続する数を調整でき、再加工や化学的な分解ができる。",
+      "evidence_of_usefulness": "同じ硫黄量あたりの収量が、有機溶媒を使う従来法の1.2倍。硫黄の連結数を増やすと破壊エネルギーが最大2.2倍（ポリマー内の比較で、市販材料との比較ではない）。余剰硫黄は世界で年間約700万トンと記載（いずれもJSTの発表ページ）。",
+      "existing_products": [
+        {
+          "name": "リバプール大学の硫黄由来プラスチック代替の研究（逆加硫）",
+          "url": "https://www.liverpool.ac.uk/research/research-themes/advanced-materials/transforming-sulfur-into-an-alternative-to-plastics",
+          "note": "別方式の研究。製品ではない"
+        },
+        {
+          "name": "大阪大学の廃硫黄から高機能プラスチックを作る技術の紹介ページ",
+          "url": "https://www.ccb.osaka-u.ac.jp/en/technologies/development-of-technology-to-produce-highly-functional-plastics-using-waste-sulfur-as-a-raw-material/",
+          "note": "産学連携向けの技術紹介（本文は未確認）"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "石油精製で余る硫黄の処分に困る事業者や、解体・再加工できる樹脂がほしい材料メーカーに、加熱も触媒も使わない合成法を提供できる。",
+      "scale_guess": "large",
+      "notes": "分子量、耐久性、臭気、量産性、コストは発表ページに記載なし。用途は「さまざまな産業分野への応用に期待」にとどまり、有用性の根拠は実験室段階。検索では硫黄ポリマーの市販品を確認できなかった（網羅調査ではない）。"
+    }
+  ],
+  "lists_read": [
+    {
+      "url": "https://www.riken.jp/press/",
+      "method": "curl",
+      "latest": "2026-12-28"
+    },
+    {
+      "url": "https://www.nii.ac.jp/news/release/",
+      "method": "curl",
+      "latest": "2026-12-25"
+    },
+    {
+      "url": "https://www.nict.go.jp/press/",
+      "method": "curl",
+      "latest": "2026-12-17"
+    },
+    {
+      "url": "https://www.u-tokyo.ac.jp/focus/ja/press/",
+      "method": "curl",
+      "latest": "2026-12-29"
+    },
+    {
+      "url": "https://www.kyoto-u.ac.jp/ja/research-news",
+      "method": "curl",
+      "latest": "2026-12-25"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://www.nedo.go.jp/news/press/",
+      "code": "curl_403",
+      "reason": "403 Forbidden。site:nedo.go.jp の WebSearch で代わりに探した（該当する候補なし）"
+    },
+    {
+      "url": "https://www.titech.ac.jp/news",
+      "code": "other",
+      "reason": "200 だが日付付きの見出しが取れない（東京科学大学への統合前のページで RSS の最終更新は2024年9月）。WebSearch で代わりに探した"
+    },
+    {
+      "url": "https://www.osaka-u.ac.jp/ja/news/topics",
+      "code": "other",
+      "reason": "200 だが取得した HTML に見出しと日付の一覧が含まれない。WebSearch で代わりに探した"
+    }
+  ]
+}

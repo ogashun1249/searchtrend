@@ -1,0 +1,69 @@
+{
+  "group": "papers",
+  "collected_at": "2027-01-01",
+  "past_rows": 144,
+  "candidates": [
+    {
+      "id": "deep-foam-pigment-free-white",
+      "research_title": "Foaming photopolymers as a high-resolution biomimetic printing platform",
+      "org": "京都大学 高等研究院 物質-細胞統合システム拠点（iCeMS、Easan Sivaniah 教授ら）、東京都立大学、東華大学",
+      "country": "JP",
+      "published": "2026-09-10",
+      "primary_url": "https://www.icems.kyoto-u.ac.jp/en/news/11675/",
+      "paper_url": "https://doi.org/10.1038/s41586-026-10968-9",
+      "what_is_new": "光でポリマーを低分子化し、穏やかな溶媒で膨潤させて多孔質の泡構造を作る Deep Foam Photolithography を開発した。酸化チタン顔料やフッ素系（PFAS）コーティングを使わずに、白さと撥水性を同時に出す。新しい専用薬品は不要で、複数の市販ポリマーに使え、印刷用フィルムや布にも適用できるとしている。",
+      "evidence_of_usefulness": "Nature 掲載。20,000 DPI の解像度で描画できる（iCeMS の発表ページ）。同ページには反射率、膜厚、接触角、耐久性の数値は無い（論文で要確認。nature.com は robots.txt で ClaudeBot などを断っているため開いていない）。",
+      "existing_products": [
+        {"name": "Impossible Materials（ケンブリッジ大学発）", "url": "https://collaboration-and-impact.ch.cam.ac.uk/impossible-materials", "note": "酸化チタンを使わない白色素材を目指す企業。検索結果の見出しで確認しただけで中身は開いていない。光で泡を作る印刷方式とは別の技術とみられる。"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "酸化チタンやPFASを減らしたい包装・繊維・印刷の会社に、顔料なしで白く水をはじく加飾加工を提供できる可能性がある。",
+      "scale_guess": "small",
+      "notes": "特許と製品化の予定は発表ページに記載が無い。量産速度、面積の拡大、こすれへの耐久性が未確認。この方式を使った製品は検索（日英）では見つからなかった。研究室の過去の構造色技術（OM）の権利関係も要確認。"
+    },
+    {
+      "id": "lateral-quantum-dot-infrared-detector",
+      "research_title": "Lateral photovoltaic infrared detectors with colloidal quantum dots",
+      "org": "University of Chicago",
+      "country": "US",
+      "published": "2026-11-27",
+      "primary_url": "https://news.uchicago.edu/story/thinking-laterally-uchicago-scientists-create-new-inexpensive-infrared-sensor",
+      "paper_url": "https://www.nature.com/articles/s41566-026-02065-0",
+      "what_is_new": "コロイド量子ドットの n 型と p 型の領域を積層せず横に並べ、赤外線では作りにくい透明な上部電極を不要にした赤外線検出器。電極は金と白金で、量子ドットをハロゲン化水銀の蒸気で処理する。",
+      "evidence_of_usefulness": "UChicago の発表記事によると、入射した赤外光の最大70%を電気信号に変換し、1年以上たっても動作し、約-73度で動く（現行の最高性能品は-200度近くが必要）。性能は高価な方式の最上位品に近いとしている。Nature Photonics 掲載。『コストを桁違いに下げる』は著者の期待で、実測ではない。",
+      "existing_products": [
+        {"name": "SWIR Vision Systems の量子ドット SWIR カメラ（Acuros）", "url": "https://optics.org/news/swir-vision-systems-aims-quantum-dot-cameras-at-industrial-imaging", "note": "量子ドット赤外カメラは短波赤外では商用化されている。本研究は冷却が要る、より長い波長側を狙うもので、横型構造とは別。"},
+        {"name": "Emberion の量子ドット赤外カメラ", "url": "https://www.wevolver.com/article/quantum-dot-based-infrared-cameras-by-emberion-enabling-single-sensor-multi-wavelength-vision", "note": "同上（可視から短波赤外）。"},
+        {"name": "QDIR（UChicago の大学院生が起業）", "url": "https://physicalsciences.uchicago.edu/news/article/startup-qdir-uses-quantum-dots-for-infrared-detectors", "note": "量子ドット赤外検出器のスタートアップ。発表記事によると今回の方式を検討中。"}
+      ],
+      "implementation_level": "few",
+      "business_hint": "数万ドルする高性能赤外カメラに手が届かないガス漏れ検知や設備点検の事業者向けに、安い赤外線撮像素子を提供できる可能性がある。",
+      "scale_guess": "large",
+      "notes": "水銀を含む材料と水銀化合物の蒸気処理を使うため、規制（RoHS、水俣条約）の確認が必須。冷却はまだ必要。画素アレイ（カメラ）としての実証は発表記事からは確認できない。資金は DARPA と ONR。UChicago Polsky Center が事業化を支援しており、権利は大学側にある可能性が高い。"
+    },
+    {
+      "id": "in-situ-nanomesh-skin-sensor",
+      "research_title": "In-situ fabrication of ultra-conformal nanomesh epidermal sensors on arbitrary skin surface",
+      "org": "東京大学（染谷隆夫研究室ほか）",
+      "country": "JP",
+      "published": "2026-11-20",
+      "primary_url": "https://www.u-tokyo.ac.jp/focus/en/press/z0508_00491.html",
+      "paper_url": "https://doi.org/10.1038/s41467-026-79805-x",
+      "what_is_new": "市販の電界紡糸装置を改造し、カーボンナノチューブを含むポリマーのインクを皮膚に直接吹き付け、カメラのフラッシュ光で繊維を融着させて網目状のセンサーをその場で作る。繊維の直径は1マイクロメートル未満。",
+      "evidence_of_usefulness": "東京大学の発表（英語版）によると、前腕の電極3対と深層学習で手の動きを平均97.8%の精度で識別し、約1平方センチを46秒で形成でき、15日間の装着後も機能した。Nature Communications 掲載。",
+      "existing_products": [
+        {"name": "X-trodes の装着型印刷電極（表情筋の遠隔筋電計測）", "url": "https://prnewswire.com/news-releases/x-trodes-launches-first-wearable-solution-for-remote-facial-electromyography-femg-measurement-301701457.html", "note": "貼るタイプの乾式印刷電極で皮膚の筋電を測る製品（企業の発表の転載、検索の見出しで確認）。皮膚上で直接作る方式ではない。"}
+      ],
+      "implementation_level": "none",
+      "business_hint": "リハビリや義手、長時間の生体計測で、電極がかさばる・ずれる・かぶれる悩みを、肌の形に合わせてその場で作る薄い電極で減らせる可能性がある。",
+      "scale_guess": "small",
+      "notes": "水に浸すと性能が落ち、乾くと戻る。被験者数は発表ページで未確認。160度で押し出すが死んだ角層より下に熱は届かないとしている。ナノチューブの皮膚安全性と医療機器としての認可が課題。特許・製品化の記載は無い。"
+    }
+  ],
+  "lists_read": [],
+  "errors": [
+    {"url": "https://www.nature.com/nature/research-articles", "code": "other", "reason": "robots.txt が ClaudeBot、anthropic-ai、Claude-Web を Disallow: / としているため読まない。robots.txt を確かめる前に curl で1回取得したが、中身は読まずに削除した。"},
+    {"url": "https://www.science.org/journal/science", "code": "not_tried", "reason": "search_only。robots.txt が anthropic-ai を断っているため開かず、WebSearch で代替した。"},
+    {"url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40", "code": "not_tried", "reason": "export.arxiv.org の robots.txt が Disallow: / のため開かず、WebSearch で代替した。候補にできる新しい論文は見つからなかった。"}
+  ]
+}

@@ -1,0 +1,162 @@
+{
+ "group": "us_corporate",
+ "collected_at": "2027-01-01",
+ "past_rows": 144,
+ "candidates": [
+  {
+   "id": "model-specializer-expert-llm-adaptation",
+   "research_title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+   "org": "Google Research",
+   "country": "US",
+   "published": "2026-12-18",
+   "primary_url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+   "paper_url": "https://arxiv.org/abs/2612.25603",
+   "what_is_new": "分野の専門家が自分のデータにLLMを合わせる作業を、データ検査・プロンプト最適化・ファインチューニングまで自律エージェントが行う研究用システム。教師ありファインチューニングと自動プロンプト最適化を選び分け、データ処理・調査・コード作成・監査の4つのエージェントが分担する。",
+   "evidence_of_usefulness": "Google Researchのブログ(シミュレーション評価): 13データセットの98%で適切なML手順を踏んで問題定義・データ準備・方針提案。主要5タスクの実行の76%で性能が向上し、平均でオープンウェイトモデル+11.7ポイント、API型モデル+7.5ポイント。典型的な作業は約5往復・平均1.5時間未満。150回の負荷試験で失敗率が14.7%から5.3%に低下。",
+   "existing_products": [
+    {
+     "name": "Google Model Specializer(研究プレビュー)",
+     "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+     "note": "早期アクセス申込制の研究用。製品ではなく、非臨床または匿名化データでの研究・試作に限る"
+    },
+    {
+     "name": "LangSmith Fine-Tuning (LangChain)",
+     "url": "https://www.langchain.com/blog/langsmith-fine-tuning",
+     "note": "ファインチューニングの製品発表とみられる近い領域(検索結果のみで中身は未確認)"
+    },
+    {
+     "name": "Sigvard AI(報道)",
+     "url": "https://emergent.sh/news/sigvard-ai-automates-llm-fine-tuning-gpu",
+     "note": "ファインチューニング自動化をうたう報道(検索結果の題名のみ、中身は未確認)"
+    },
+    {
+     "name": "Tunixでの自律的な事後学習 (Google)",
+     "url": "https://developers.googleblog.com/en/autonomous-llm-post-training-with-tunix-on-tpus/",
+     "note": "開発者向けの近い取り組み(検索結果のみ)"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "ML技術者がいない士業・研究室・中小企業の専門部署が、手元のデータにLLMを合わせて試作し、改善幅を確かめられるようにする。",
+   "scale_guess": "small",
+   "notes": "数値はシミュレーション評価で、実利用者での効果はブログの要約からは確認していない。改善しない実行も約24%ある。コード公開の記載は確認できていない。大手(Google自身を含む)が同じ領域に入りやすく、差別化は特定業種向けの支援になる。"
+  },
+  {
+   "id": "deepsap-rnaseq-splice-junction",
+   "research_title": "DeepSAP: Improved RNA-Seq Alignment by Integrating Transcriptome Guidance with Transformer-Based Splice Junction Scoring",
+   "org": "NVIDIA / Genentech",
+   "country": "US",
+   "published": "2026-12-08",
+   "primary_url": "https://developer.nvidia.com/blog/reduce-reference-bias-and-improve-splice-junction-detection-with-nvidia-parabricks-and-deepsap/",
+   "paper_url": "https://doi.org/10.1186/s13059-026-04100-3",
+   "what_is_new": "RNA-seqの読み取り配列の整列で、トランスクリプトーム情報による誘導と、Transformerによるスプライス接合部の採点を組み合わせたオープンソースのモデル。NVIDIAがParabricks v4.8とは別の単独コンテナ(NGC)として配布を始めた。",
+   "evidence_of_usefulness": "NVIDIA技術ブログ: ヒトの模擬データ(Baruzzoベンチマーク)でスプライス接合部検出のF1が0.971と比較ツール中で最高。挿入の検出でも他のRNA-seqアライナーを上回った。",
+   "existing_products": [
+    {
+     "name": "clara-parabricks-deepsap (NGC)",
+     "url": "https://catalog.ngc.nvidia.com/orgs/nvidia/clara/containers/clara-parabricks-deepsap",
+     "note": "本研究そのもののコンテナ配布。解析サービスではない"
+    },
+    {
+     "name": "SpliceAI2 (Illumina)",
+     "url": "https://www.illumina.com/science/genomics-research/articles/introducing-spliceai2--the-next-generation-of-splicing-and-trans.html",
+     "note": "配列からスプライシングを予測する別手法。整列の改善ではない(検索結果のみ)"
+    },
+    {
+     "name": "Baylor College of Medicineの臨床RNA-seq検査",
+     "url": "https://bcm.edu/news/baylor-researchers-develop-and-validate-clinical-diagnostic-rna-sequencing-test",
+     "note": "RNA-seqを診断に使う検査の例。DeepSAP利用ではない(検索結果のみ)"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "RNA-seqを使う製薬・大学の研究室に、スプライシング異常の見落としを減らした再解析を受託で提供する。",
+   "scale_guess": "small",
+   "notes": "プレプリントは2025-04(https://www.biorxiv.org/content/10.1101/2025.04.23.650072.full.pdf )で、研究自体は120日より古い。新しいのは査読誌掲載とコンテナ配布。論文本文と掲載日は未確認(DOIの番号はGenome Biologyのもので、著者とみられる人の投稿の題名にも同誌掲載とある)。数値は模擬データ。ライセンスはブログに記載なし。臨床診断に使うには検査としての検証と規制対応が必要。GPUが必要。"
+  },
+  {
+   "id": "replayssm-hybrid-model-decoding",
+   "research_title": "ReplaySSM: Cache SSM Inputs, Not State",
+   "org": "NVIDIA / Princeton(Tri Dao ら)",
+   "country": "US",
+   "published": "2026-10-12",
+   "primary_url": "https://developer.nvidia.com/blog/replayssm-rethinking-state-storage-for-faster-hybrid-model-decoding/",
+   "paper_url": "https://arxiv.org/abs/2610.13778",
+   "what_is_new": "Mambaなどを含むハイブリッドLLMの生成で、SSMの状態を毎回書き換えず、直近の入力をためて状態を再現し、バッファが一杯(16件)になった時だけ反映する。投機的デコードの巻き戻しはポインタの移動で済む。",
+   "evidence_of_usefulness": "NVIDIA技術ブログ: バッチ256でカーネルが1.46〜1.80倍、4モデルの端から端までの生成が1.20〜1.47倍高速。バッチ512の投機的デコードはvLLMの1.85倍と2.10倍(120B級2モデル)。Qwen3.5-4Bの12.8万トークン生成でKLダイバージェンスが0.136から0.0038に低下。",
+   "existing_products": [
+    {
+     "name": "ReplaySSM 公開コード",
+     "url": "https://github.com/Johnny-Liou/ReplaySSM",
+     "note": "本研究の実装"
+    },
+    {
+     "name": "TensorRT-LLM / vLLM / FlashInfer への組み込み",
+     "url": "https://tridao.me/blog/2026/replayssm/",
+     "note": "NVIDIAブログは組み込み済みと記載(該当PRのマージ状況は未確認)。GLM-5.3-Flashが本番で使っているとも記載。URLは著者の解説(検索結果のみ)"
+    }
+   ],
+   "implementation_level": "few",
+   "business_hint": "ハイブリッド型のオープンモデルを自社GPUで動かす事業者の、推論の費用と待ち時間を下げる導入支援。",
+   "scale_guess": "small",
+   "notes": "主要な推論基盤に組み込まれつつあり、技術単体を売る余地は小さい。効果はハイブリッド型モデルに限られる。読み出しを低精度にする時は設定次第で精度が大きく落ちる(GPQA-Diamondで3〜31ポイント低下する構成あり)。"
+  }
+ ],
+ "lists_read": [
+  {
+   "url": "https://research.google/blog/",
+   "method": "curl",
+   "latest": "2026-12-23"
+  },
+  {
+   "url": "https://www.microsoft.com/en-us/research/blog/",
+   "method": "curl",
+   "latest": "2026-12-14"
+  },
+  {
+   "url": "https://ai.meta.com/blog/",
+   "method": "curl",
+   "latest": "2026-07-27"
+  },
+  {
+   "url": "https://www.anthropic.com/research",
+   "method": "curl",
+   "latest": "2026-12-21"
+  },
+  {
+   "url": "https://openai.com/research/",
+   "method": "curl",
+   "latest": "2026-12-11"
+  },
+  {
+   "url": "https://research.ibm.com/blog",
+   "method": "curl",
+   "latest": "2026-12-21"
+  },
+  {
+   "url": "https://blogs.nvidia.com/blog/tag/nvidia-research/",
+   "method": "curl",
+   "latest": "2026-11-09"
+  },
+  {
+   "url": "https://www.amazon.science/blog",
+   "method": "curl",
+   "latest": "2026-12-28"
+  },
+  {
+   "url": "https://confidentialcomputing.io/blog/",
+   "method": "curl",
+   "latest": "2026-12-15"
+  }
+ ],
+ "errors": [
+  {
+   "url": "https://deepmind.google/discover/blog/",
+   "code": "other",
+   "reason": "curlで200、見出しは取れたが日付が月まで(December 2026)で日が取れない"
+  },
+  {
+   "url": "https://developer.nvidia.com/blog/",
+   "code": "other",
+   "reason": "curlで200、見出しは取れたが一覧の日付が取れない"
+  }
+ ]
+}

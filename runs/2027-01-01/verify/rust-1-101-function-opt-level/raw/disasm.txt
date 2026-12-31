@@ -1,0 +1,181 @@
+## x86_64 k_sum_squares 逆アセンブル抜粋
+### native_O3_none
+   17e80:	48 85 f6             	test   %rsi,%rsi
+   17e83:	74 0c                	je     17e91 <k_sum_squares+0x11>
+   17e85:	48 83 fe 04          	cmp    $0x4,%rsi
+   17e89:	73 09                	jae    17e94 <k_sum_squares+0x14>
+   17e8b:	31 c0                	xor    %eax,%eax
+   17e8d:	31 c9                	xor    %ecx,%ecx
+   17e8f:	eb 5f                	jmp    17ef0 <k_sum_squares+0x70>
+   17e91:	31 c0                	xor    %eax,%eax
+   17e93:	c3                   	ret
+   17e94:	48 89 f1             	mov    %rsi,%rcx
+   17e97:	48 83 e1 fc          	and    $0xfffffffffffffffc,%rcx
+   17e9b:	66 0f ef c9          	pxor   %xmm1,%xmm1
+   17e9f:	31 c0                	xor    %eax,%eax
+   17ea1:	66 0f ef d2          	pxor   %xmm2,%xmm2
+   17ea5:	66 0f ef c0          	pxor   %xmm0,%xmm0
+   17ea9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   17eb0:	f3 0f 7e 1c 87       	movq   (%rdi,%rax,4),%xmm3
+   17eb5:	f3 0f 7e 64 87 08    	movq   0x8(%rdi,%rax,4),%xmm4
+   17ebb:	66 0f 62 d9          	punpckldq %xmm1,%xmm3
+   17ebf:	66 0f 62 e1          	punpckldq %xmm1,%xmm4
+   17ec3:	66 0f f4 db          	pmuludq %xmm3,%xmm3
+   17ec7:	66 0f d4 d3          	paddq  %xmm3,%xmm2
+   17ecb:	66 0f f4 e4          	pmuludq %xmm4,%xmm4
+   17ecf:	66 0f d4 c4          	paddq  %xmm4,%xmm0
+   17ed3:	48 83 c0 04          	add    $0x4,%rax
+   17ed7:	48 39 c1             	cmp    %rax,%rcx
+   17eda:	75 d4                	jne    17eb0 <k_sum_squares+0x30>
+   17edc:	66 0f d4 c2          	paddq  %xmm2,%xmm0
+   17ee0:	66 0f 70 c8 ee       	pshufd $0xee,%xmm0,%xmm1
+   17ee5:	66 0f d4 c8          	paddq  %xmm0,%xmm1
+   17ee9:	66 48 0f 7e c8       	movq   %xmm1,%rax
+   17eee:	eb 0d                	jmp    17efd <k_sum_squares+0x7d>
+   17ef0:	8b 14 8f             	mov    (%rdi,%rcx,4),%edx
+   17ef3:	48 0f af d2          	imul   %rdx,%rdx
+   17ef7:	48 01 d0             	add    %rdx,%rax
+   17efa:	48 ff c1             	inc    %rcx
+   17efd:	48 39 ce             	cmp    %rcx,%rsi
+   17f00:	75 ee                	jne    17ef0 <k_sum_squares+0x70>
+   17f02:	c3                   	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .plt:
+### native_O3_size
+   17d7f:	31 c0                	xor    %eax,%eax
+   17d81:	31 c9                	xor    %ecx,%ecx
+   17d83:	48 39 ce             	cmp    %rcx,%rsi
+   17d86:	74 0f                	je     17d97 <k_sum_squares+0x18>
+   17d88:	8b 14 8f             	mov    (%rdi,%rcx,4),%edx
+   17d8b:	48 0f af d2          	imul   %rdx,%rdx
+   17d8f:	48 01 d0             	add    %rdx,%rax
+   17d92:	48 ff c1             	inc    %rcx
+   17d95:	eb ec                	jmp    17d83 <k_sum_squares+0x4>
+   17d97:	c3                   	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .plt:
+### native_Os_speed
+   17910:	31 c0                	xor    %eax,%eax
+   17912:	48 85 f6             	test   %rsi,%rsi
+   17915:	74 1b                	je     17932 <k_sum_squares+0x22>
+   17917:	31 c9                	xor    %ecx,%ecx
+   17919:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   17920:	8b 14 8f             	mov    (%rdi,%rcx,4),%edx
+   17923:	48 0f af d2          	imul   %rdx,%rdx
+   17927:	48 01 d0             	add    %rdx,%rax
+   1792a:	48 ff c1             	inc    %rcx
+   1792d:	48 39 ce             	cmp    %rcx,%rsi
+   17930:	75 ee                	jne    17920 <k_sum_squares+0x10>
+   17932:	c3                   	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .plt:
+
+## wasm k_scale 逆アセンブル抜粋 (simd128 あり)
+### wasm_simd_O3_none
+00000193 <k_scale>:
+        .local i32, i32, i32
+     198: 02 40        	block   	
+     19a: 20 01        	local.get	1
+     19c: 45           	i32.eqz
+     19d: 0d 00        	br_if   	0                       # 0: down to label10
+     19f: 41 00        	i32.const	0
+     1a1: 21 02        	local.set	2
+     1a3: 02 40        	block   	
+     1a5: 20 01        	local.get	1
+     1a7: 41 04        	i32.const	4
+     1a9: 49           	i32.lt_u
+     1aa: 0d 00        	br_if   	0                       # 0: down to label11
+     1ac: 20 00        	local.get	0
+     1ae: 21 03        	local.set	3
+     1b0: 20 01        	local.get	1
+     1b2: 41 7c        	i32.const	-4
+     1b4: 71           	i32.and 
+     1b5: 22 02        	local.tee	2
+     1b7: 21 04        	local.set	4
+     1b9: 03 40        	loop    	                        # label12:
+     1bb: 20 03        	local.get	3
+     1bd: 20 03        	local.get	3
+     1bf: fd 00 02 00  	v128.load	0:p2align=2
+     1c3: fd 0c 03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00	v128.const	3, 3, 3, 3
+     1d5: fd b5 01     	i32x4.mul
+     1d8: fd 0c 07 00 00 00 07 00 00 00 07 00 00 00 07 00 00 00	v128.const	7, 7, 7, 7
+     1ea: fd ae 01     	i32x4.add
+     1ed: fd 0b 02 00  	v128.store	0:p2align=2
+     1f1: 20 03        	local.get	3
+     1f3: 41 10        	i32.const	16
+     1f5: 6a           	i32.add 
+     1f6: 21 03        	local.set	3
+     1f8: 20 04        	local.get	4
+     1fa: 41 7c        	i32.const	-4
+     1fc: 6a           	i32.add 
+     1fd: 22 04        	local.tee	4
+     1ff: 0d 00        	br_if   	0                       # 0: up to label12
+     201: 0b           	end
+     202: 20 01        	local.get	1
+     204: 20 02        	local.get	2
+     206: 46           	i32.eq  
+     207: 0d 01        	br_if   	1                       # 1: down to label11
+
+00000208 <k_scale>:
+        .local invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type, invalid_type
+     220: 03 28        	loop    	unknown_type            # label13:
+     222: 02 00        	block   	unknown_type
+     224: 41 03        	i32.const	3
+     226: 6c           	i32.mul 
+     227: 41 07        	i32.const	7
+     229: 6a           	i32.add 
+     22a: 36 02 00     	i32.store	0
+     22d: 20 03        	local.get	3
+     22f: 41 04        	i32.const	4
+     231: 6a           	i32.add 
+     232: 21 03        	local.set	3
+     234: 20 04        	local.get	4
+     236: 41 7f        	i32.const	-1
+     238: 6a           	i32.add 
+     239: 22 04        	local.tee	4
+     23b: 0d 00        	br_if   	0                       # 0: down to label14
+     23d: 0b           	end
+     23e: 0b           	end
+     23f: 0b           	end
+
+### wasm_simd_O3_size
+0000010e <k_scale>:
+
+     110: 03 40        	loop    	                        # label9:
+     112: 02 40        	block   	
+     114: 20 01        	local.get	1
+     116: 0d 00        	br_if   	0                       # 0: down to label10
+     118: 0f           	return
+     119: 0b           	end
+     11a: 20 00        	local.get	0
+     11c: 20 00        	local.get	0
+     11e: 28 02 00     	i32.load	0
+     121: 41 03        	i32.const	3
+     123: 6c           	i32.mul 
+     124: 41 07        	i32.const	7
+     126: 6a           	i32.add 
+     127: 36 02 00     	i32.store	0
+     12a: 20 01        	local.get	1
+     12c: 41 7f        	i32.const	-1
+     12e: 6a           	i32.add 
+     12f: 21 01        	local.set	1
+     131: 20 00        	local.get	0
+     133: 41 04        	i32.const	4
+     135: 6a           	i32.add 
+     136: 21 00        	local.set	0
+     138: 0c 00        	br      	0                       # 0: down to label10
+     13a: 0b           	end
+     13b: 0b           	end
+

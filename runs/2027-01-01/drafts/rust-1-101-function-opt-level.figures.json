@@ -1,0 +1,39 @@
+[
+  {
+    "name": "how-it-works",
+    "section": "技術のしくみ",
+    "kind": "仕組み",
+    "must_show": [
+      "左から右の流れ: Rust のソース（optimize_demo.rs の sum_plain / sum_small の2関数を小さく表示）→ rustc 1.101 → LLVM IR（関数ごとに印が付いた箱）→ LLVM の最適化と機械語生成 → 出力（x86_64 の実行ファイル / .wasm）",
+      "LLVM IR の箱の中に、関数ごとの印を明示する: sum_plain は印なし、#[optimize(size)] を付けた sum_small には minsize, optsize",
+      "クレート全体にかかる -C opt-level=3 の指定を、rustc の入口の所に青（#0b57d0）で描き、LLVM IR の全関数にかかることを示す",
+      "出力側に実測値を添える: sum_plain 131B・SIMD 命令 15 個、sum_small 25B・SIMD 命令 0 個（x86_64、-C opt-level=3）"
+    ],
+    "novelty": [
+      "吹き出し「ここが新しい」: 1.101 から、関数の前の1行でこの印を関数ごとに変えられる（LLVM IR の関数の印を指す）",
+      "赤の破線で LLVM IR の sum_small の印（minsize, optsize）を囲む"
+    ],
+    "facts": [
+      "REPORT.md「#[optimize] が LLVM に渡すもの」の表: size は minsize+optsize、speed は外す、none は optnone+noinline",
+      "REPORT.md 大きさの表（x86_64 sum_squares、opt-level=3）: 属性なし 131B / SIMD 15、size 25B / SIMD 0"
+    ]
+  },
+  {
+    "name": "before-after",
+    "section": "技術のしくみ",
+    "kind": "比較",
+    "must_show": [
+      "上段「#[inline(never)] なし」: 小さな関数 k_* 4つが呼び出し元の関数に取り込まれ、呼び出し元は 397 命令・SIMD 38 個、残った k_* シンボルは 0 個。#[optimize(size)] の札が消えてしまう様子を描く",
+      "下段「#[inline(never)] あり」: k_* が独立した関数として残り、size を付けた関数は 25B・SIMD 0 個、付けない関数は 131B・SIMD 15 個",
+      "両段とも -C opt-level=3、x86_64 であることを明記"
+    ],
+    "novelty": [
+      "吹き出し「ポイント」: speed と size は展開されると消える。#[optimize(none)] だけは noinline が伴うので残る",
+      "上段の「属性なしと同じ 38 個」を赤の破線で囲む"
+    ],
+    "facts": [
+      "REPORT.md「呼び出し元に展開されると speed/size は効かない」の表: なし 397/38/0、size 391/38/0、none 118/0/4",
+      "REPORT.md 大きさの表（x86_64 sum_squares、opt-level=3）: 属性なし 131B・SIMD 15、size 25B・SIMD 0"
+    ]
+  }
+]

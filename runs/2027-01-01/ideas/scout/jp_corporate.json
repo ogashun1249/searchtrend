@@ -1,0 +1,132 @@
+{
+  "group": "jp_corporate",
+  "collected_at": "2027-01-01",
+  "past_rows": 144,
+  "candidates": [
+    {
+      "id": "ntt-dsf-band-conversion-capacity",
+      "research_title": "波長帯域の拡張により、既設光ファイバ網の伝送容量を約5倍に拡大する光伝送技術を実証",
+      "org": "NTT株式会社",
+      "country": "JP",
+      "published": "2026-12-18",
+      "primary_url": "https://group.ntt/jp/newsrelease/2026/12/18/261218a.html",
+      "paper_url": "",
+      "what_is_new": "超広帯域の光の波長帯を一括で変換する技術と、ファイバの伝送特性に応じた伝送設計を組み合わせ、分散シフトファイバ(DSF)で従来使われていなかったS帯・U帯を利用した。既設ファイバと既存の送受信・光増幅技術を活用する。",
+      "evidence_of_usefulness": "約30年前に三浦半島に敷設されたDSFで、L帯とU帯により140.8km・75.6Tbpsの増幅中継伝送(従来比約5倍)。実験室環境ではL帯とS帯で1052km・43.2Tbps。プレスリリースの「発表のポイント」と本文冒頭。",
+      "existing_products": [
+        {
+          "name": "Fujitsu 1FINITY Ultra Optical System",
+          "url": "https://www.fujitsu.com/global/about/resources/news/press-releases/2023/0222-01.html",
+          "note": "複数波長帯を使う商用の光伝送装置。DSFのS帯/U帯を波長帯一括変換で使う本研究と同じものかは未確認(本文は開いていない)。"
+        },
+        {
+          "name": "NTTの研究紹介(波長帯変換)",
+          "url": "https://www.rd.ntt/e/research/JN202512_37464.html",
+          "note": "NTT自身の先行する研究紹介。製品ではない(本文は開いていない)。"
+        }
+      ],
+      "implementation_level": "none",
+      "business_hint": "古いDSFを抱える通信事業者やインフラ事業者が、ケーブルを敷き直さずに伝送容量を増やすための装置や、敷設済みファイバの適性診断・伝送設計サービス。",
+      "scale_guess": "large",
+      "notes": "プレスリリースは curl で本文を読んだ(WebFetchの枠を使い切ったため)。「約5倍」はL帯とU帯の実績で、S帯を使う長距離は実験室環境。DSFは敷設地域が限られるため対象市場の確認が必要。商用化時期、特許、論文・学会名は未確認。implementation_level は日本語と英語の WebSearch 各1回で S/U帯変換の製品が見当たらなかったことに基づく。"
+    },
+    {
+      "id": "toshiba-realtime-blackbox-sbm",
+      "research_title": "通信・広告・金融などの分野で動的に変化する環境に対応する「量子インスパイアードリアルタイムブラックボックス最適化技術」を開発",
+      "org": "東芝(総合研究所)",
+      "country": "JP",
+      "published": "2026-09-04",
+      "primary_url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics/26/2609-01.html",
+      "paper_url": "",
+      "what_is_new": "古い学習データを順次忘れる、前回の代理モデルを一部忘れる、探索を促すという仕組みで、時間とともに変わる対象にブラックボックス最適化を適用した。組込み型のシミュレーテッド分岐マシン(SBM)で試行の周期を短縮している。",
+      "evidence_of_usefulness": "37基地局が各9通りの送信パターンを選ぶ無線制御の評価で、通信スループットが従来技術比で平均21%向上し、制御条件の更新は1回あたり平均38.5ミリ秒。Nature Communications 17, 8085 (2026) に掲載。発表元の技術トピックス本文。",
+      "existing_products": [
+        {
+          "name": "Fixstars Amplify BBOpt",
+          "url": "https://amplify.fixstars.com/ja/news/wp-content/uploads/sites/2/2025/11/20251204_Amplify-BBOpt.pdf",
+          "note": "量子アニーリング/イジングマシンを使うブラックボックス最適化の製品資料。時間変化する対象へのリアルタイム追従かは未確認。"
+        },
+        {
+          "name": "東芝 SQBM+ (Azure Quantum)",
+          "url": "https://azure.microsoft.com/en-us/blog/quantum/2022/06/27/toshiba-launches-new-sqbm-quantum-inspired-optimization-provider-on-azure-quantum/",
+          "note": "同社の量子インスパイアード最適化計算機の提供。本技術の手法そのものではない。"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "利用者や市場の状態が直接見えず刻々と変わる現場(基地局制御、広告の出し分け、価格の調整)で、担当者が追いきれない組合せの設定を自動で調整し続けられる。",
+      "scale_guess": "small",
+      "notes": "前回の次点: 2026-12-29。評価はシミュレーション上の基地局制御で、実網の実証ではない。東芝は適用先の拡大と、オンプレミス型の組込みSBM開発環境での実装例の提供を予定。SBMに関する特許に注意。小資本で作る場合は別のソルバーで代替した時の性能が未確認。"
+    },
+    {
+      "id": "sakana-sail-test-time-robot-imitation",
+      "research_title": "SAIL: Test-Time Scaling for In-Context Imitation Learning with VLM",
+      "org": "Sakana AI(東京大学との共同研究)",
+      "country": "JP",
+      "published": "2026-09-28",
+      "primary_url": "https://sakana.ai/sail/",
+      "paper_url": "https://arxiv.org/abs/2603.08269",
+      "what_is_new": "少数の成功例を与えたVLMに軌道を作らせ、シミュレーターで試し、別の評価用VLMが動画から停滞した箇所を指摘して直すことを、モンテカルロ木探索で繰り返す。モデルの重みは更新せず、選んだ軌道だけを実機に送る。",
+      "evidence_of_usefulness": "ALOHAシミュレーターの6作業で、平均成功率が1回生成の25%から45ノード探索の73%へ向上(15ノードでは SAIL 65%、幅優先51%、深さ優先37%)。実機SO-101のブロック配置は6回中5回成功。https://pub.sakana.ai/sail の結果の節。",
+      "existing_products": [
+        {
+          "name": "パナソニック コネクトの自然言語指示によるロボット動作生成サービス",
+          "url": "https://monoist.itmedia.co.jp/mn/articles/2609/07/news018.html",
+          "note": "生成AIで協働ロボットの動作を作る点が近い。シミュレーション探索で軌道を直す方式かは未確認。"
+        },
+        {
+          "name": "Trener Robotics Acteris",
+          "url": "https://www.newequipment.com/product-news/automation/product/55357321/trener-robotics-acteris-platform-brings-pre-trained-physical-ai-skills-to-industrial-robots",
+          "note": "産業用ロボット向けの学習済みスキル基盤。方式は異なる。"
+        }
+      ],
+      "implementation_level": "few",
+      "business_hint": "多品種少量の現場でロボット教示の手間に困る中小製造業やロボットSIerが、数回の手本と仮想環境での試行で動作を作れるようになる。",
+      "scale_guess": "small",
+      "notes": "IROS 2026 採択。arXiv初版は2026-03-09(改訂版 2026-09-19)で、published は Sakana AI ブログの日付。実機評価は1作業・各6回のみ。軌道はオープンループで実行中の視覚フィードバックが無い。VLMは Gemini Robotics-ER 1.5 で利用規約と費用に依存。コストと所要時間の報告なし、コード公開の記載なし。"
+    }
+  ],
+  "lists_read": [
+    {
+      "url": "https://group.ntt/jp/newsrelease/",
+      "method": "curl",
+      "latest": "2026-12-23"
+    },
+    {
+      "url": "https://www.hitachi.co.jp/New/cnews/",
+      "method": "curl",
+      "latest": "2026-12-11"
+    },
+    {
+      "url": "https://www.global.toshiba/jp/technology/corporate/rdc/rd/topics.html",
+      "method": "curl",
+      "latest": "2026-12-17"
+    },
+    {
+      "url": "https://www.preferred.jp/ja/news/",
+      "method": "curl",
+      "latest": "2026-12-21"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://jpn.nec.com/press/",
+      "code": "curl_403",
+      "reason": "一覧と robots.txt が403。回避せず site: の WebSearch で探した"
+    },
+    {
+      "url": "https://www.sony.com/ja/SonyInfo/News/",
+      "code": "curl_403",
+      "reason": "一覧と robots.txt が403。回避せず site: の WebSearch で探したが研究発表は見つからなかった"
+    },
+    {
+      "url": "https://sakana.ai/",
+      "code": "other",
+      "reason": "200だがトップページの見出しに日付(日まで)が無い。個別の研究ページと研究ブログ一覧、WebSearch で確認した"
+    },
+    {
+      "url": "https://arxiv.org/abs/2608.18523",
+      "code": "webfetch_failed",
+      "reason": "取得側のレート制限。Percept-Lens は数値を確認できず、類似製品も多いため候補にしていない"
+    }
+  ]
+}

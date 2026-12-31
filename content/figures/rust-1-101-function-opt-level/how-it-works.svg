@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>optimize 属性が LLVM の関数属性に変わり、速さと大きさに効くまでの流れ</title>
+<desc>Rust のソースを rustc 1.101 が LLVM IR に変換すると、関数ごとに最適化の印が付く。#[optimize(size)] を付けた関数だけ minsize と optsize が付き、LLVM が機械語を作る時に SIMD 命令を使わない小さなコードになる。x86_64 では属性なし 131 バイトに対し size は 25 バイト。</desc>
+<defs><marker id="hiw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
+<rect width="800" height="560" fill="#ffffff"/>
+
+<!-- source -->
+<rect x="16" y="66" width="186" height="170" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="109" y="92" font-size="16" fill="#0b57d0" font-weight="700" text-anchor="middle">Rust のソース</text>
+<text x="30" y="122" font-size="15" fill="#14181f">fn sum_plain()</text>
+<text x="30" y="144" font-size="14.5" fill="#14181f">（属性なし）</text>
+<text x="30" y="182" font-size="15" fill="#0f7b4f" font-weight="700">#[optimize(size)]</text>
+<text x="30" y="204" font-size="15" fill="#14181f">fn sum_small()</text>
+<text x="30" y="226" font-size="14.5" fill="#14181f">関数の前に1行</text>
+
+<path d="M204,150 H226" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#hiw-a)"/>
+
+<!-- crate-wide option -->
+<rect x="222" y="48" width="160" height="48" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="302" y="70" font-size="15" fill="#0b57d0" font-weight="700" text-anchor="middle">-C opt-level=3</text>
+<text x="302" y="89" font-size="14.5" fill="#14181f" text-anchor="middle">クレート全体にかかる</text>
+<path d="M302,96 V106" fill="none" stroke="#0b57d0" stroke-width="2" stroke-dasharray="4 3"/>
+
+<!-- rustc -->
+<rect x="230" y="106" width="146" height="88" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="303" y="142" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">rustc 1.101</text>
+<text x="303" y="168" font-size="14.5" fill="#14181f" text-anchor="middle">Rust の変換器</text>
+
+<path d="M378,150 H398" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#hiw-a)"/>
+
+<!-- LLVM IR -->
+<rect x="402" y="56" width="382" height="176" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="418" y="82" font-size="16" fill="#14181f" font-weight="700">LLVM IR（途中の形。関数ごとに印が付く）</text>
+<rect x="418" y="92" width="350" height="56" rx="6" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="432" y="116" font-size="16" fill="#14181f" font-weight="700">sum_plain</text>
+<text x="432" y="138" font-size="14.5" fill="#14181f">印: noinline だけ（小ささの印なし）</text>
+<rect x="418" y="156" width="350" height="64" rx="6" fill="#ffffff" stroke="#0f7b4f" stroke-width="1.5"/>
+<text x="432" y="180" font-size="16" fill="#0f7b4f" font-weight="700">sum_small</text>
+<text x="434" y="206" font-size="14.5" fill="#14181f">印: minsize, optsize, noinline</text>
+<rect x="426" y="188" width="252" height="26" rx="4" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+
+<!-- callout -->
+<rect x="16" y="300" width="366" height="86" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="30" y="326" font-size="16" fill="#14181f" font-weight="700">ここが新しい</text>
+<text x="30" y="350" font-size="15" fill="#14181f">1.101 から、関数の前の1行で</text>
+<text x="30" y="372" font-size="15" fill="#14181f">この印を関数ごとに変えられる</text>
+<path d="M382,330 H394 V190 H414" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#hiw-a)"/>
+
+<!-- down arrow to LLVM backend -->
+<path d="M487,234 V294" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#hiw-a)"/>
+
+<rect x="402" y="300" width="176" height="96" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="490" y="330" font-size="17" fill="#0f7b4f" font-weight="700" text-anchor="middle">LLVM</text>
+<text x="490" y="356" font-size="15" fill="#14181f" text-anchor="middle">最適化と機械語生成</text>
+<text x="490" y="380" font-size="14.5" fill="#14181f" text-anchor="middle">印を見て作り分ける</text>
+
+<path d="M580,348 H600" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#hiw-a)"/>
+<rect x="604" y="300" width="180" height="42" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="694" y="327" font-size="16" fill="#c2410c" font-weight="700" text-anchor="middle">x86_64 実行ファイル</text>
+<rect x="604" y="354" width="180" height="42" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="694" y="381" font-size="16" fill="#c2410c" font-weight="700" text-anchor="middle">.wasm ファイル</text>
+
+<!-- results -->
+<rect x="16" y="414" width="562" height="130" rx="8" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="32" y="440" font-size="15" fill="#14181f" font-weight="700">実測（x86_64、-C opt-level=3、関数本体）</text>
+<text x="32" y="474" font-size="15" fill="#14181f">sum_plain（属性なし）</text>
+<text x="300" y="478" font-size="22" fill="#14181f" font-weight="700">131 バイト</text>
+<text x="440" y="478" font-size="15" fill="#14181f">SIMD 命令 15 個</text>
+<path d="M32,490 H562" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="32" y="520" font-size="15" fill="#14181f">sum_small（size）</text>
+<text x="300" y="524" font-size="22" fill="#0f7b4f" font-weight="700">25 バイト</text>
+<text x="440" y="524" font-size="15" fill="#14181f">SIMD 命令 0 個</text>
+</svg>

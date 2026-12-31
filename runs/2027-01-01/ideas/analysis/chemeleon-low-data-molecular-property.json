@@ -1,0 +1,185 @@
+{
+  "id": "chemeleon-low-data-molecular-property",
+  "verdict": "go",
+  "scale": "small",
+  "reason": "CheMeleon は査読誌掲載済みで、58ベンチマークのうち Polaris 28件で勝率75%（RF 68%、Chemprop 32%）、MoleculeACE 30件で勝率97%（RF 50%）と、低データでの優位を原典で確認できた。モデル・重み・依存ライブラリが MIT/BSD の寛容ライセンスで無料のため数人・数千万円規模で MVP が作れ、CheMeleon を前面に出した商用サービスは今回の検索では見つからず、日本語・オンプレ・伴走の組み合わせで国内の中小研究部門に入る余地がある。ただし評価は創薬寄りの物性・活性に偏っており素材/化粧品用途は未検証、Zenodo 上の学習済み重みのライセンス表示も未確認なので、用途の限定と重みの現物確認が条件。",
+  "evidence_tasks": [
+    {
+      "name": "Polaris / TDC ベンチマーク 28件（溶解度・生理学的性質・生物物理など）",
+      "input_output": "入力は分子1つの構造（SMILES）。出力はデータセットごとに定義された物性値の回帰または分類で、指標は0〜1（1が最良）に揃えてある。テスト集合はデータ作成者が決めた固定のものを使う。",
+      "compared": "学習データとテスト集合を共通にし、モデル（分子の表し方）だけを7通りに変えた。CheMeleon（PubChem 100万分子の Mordred 記述子1,613個で事前学習した D-MPNN）／Chemprop（同一アーキテクチャを乱数初期値から学習＝事前学習の効果だけを見る対照）／Random Forest（Morgan count fp 2048次元・半径2＋RDKit 物理化学記述子）／fastprop（Mordred 記述子を直接入れた浅い全結合）／minimol／MoLFormer／MolCLR。seed を変えた5回の繰り返しで Tukey HSD（α=0.05）。どのモデルもハイパーパラメータ最適化は行っていない。結果は CheMeleon 21勝/75%、minimol 20勝/71%、RF 19勝/68%、Chemprop 9勝/32%。",
+      "quote": "Chemprop Yang et al. (2019): A standard D-MPNN initialized with random weights. This model serves as a direct baseline to evaluate the impact of our pre-training methodology on the same core architecture.",
+      "fit": "partial",
+      "gap": "「分子構造から物性を当てて候補を絞る」作業は用途と同じだが、ベンチマークの中身は創薬寄り（溶解度・ADMET・生理学的性質）で、素材や化粧品で欲しい粘度・耐熱性などは評価に含まれない。",
+      "source": "https://arxiv.org/abs/2506.15792"
+    },
+    {
+      "name": "MoleculeACE ベンチマーク 30アッセイ（ChEMBL の生物活性、activity cliff）",
+      "input_output": "入力は分子構造（SMILES）、出力は特定の生体標的に対する生物活性値（効力）の回帰。小さな構造変化で活性が急落する cliff 分子を正しく予測できるかを見る。",
+      "compared": "Polaris で上位だった CheMeleon・RF・minimol の3モデルを同じ分割で比較。分割は MoleculeACE 原論文に従い化学シリーズ単位でまるごと訓練側かテスト側に振り分け、テスト集合全体と cliff 部分集合それぞれの RMSE を5分割交差検証で算出、片側t検定（α=0.05）で cliff と非 cliff の差を検定。結果はテスト集合全体で CheMeleon 29勝/30（97%）、RF 15勝（50%）、minimol 12勝（40%）、cliff 部分集合では CheMeleon 30勝/30（100%）、RF 20勝（67%）。",
+      "quote": "van Tilborg et al. partition these chemical series in whole into either training or testing sets.",
+      "fit": "partial",
+      "gap": "標的タンパクへの生物活性を少数の実測から当てる問題で、創薬・農薬の候補絞り込みとは同じだが、素材・化粧品の物性予測とは測っている対象が違う。",
+      "source": "https://arxiv.org/abs/2506.15792"
+    },
+    {
+      "name": "ToxCast エンドポイントでの kNN プロービング（参考・補助）",
+      "input_output": "入力は分子構造、出力は米EPA ToxCast の in vitro アッセイ20エンドポイントの活性有無を、埋め込み空間の近傍から推定（read-across）した balanced accuracy・感度・特異度。",
+      "compared": "CheMeleon・Chemprop の学習済み埋め込みと、Morgan count フィンガープリント・物理化学記述子（RF が使うもの）を入れ替えて比較。5分割交差検証、ランダム分割と凝集クラスタリング分割の両方。",
+      "quote": "We applied kNN probing to 20 challenging endpoints (balanced accuracies between ~0.6 and 0.8) from ToxCast Database, reflecting real-world scenarios",
+      "fit": "partial",
+      "gap": "具体的な数値が本文に示されず図に委ねられているため補助情報にとどめた。毒性スクリーニングという用途自体は候補絞り込みと近いが、規制提出には使えない。",
+      "source": "https://arxiv.org/abs/2506.15792"
+    }
+  ],
+  "market": [
+    {
+      "figure": "2030年に世界7兆2,000億円、国内6,000億円（2050年には世界74兆5,000億円、国内6兆4,900億円）",
+      "scope": "「AI・データ駆動型材料開発（MI）」＝材料開発プロセスに適用される AI データ解析システムへの投資額ベース。化学・半導体・電池・製薬などが対象（矢野経済研究所、2026-10-28）",
+      "source": "https://www.yano.co.jp/press-release/show/press_id/4179"
+    },
+    {
+      "figure": "2025年1億7,040万ドル → 2030年4億1,040万ドル、CAGR 19.2%",
+      "scope": "material informatics 市場のソフト／サービス売上ベース（MarketsandMarkets、2025-03-03 公表）",
+      "source": "https://www.prnewswire.co.uk/news-releases/material-informatics-market-worth-410-4-million-in-2030---exclusive-report-by-marketsandmarkets-302389751.html"
+    },
+    {
+      "figure": "2025年度の企業研究費 医薬品製造業1兆7,683億円（全体の9.6%、売上高比10.97%で製造業最高）、化学工業1兆767億円（5.9%、うち化粧品・歯磨等の「その他の化学工業」2,953億円）",
+      "scope": "日本国内の産業別研究開発費（総務省統計局 2026年科学技術研究調査 結果の概要 表2-2・表2-3）",
+      "source": "https://www.stat.go.jp/data/kagaku/kekka/kekkagai/pdf/2026ke_gai.pdf"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "MI-6（実験計画SaaS「miHub」）",
+      "url": "https://thebridge.jp/2023/05/mi-6-series-a-round-funding",
+      "difference": "2023-05 にシリーズA 6.5億円・累計約14億円、化学/素材関連100社超が利用。主戦場は配合・プロセス条件の実験計画で、CheMeleon は分子構造そのものから低データの物性・活性を当てる別の入口。代替ではなく隣接"
+    },
+    {
+      "name": "Matlantis（Preferred Computational Chemistry / PFN＋ENEOS）",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2107/07/news047.html",
+      "difference": "原子レベルシミュレーションを SaaS で提供（価格は個別見積で非公開、試用版あり）。物理計算では出せない実験依存の物性（活性・毒性）を、自社の少数の実測から当てられる点が違う"
+    },
+    {
+      "name": "Schrödinger LiveDesign ML",
+      "url": "https://www.schrodinger.com/platform/products/livedesign-ml/",
+      "difference": "中央データリポジトリと一体の大企業向け創薬プラットフォーム（価格非公開・デモ申込制）。実測が数百行の CSV しかない研究部門には過大で、CSV 投入だけで始められる軽い導線が差別化になる"
+    },
+    {
+      "name": "Chemprop / CheMeleon 本体（OSS）",
+      "url": "https://github.com/JacksonBurns/chemeleon",
+      "difference": "MIT License で無料、Chemprop 2.2.0 以降が重みを自動取得。競合であり原材料でもあるため、価値はモデルではなくデータ整形・適用範囲判定・検証設計・日本語報告・オンプレ実行という運用側に置く"
+    }
+  ],
+  "business_models": [
+    {
+      "name": "ノーコード SaaS 月額＋データサイエンス人材によるカスタマーサクセス",
+      "example": "MI-6 miHub（ウェビナー中心のリード獲得と伴走支援）",
+      "url": "https://thebridge.jp/2023/05/mi-6-series-a-round-funding"
+    },
+    {
+      "name": "SaaS＋個別見積＋無償試用期間",
+      "example": "Matlantis（Preferred Computational Chemistry）",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2107/07/news047.html"
+    },
+    {
+      "name": "オープンウェイト（無料）＋導入・検証・運用で課金する商用サポート",
+      "example": "CheMeleon / Chemprop が MIT License で無料公開されている状況を前提にした形",
+      "url": "https://github.com/JacksonBurns/chemeleon"
+    }
+  ],
+  "delivery": [
+    "Web アプリ: 研究者が実験記録 CSV（SMILES＋実測値）を投入すると、交差検証成績・予測値・不確かさ・適用範囲外の警告・次に試すべき分子の並び替えを返す。週次の実験計画会議の前に使う",
+    "オンプレ／顧客 VPC 配布のコンテナ版: 分子構造を社外に出せない企業の知財・情シス審査を通すための同等機能",
+    "API／ELN・化合物登録システムへのプラグイン: 化合物を登録した時点で予測値が自動で付く運用"
+  ],
+  "stack": [
+    "CheMeleon 学習済み重み（Chemprop 2.2.0 以降から自動取得、MIT License）",
+    "Chemprop（PyTorch / Lightning）",
+    "RDKit、mordredcommunity（BSD-3）による記述子計算",
+    "scikit-learn の Random Forest（Morgan count fingerprint）を常時併走させる比較ベースライン",
+    "Polaris（評価・分割手順の型）、公開データ PubChem / ChEMBL / ToxCast",
+    "GPU 1枚（L4/A10 クラス）の東京リージョン環境＋顧客 VPC 配布、推論は CPU 可",
+    "不確かさ推定（アンサンブル・分位点回帰）と適用範囲（applicability domain）判定の自前実装"
+  ],
+  "checks": [
+    {
+      "item": "顧客の課題の強さ",
+      "grade": "△",
+      "why": "MIT News では製薬企業が「物性をモデル化する時はまず CheMeleon から」と全社通知し、OpenADMET コンテスト上位20件中9件が使用。ただし事例は大手製薬で、狙う国内中小研究部門の痛みの強さは出典で確認できていない",
+      "source": "https://news.mit.edu/2026/how-to-predict-molecule-behavior-with-scant-data-1106"
+    },
+    {
+      "item": "市場規模と成長",
+      "grade": "○",
+      "why": "material informatics は 2025年1.704億ドル→2030年4.104億ドル・CAGR 19.2%（MarketsandMarkets）、広義の AI 材料開発は2030年国内6,000億円・世界7兆2,000億円（矢野経済研究所）。国内母数として医薬品製造業1兆7,683億円・化学工業1兆767億円の研究費（総務省）",
+      "source": "https://www.prnewswire.co.uk/news-releases/material-informatics-market-worth-410-4-million-in-2030---exclusive-report-by-marketsandmarkets-302389751.html"
+    },
+    {
+      "item": "競合と差別化",
+      "grade": "△",
+      "why": "MI-6・Matlantis・Schrödinger が隣接するが、それぞれ配合の実験計画／原子レベル計算／大企業向け統合基盤が主戦場で、「分子構造から低データの物性・活性を当てる軽量サービス」は空いている。CheMeleon を前面に出した商用サービスも今回の検索では未発見。モデルが無料である以上、価値を運用側に置くという条件付き",
+      "source": "https://thebridge.jp/2023/05/mi-6-series-a-round-funding"
+    },
+    {
+      "item": "技術の成熟度（TRL）",
+      "grade": "○",
+      "why": "TRL 6〜7相当。査読誌 JCIM 掲載（2026-09-14）、58ベンチマークで検証、Chemprop 2.2.0 に統合済みで重みは自動取得、複数の製薬企業が実務で常用",
+      "source": "https://arxiv.org/abs/2506.15792"
+    },
+    {
+      "item": "必要な資金と期間",
+      "grade": "○",
+      "why": "モデル・重み・ライブラリが無料で、微調整は GPU 1枚規模。数人・数百万〜数千万円で MVP と有償 PoC に到達できる",
+      "source": "https://github.com/JacksonBurns/chemeleon"
+    },
+    {
+      "item": "規制・法務",
+      "grade": "△",
+      "why": "予測自体は医療機器にも個人情報にも該当しない。ただし化審法の新規化学物質届出には分解度・蓄積性・変異原性・一般毒性などの試験成績の提出が必要で、予測値は代替できない。顧客の分子構造は営業秘密のため秘密保持とオンプレ／VPC 実行が条件",
+      "source": "https://www.env.go.jp/chemi/info/shinki/manual.pdf"
+    },
+    {
+      "item": "知財とライセンス",
+      "grade": "△",
+      "why": "Chemprop は MIT License、CheMeleon リポジトリも MIT License、mordredcommunity は BSD-3、PubChem は NIH の無償公開、論文も permissively licensed と明記。一方 Zenodo 上の学習済み重み（10.5281/zenodo.15426600）のライセンス表示は Zenodo の 429/403 により確認できず、MIT の特許有無も未確認。商用前の現物確認が条件",
+      "source": "https://raw.githubusercontent.com/JacksonBurns/chemeleon/main/LICENSE"
+    },
+    {
+      "item": "販売チャネル",
+      "grade": "△",
+      "why": "研究部門への既存チャネルを持たない状態から始まる。先行の MI-6 が週次ウェビナー＋データサイエンス人材のカスタマーサクセスという型を公開しており模倣可能だが、自社での有効性は未検証",
+      "source": "https://thebridge.jp/2023/05/mi-6-series-a-round-funding"
+    },
+    {
+      "item": "収益性（単価・継続性）",
+      "grade": "△",
+      "why": "モデルが無料 OSS のためツール単体では値付けが難しく、PoC（単発・高単価）から月額運用への移行が成立するかが鍵。Matlantis も Schrödinger も価格非公開で相場を出典で確かめられない",
+      "source": "https://monoist.itmedia.co.jp/mn/articles/2107/07/news047.html"
+    },
+    {
+      "item": "主なリスクと打ち手",
+      "grade": "△",
+      "why": "①顧客が自力で無料 Chemprop を回せる→検証設計・適用範囲・不確かさ・社内説明まで含めて売る。②素材・化粧品の物性では未検証（論文の評価は創薬寄り）→初期顧客を低分子の活性・ADMET 系に絞る。③2位 minimol との差が21勝対20勝と小さい→CheMeleon・RF・minimol を常時併走させ勝った方を使う。④重みのライセンス未確認→現物確認、必要なら PubChem から自前で再事前学習",
+      "source": "https://arxiv.org/abs/2506.15792"
+    }
+  ],
+  "sources": [
+    "https://news.mit.edu/2026/how-to-predict-molecule-behavior-with-scant-data-1106",
+    "https://arxiv.org/abs/2506.15792",
+    "https://arxiv.org/html/2506.15792",
+    "https://pubs.acs.org/jcisd8/article/66/17/10692/5250516/Deep-Learning-Foundation-Models-for-Low-Data",
+    "https://github.com/JacksonBurns/chemeleon",
+    "https://raw.githubusercontent.com/JacksonBurns/chemeleon/main/LICENSE",
+    "https://raw.githubusercontent.com/chemprop/chemprop/main/LICENSE.txt",
+    "https://raw.githubusercontent.com/JacksonBurns/mordred-community/main/LICENSE",
+    "https://www.yano.co.jp/press-release/show/press_id/4179",
+    "https://www.prnewswire.co.uk/news-releases/material-informatics-market-worth-410-4-million-in-2030---exclusive-report-by-marketsandmarkets-302389751.html",
+    "https://www.stat.go.jp/data/kagaku/kekka/kekkagai/pdf/2026ke_gai.pdf",
+    "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121130.html",
+    "https://thebridge.jp/2023/05/mi-6-series-a-round-funding",
+    "https://monoist.itmedia.co.jp/mn/articles/2107/07/news047.html",
+    "https://www.schrodinger.com/platform/products/livedesign-ml/",
+    "https://www.env.go.jp/chemi/info/shinki/manual.pdf"
+  ]
+}

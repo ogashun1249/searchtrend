@@ -1,0 +1,53 @@
+{
+  "verdict": "pass",
+  "scores": {
+    "research": 5,
+    "novelty": 5,
+    "market_data": 5,
+    "differentiation": 4,
+    "viability": 4,
+    "beginner_friendly": 4,
+    "no_hype": 5,
+    "product_concrete": 5,
+    "figures": 5
+  },
+  "issues": [
+    {
+      "severity": "should",
+      "where": "### 競合と実装例 の MI-6 行「配合やプロセス条件の実験計画 SaaS。2023年5月にシリーズA 6.5億円、累計約14億円。化学・素材関連100社超が利用」",
+      "problem": "出典は「MI-6 が化学・素材関連100社超・200プロジェクト超に提供」と会社単位で書いており、miHub というプロダクト単位の利用社数とは書いていない。表の見出しが「MI-6「miHub」」なので、miHub の利用社数のように読める。",
+      "fix": "「MI-6 として化学・素材関連100社超、200プロジェクト超（miHub 単独の社数は非公表）」のように、会社単位の数字だと分かる書き方にする。",
+      "evidence": "https://thebridge.jp/2023/05/mi-6-series-a-round-funding"
+    },
+    {
+      "severity": "should",
+      "where": "### ここが新しい の表「Polaris / TDC 28件の勝率」「MoleculeACE 30件（活性予測）」",
+      "problem": "Polaris / TDC / MoleculeACE が何なのか（公開されている評価用データセット集で、誰が作ったどういう問題か）が本文にないまま表に出てくる。初めて学ぶ人は「28件」「30件」が何の件数かを推測で読むことになる。",
+      "fix": "表の前に1〜2文で「Polaris と TDC は溶解度や ADMET などの公開データセット集、MoleculeACE は ChEMBL の生物活性データを activity cliff 込みで集めた評価セット」と足し、「28件」「30件」がデータセット数であることを明示する。",
+      "evidence": "検討メモ 2.2・3.2（runs/2027-01-01/ideas/analysis/chemeleon-low-data-molecular-property.md 22〜35行）"
+    },
+    {
+      "severity": "should",
+      "where": "「見どころは、同じネットワークを乱数から学習した Chemprop との差です。」",
+      "problem": "Chemprop の初出がここで、ライブラリ名でありベースラインモデル名でもあることが説明されていない。下の「技術スタック」「競合と実装例」まで読まないと正体が分からない。",
+      "fix": "初出に {{Chemprop|分子の性質を予測する D-MPNN を扱う代表的なオープンソースのライブラリ。CheMeleon の重みも 2.2.0 以降から使える}} のようなホバーを付けるか、本文で一言添える。",
+      "evidence": "検討メモ 1.1（Chemprop 2.2.0 以降に組み込まれ、重みは自動ダウンロード）"
+    },
+    {
+      "severity": "should",
+      "where": "「実務で効くと知られているのに、売り物として包んだ事業者がいない状態です。」",
+      "problem": "空白市場の断定に近い読み味になる。根拠は「2027-01-01 時点の自前の検索で見つからなかった」ことだけで、直前に条件は書かれているものの、文自体は言い切りになっている。",
+      "fix": "「今回の検索の範囲では、売り物として包んだ事業者は見つかりませんでした」のように、検索範囲の限定を文中に残す。",
+      "evidence": "検討メモ 3「2027-01-01 時点の英語・日本語の検索では…見つからなかった」"
+    }
+  ],
+  "checked_urls": [
+    "https://news.mit.edu/2026/how-to-predict-molecule-behavior-with-scant-data-1106",
+    "https://arxiv.org/abs/2506.15792",
+    "https://www.prnewswire.co.uk/news-releases/material-informatics-market-worth-410-4-million-in-2030---exclusive-report-by-marketsandmarkets-302389751.html",
+    "https://www.yano.co.jp/press-release/show/press_id/4179",
+    "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121130.html",
+    "https://thebridge.jp/2023/05/mi-6-series-a-round-funding",
+    "https://www.stat.go.jp/data/kagaku/kekka/kekkagai/pdf/2026ke_gai.pdf"
+  ]
+}

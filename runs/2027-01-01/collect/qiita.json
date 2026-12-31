@@ -1,0 +1,384 @@
+{
+ "group": "qiita",
+ "collected_at": "2026-12-31T23:30:00Z",
+ "items": [
+  {
+   "title": "GPT-6.3 Astraが賢すぎて将棋AI界が壊れそう",
+   "summary_ja": "将棋ソフト「やねうら王」の作者が、OpenAIのGPT-6.3 Astraを使うことで将棋AIの学習器が急速に改良されていると書いた。",
+   "urls": [
+    "https://yaneuraou.yaneu.com/2026/12/31/astra-6-3-is-breaking-shogi-ai/"
+   ],
+   "published": "2026-12-31",
+   "signals": "はてブ 145（it ホットエントリ）",
+   "impact": "OpenAIの最新モデルが、専門的なGPU学習コードの改良に使われた事例。",
+   "entities": [
+    "GPT-6.3 Astra",
+    "やねうら王",
+    "tatara",
+    "NNUE"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "「AIくささ」の指摘まとめ 2026年版",
+   "summary_ja": "AIが書いた日本語の「AIくささ」が話題。指摘される表現を整理した記事、禁止語を書き込み直後に自動チェックする自作ツール(ja-wording-kit)の記事、脱臭スキルのGistが同時期に出た。",
+   "urls": [
+    "https://qiita.com/piijey/items/5e60a15028b305d2f285",
+    "https://qiita.com/nogataka/items/c0e892ba919e4d59c3a1",
+    "https://gist.github.com/sevenc-nanashi/91ae13582b261e5105a9b635f27af107"
+   ],
+   "published": "2026-12-30",
+   "signals": "Qiita いいね44/ストック24、はてブ80（piijey）。ツール記事はいいね10。Gistははてブ27・スター77（Gistの中身は「ユーザー自身に書くよう指示する」という一文の冗談スキル）",
+   "impact": "生成AIで日本語文書を書く利用者全般に関わる国内の話題。",
+   "entities": [
+    "Claude Code",
+    "ja-wording-kit",
+    "Agent Skills"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "2026年 AIハーネスの学びをまとめてみた",
+   "summary_ja": "AIエージェントに決まりを守らせるには、AGENTS.mdへの記述よりhooksで操作を止める方がよい、などの開発ハーネスの知見をまとめた記事。",
+   "urls": [
+    "https://zenn.dev/kamo_tomoki/articles/cd95c872fda4fc"
+   ],
+   "published": "2026-12-29",
+   "signals": "Zenn いいね122/ブックマーク74",
+   "impact": "コーディングエージェント利用者全般に共通する運用課題。",
+   "entities": [
+    "Claude Code",
+    "hooks",
+    "AGENTS.md"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "私の AGENTS.md を紹介します",
+   "summary_ja": "個人用AGENTS.mdの中身を公開し、Claude Code・Codex・Copilotの設定ファイルからシンボリックリンクで共有する方法を紹介。",
+   "urls": [
+    "https://qiita.com/magicant/items/bff8b34fe1d9093b020e"
+   ],
+   "published": "2026-12-30",
+   "signals": "Qiita いいね44/ストック29",
+   "impact": "複数のコーディングエージェントで指示を共有する方法。",
+   "entities": [
+    "AGENTS.md",
+    "Codex",
+    "GitHub Copilot",
+    "Claude Code"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "AI前提の開発が辛すぎるので、生き残るために色々と工夫した2026年",
+   "summary_ja": "AIの大量の出力をさばく負担と短納期に対し、有料プランの変更などで行った工夫を紹介した振り返り。",
+   "urls": [
+    "https://zenn.dev/tenkei/articles/f38419c42e18ab"
+   ],
+   "published": "2026-12-29",
+   "signals": "Zenn いいね88/ブックマーク47",
+   "impact": "AI前提の開発で働き方の負担が増えるという開発者の声。",
+   "entities": [
+    "Claude Max",
+    "Opus 5.5",
+    "Codex"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "Meta「Muse」の危険性と安全設定｜垢BAN・無断購入・住所バレの自衛策",
+   "summary_ja": "MetaのAIエージェント「Muse」について報告されている不具合事例（アカウント停止、情報漏れ、無断購入など）と対策設定をまとめた記事。一部は有料。",
+   "urls": [
+    "https://studiomasakaki.com/articles/13180167/"
+   ],
+   "published": "2026-12-30",
+   "signals": "はてブ 299",
+   "impact": "MetaのAIエージェントの利用者向けの安全性の問題。事例は記事の紹介で一次確認はしていない。",
+   "entities": [
+    "Meta Muse",
+    "Tailscale"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "正月はMuse Gadgetsで遊ぼう！インストールがすごく簡単になってるよ！",
+   "summary_ja": "MetaのMuse Gadgets SDKを、ブラウザだけでM5Stackなどのボードに導入できる手順を紹介。",
+   "urls": [
+    "https://qiita.com/moritalous/items/a7f55bef430f38bafc63"
+   ],
+   "published": "2026-12-30",
+   "signals": "Qiita いいね8/ストック2",
+   "impact": "AIエージェントを電子工作の端末につなぐMetaの開発キット。",
+   "entities": [
+    "Muse Gadget SDK",
+    "M5Stack"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Claude Codeがあるのに、Dotsも使うの？ みのるん式の使い分け術",
+   "summary_ja": "OpenAIのパーソナルエージェントDotsと、Claude Codeの使い分けを紹介した記事。",
+   "urls": [
+    "https://qiita.com/minorun365/items/e32f889f2303914ec0b0"
+   ],
+   "published": "2026-12-31",
+   "signals": "Qiita いいね18/ストック7（人気の記事フィード掲載）",
+   "impact": "OpenAIとAnthropicのエージェント製品の使い分け事例。",
+   "entities": [
+    "OpenAI Dots",
+    "Claude Code"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "【年末総括】AIエージェント創成期をふりかえろう！ 2023〜2026年のハイライトまとめ",
+   "summary_ja": "2023年からの生成AIとAIエージェントの出来事を年ごとに振り返った記事。",
+   "urls": [
+    "https://qiita.com/minorun365/items/3086a0256dd118caade6"
+   ],
+   "published": "2026-12-30",
+   "signals": "Qiita いいね36/ストック18",
+   "impact": "国内開発者向けの年末総括。",
+   "entities": [
+    "AIエージェント"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "認証と認可の違いを、WHEREの書き忘れから学ぶ",
+   "summary_ja": "認可の確認（WHERE条件）を書き忘れると他人のデータが見える問題と、DB側でも防ぐ考え方を解説。",
+   "urls": [
+    "https://qiita.com/Pigeon_gate/items/c218c0519eb43f977769"
+   ],
+   "published": "2026-12-29",
+   "signals": "Qiita いいね34/ストック13",
+   "impact": "Webアプリ開発者全般に関わる基本的な脆弱性。",
+   "entities": [
+    "認可",
+    "SQL",
+    "Webセキュリティ"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "ワンタイムパスワードはフィッシングを防げないのに、パスキーはなぜ防げるのか",
+   "summary_ja": "パスキーがRP IDに結びつくことで偽サイトを止める仕組みを、手元のChromeで架空サイトを使って確かめた解説。",
+   "urls": [
+    "https://zenn.dev/loglass/articles/acbc2877bf6d42"
+   ],
+   "published": "2026-12-30",
+   "signals": "Zenn いいね30/ブックマーク11、はてブ27",
+   "impact": "パスキー(WebAuthn)は主要ブラウザ・サービスで使われるW3C標準。",
+   "entities": [
+    "パスキー",
+    "WebAuthn",
+    "Chrome"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Cryptographic Algorithm Transition Timelines | CSRC（NIST曲線P-256はいつまで使えるのか？）",
+   "summary_ja": "NISTが2026年12月30日に暗号アルゴリズムの移行スケジュールを改定し、Qiita記事によればP-256などは署名生成と新規の鍵確立が2028年初から不可になる。",
+   "urls": [
+    "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+    "https://qiita.com/satokan3/items/ad51db0e73351d2ef92d"
+   ],
+   "published": "2026-12-30",
+   "signals": "はてブ 16、Qiita いいね3",
+   "impact": "米国標準の改定で、TLSや署名を使う世界中のシステムと調達に影響しうる。",
+   "entities": [
+    "NIST",
+    "P-256",
+    "Ed25519",
+    "耐量子暗号"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "CRYPTREC暗号リスト改定：「Category 3以上を推奨」でML-DSA-44は使えなくなるのか",
+   "summary_ja": "2026年12月25日公表のCRYPTREC暗号リスト改定でML-DSAとSLH-DSAが追加された。記事はML-DSA-44が禁止ではないことを意見募集の回答から確認している。",
+   "urls": [
+    "https://qiita.com/satokan3/items/236c064dc12b5b55d351"
+   ],
+   "published": "2027-01-01",
+   "signals": "Qiita いいね3（人気の記事フィード掲載）",
+   "impact": "日本の政府調達の暗号選定に影響する。",
+   "entities": [
+    "CRYPTREC",
+    "ML-DSA",
+    "SLH-DSA"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Lambda MicroVMsの自動再開を使うときの注意点。止めたあと最初につなぐと、12台すべてでエラーになった",
+   "summary_ja": "AWS Lambda MicroVMsの停止・再開を実測した記事。2回目以降の再開は中央値約0.58秒だが、起動後の初回再開は試した12台すべてで502が返った。",
+   "urls": [
+    "https://qiita.com/Haradasn/items/890fbdfaca196db9a73c"
+   ],
+   "published": "2026-12-31",
+   "signals": "Qiita いいね6/ストック1",
+   "impact": "AIエージェントの実行環境に使うAWSのサーバーレスVMの挙動。",
+   "entities": [
+    "AWS Lambda MicroVMs"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "ループエンジニアリングのコツ。AIに点数で選ばせると、良くなった版を捨ててしまう場合がある",
+   "summary_ja": "AIだけで生成・評価・修正を繰り返して画像(3D表現)を改善した実験で、合否の決め方によって結果が変わることを示した記事。",
+   "urls": [
+    "https://qiita.com/Haradasn/items/7d912498b69c6a7b345c"
+   ],
+   "published": "2026-12-30",
+   "signals": "Qiita いいね6/ストック4",
+   "impact": "エージェントの自律改善ループの評価方法に関する知見。",
+   "entities": [
+    "ループエンジニアリング",
+    "AIエージェント"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "M5 Max 128GBでローカルLLM 3種にPythonを修正させたら、AIが書いたテストのほうにバグがあった",
+   "summary_ja": "128GBのMacでローカルLLM3種にPythonのバグ修正をさせ、生成テスト153本のうち元のバグの再現を確認できたのは75本だったと報告。",
+   "urls": [
+    "https://qiita.com/jiro227097/items/7b24c5aac87aa47e1c5d"
+   ],
+   "published": "2026-12-31",
+   "signals": "Qiita いいね3",
+   "impact": "ローカルLLMとAI生成テストの信頼性の実測。",
+   "entities": [
+    "M5 Max",
+    "Qwen4",
+    "DeepSeek",
+    "Mistral"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "2026年、オンプレミスLLMは実務で使えるまでに進化した",
+   "summary_ja": "社内GPUで動くオープンモデルの1年の進化を比較し、30BのMuse Glimmer 1.5が半年前のGPT-5.5とほぼ同じベンチマークスコアだったと紹介。",
+   "urls": [
+    "https://zenn.dev/neoai/articles/2832d92c146f4b"
+   ],
+   "published": "2026-12-31",
+   "signals": "Zenn いいね23/ブックマーク2",
+   "impact": "機密データを外に出せない企業のLLM導入の選択肢に関わる。",
+   "entities": [
+    "Muse Glimmer 1.5",
+    "GPT-5.5",
+    "ローカルLLM"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Claudeやめた",
+   "summary_ja": "Claudeの有料契約を解約した筆者が、ローカルモデルやKimiなど乗り換え先の構成を紹介した個人ブログ。",
+   "urls": [
+    "https://mq1.dev/entry/P3T88MOdMBMY"
+   ],
+   "published": "2026-12-31",
+   "signals": "はてブ 23",
+   "impact": "AIサービスの乗り換えに関する利用者の声。記事中の他社への批判は筆者の主張。",
+   "entities": [
+    "Claude",
+    "Kimi K3.2 Flash"
+   ],
+   "hands_on_possible": false
+  },
+  {
+   "title": "FFT のアルゴリズムを数学的に改善した話",
+   "summary_ja": "2のべき乗の複素FFTの演算回数の主項を8/3 N log2 Nから7/3 N log2 Nに減らしたと主張し、Leanの形式化とFFTWへのパッチを公開。新規性は筆者の調べた範囲。",
+   "urls": [
+    "https://zenn.dev/genf740/articles/ef51af57052140"
+   ],
+   "published": "2026-12-29",
+   "signals": "Zenn いいね81/ブックマーク11",
+   "impact": "FFTは信号処理などで広く使う基盤アルゴリズム。独立した検証は未確認。",
+   "entities": [
+    "FFT",
+    "FFTW",
+    "Lean"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "神の存在証明に学ぶLeanの活用と限界について",
+   "summary_ja": "定理証明支援系Leanで何が検出でき何が検出できないかを、神の存在証明を題材に考えた記事。",
+   "urls": [
+    "https://zenn.dev/uzuraming/articles/22b705a5d94195"
+   ],
+   "published": "2026-12-31",
+   "signals": "Zenn いいね18/ブックマーク9、はてブ35",
+   "impact": "AI駆動開発で仕様を形式検証する関心の高まり。",
+   "entities": [
+    "Lean",
+    "BDD"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Cloudflareだけで個人用メールボックスを自作した設計とセキュリティ対策",
+   "summary_ja": "受信・保存・日本語検索・Workers AIによる自動仕分けまでをCloudflareのサービスだけで作った個人用メールの設計を解説。コードは非公開。",
+   "urls": [
+    "https://ayumax.net/ja/entry/2026/12/30/235500/"
+   ],
+   "published": "2026-12-30",
+   "signals": "はてブ 66",
+   "impact": "個人がサーバーレスでメール基盤を持つ構成例。",
+   "entities": [
+    "Cloudflare Workers",
+    "Workers AI"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "ChromeにもFirefoxにも依存しないブラウザ「Ladybird」のWindows版がついに登場したので使ってみた",
+   "summary_ja": "独自エンジンのブラウザLadybirdが2026年12月30日にWindows用アルファ版を公開し、GIGAZINEが試用した。",
+   "urls": [
+    "https://gigazine.net/news/20261231-ladybird-windows/"
+   ],
+   "published": "2026-12-31",
+   "signals": "はてブ 20",
+   "impact": "Blink・Gecko・WebKit以外の独立ブラウザエンジンが最大のデスクトップOSに対応。",
+   "entities": [
+    "Ladybird"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "GitHub - OWASP/cve-lite-cli",
+   "summary_ja": "JavaScript・TypeScript・Pythonのロックファイルを手元で走査し、OSVと照合する脆弱性スキャナー（OWASPのリポジトリ）がはてブに掲載された。要約ははてブ掲載の見出し（リポジトリの説明文）による。",
+   "urls": [
+    "https://b.hatena.ne.jp/entrylist/it.rss"
+   ],
+   "published": null,
+   "signals": "はてブ 13",
+   "impact": "依存パッケージの脆弱性確認を開発者の手元で行える。",
+   "entities": [
+    "CVE Lite CLI",
+    "OSV",
+    "SBOM"
+   ],
+   "hands_on_possible": true
+  },
+  {
+   "title": "Copilot code reviewの課金先が12月30日から組織に変わった、休み明けに確認する設定と予算",
+   "summary_ja": "2026年12月30日から、課金先未選択の組織ではCopilot code reviewがOrganizationに課金される初期設定になった。",
+   "urls": [
+    "https://zenn.dev/headwaters/articles/copilot-code-review-billing-organization"
+   ],
+   "published": "2026-12-31",
+   "signals": "Zenn いいね2/ブックマーク2",
+   "impact": "Copilot Business・Enterpriseを使う企業の請求に影響する。",
+   "entities": [
+    "GitHub Copilot code review"
+   ],
+   "hands_on_possible": false
+  }
+ ],
+ "unreachable": [],
+ "notes": "6つのフィード/APIはすべてcurlで取得できた。Qiita APIのstocks:>30検索は直近分を含まなかったため、人気の記事フィードの項目を個別APIで確認した。元日前後で年末の振り返り記事が多い。はてブ数・いいね数は取得時点の値。cve-lite-cliはリポジトリ本体を開けず(実行環境のGitHubアクセス制限)、はてブのフィードの見出しだけが根拠。 開いていないリンク先（GitHubリポジトリ等）はurlsに入れていない。"
+}
