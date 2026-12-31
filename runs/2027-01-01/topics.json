@@ -1,0 +1,32 @@
+{
+  "week": "2027-01-01",
+  "topics": [
+    {
+      "slug": "rust-1-101-function-opt-level",
+      "title_idea": "Rust 1.101 の #[optimize] を x86_64 と WebAssembly で実測する",
+      "why_trending": "Rust 1.101.0 が 2026-12-24 公開。関数ごとに最適化の方針を選ぶ属性が安定版に入った。会議の決定 d-20261225-5 で承認済みの題材",
+      "impact": {"score": 4, "why": "Rust は世界中の基盤ソフトに使われ、コンパイラの安定版に入った機能は全利用者に効く"},
+      "buzz": {"score": 3, "ja": [], "global": ["HN 175pt/32コメント（1.101 リリース全体への反応。属性だけへの反応ではない）: https://news.ycombinator.com/item?id=51037898"], "well_known_product": true},
+      "value": {"innovation": "△ コンパイラの新しい調整の手段", "applications": "○ WebAssembly、組み込み、配布サイズを減らしたい CLI", "easy_to_try": "○ rustup だけ", "business": "△ 配布サイズと処理時間の節約", "easy_to_adopt": "○ 関数の前に1行足す"},
+      "evidence": [{"source": "meeting", "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"}, {"source": "it_news", "url": "https://news.ycombinator.com/item?id=51037898"}],
+      "verify_plan": "会議の決定 d-20261225-5 と runs/2026-12-25/meeting/proposals_v2.json の p5.how に従う。(1) opt-level=3 で SIMD になる関数を2つ（二乗和、配列の書き換え）、ならない関数を2つ（前の値に依存する計算、分岐の多い文字列の処理）を用意し、SIMD の有無を命令で確かめる。(2) opt-level 3・s・z と属性4通り（なし・speed・size・none）を x86_64 と wasm32（simd128 あり/なし）で測る。(3) 速さは順番を入れ替えて各10回の中央値と幅。wasm は Node.js で動かす。幅が重なる差は「差なし」と書く。(4) 大きさは関数ごとの命令の量と、デバッグ情報を除いたファイルで測る。(5) 計測は30分以内。提案の準備の数値は使わず測り直す。",
+      "official_claims": [],
+      "search_keywords": ["Rust 1.101", "optimize 属性", "rust wasm サイズ 最適化"],
+      "competition": {"ja_hands_on_articles": 0, "urls": ["https://rustwasm.github.io/book/reference/code-size.html", "https://rust-lang.github.io/rfcs/2412-optimize-attr.html"], "gaps": "既存は全体の opt-level の話と属性の設計文書だけで、安定版での関数ごとの実測が無い", "our_angle": "「全体を s にして speed を足す」と「全体を 3 にして size を足す」のどちらがよいかを、測った関数の範囲で答える"},
+      "affiliate_angle": "Rust の入門書 / WebAssembly の学習サービス",
+      "apply_angle": "WebAssembly で配布サイズを削りたいが一部の処理だけ速くしたい場面、組み込みや CLI の配布サイズ削減。既存のコードには関数の前に1行足すだけで試せる"
+    }
+  ],
+  "agenda_used": [
+    {"id": "d-20261225-5", "used": true, "note": "この回で採用。公式値が無いため official_claims は空"},
+    {"id": "d-20261231-1", "used": false, "note": "Ansible Galaxy の題材は、侵害された配布元の改ざんを模擬する工程を含み、今回の実行では安全面の判断で着手しなかった。次の回に持ち越す"},
+    {"id": "d-20261229-1", "used": false, "note": "FastAPI は 01-05 を目安（順番どおり）"}
+  ],
+  "runner_up": [
+    {"slug": "ansible-galaxy-tamper-detection", "impact": 5, "reason": "policy", "note": "d-20261231-1。改ざんを模擬する工程があり、今回は着手しなかった。会議で扱いを決め直す"},
+    {"slug": "fastapi-mcp-support", "impact": 4, "reason": "policy", "note": "d-20261229-1。01-05 を目安"},
+    {"slug": "nist-crypto-transition-ec256", "impact": 5, "reason": "other", "note": "HN 694pt。手元で測れるのは鍵生成の時間程度で、切り口が弱い"},
+    {"slug": "niri-26-12", "impact": 2, "reason": "low_buzz", "note": "GUI が要る"},
+    {"slug": "nuxt-4-7-webmcp", "impact": 3, "reason": "other", "note": "InfoQ のみ。次点"}
+  ]
+}
