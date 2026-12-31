@@ -31,8 +31,8 @@
       "note": "html-builder: 1280/390 ok (ja,en; articles=2 ideas=0 explore=1、修正2件、表示の問題は残り0件)"
     },
     "publish": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "987c32e。日英とも200"
     },
     "scout": {
       "status": "done",
@@ -79,8 +79,8 @@
       "note": "html-builder: 1280/390 ok (ja,en; articles=2 ideas=0 explore=1、修正2件、表示の問題は残り0件)"
     },
     "explore_publish": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "987c32e。日英とも200"
     },
     "meeting_brief": {
       "status": "pending",
@@ -399,7 +399,19 @@
       "stage": "explore_publish",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2026-12-31T00:18:38+00:00",
+      "stage": "publish",
+      "status": "done",
+      "note": "987c32e。日英とも200"
+    },
+    {
+      "at": "2026-12-31T00:18:38+00:00",
+      "stage": "explore_publish",
+      "status": "done",
+      "note": "987c32e。日英とも200"
     }
   ],
-  "updated_at": "2026-12-31T00:15:04+00:00"
+  "updated_at": "2026-12-31T00:18:38+00:00"
 }
