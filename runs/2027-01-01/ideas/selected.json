@@ -1,0 +1,101 @@
+{
+  "date": "2027-01-01",
+  "selected": [
+    {
+      "id": "chemeleon-low-data-molecular-property",
+      "slug_idea": "small-data-molecule-screening-saas",
+      "research_title": "Deep learning foundation models for low-data regimes from classical molecular descriptors",
+      "org": "MIT（William H. Green 研究室）と BASF の研究者",
+      "published": "2026-09-14",
+      "primary_url": "https://news.mit.edu/2026/how-to-predict-molecule-behavior-with-scant-data-1106",
+      "why": "58ベンチマークで優位という数値と MIT License の公開コードがあり、実験データが少ない中小の素材・化粧品の開発部門に小資本で提供できる見込みがある",
+      "scale_guess": "small",
+      "scout_file": "runs/2027-01-01/ideas/scout/us_public.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 素材・化粧品・農薬の候補選び",
+        "easy_to_try": "○ 公開コードと重み",
+        "business": "△ 物性予測の競合が多い",
+        "easy_to_adopt": "○ 既存の実験記録（CSV）に足せる"
+      }
+    },
+    {
+      "id": "xvr-patient-specific-xray-ct-registration",
+      "slug_idea": "xray-ct-registration-surgical-navigation",
+      "research_title": "Rapid patient-specific neural networks for X-ray to volume registration",
+      "org": "MIT（Vivek Gopalakrishnan、Polina Golland ら）",
+      "published": "2026-09-16",
+      "primary_url": "https://news.mit.edu/2026/new-ai-technique-could-make-minimally-invasive-surgeries-safer-more-precise-0916",
+      "why": "Nature 掲載で5病院の実データで評価済み。患者ごとの調整が約5分になり、医療機器会社向けの部品という形が想像できる",
+      "scale_guess": "large",
+      "scout_file": "runs/2027-01-01/ideas/scout/us_public.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 放射線治療の位置決め、産業用X線検査",
+        "easy_to_try": "○ 公開コードあり",
+        "business": "△ 医療機器の承認が要る",
+        "easy_to_adopt": "○ 既存の透視装置の画像を使う"
+      }
+    },
+    {
+      "id": "robotic-optics-bench-assembly",
+      "slug_idea": "robotic-optics-bench",
+      "research_title": "A Framework for Closed-Loop Robotic Assembly, Alignment and Self-Recovery of Precision Optical Systems",
+      "org": "MIT（著者と研究室は論文で要確認）",
+      "published": "2026-09-17",
+      "primary_url": "https://news.mit.edu/2026/robotic-lab-runs-optics-experiments-on-demand-0917",
+      "why": "光学系の組み立てと再調整を閉ループで自動化した実機の結果があり、同じ製品が見つかっていない",
+      "scale_guess": "large",
+      "scout_file": "runs/2027-01-01/ideas/scout/us_public.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 光部品の試作、半導体・量子の実験",
+        "easy_to_try": "×",
+        "business": "△ 市場の確認が必要",
+        "easy_to_adopt": "△ 専用ホルダーが要る"
+      }
+    },
+    {
+      "id": "kyoto-vhf-wisun-drone-live-video",
+      "slug_idea": "vhf-drone-live-video",
+      "research_title": "VHF帯狭帯域IoT通信システムWi-SUN FANを用いた飛行中ドローンからの高解像度ライブ映像伝送に成功 ―狭帯域・長距離IoT通信で高品質なリアルタイム映像伝送を実現―",
+      "org": "京都大学大学院情報学研究科（原田博司研究室）",
+      "published": "2026-09-28",
+      "primary_url": "https://www.kyoto-u.ac.jp/ja/research-news/2026-09-28-1",
+      "why": "携帯の圏外で実飛行のドローンから HD 映像を送った実証があり、災害・点検の公共の需要を示す文書を探しやすい。demand の候補",
+      "scale_guess": "large",
+      "scout_file": "runs/2027-01-01/ideas/scout/demand.json",
+      "value": {
+        "innovation": "○",
+        "applications": "○ 災害、インフラ点検、山間部の物流",
+        "easy_to_try": "×",
+        "business": "△ 免許と制度の確認が必要",
+        "easy_to_adopt": "○ 既存のドローンに載せる無線機"
+      },
+      "demand_doc": {
+        "issuer": "DARPA（米国防高等研究計画局）STTR SCOPE、トピック番号 DPA27TZ03-DV001",
+        "url": "https://www.darpa.mil/research/programs/scope",
+        "quote": "networks may waste scarce spectrum resources by transmitting raw video, complete sensor feeds or low-value telemetry",
+        "amount_and_deadline": "金額はトピックのページとFAQに記載なし（DoDの募集要領は取得できず未確認）。事前公開2026-12-02、受付開始2027-01-06、締切2027-02-03 12:00 ET",
+        "eligibility": "Direct to Phase IIのみ。意味通信(semantic communications)の査読済み論文（IEEE INFOCOMやTransactions級）と、AIタスクを組み込んだ実機・エミュレーターの実証の両方が必要（トピックのページとFAQ）。STTRのため小企業と研究機関の共同が必要（FAQ）。米国の小企業向け制度で、日本の企業は直接応募できないと考えられる（制度の一般的な要件。今回の文書では未確認）",
+        "solves": "帯域が限られ地上の通信網が無い状況で、ドローンの映像を届ける無線の部分（400kHz幅でHD 10fps）。",
+        "does_not_solve": "SCOPEが求める「指揮判断に必要な情報だけを選んで送る意味通信」ではない。SCOPEは汎用の圧縮や通常のネットワーク技術は対象外と明記しており、この研究でSCOPEに応募できるわけではない。妨害電波への耐性、不確かさの提示、AIタスクとの連携は扱っていない。長距離は未実証。"
+      }
+    }
+  ],
+  "agenda_used": [],
+  "rejected": [
+    "toshiba-realtime-blackbox-sbm: 次点。評価がシミュレーションだけで、別のソルバーで代替した時の性能が未確認",
+    "sakana-sail-test-time-robot-imitation: 次点。実機は1作業6回だけで、コードと所要時間が未公開",
+    "kyoto-melco-stochastic-delay-remote-driving: 車速・遅延量・比較の数値が公表されていない",
+    "soft-waveguide-shape-sensing-sheet: 耐久性と製造コストの情報が無く、人での計測の実証が無い",
+    "osaka-aqueous-room-temp-sulfur-polymer: 実験室段階で、市販材料との比較が無い",
+    "ntt-dsf-band-conversion-capacity: 自社網を持つ通信会社だけが使え、第三者が参入する形が見えない",
+    "deep-foam-pigment-free-white: 反射率・耐久性の数値を確認できない",
+    "lateral-quantum-dot-infrared-detector: 水銀の規制と冷却が残り、撮像素子としての実証が無い",
+    "in-situ-nanomesh-skin-sensor: 皮膚への安全性が未確認",
+    "model-specializer-expert-llm-adaptation: シミュレーション評価で、Google 自身と競合する",
+    "deepsap-rnaseq-splice-junction: 数値が模擬データで、研究自体は2025年4月に公開済み",
+    "replayssm-hybrid-model-decoding: 主要な推論基盤に無料で組み込まれつつある"
+  ]
+}
