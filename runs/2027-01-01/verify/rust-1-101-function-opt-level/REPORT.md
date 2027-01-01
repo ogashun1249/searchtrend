@@ -301,3 +301,6 @@ llvm-objdump -d out.wasm | grep -E 'i64x2|i32x4|v128' | head
   https://doc.rust-lang.org/reference/attributes/codegen.html
 - 話題性の出典（Rust 1.101 リリース全体への反応であり、`#[optimize]` だけへの反応ではない）:
   https://news.ycombinator.com/item?id=51037898
+  2027-01-01 に Hacker News API（`https://hacker-news.firebaseio.com/v0/item/51037898.json`）で取得した実数:
+  `score` 196 / `descendants`（コメント数）38 / title "Rust 1.101"。
+  topics.json の「175pt/32コメント」は収集時点の値で、記事には取得日つきの 196 ポイントを書いた。

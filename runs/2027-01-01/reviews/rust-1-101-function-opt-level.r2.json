@@ -1,0 +1,14 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 4, "verification": 5, "sources": 5, "originality": 5, "safety": 5, "usefulness": 5, "beginner_friendly": 4, "human_voice": 5},
+  "issues": [
+    {"severity": "must", "where": "図 content/figures/rust-1-101-function-opt-level/before-after.svg 上段「呼び出し元の関数 全命令 397 / SIMD 38 個」", "problem": "上段は #[optimize(size)] を付けた関数が呼び出し元に展開された図なのに、表示している命令数 397 は属性なしの値。検証ログの size の行は 391 命令（SIMD 38）で一致しない。", "fix": "397 を 391 に直すか、「属性なし 397 / size 391、どちらも SIMD 38 個」と両方を並記する。下段の 131B・25B・SIMD 15/0 はログと一致しているので変更不要。", "evidence": "raw/inline_effect.md 「none_attr: 呼び出し元の命令数=397 SIMD命令数=38」「attr_size: 呼び出し元の命令数=391 SIMD命令数=38」"},
+    {"severity": "should", "where": "技術のしくみの表「| `#[optimize(size)]` | `minsize, noinline, optsize`（`opt-level` によらず） |」", "problem": "直前の段落で「`-C opt-level=0` では効かない」と書いているのに、表の注記は「opt-level によらず」。検証したのは 3/s/z の3通りだけで、0 は含まれない。読者が矛盾と取る。", "fix": "「（`-C opt-level=3/s/z` のいずれでも同じ）」に直す。", "evidence": "REPORT.md LLVM 属性表は `-C opt-level=3/s/z` のみ。raw/llvm_attrs.txt に opt-level=0 の行なし"},
+    {"severity": "should", "where": "「wasm32（`-C target-feature=+simd128 -C panic=abort -C debuginfo=0` でビルド）でも傾向は同じでした。」", "problem": "再現に必要な条件は書かれたが、wasm のビルドコマンド自体（`rustup target add` / `--target wasm32-unknown-unknown --crate-type cdylib`）が記事にないため、x86_64 の手順しか知らない読者はこの節を自分で再現できない。`panic=abort`・`debuginfo=0` の意味も未説明。", "fix": "実践の手順に wasm のビルド1行（REPORT の「wasm 版のビルドと確認」のコマンド）を足し、2つのフラグに一言か `{{...}}` を付ける。", "evidence": "REPORT.md 「wasm 版のビルドと確認（実行したコマンド）」節"},
+    {"severity": "should", "where": "「続いて本番の計測です。4関数（…）を、`opt-level` 3種と属性4通り、x86_64 と wasm で測りました。…」の段落", "problem": "1段落に対象4関数・36通りの条件・回数・判定基準が詰め込まれ、初めて読む人はここで止まりやすい。直後の表の「差あり/差なし」の読み方が頭に入らない。", "fix": "「何を測ったか」と「どう判定したか（最小値が10%以上離れ、命令列も違う時だけ差あり）」を2文か箇条書きに分ける。", "evidence": "draft 167行目 / REPORT.md「計測の読み方（この報告で使う判定）」"}
+  ],
+  "checked_urls": [
+    "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+    "https://news.ycombinator.com/item?id=51037898"
+  ]
+}

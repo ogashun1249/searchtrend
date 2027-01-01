@@ -283,6 +283,8 @@ TypeScript 7 系は、世界中の Web 開発で使われる検査役を Go で�
 
 実行時の速さは、[Bun 1.5の実測 bun compileでExpressの起動が約1/4](/articles/bun-1-5-compile-aot-benchmark) で測っています。
 
+Rust で速さとファイルの大きさを関数ごとに選ぶ方法は、[Rust 1.101 の optimize 属性を実測 関数ごとに最適化を選ぶ](/articles/rust-1-101-function-opt-level)で測っています。
+
 ## 参考リンク
 
 - [Announcing TypeScript 7.1（公式ブログ）](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)

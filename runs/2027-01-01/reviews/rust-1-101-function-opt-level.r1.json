@@ -1,0 +1,20 @@
+{
+  "verdict": "revise",
+  "scores": {"accuracy": 3, "verification": 4, "sources": 3, "originality": 5, "safety": 5, "usefulness": 5, "beginner_friendly": 4, "human_voice": 5},
+  "issues": [
+    {"severity": "must", "where": "解説：Rust 1.101 の optimize 属性で何が変わったか / 「Hacker News の 175 ポイント」", "problem": "175 ポイントという数値が検証ログにも REPORT.md にも無く、実際にスレッドを開くと 186 ポイント（コメント38件）。出典と一致しない数値を本文に書いている。", "fix": "取得日時点の実数に直す（例「Hacker News で 186 ポイント（2026-12-31 時点）」）か、数値を外して「Hacker News のスレッド」とだけ書く。REPORT.md に取得日と数値を記録する。", "evidence": "https://news.ycombinator.com/item?id=51037898 (title 'Rust 1.101', 186 points, 38 comments) / grep で verify ディレクトリ内に '175' の記録なし"},
+    {"severity": "must", "where": "実践の結果「wasm32 でも傾向は同じでした。…`#[optimize(none)]` は scale で 0.94→13.08ms、lcg は 3.23ms で差なしでした。」", "problem": "wasm32 の段落なのに、挙げている 0.94→13.08ms は x86_64 の数値（REPORT の x86_64 表: scale opt-level=3 なし 0.94 / none 13.08）。wasm32+simd128 の実測は scale なし 1.97 → none 12.79。読者は wasm の測定値と誤読する。", "fix": "wasm の値に差し替える（scale 1.97→12.79ms、lcg は wasm で 3.23→3.39ms 差なし）か、「x86_64 では」と明示して書き分ける。", "evidence": "REPORT.md 速さ表 x86_64: scale/3 なし 0.94 [0.90–2.46]、none 13.08 [9.66–18.12]。wasm32+simd128: scale/3 なし 1.97 [1.29–2.55]、none 12.79 [7.91–17.97]"},
+    {"severity": "should", "where": "「筆者の環境でも、更新の前後で同じコードが通らない・通るを確かめました」", "problem": "更新後に通ることは REPORT に記録があるが、更新前に `error[E0658]` が出た実際の出力はログに無く、log.md は「1.100.1 のままだと…になる」と断定しているだけ。試した証跡が弱い。", "fix": "1.100.1 でのエラー出力を取り直してログに貼るか、本文を「1.100.1 では実験扱いで使えません（リリースノートより）」と出典ベースの書き方に落とす。", "evidence": "log.md 1章「既定のツールチェインが 1.100.1 だったため更新が必要だった。1.100.1 のままだと…になる。」（エラー出力の記録なし）"},
+    {"severity": "should", "where": "実践の結果「wasm32 でも傾向は同じでした。`-O3` のまま4関数に `size` を付けるとファイルは 1208B→797B」", "problem": "この 1208B/797B は `-C target-feature=+simd128` 付きの測定値だが、記事は simd128 を付けた条件を書いていない。simd128 なしでは 1229B→790B で、読者が再現すると数値が合わない。", "fix": "計測条件に `-C target-feature=+simd128`（と `-C panic=abort -C debuginfo=0`）を1行加える。", "evidence": "REPORT.md 成果物サイズ表: wasm32+simd128 1208/797、wasm32 simd128なし 1229/790"},
+    {"severity": "should", "where": "「効かせたい関数には `#[inline(never)]` を併用します。」", "problem": "`#[inline(never)]` 自体もコンパイラへのヒントで無視されうる、と Reference に明記されている。確実な回避策のように読める。", "fix": "「`#[inline(never)]` もヒントですが、手元ではこれで必ず関数が残りました」等、一言そえる。", "evidence": "https://doc.rust-lang.org/reference/attributes/codegen.html 「In every form the attribute is a hint. The compiler may ignore it.」"},
+    {"severity": "should", "where": "手順 5「小ささ優先でもビルドし、同じ数え方で `sum_fast` を数えます。」", "problem": "コードブロックに rustc のビルドしか無く、数える `objdump` コマンド（demoz に対する実行）が書かれていない。初めての読者はここで手が止まる。また手順4・5に「成功したら何が見えるか」が無い。", "fix": "`objdump -d --disassemble=sum_fast demoz | grep -c xmm` を足し、各手順に期待値（4 は 0、-O3 の sum_plain は 15 など）を一言添える。", "evidence": "example/optimize_demo.rs 冒頭コメントに両方のコマンドと期待値がある"},
+    {"severity": "should", "where": "図 how-it-works.svg の「実測（x86_64、-C opt-level=3、関数本体）sum_plain 131 バイト / sum_small 25 バイト」", "problem": "131B・25B はベンチマークの `k_sum_squares` の値で、図が使っている名前（sum_plain / sum_small）は最小例の関数。名前と数値の出どころが混ざっている。", "fix": "図のラベルを計測した関数名（sum_squares / size 付き）にするか、「計測は本文の4関数のうち sum_squares」と注記する。", "evidence": "REPORT.md 大きさ表 x86_64 sum_squares/3: なし 39/131B/15、size 10/25B/0。example の最小例はバイト数未計測"},
+    {"severity": "should", "where": "手順3 のコマンド `-C codegen-units=1`、活かし方の `no_std`", "problem": "この2語は説明もホバーも無く、初学者は意味を取れない（3語未満なので revise 条件には達しない）。", "fix": "`{{codegen-units|コードを何個の単位に分けて機械語にするかの指定。1 にすると結果が毎回同じになり比べやすい}}`、`{{no_std|標準ライブラリを使わない書き方。組み込みや小さな wasm で使う}}` を付ける。", "evidence": "draft 125行目、189行目"}
+  ],
+  "checked_urls": [
+    "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+    "https://rust-lang.github.io/rfcs/2412-optimize-attr.html",
+    "https://doc.rust-lang.org/reference/attributes/codegen.html",
+    "https://news.ycombinator.com/item?id=51037898"
+  ]
+}

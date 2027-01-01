@@ -250,6 +250,8 @@ The Hacker News によると、Mior の実証は EPYC 9135 の1台です。7003 
 
 小さく作るなら、レポートを受け取り、製品別の最小値と比べて結果を残す検査サービスに使えそうです（未検証）。検証コードは 64 行で、既存の Go のサービスにも足しやすい量です。機密 VM は「事業者を信じる」を「証拠を確かめる」に替える技術で、合格の条件を決めるのは利用者です。
 
+GPU の分割割り当てを実機なしで確かめた例は、[Kubernetes 1.38 DRAのGPU分割 実GPUなしで割り当てを実測](/articles/kubernetes-1-38-dra-partitionable-devices)で扱っています。
+
 ## 参考リンク
 
 - [AMD-SB-3059（Mior の勧告）](https://www.amd.com/en/resources/product-security/bulletin/AMD-SB-3059.html)

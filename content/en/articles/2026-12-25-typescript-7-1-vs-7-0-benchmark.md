@@ -15,7 +15,7 @@ sources:
   - https://www.npmjs.com/package/zod
   - https://www.npmjs.com/package/@vue/content-mapper
 verify_dir: runs/2026-12-25/verify/typescript-7-1-vs-7-0-benchmark
-source_sha: 02427d88114c
+source_sha: 12d8e5d0c422
 ---
 
 > **Key points**
@@ -283,6 +283,8 @@ The TypeScript 7 series replaced, in Go, a checker used in web development aroun
 However, new type errors may appear after upgrading. The official 7.1 blog lists changes to types for browsers and stricter checking of the way of writing that switches types by condition.
 
 For run-time speed, we measured it in [Bun 1.5 measured: bun compile cuts Express startup to about 1/4](/articles/bun-1-5-compile-aot-benchmark).
+
+We measured how to choose speed or file size per function in Rust in [Rust 1.101 optimize attribute: per-function speed and size, measured](/articles/rust-1-101-function-opt-level).
 
 ## References
 

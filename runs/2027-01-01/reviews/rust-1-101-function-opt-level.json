@@ -1,0 +1,14 @@
+{
+  "verdict": "pass",
+  "scores": {"accuracy": 5, "verification": 5, "sources": 5, "originality": 5, "safety": 5, "usefulness": 5, "beginner_friendly": 4, "human_voice": 5},
+  "issues": [
+    {"severity": "should", "where": "「[Hacker News のスレッド](...)は 196 ポイント付いていますが」", "problem": "196 ポイントは 2027-01-01 に HN API で取得した値（再確認でも score=196）だが、本文に取得日がない。スコアは後から増えるので、時間が経つと記事の数値が実態と合わなくなる。", "fix": "「196 ポイント（2027-01-01 時点）」と取得日を添える。", "evidence": "https://hacker-news.firebaseio.com/v0/item/51037898.json → score 196 / descendants 38。REPORT.md 参照した一次情報の末尾に取得日の記録あり"},
+    {"severity": "should", "where": "手順 8「計測に使ったファイル2つ（下の折りたたみ）を同じフォルダーに置き、wasm を作ります。」", "problem": "1ステップに『ファイルを置く』と『ビルドする』の2操作が入っている。ほかの手順は1操作なので、ここだけ手が止まりやすい。", "fix": "「8. wasm_lib.rs と kernels.rs を同じフォルダーに置きます」「9. wasm を作ります（ls -l out.wasm が 1208 前後なら成功）」に分ける。", "evidence": "draft 153-157行目"},
+    {"severity": "should", "where": "手順 8 のコマンド `--crate-type cdylib`", "problem": "cdylib だけ説明もホバーもない。ほかのフラグ（panic=abort、debuginfo=0、target-feature）は直後に説明されているので、ここだけ浮く。", "fix": "`{{cdylib|ほかの言語や実行環境から呼べる形のライブラリとして出力する指定。wasm ではこれを使う}}` を付ける。", "evidence": "draft 156行目"}
+  ],
+  "checked_urls": [
+    "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+    "https://doc.rust-lang.org/reference/attributes/codegen.html",
+    "https://hacker-news.firebaseio.com/v0/item/51037898.json"
+  ]
+}

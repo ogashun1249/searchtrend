@@ -19,19 +19,19 @@
       "note": "claims_table=na"
     },
     "review": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "rust-1-101-function-opt-level: 3回目で pass"
     },
     "seo": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "内部リンク2本（typescript, sev-snp）。GSC は認証情報なしで skipped"
     },
     "build": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0)"
     },
     "publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "scout": {
@@ -59,8 +59,8 @@
       "note": "html-builder: 1280/390 ok (ja,en; articles=0 ideas=1)"
     },
     "idea_publish": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "1本公開: /ideas/small-data-molecule-screening-saas"
     },
     "explore_select": {
       "status": "pending",
@@ -285,7 +285,49 @@
       "stage": "review",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2027-01-01T00:00:53+00:00",
+      "stage": "idea_publish",
+      "status": "done",
+      "note": "1本公開: /ideas/small-data-molecule-screening-saas"
+    },
+    {
+      "at": "2027-01-01T00:11:30+00:00",
+      "stage": "review",
+      "status": "done",
+      "note": "rust-1-101-function-opt-level: 3回目で pass"
+    },
+    {
+      "at": "2027-01-01T00:11:30+00:00",
+      "stage": "seo",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:12:24+00:00",
+      "stage": "seo",
+      "status": "done",
+      "note": "内部リンク2本（typescript, sev-snp）。GSC は認証情報なしで skipped"
+    },
+    {
+      "at": "2027-01-01T00:12:24+00:00",
+      "stage": "build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:19:39+00:00",
+      "stage": "build",
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0)"
+    },
+    {
+      "at": "2027-01-01T00:19:39+00:00",
+      "stage": "publish",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2026-12-31T23:57:19+00:00"
+  "updated_at": "2027-01-01T00:19:39+00:00"
 }

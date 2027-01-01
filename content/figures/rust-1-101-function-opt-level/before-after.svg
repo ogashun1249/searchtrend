@@ -1,71 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 572" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 576" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
 <title>属性が消える場合と、inline(never) を併用して残る場合の比較</title>
-<desc>上段は #[inline(never)] なしの場合。小さな関数が呼び出し元に取り込まれ、SIMD 命令は属性なしと同じ 38 個のままで、k_* の関数シンボルも残らない。下段は #[inline(never)] ありの場合で、関数が独立して残り、size を付けた関数は 25 バイト・SIMD 0 個になる。どちらも -C opt-level=3、x86_64。</desc>
+<desc>上段は #[inline(never)] なしの場合。size を付けた小さな関数が呼び出し元に取り込まれ、全命令は属性なし 397 に対し size 391、SIMD 命令はどちらも 38 個で関数シンボルも残らない。下段は #[inline(never)] ありの場合で、sum_squares が独立して残り、属性なし 131 バイト・SIMD 15 個に対し size は 25 バイト・SIMD 0 個になる。どちらも -C opt-level=3、x86_64。</desc>
 <defs><marker id="ba-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
-<rect width="800" height="572" fill="#ffffff"/>
+<rect width="800" height="576" fill="#ffffff"/>
 
 <!-- top band -->
 <rect x="16" y="24" width="768" height="216" rx="8" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
 <text x="30" y="52" font-size="17" fill="#14181f" font-weight="700">これまで（#[inline(never)] なし）</text>
 <text x="30" y="76" font-size="14.5" fill="#14181f">-C opt-level=3 / x86_64</text>
-<text x="30" y="106" font-size="14.5" fill="#14181f">#[optimize(size)] を</text>
-<text x="30" y="128" font-size="14.5" fill="#14181f">付けた小さな関数</text>
+<text x="30" y="108" font-size="14.5" fill="#14181f">#[optimize(size)] を</text>
+<text x="30" y="130" font-size="14.5" fill="#14181f">付けた小さな関数</text>
 
-<rect x="186" y="58" width="146" height="34" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
-<text x="259" y="81" font-size="15" fill="#14181f" text-anchor="middle">k_1（size）</text>
-<rect x="186" y="98" width="146" height="34" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
-<text x="259" y="121" font-size="15" fill="#14181f" text-anchor="middle">k_2（size）</text>
-<rect x="186" y="138" width="146" height="34" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
-<text x="259" y="161" font-size="15" fill="#14181f" text-anchor="middle">k_3（size）</text>
-<rect x="186" y="178" width="146" height="34" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
-<text x="259" y="201" font-size="15" fill="#14181f" text-anchor="middle">k_4（size）</text>
+<rect x="186" y="58" width="150" height="34" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="261" y="81" font-size="15" fill="#14181f" text-anchor="middle">k_1（size）</text>
+<rect x="186" y="98" width="150" height="34" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="261" y="121" font-size="15" fill="#14181f" text-anchor="middle">k_2（size）</text>
+<rect x="186" y="138" width="150" height="34" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="261" y="161" font-size="15" fill="#14181f" text-anchor="middle">k_3（size）</text>
+<rect x="186" y="178" width="150" height="34" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="261" y="201" font-size="15" fill="#14181f" text-anchor="middle">k_4（size）</text>
 
-<text x="400" y="118" font-size="14.5" fill="#14181f" text-anchor="middle">取り込まれて</text>
-<text x="400" y="138" font-size="14.5" fill="#14181f" text-anchor="middle">札も消える</text>
-<path d="M336,152 H464" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ba-a)"/>
+<text x="402" y="118" font-size="14.5" fill="#14181f" text-anchor="middle">取り込まれて</text>
+<text x="402" y="138" font-size="14.5" fill="#14181f" text-anchor="middle">札も消える</text>
+<path d="M340,152 H464" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ba-a)"/>
 
 <rect x="470" y="48" width="290" height="176" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
 <text x="615" y="76" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">呼び出し元の関数</text>
-<text x="486" y="106" font-size="15" fill="#14181f">全命令 397</text>
+<text x="486" y="106" font-size="15" fill="#14181f">全命令 属性なし 397 / size 391</text>
 <rect x="486" y="118" width="258" height="58" rx="4" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="500" y="150" font-size="22" fill="#14181f" font-weight="700">SIMD 38 個</text>
-<text x="500" y="170" font-size="14.5" fill="#14181f">属性なしと同じ 38 個</text>
+<text x="500" y="170" font-size="14.5" fill="#14181f">属性なしも size も同じ 38 個</text>
 <text x="486" y="204" font-size="15" fill="#14181f">残った k_* シンボル 0 個</text>
 
 <!-- callout -->
-<rect x="416" y="252" width="368" height="86" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
-<text x="430" y="278" font-size="16" fill="#14181f" font-weight="700">ポイント</text>
-<text x="430" y="302" font-size="15" fill="#14181f">speed と size は展開されると消える</text>
-<text x="430" y="324" font-size="15" fill="#14181f">none だけは noinline が伴うので残る</text>
-<path d="M772,252 V147 H750" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ba-a)"/>
+<rect x="416" y="254" width="368" height="86" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="430" y="280" font-size="16" fill="#14181f" font-weight="700">ポイント</text>
+<text x="430" y="304" font-size="15" fill="#14181f">speed と size は展開されると消える</text>
+<text x="430" y="326" font-size="15" fill="#14181f">none だけは noinline が伴うので残る</text>
+<path d="M772,254 V147 H750" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ba-a)"/>
 
 <!-- bottom band -->
-<rect x="16" y="348" width="768" height="208" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
-<text x="30" y="376" font-size="17" fill="#0f7b4f" font-weight="700">この書き方（#[inline(never)] あり）</text>
-<text x="30" y="400" font-size="14.5" fill="#14181f">-C opt-level=3 / x86_64</text>
-<text x="30" y="442" font-size="14.5" fill="#14181f">関数のまま残るので</text>
-<text x="30" y="464" font-size="14.5" fill="#14181f">属性が効く</text>
+<rect x="16" y="352" width="768" height="208" rx="8" fill="#ffffff" stroke="#0f7b4f" stroke-width="2"/>
+<text x="30" y="380" font-size="17" fill="#0f7b4f" font-weight="700">この書き方（#[inline(never)] あり）</text>
+<text x="30" y="404" font-size="14.5" fill="#14181f">-C opt-level=3 / x86_64</text>
+<text x="30" y="452" font-size="14.5" fill="#14181f">関数のまま残るので</text>
+<text x="30" y="474" font-size="14.5" fill="#14181f">属性が効く</text>
 
-<rect x="186" y="412" width="146" height="30" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
-<text x="259" y="433" font-size="15" fill="#14181f" text-anchor="middle">k_1（size）</text>
-<rect x="186" y="448" width="146" height="30" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
-<text x="259" y="469" font-size="15" fill="#14181f" text-anchor="middle">k_2（size）</text>
-<rect x="186" y="484" width="146" height="30" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
-<text x="259" y="505" font-size="15" fill="#14181f" text-anchor="middle">k_3（size）</text>
-<rect x="186" y="520" width="146" height="30" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
-<text x="259" y="541" font-size="15" fill="#14181f" text-anchor="middle">k_4（size）</text>
+<rect x="186" y="408" width="190" height="62" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="1.5"/>
+<text x="281" y="432" font-size="16" fill="#14181f" font-weight="700" text-anchor="middle">sum_squares</text>
+<text x="281" y="456" font-size="14.5" fill="#14181f" text-anchor="middle">属性なし</text>
+<rect x="186" y="482" width="190" height="62" rx="6" fill="#ffffff" stroke="#0f7b4f" stroke-width="1.5"/>
+<text x="281" y="506" font-size="16" fill="#0f7b4f" font-weight="700" text-anchor="middle">sum_squares</text>
+<text x="281" y="530" font-size="14.5" fill="#14181f" text-anchor="middle">#[optimize(size)]</text>
 
-<text x="400" y="449" font-size="14.5" fill="#14181f" text-anchor="middle">展開されず</text>
-<text x="400" y="469" font-size="14.5" fill="#14181f" text-anchor="middle">独立して残る</text>
-<path d="M336,483 H464" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ba-a)"/>
+<text x="423" y="455" font-size="14.5" fill="#14181f" text-anchor="middle">独立した</text>
+<text x="423" y="475" font-size="14.5" fill="#14181f" text-anchor="middle">関数のまま</text>
+<path d="M380,492 H464" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#ba-a)"/>
 
-<rect x="470" y="398" width="290" height="148" rx="8" fill="#ECF0F5" stroke="#14181f" stroke-width="2"/>
-<text x="615" y="426" font-size="16" fill="#14181f" font-weight="700" text-anchor="middle">関数ごとに結果が変わる</text>
-<text x="486" y="456" font-size="15" fill="#14181f">属性なし</text>
-<text x="600" y="460" font-size="20" fill="#14181f" font-weight="700">131 バイト</text>
-<text x="486" y="480" font-size="14.5" fill="#14181f">SIMD 15 個</text>
-<path d="M486,492 H744" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
-<text x="486" y="518" font-size="15" fill="#14181f">size あり</text>
-<text x="600" y="522" font-size="20" fill="#0f7b4f" font-weight="700">25 バイト</text>
-<text x="486" y="540" font-size="14.5" fill="#14181f">SIMD 0 個</text>
+<rect x="470" y="402" width="290" height="148" rx="8" fill="#ECF0F5" stroke="#14181f" stroke-width="2"/>
+<text x="615" y="430" font-size="16" fill="#14181f" font-weight="700" text-anchor="middle">関数ごとに結果が変わる</text>
+<text x="486" y="460" font-size="15" fill="#14181f">属性なし</text>
+<text x="600" y="464" font-size="20" fill="#14181f" font-weight="700">131 バイト</text>
+<text x="486" y="484" font-size="14.5" fill="#14181f">SIMD 15 個</text>
+<path d="M486,496 H744" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="486" y="522" font-size="15" fill="#14181f">size あり</text>
+<text x="600" y="526" font-size="20" fill="#0f7b4f" font-weight="700">25 バイト</text>
+<text x="486" y="544" font-size="14.5" fill="#14181f">SIMD 0 個</text>
 </svg>

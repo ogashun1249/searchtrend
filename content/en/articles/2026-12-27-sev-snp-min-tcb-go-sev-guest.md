@@ -17,7 +17,7 @@ sources:
   - https://labs.cloudsecurityalliance.org/research/csa-research-note-mior-skyfall-sev-snp-confidential-ai-20261/
   - https://thehackernews.com/2026/11/new-mior-and-skyfall-attacks-let-rogue.html
 verify_dir: runs/2026-12-27/verify/sev-snp-min-tcb-go-sev-guest
-source_sha: 10fcde142d8c
+source_sha: 7fa9d6dba507
 ---
 
 > **Key points**
@@ -250,6 +250,8 @@ According to The Hacker News, the Mior proof of concept was on a single EPYC 913
 | Run the check without real hardware | Automated tests of verification code | Yes (succeeded without a network) |
 
 As a small build, it looks usable for a verification service that receives reports, compares them with per-product minimums and records the results (untested). The verification code is 64 lines, an amount that is easy to add to an existing Go service. Confidential VMs are a technology that replaces "trust the provider" with "check the evidence", and it is the user who decides the passing conditions.
+
+For an example of checking GPU partitioned allocation without real hardware, see [Kubernetes 1.38 DRA GPU partitioning: measured without a real GPU](/articles/kubernetes-1-38-dra-partitionable-devices).
 
 ## References
 

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<title>How the optimize attribute becomes LLVM function attributes and affects speed and size</title>
+<desc>The same function sum_squares is compiled with rustc 1.101 two ways, with no attribute and with #[optimize(size)], and the marks on the function in LLVM IR differ. Only the size version gets minsize and optsize, and LLVM produces small code without SIMD instructions. On x86_64 with -C opt-level=3 it is 131 bytes with no attribute and 25 bytes with size.</desc>
+<defs><marker id="hiw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker></defs>
+<rect width="800" height="560" fill="#ffffff"/>
+
+<!-- source -->
+<rect x="16" y="56" width="192" height="194" rx="8" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="112" y="82" font-size="16" fill="#0b57d0" font-weight="700" text-anchor="middle">Rust source</text>
+<text x="30" y="104" font-size="14.5" fill="#14181f">One function, two ways</text>
+<text x="30" y="136" font-size="15" fill="#14181f">fn sum_squares()</text>
+<text x="30" y="158" font-size="14.5" fill="#14181f">(no attribute)</text>
+<text x="30" y="196" font-size="15" fill="#0f7b4f" font-weight="700">#[optimize(size)]</text>
+<text x="30" y="218" font-size="15" fill="#14181f">fn sum_squares()</text>
+<text x="30" y="238" font-size="14.5" fill="#14181f">Just add one line</text>
+
+<path d="M210,150 H226" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#hiw-a)"/>
+
+<!-- crate-wide option -->
+<rect x="222" y="44" width="166" height="48" rx="6" fill="#ffffff" stroke="#0b57d0" stroke-width="2"/>
+<text x="305" y="66" font-size="15" fill="#0b57d0" font-weight="700" text-anchor="middle">-C opt-level=3</text>
+<text x="305" y="85" font-size="14.5" fill="#14181f" text-anchor="middle">Applies to whole crate</text>
+<path d="M305,92 V106" fill="none" stroke="#0b57d0" stroke-width="2" stroke-dasharray="4 3"/>
+
+<!-- rustc -->
+<rect x="230" y="106" width="150" height="88" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="305" y="142" font-size="17" fill="#14181f" font-weight="700" text-anchor="middle">rustc 1.101</text>
+<text x="305" y="168" font-size="14.5" fill="#14181f" text-anchor="middle">Rust compiler</text>
+
+<path d="M382,150 H398" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#hiw-a)"/>
+
+<!-- LLVM IR -->
+<rect x="402" y="50" width="382" height="186" rx="8" fill="#ffffff" stroke="#14181f" stroke-width="2"/>
+<text x="418" y="76" font-size="16" fill="#14181f" font-weight="700">LLVM IR (intermediate form)</text>
+<text x="418" y="96" font-size="14.5" fill="#14181f">Each function gets optimization marks</text>
+<rect x="418" y="106" width="350" height="54" rx="6" fill="#ECF0F5" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="432" y="130" font-size="16" fill="#14181f" font-weight="700">sum_squares (no attribute)</text>
+<text x="432" y="151" font-size="14.5" fill="#14181f">Marks: no size marks</text>
+<rect x="418" y="166" width="350" height="58" rx="6" fill="#ffffff" stroke="#0f7b4f" stroke-width="1.5"/>
+<text x="432" y="188" font-size="16" fill="#0f7b4f" font-weight="700">sum_squares + size</text>
+<text x="434" y="212" font-size="14.5" fill="#14181f">Marks: minsize, optsize</text>
+<rect x="426" y="195" width="224" height="24" rx="4" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+
+<!-- callout -->
+<rect x="16" y="298" width="366" height="88" rx="6" fill="#fff1a8" stroke="#14181f" stroke-width="2"/>
+<text x="30" y="324" font-size="16" fill="#14181f" font-weight="700">What's new</text>
+<text x="30" y="348" font-size="15" fill="#14181f">Since 1.101, one line before a</text>
+<text x="30" y="372" font-size="15" fill="#14181f">function changes its marks</text>
+<path d="M382,330 H394 V205 H414" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#hiw-a)"/>
+
+<!-- down arrow to LLVM backend -->
+<path d="M487,238 V294" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#hiw-a)"/>
+
+<rect x="402" y="300" width="176" height="96" rx="8" fill="#ECF0F5" stroke="#0f7b4f" stroke-width="2"/>
+<text x="490" y="330" font-size="17" fill="#0f7b4f" font-weight="700" text-anchor="middle">LLVM</text>
+<text x="490" y="356" font-size="15" fill="#14181f" text-anchor="middle">Optimize and codegen</text>
+<text x="490" y="380" font-size="14.5" fill="#14181f" text-anchor="middle">Follows the marks</text>
+
+<path d="M580,348 H600" fill="none" stroke="#14181f" stroke-width="2" marker-end="url(#hiw-a)"/>
+<rect x="604" y="300" width="180" height="42" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="694" y="327" font-size="16" fill="#c2410c" font-weight="700" text-anchor="middle">x86_64 executable</text>
+<rect x="604" y="354" width="180" height="42" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="694" y="381" font-size="16" fill="#c2410c" font-weight="700" text-anchor="middle">.wasm file</text>
+
+<!-- results -->
+<rect x="16" y="414" width="768" height="130" rx="8" fill="#ffffff" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="32" y="440" font-size="15" fill="#14181f" font-weight="700">Measured (x86_64, -C opt-level=3, sum_squares function body)</text>
+<text x="32" y="476" font-size="15" fill="#14181f">No attribute</text>
+<text x="200" y="480" font-size="22" fill="#14181f" font-weight="700">131 bytes</text>
+<text x="360" y="480" font-size="15" fill="#14181f">15 SIMD instructions</text>
+<path d="M32,490 H768" fill="none" stroke="#AEB8C6" stroke-width="1.5"/>
+<text x="32" y="522" font-size="15" fill="#14181f">#[optimize(size)]</text>
+<text x="200" y="526" font-size="22" fill="#0f7b4f" font-weight="700">25 bytes</text>
+<text x="360" y="526" font-size="15" fill="#14181f">0 SIMD instructions</text>
+<text x="540" y="526" font-size="15" fill="#c2410c" font-weight="700">About 1/5</text>
+</svg>
