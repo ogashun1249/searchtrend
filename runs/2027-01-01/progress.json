@@ -79,35 +79,35 @@
       "note": "html-builder: 1280/390 ok (ja,en; explore=1)"
     },
     "explore_publish": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "1本公開: /explore/confidential-computing-quiz"
     },
     "meeting_brief": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "meeting_propose": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "6件（topic2 process2 format1 site1、series は can_add=0 で0件）"
     },
     "meeting_critique": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "fatal 3 (p1,p4,p5) major 3 (p2,p3,p6)"
     },
     "meeting_rebut": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "6件 revised、2回目の批判は fatal 1 (p3) major 5"
     },
     "meeting_decide": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "承認3 却下1 保留2（needs_user 2）。評価: keep 2, closed 1 (d-20261231-1)"
     },
     "meeting_apply": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "edit 6件を2コミットで適用（daily-run/explore-run、site.json）。build と check_site は通過"
     },
     "meeting_publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     }
   },
@@ -393,7 +393,91 @@
       "stage": "explore_publish",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2027-01-01T00:39:22+00:00",
+      "stage": "explore_publish",
+      "status": "done",
+      "note": "1本公開: /explore/confidential-computing-quiz"
+    },
+    {
+      "at": "2027-01-01T00:39:27+00:00",
+      "stage": "meeting_brief",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:39:27+00:00",
+      "stage": "meeting_brief",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:39:27+00:00",
+      "stage": "meeting_propose",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:45:41+00:00",
+      "stage": "meeting_propose",
+      "status": "done",
+      "note": "6件（topic2 process2 format1 site1、series は can_add=0 で0件）"
+    },
+    {
+      "at": "2027-01-01T00:45:41+00:00",
+      "stage": "meeting_critique",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:50:46+00:00",
+      "stage": "meeting_critique",
+      "status": "done",
+      "note": "fatal 3 (p1,p4,p5) major 3 (p2,p3,p6)"
+    },
+    {
+      "at": "2027-01-01T00:50:46+00:00",
+      "stage": "meeting_rebut",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T01:03:29+00:00",
+      "stage": "meeting_rebut",
+      "status": "done",
+      "note": "6件 revised、2回目の批判は fatal 1 (p3) major 5"
+    },
+    {
+      "at": "2027-01-01T01:03:29+00:00",
+      "stage": "meeting_decide",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T01:09:09+00:00",
+      "stage": "meeting_decide",
+      "status": "done",
+      "note": "承認3 却下1 保留2（needs_user 2）。評価: keep 2, closed 1 (d-20261231-1)"
+    },
+    {
+      "at": "2027-01-01T01:09:09+00:00",
+      "stage": "meeting_apply",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T01:09:48+00:00",
+      "stage": "meeting_apply",
+      "status": "done",
+      "note": "edit 6件を2コミットで適用（daily-run/explore-run、site.json）。build と check_site は通過"
+    },
+    {
+      "at": "2027-01-01T01:09:48+00:00",
+      "stage": "meeting_publish",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2027-01-01T00:35:17+00:00"
+  "updated_at": "2027-01-01T01:09:48+00:00"
 }

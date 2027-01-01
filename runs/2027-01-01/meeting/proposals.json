@@ -1,0 +1,121 @@
+{
+  "round": 1,
+  "notes": "series.can_add = 0（trial 4 件で max_trial に達している）ため、series 型の提案は入れていない。mini-tools と quiz の評価日は 2027-01-05、incident-replay は 01-06、error-finder は 01-08 で、今回は due_for_evaluation が空。",
+  "proposals": [
+    {
+      "id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "持ち越しになった Ansible Galaxy の題材を、第三者の配布物を改ざんしない形に作り直す: 「固定と verify は何を独立に照合できるか」を6手順で表にする",
+      "why_now": "Red Hat は 2026-12-29 に Ansible Galaxy を侵害のため停止し（CVE-2026-16493、GitHub OAuth トークンの露出を含む）、利用者側は『自分が入れたコレクションが本物か』を確かめる必要が残っている（https://bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach 、https://access.redhat.com/security/cve/CVE-2026-16493 、https://bugzilla.redhat.com/show_bug.cgi?id=2503724 ）。会議の決定 d-20261231-1 は承認済みだが、2027-01-01 の実行で『改ざんを模擬する工程を含む』ため着手されず、runs/2027-01-01/topics.json の runner_up に reason: policy として残った。期限は 2027-01-05 で、作り直さなければそのまま失効する。",
+      "novelty": "公式文書（https://docs.ansible.com/ansible-core/devel/collections_guide/collections_verifying.html ）は verify の使い方を説明するだけで、『どの入れ方だと手元に照合できる値が残らないか』は書いていない。事件後の記事は、トークンの失効とコレクションの確認を呼びかける手順の列挙にとどまる（https://linux.how2shout.com/ansible-galaxy-breach-github-oauth/ 、https://dev.to/libsentra/ansible-galaxy-breach-scan-what-you-actually-install-3fa ）。6つの入れ方・確かめ方を全部手元で実行し、『独立した出所の値と突き合わせられるか／手元の値を自分で再計算しているだけか』で分類した表は見つからない。",
+      "value": {
+        "innovation": "△ 新技術ではないが、サプライチェーン検証の『何が証明になっていないか』を実測で示す",
+        "applications": "○ 同じ構図は pip・npm・Helm など、署名が任意の配布元すべてに当てはまる",
+        "easy_to_try": "○ ansible-core を入れるだけ。GPG も任意の範囲で確認できる",
+        "business": "△ 社内の手順書・監査の材料",
+        "easy_to_adopt": "○ requirements.yml の書き方と確認コマンドを足すだけ"
+      },
+      "how": "d-20261231-1 の verify_plan を次の形に差し替える。(1) 背景は Red Hat の公式の告知と CVE ページ（上記2件）だけを一次情報にし、経過の日付だけ報道を補助に使う。侵害された配布元や、侵害を模擬するサーバーは立てない。(2) 本体は『6手順 × 何を照合できるか』の表。手順は a) ansible-galaxy collection install（版の指定なし）、b) requirements.yml で版を固定、c) ansible-galaxy collection download してから --offline で入れる、d) ansible-galaxy collection verify（リモートと比較）、e) ansible-galaxy collection verify --offline（MANIFEST.json と FILES.json の chksum_sha256 と比較）、f) --signature / keyring での署名検証。各手順について、実行した出力、手元に残るファイル、照合の相手（リモートの API の値か、同じ tar の中の値か、第三者の鍵か）を記録する。(3) 検知できるかの確認は、自分で作った試験用コレクション1つだけで行う（ansible-galaxy collection init で作り、build して tar にし、展開後のファイル1か所を1文字書き換えて verify --offline と install の出力を見る）。第三者の正規の配布物は改ざんせず、ネットワークの先にあるものには一切触れない。(4) 結論は『今日の自分の環境で確かめられること3つ』と、『どの手順も答えられない問い』を明記する。(5) 試験用の鍵や秘密をリポジトリに入れない（d-20261231-1 の conditions を維持）。計測スクリプトと生データは d-20261231-6 の置き場所に残す。(6) category は security、tags は ansible・サプライチェーン。取れない場合（ansible-core を入れられない等）は runner_up に理由を書き、この題材を closed にする。",
+      "metric": "2027-01-07 の brief.json で、published に category=security の新しい記事が1本増え、runs の agenda_used で d-20261231-1（または差し替え後の id）が used=true になっていること。2回目の実行でも reason: policy で runner_up に残った場合は失敗とみなし、決定を closed にする。",
+      "review_on": "2027-01-07",
+      "status": "proposed"
+    },
+    {
+      "id": "p2",
+      "type": "process",
+      "for": "both",
+      "title": "安全面で着手しなかった題材を黙って持ち越さない: select で『第三者の配布物・稼働中のサービスへの攻撃の模擬』を選ばない規則を書き、持ち越しは次の会議で必ず作り直すか閉じる",
+      "why_now": "2027-01-01 の実行で、承認済みの d-20261231-1 が『改ざんを模擬する工程を含む』という理由で着手されず（runs/2027-01-01/topics.json の agenda_used と runner_up）、期限（2027-01-05）まで放置すれば会議の決定が空振りで消える。daily-run.md の select（44 行目〜）にも .claude/commands/meeting.md にも、安全面で実行できない verify_plan を承認前にはじく規則も、着手されなかった決定の扱いも書かれていない。同じことは explore（障害の再現、エラーの再現）でも起こりうる。",
+      "novelty": "既存の規則は『見送る時は runner_up に理由を残す』までで（agenda.json の各項目）、理由が policy の時に誰が何をするかが無い。12-19 以降の8回で reason: policy の見送りは今回が初めてなので、ここで決めておかないと前例が残らない。",
+      "value": {
+        "innovation": "-",
+        "applications": "-",
+        "easy_to_try": "-",
+        "business": "-",
+        "easy_to_adopt": "○ 2ファイルに各2〜3文を足すだけで戻せる"
+      },
+      "how": "(1) `.claude/commands/daily-run.md` の「## 2. select」の最後に次の2文を足す: 『検証の計画に、第三者が配布している正規の成果物の書き換え、稼働中のサービスや侵害を受けた配布元の模擬、他人の環境に影響する操作が必要な題材は選ばない。同じ題材を、自分で作った試験用の成果物と手元のファイルだけで確かめられる形に言い換えられる時は、その形で verify_plan を書き、言い換えられない時は runner_up に reason: policy と、どの工程が原因かを書く。』(2) 同じ2文を `.claude/commands/explore-run.md` の題材選びの節にも足す（対象は『障害の再現』『エラーの再現』）。(3) `data/meeting/agenda.json` の `_comment` に1文足す: 『reason: policy で着手されなかった項目は、次の会議で必ず（a）安全に実行できる形に書き直す、（b）closed にする、のどちらかにする。期限切れでの自然消滅にしない。』(4) この回は p1 が（a）に当たる。",
+      "metric": "2027-01-07 の brief.json で、runs の agenda_used または topics.json の runner_up に reason: policy の項目が2回続けて同じ id で残っていないこと（残っていれば失敗）。あわせて、01-03・01-05 の select で policy の見送りが出た場合に、その理由の工程名が note に書かれていること。",
+      "review_on": "2027-01-07",
+      "status": "proposed"
+    },
+    {
+      "id": "p3",
+      "type": "topic",
+      "for": "articles",
+      "title": "MCP から initialize とセッションが消えた: 仕様 2026-07-28 の stateless 化を、最小のサーバーとレスポンスの実測で新旧4通りの可否表にする",
+      "why_now": "MCP の最新仕様（2026-07-28）は、`initialize`/`notifications/initialized` の握手と `Mcp-Session-Id` を削除して全リクエストに `_meta` で版と能力を載せる形に変え、`server/discover` を必須にし、`resultType` を全結果で必須にし、未実装メソッドは 404、`_meta` 欠落は 400 と定めた（https://modelcontextprotocol.io/specification/latest/changelog 、https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2575 、https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2322 ）。Roots・Sampling・Logging も非推奨になった（https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2577 ）。既存の MCP サーバーはほぼ全部が書き換えを迫られる。さらに公開済みの /articles 11本のうち category=ai は1本（torrent infohash）だけで、CLAUDE.md が挙げる『Anthropic・OpenAI・著名な研究機関の AI 研究』の枠が実質空いている（brief.json の published、content/articles の frontmatter）。",
+      "novelty": "変更点の一覧は公式 changelog と解説記事（https://aaif.io/blog/mcp-2026-changes-the-rules 、https://theregister.com/ai-and-ml/2026/07/29/mcp-gets-an-enterprise-makeover/5280027 ）にあるが、どれも文章の要約で、旧クライアント×新サーバー・新クライアント×旧サーバーを実際に動かして『何番のエラーが返るか』を示したものは見当たらない。日本語では仕様の紹介記事のみ。",
+      "value": {
+        "innovation": "○ AI エージェントの接続規約そのものの作り替え",
+        "applications": "○ 社内ツールの MCP 公開、エージェント基盤、API ゲートウェイ",
+        "easy_to_try": "○ サーバーは標準ライブラリだけの JSON-RPC で書け、curl で確かめられる。API キー不要",
+        "business": "○ 既存 MCP サーバーの移行作業そのものが需要",
+        "easy_to_adopt": "△ 握手の廃止はクライアント側の実装にも及ぶ"
+      },
+      "how": "公開順は d-20261229-1（FastAPI の app.mcp()、01-05 目安）の後。軸が重ならないよう、こちらは『プロトコルの版の互換性』だけを扱い、認証と response_model には触れない（FastAPI 記事の結論は引用して内部リンクにする）。(1) changelog の major 10 件から、手元で確かめられる5点に絞る: initialize 廃止、Mcp-Session-Id 廃止、server/discover 必須、resultType 必須、404/400 の規定。(2) 依存の少ない最小サーバーを2つ書く（旧 2025-11-25 の握手型、新 2026-07-28 の stateless 型）。tools/list と1つの tool だけを持たせる。(3) curl で JSON-RPC を直接投げ、(a) initialize なしの tools/list、(b) `_meta` の版を欠いた要求、(c) 未実装メソッド、(d) server/discover、(e) resultType の無い結果、の5通りの応答（HTTP 状態コードとエラー番号）をそのまま載せる。(4) 公式 SDK（Python と TypeScript）の最新版がどの版を話すかを、インストールして版の定数と schema.json で確かめ、旧×新の4通りの可否表にする。(5) エラー番号の付け替え（HeaderMismatch -32001→-32020 など）は表の脚注にする。(6) 『移行で最初に壊れる3か所』を結論にする。category は ai、tags は mcp・ai エージェント・json-rpc。",
+      "metric": "2027-01-09 の brief.json で、published に category=ai の新しい記事が1本増えていること、review の note が『2回目までで pass』であること（3回目まで行ったら型が重すぎたと判定）。",
+      "review_on": "2027-01-09",
+      "status": "proposed"
+    },
+    {
+      "id": "p4",
+      "type": "format",
+      "for": "articles",
+      "title": "記事の結論に「賞味期限」を付け、期限の来た記事を測り直して更新する回を作る（今は23本すべて更新日が無い）",
+      "why_now": "公開済み23本のうち `updated` が入っている記事は0本（brief.json の published。全件 updated: null）。一方で記事の中身は『Bun 1.5 の起動時間』『TypeScript 7.1 の型検査時間』『Ruby 4.1 の ZJIT』のように、次の版で数字が変わる種類の結論が中心で、11本中6本に性能測定のタグが付く。build_site.py は `updated` を記事の表示・sitemap・Atom の更新日に使う実装が既にあるのに（scripts/build_site.py の670行付近、797行、943行）、使われていないため、公開後は1本も育たず、読者が再訪する理由も無い。",
+      "novelty": "日本語の技術記事は公開時点の数字を置いたままにするものがほとんどで、『この結論が変わる条件』と『次に確かめる日』を本文に明示し、その日に測り直して差分を出す形は、同じ題材（Bun・TypeScript・Ruby の版ごとの性能）を扱う記事（例 https://bun.sh/blog 、https://devblogs.microsoft.com/typescript/ の紹介記事群）にも見当たらない。測り直しは同じ手順・同じ機械で行うので、比べられる数字が貯まるのは私たちだけができる形。",
+      "value": {
+        "innovation": "△ 記事の作り方の改善",
+        "applications": "○ 性能の主張を時間軸で検証する型は、どの技術記事にも使える",
+        "easy_to_try": "○ 読者は、期限の条件を見て自分の環境で測り直せる",
+        "business": "△ 継続的な比較データは社内の判断材料になる",
+        "easy_to_adopt": "○ 既存のまとめの節に3行足すだけ"
+      },
+      "how": "(1) `.claude/agents/writer.md` のまとめの節の指示に、次の小見出しを必須で足す: 『この結論が変わるとき』。中身は3行固定で、(a) 結論が変わる具体的な条件（例: Bun 1.6 の公開、ZJIT の既定化）、(b) その条件を確かめる一次情報の URL、(c) 測り直す目安の日付。推測の予測は書かず、確かめ方だけを書く。(2) `.claude/commands/daily-run.md` の「## 2. select」に、候補を選ぶ前の確認を1文足す: 『公開済み記事の「この結論が変わるとき」の日付が来ていて、その条件が実際に起きていれば、新しい題材より先に測り直しの回にしてよい（その回は新記事を1本出す代わりに、既存記事を同じ手順で測り直して差分の節を足し、`updated` を今日の日付にする）』。(3) 測り直しの回では、元の記事の数字は消さず『2026-12-23 の測定』『2027-0x-xx の測定』の2列にし、計測スクリプトは d-20261231-6 の置き場所の同じものを再実行する。(4) 最初の対象候補は bun-1-5-compile-aot-benchmark と typescript-7-1-vs-7-0-benchmark（どちらも版が上がれば数字が変わると本文で述べている）。",
+      "metric": "2027-01-07 の brief.json の published で、`updated` が `date` と異なる記事が1本以上あること、かつ 01-03 以降に公開された記事すべてに「この結論が変わるとき」の節があること（content/articles を grep して数える）。測り直しの回が来ない場合でも、節が入っていれば半分成功とし、01-11 まで延長して判定する。",
+      "review_on": "2027-01-07",
+      "status": "proposed"
+    },
+    {
+      "id": "p5",
+      "type": "process",
+      "for": "both",
+      "needs_user": true,
+      "title": "（ユーザー判断・再提出）本文の文字数からリンクの URL を除く。今回、内部リンク1文で 5065 文字になり、リンクの追加が取り消された",
+      "why_now": "2027-01-01 の seo 工程で、ruby-4-1-zjit-vs-yjit-warmup に Rust 記事への内部リンクを1文足したところ、check_article.py が本文 5065 文字（上限 5000）で NG になり、変更を元に戻した（runs/2027-01-01/seo/changes.md の「見送り」）。その結果、今日公開した rust-1-101-function-opt-level は他記事からの入口が1本だけ（audit.json で links_in=0 のまま、typescript 記事から1本を追加）で、kubernetes-1-38-dra-partitionable-devices も孤立したままになっている。同じ趣旨は d-20261227-5 でユーザー判断に回したまま未決で、実害が出たのは今回が初めて。",
+      "novelty": "新しい案ではなく、d-20261227-5 に実際の事例（上の changes.md の1件）が付いたという点が新しい。文字数の上限を下げずに URL だけ除けば、検査が守る『読みやすい長さ』の趣旨は変わらない。",
+      "value": {
+        "innovation": "-",
+        "applications": "-",
+        "easy_to_try": "-",
+        "business": "-",
+        "easy_to_adopt": "○ 1行の変更で戻せる"
+      },
+      "how": "scripts/ の変更なので会議では実施しない。ユーザーが採用した時だけ `scripts/check_article.py` の文字数を数える処理で、Markdown のリンクの URL 部分（`](...)` の中）を除いてから数える（リンクの表示文字は今まで通り数える）。対象は事業アイデアと試してみたの本文の長さの検査だけで、出典 URL の存在を確かめる検査、図・コードの検査には触れない。上限 5000 を同時に下げるかもユーザーに確認する。採用されない場合の代案は、seo-editor に『リンクを足すと上限を超える記事では、同じ節の冗長な1文を削ってから足す』を許すこと（ただし本文の書き換えになるため、承認されなければ孤立は残る）。",
+      "metric": "採用された場合: 2027-01-07 の brief.json の seo.audit で『孤立』の issue が付いた記事が0本、かつ 01-03・01-05 の changes.md に文字数超過による見送りが無いこと。採用されない場合: 代案を入れるかを 01-07 の会議で決め直す（指標は同じ『孤立0本』）。",
+      "review_on": "2027-01-07",
+      "status": "proposed"
+    },
+    {
+      "id": "p6",
+      "type": "site",
+      "for": "both",
+      "title": "トップの1行から「ITを楽しむページも」を外し、登録なしでその場で使えるものだと分かる文にする",
+      "why_now": "config/site.json の tagline は『研究から事業アイデアを。新技術は試して解説。ITを楽しむページも』で、3つ目が何なのか分からない。実際に公開済みの6本は、計算ツール2本（短縮ハッシュの桁数、CPU 上限と応答遅延）、クイズ2本、障害の追体験1本、エラーの絞り込み1本で、すべてブラウザーだけで動き登録がいらない（content/explore、config/series.json）。description には『登録なしでさわれる』とあるのに、最初に目に入る tagline には無い。記事を読む気がない人に最初に伝わるのはこの1行なので、ここが一番の取りこぼし。",
+      "novelty": "サイト内部の文言の改善なので、他サイトとの比較ではなく、自サイト内の不一致（tagline と description と実際の中身）を根拠にする。",
+      "value": {
+        "innovation": "-",
+        "applications": "-",
+        "easy_to_try": "○ 来た人がすぐ試せるものがあることが分かる",
+        "business": "-",
+        "easy_to_adopt": "-"
+      },
+      "how": "config/site.json を次のように変える（変更はこの2項目と en の同じ項目だけ。categories には触れない）。tagline: before『研究から事業アイデアを。新技術は試して解説。ITを楽しむページも』→ after『研究から事業アイデアを。新技術は実際に動かして検証。登録なしで使える計算ツールとクイズも』。en.tagline: before『Business ideas, tech we test, and IT for fun』→ after『Business ideas from new research, hands-on tests of new tech, and free tools and quizzes you can use right now』。description の末尾『登録なしでさわれる「ITを楽しむ」も掲載しています。』→『登録なしでその場で使える計算ツール・クイズ・障害の追体験（「ITを楽しむ」）も掲載しています。』と、en.description の対応箇所も同じ趣旨に直す。長さは build_site.py が meta description に使うため120文字以内に収める。",
+      "metric": "機械的に見るのは、2027-01-03 の build が成功し、config/site.json の tagline に explore の中身を指す語（計算ツール・クイズ）が入っていること、および /explore の6本が tagline の記述と食い違わないこと。見る人の数での判定は audience.available が false のためできないので、数値での効果判定は Search Console が使えるようになった最初の会議まで保留する（その時に before/after を比べる）。",
+      "review_on": "2027-01-07",
+      "status": "proposed"
+    }
+  ]
+}

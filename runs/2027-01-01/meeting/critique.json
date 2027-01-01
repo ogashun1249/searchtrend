@@ -1,0 +1,187 @@
+{
+  "round": 1,
+  "critiques": [
+    {
+      "proposal_id": "p1",
+      "severity": "fatal",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "why_now が CVE-2026-16493 を『Ansible Galaxy の侵害（GitHub OAuth トークンの露出を含む）』の CVE として引いているが、Red Hat のページを開くと中身は別物。ansible-galaxy collection install が git の URI を扱う時に `--` を付けずに git clone を呼ぶ引数注入の欠陥（Important、CVSS 7.8、CVE-2026-11332 の不完全な修正）で、侵害にも OAuth トークンにも触れていない。『Galaxy か Automation Hub から HTTPS で入れるだけの利用者は影響を受けない』とも書かれており、記事の導入でこの CVE を侵害の一次情報として使うと誤報になる。",
+          "evidence": "https://access.redhat.com/security/cve/CVE-2026-16493 （2026-07-20 の RHSA-2026:42078〜42080 が関連修正。侵害の記述なし）"
+        },
+        {
+          "aspect": "事実",
+          "problem": "『Red Hat は 2026-12-29 に Ansible Galaxy を停止し』も日付が違う。BleepingComputer の記事は 2026-12-29 07:28 付だが、本文は『Lava の 12-26 の報告以来オフライン』と書いている。停止日は 12-26、12-29 は報道日。",
+          "evidence": "https://bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach （Sergiu Gatlan、2026-12-29。\"offline since Lava's December 26 report\"）"
+        },
+        {
+          "aspect": "実行",
+          "problem": "how の中で矛盾している。(2) の6手順のうち a) install、b) requirements.yml での固定、c) download、d) verify（リモートと比較）は galaxy.ansible.com に接続しないと実行できないのに、(3) で『ネットワークの先にあるものには一切触れない』と書いている。さらに同じ BleepingComputer 記事は『調査の間オフラインのままにする』としており、01-03 の時点で Galaxy が復帰していなければ6手順中4つが実行できず、表が埋まらない。f) の署名検証も、d-20261231-1 の承認理由にあるとおり『調べられたコミュニティのコレクションには署名が無かった』ため、第三者の鍵での検証は実データで示せない。残るのは e) verify --offline と自作コレクションの1文字書き換えだけで、これは『同じ tar の中の chksum_sha256 と突き合わせているだけ』という公式文書どおりの結論にしかならない。",
+          "evidence": "runs/2027-01-01/meeting/proposals.json p1.how (2)(3)、brief.json decisions の d-20261231-1.reason と conditions、https://bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "novelty は『公式文書は verify の使い方を説明するだけ』とするが、公式の Verifying collections は verify が MANIFEST.json / FILES.json の chksum と比べること、リモートと比べる場合の違い、--offline と署名検証の位置づけを既に説明している。上で見たとおり実行できるのが e) とローカル改ざん1件だけに縮むと、独自の部分は公式文書の言い換えに近くなる。",
+          "evidence": "https://docs.ansible.com/ansible-core/devel/collections_guide/collections_verifying.html"
+        },
+        {
+          "aspect": "指標",
+          "problem": "metric の『published に category=security の新しい記事が1本増え』は brief.json の published から機械的に数えられるが、この提案の固有の成果（6手順の表）は判定に入っていない。d-20261231-1 の metric は『全部の組の rc があること』まで書いていたのに、差し替え後は category だけになり、内容が薄い記事でも pass する。",
+          "evidence": "runs/2027-01-01/meeting/proposals.json p1.metric と brief.json decisions の d-20261231-1.metric"
+        }
+      ],
+      "would_accept_if": "(1) CVE-2026-16493 を導入から外すか、『侵害とは別の、同時期の ansible-core の欠陥』と正しく位置づける。(2) 停止日を 12-26（報道は 12-29）に直す。(3) 作る日に galaxy.ansible.com が読めるかを先に確かめ、読めない場合に何を表に残すかを決めておく（読めなければ見送って closed にする条件を書く）。(4) (3) の『ネットワークに一切触れない』と (2) のリモート比較の矛盾を解く。(5) metric に『6手順それぞれについて照合相手と実出力が verify に残っていること』を足す。"
+    },
+    {
+      "proposal_id": "p2",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "副作用",
+          "problem": "足そうとしている文の『稼働中のサービスや侵害を受けた配布元の模擬』『障害の再現』『エラーの再現』という語が、承認済みの explore の企画そのものに当たってしまう。incident-replay は『実在のIT障害を当時見えていた情報だけでたどる』企画（config/series.json）で、agenda には d-20261229-2（Cloudflare 2019 の障害）と d-20261229-3（SSH の Permission denied を StrictModes yes の専用 sshd で起こし直す）が期限内で残っている。この規則を explore-run.md に入れると、次の実行で explore 側が『これは障害の再現だから選べない』と読み、承認済みの2件が止まるおそれがある。",
+          "evidence": "config/series.json の incident-replay の format、brief.json の agenda の d-20261229-2 / d-20261229-3、proposals.json p2.how (2)"
+        },
+        {
+          "aspect": "指標",
+          "problem": "『reason: policy の項目が2回続けて同じ id で残っていないこと』は、何もしなくても達成されてしまう。d-20261231-1 の expires は 2027-01-05 で、agenda の _comment に『expires を過ぎた項目は使わない』とあるため、01-03 に見送れば 01-05 以降は項目自体が消え、runner_up に同じ id は出ない。つまり『期限切れでの自然消滅にしない』という提案の目的と、指標の判定が逆を向いている。",
+          "evidence": "brief.json の agenda._comment と d-20261231-1.expires=2027-01-05、proposals.json p2.metric"
+        },
+        {
+          "aspect": "事実",
+          "problem": "『daily-run.md の select にも安全面で実行できない verify_plan を承認前にはじく規則が書かれていない』は select の話としては正しいが、承認前にはじくのは会議（critic/approver）の仕事であり、その手順は meeting.md にある。meeting.md は会議が変えてはならないファイル（brief.json rules.must_keep / editable_by_meeting に meeting.md は無い）なので、『承認前にはじく』部分は daily-run.md に書いても効かない。実際に効くのは select の時点での除外と、持ち越しの扱いだけ。",
+          "evidence": "brief.json の rules.editable_by_meeting（.claude/commands/daily-run.md・idea-run.md・explore-run.md のみ。meeting.md は対象外）、.claude/commands/daily-run.md の「## 2. select」"
+        },
+        {
+          "aspect": "価値",
+          "problem": "novelty が『reason: policy の見送りは今回が初めて』と言うが、同じ回の runner_up には reason: policy が2件ある（fastapi-mcp-support は『01-05 を目安』という順番の都合で policy が付いている）。policy の語が『安全上できない』と『順番待ち』の両方に使われており、規則を足す前に区分が混ざっている。このまま規則を入れると、順番待ちの項目まで『次の会議で書き直すか closed』の対象になる。",
+          "evidence": "runs/2027-01-01/topics.json の runner_up（ansible-galaxy-tamper-detection: policy、fastapi-mcp-support: policy）"
+        }
+      ],
+      "would_accept_if": "(1) 足す文から『障害の再現』『エラーの再現』を対象に含める部分を外し、explore の incident-replay / error-finder が現行の形のまま選べることを明記する。(2) reason の語を分ける（安全上の不可は policy、順番待ちは別の値）か、どちらを指すか文中で定義する。(3) 指標を『期限切れで消えた場合も未処理として数える』形（decisions.jsonl で当該 id が closed か書き直し済みかを見る）に変える。"
+    },
+    {
+      "proposal_id": "p3",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "仕様の内容の確認はおおむね正しい。公式 changelog で、セッションと Mcp-Session-Id の削除、initialize/notifications/initialized の廃止と _meta への版・能力の移動、server/discover は MUST、resultType は全結果で必須、404（未実装メソッド）と 400（_meta 欠落・未宣言の能力）、Roots/Sampling/Logging の deprecate、HeaderMismatch -32001→-32020 をいずれも確認した。ただし『version mismatch は UnsupportedProtocolVersionError（-32004→-32022）』『server/discover は MAY で呼ぶ』など、記事で混同しやすい点がある。",
+          "evidence": "https://modelcontextprotocol.io/specification/latest/changelog （Major 1,2,3,8、Minor 12,16、Deprecated 1）"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "『旧×新の可否表は見当たらない』は言い過ぎ。hashnode の記事は既にクライアント×サーバーの組ごとの Works/Fails の表を載せており（実測ではなく仕様からの予想で、TypeScript v2 と Python 2.0.0rc1 の組が壊れるとまで書いている）、記事で『表は無い』と書くと事実に反する。独自性は『表がある／ない』ではなく『実際の応答を載せる』に絞る必要がある。",
+          "evidence": "https://hashnode.com/blog/mcp-stateless-migration （compatibility matrix あり。curl 出力や観測値は無い）、https://betterstack.com/community/guides/ai/mcp-stateless.md （散発的な POST の例のみ、400/404 の実例なし）"
+        },
+        {
+          "aspect": "価値",
+          "problem": "why_now が弱い。仕様は 2026-07-28 で、今日（2027-01-01）からは5か月前。日本語でも解説が出そろっている（Zenn、Gigazine、azukiazusa.dev、Qiita 複数）ので、『日本語では仕様の紹介記事のみ』は正しくても『今この題材を選ぶ理由』にはならない。daily-run.md の select は『話題性の高い動き』を求めている。",
+          "evidence": "https://zenn.dev/yun_bow/articles/8a162af74f2a55 、https://gigazine.net/news/20260729-model-context-protocol-2026-07-28/ 、https://azukiazusa.dev/blog/mcp-stateless.md 、.claude/commands/daily-run.md の「## 2. select」編集方針"
+        },
+        {
+          "aspect": "実行",
+          "problem": "分量が1回の verify に収まらないおそれがある。サーバー2つの実装、5通りの curl、さらに Python と TypeScript の公式 SDK を入れて版の定数と schema.json を読み、4通りの可否表を作る、の4本立て。verifier.md は『1つのコマンドは10分以内』で、同じ回の review が 01-01 は3回目まで行っている。重い回ほど差し戻しが増える。",
+          "evidence": ".claude/agents/verifier.md:17、brief.json runs[2027-01-01].stages.review.note『3回目で pass』"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "枠が足りない。01-03 以降の /articles の枠は1回1本で、期限内の agenda が d-20261231-1（Ansible、expires 01-05）と d-20261229-1（FastAPI、expires 01-07、01-05 目安）で埋まっている。p3 をその後に置くと最短で 01-07、p4 が測り直しの回を入れればさらに後ろへずれ、metric の『01-09 までに category=ai の記事1本』は外部要因で落ちる。",
+          "evidence": "brief.json の agenda（d-20261231-1 / d-20261229-1）、proposals.json p3.metric と p4.how (2)"
+        }
+      ],
+      "would_accept_if": "(1) 『可否表が無い』ではなく『実測した応答が無い（hashnode の表は仕様からの予想）』と書き換え、該当 URL を記事に挙げる。(2) SDK の版の確認を外すか脚注1行に落として、curl の5通りだけに絞る。(3) 枠の順番（FastAPI の後、01-07 か 01-09）と、順番が来なかった時は未達にせず1回だけ延長する条件を metric に書く。(4) why_now を『仕様が出たこと』ではなく、今も移行が終わっていないことを示す出典に置き換える。"
+    },
+    {
+      "proposal_id": "p4",
+      "severity": "fatal",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "『公開済み23本のうち updated が入っている記事は0本（全件 updated: null）』は誤り。brief.json の published には updated が入っている記事が3本ある（nextjs-16-5-go-support: date 2026-12-14 / updated 2026-12-15、web-install-api-navigator-install: 12-15 / 12-15、deterministic-torrent-infohash-open-weight-models: date 12-16 / updated 12-15）。原稿の frontmatter にも updated 行がある。提案の前提（1本も育っていない）が成り立たない。",
+          "evidence": "brief.json の published（上記3件）、content/articles/2026-12-14-nextjs-16-5-go-support.md:11、content/articles/2026-12-15-web-install-api-navigator-install.md:6、content/articles/2026-12-16-deterministic-torrent-infohash-open-weight-models.md:6"
+        },
+        {
+          "aspect": "指標",
+          "problem": "metric の1つ目『updated が date と異なる記事が1本以上あること』は、今日すでに満たされている（nextjs-16-5-go-support は date 12-14・updated 12-15 で異なる）。何もしなくても 01-07 に成功と判定される指標で、この変更の効果を測れない。",
+          "evidence": "brief.json の published の nextjs-16-5-go-support、proposals.json p4.metric"
+        },
+        {
+          "aspect": "事実",
+          "problem": "『11本中6本に性能測定のタグが付く』も誤りで、実際は4本（bun、typescript、ruby、rust）。",
+          "evidence": "content/articles/*.md の tags（grep 結果: 2026-12-23-bun、2026-12-25-typescript、2026-12-31-ruby、2027-01-01-rust の4件）"
+        },
+        {
+          "aspect": "方針",
+          "problem": "how (2) の『その回は新記事を1本出す代わりに、既存記事を測り直す』は、CLAUDE.md の定期実行（/daily-run で試してみた記事を1本）の中身を会議が変えることになる。定期実行の頻度・内容はユーザーが決める領域で、brief.json の rules.user_decisions にも『定期実行の頻度・時刻』が挙がっている。『新記事0本の回を作ってよい』は会議だけで決める範囲を越える。",
+          "evidence": "CLAUDE.md「定期実行」2.、brief.json の rules.user_decisions"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "本文の長さの上限と衝突する。ruby-4-1-zjit-vs-yjit-warmup は現時点で check_article.py の数え方で 4990 文字（上限 5000）で、内部リンク1文（78 文字）を足すだけで 5068 になり NG になった実績がある。全記事に『この結論が変わるとき』3行（条件・URL・日付で 100 文字前後）を必須にすれば、同じ詰まりが seo 工程ではなく draft 工程で起きる。writer.md の目安は 1800〜4500 文字なので、測り直しの差分の節をさらに足す回はより厳しい。",
+          "evidence": "scripts/check_article.py の MAX_CHARS=5000 と visible_text、runs/2027-01-01/seo/changes.md の「見送り」、.claude/agents/writer.md:133"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "build_site.py が updated を使っている箇所（670-671 行の表示、797 行の sitemap、943 行の Atom）は確認でき、ここは正しい。ただし seo 工程は既に updated を触れる立場にあり（changes.md に『title・description・keyword・updated は変えていない』とある）、仕組みが無いのではなく使っていないだけ。『型を新しく作る』ほどの変更か疑わしい。",
+          "evidence": "scripts/build_site.py:670,797,943、runs/2027-01-01/seo/changes.md 冒頭"
+        }
+      ],
+      "would_accept_if": "(1) updated の現状（3本にある／そのうち1本は updated が date より前という不整合）を正しく書き直す。(2) metric を既存データで自動的に満たされない形（例: 01-03 以降に公開した記事の updated が、その後の測り直しで date より後の日付になった件数）にする。(3) 『新記事を出さない回を作る』部分は会議で決めずユーザー判断（needs_user: true）に回し、会議の範囲は『この結論が変わるとき』の節を writer.md に足すところまでにする。(4) 追加する節の文字数の目安（例: 120 文字以内）と、上限に当たった時にどこを削るかを書く。"
+    },
+    {
+      "proposal_id": "p5",
+      "severity": "fatal",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "提案の前提『同じ趣旨は d-20261227-5 でユーザー判断に回したまま未決』が誤り。d-20261227-5 は status: applied で、user_answer に『2026-12-31: ユーザーが「省いて良い」と回答。上限の数値は変えない。ITを楽しむ も同じ数え方にした』とある。ユーザーは既に回答済み。",
+          "evidence": "brief.json decisions の d-20261227-5（status: applied、user_answer）"
+        },
+        {
+          "aspect": "事実",
+          "problem": "提案している変更は scripts/check_article.py に既に入っている。visible_text() が LINK_URL_RE でリンクの URL と裸の URL を除いてから数えており、docstring にも『リンクの URL は読む文字ではないので除く（ユーザーの判断 2026-12-31）』と書かれている。つまり同じ変更をもう一度ユーザーに出すことになる。",
+          "evidence": "scripts/check_article.py:37-43（LINK_URL_RE、visible_text）"
+        },
+        {
+          "aspect": "実行",
+          "problem": "その結果、この提案を採っても今回の問題は解決しない。ruby-4-1-zjit-vs-yjit-warmup を check_article.py の現在の数え方で測ると本文は 4990 文字で、changes.md の 5065（再現すると 5068）は既に URL を除いた後の値。URL をもう一度除いても1文字も減らない。孤立の解消には、上限を上げる／下げないまま本文を削る／seo-editor に削除を許す、のいずれかしかない。",
+          "evidence": "python3 で scripts/check_article.visible_text を実行: 本文 4990 文字、内部リンク1文（表示部分78文字）追加で 5068 文字。runs/2027-01-01/seo/changes.md の「見送り」"
+        },
+        {
+          "aspect": "指標",
+          "problem": "metric の『孤立の issue が付いた記事が0本』は、この変更では達成できないうえ、01-07 までに kubernetes-1-38-dra-partitionable-devices の孤立は既に解消されている（今日 sev-snp から内部リンクを1本張った）。判定が提案の効果と結びついていない。",
+          "evidence": "runs/2027-01-01/seo/changes.md の sev-snp-min-tcb-go-sev-guest の項（kubernetes 記事へのリンク追加）、brief.json の seo.audit"
+        }
+      ],
+      "would_accept_if": "提案の中身を実態に合わせて書き直す。すなわち『URL を除く』は済んでいると認めたうえで、今回の詰まりの本当の原因（URL を除いてなお 5000 に達する記事がある）に対する選択肢（上限の見直し、seo-editor に同じ節の1文を削ることを許す、まとめの節の長さの目安を下げる）を、どれをユーザーに聞くのかまで絞って出すこと。"
+    },
+    {
+      "proposal_id": "p6",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "『長さは build_site.py が meta description に使うため120文字以内に収める』は誤り。tagline は meta description には基本的に使われない（288 行・832 行とも description があればそちらが優先。現在の description は 109 文字で存在する）。tagline が実際に出るのは、各ページの <title>（836 行の full_title）、フッター（350 行）、タグページの説明文（921 行）。効く制約は meta description の長さではなく <title> の長さ。",
+          "evidence": "scripts/build_site.py:288, 350, 832, 836, 921、config/site.json の description（109 文字）"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "英語版の tagline 案が長すぎる。現在 44 文字のところ提案は 110 文字で、title『Search Trend Weekly』と合わせると <title> が約 130 文字になる（検索結果では途中で切れる）。フッターにも同じ文字列が入るため、390px での表示確認（html-builder の工程）に影響する可能性がある。日本語案は 44 文字で、現在の 32 文字から 12 文字増。",
+          "evidence": "scripts/build_site.py:836（full_title = title + sep + tagline）、350（フッター）、brief.json runs[*].stages.build.note『1280/390 ok』"
+        },
+        {
+          "aspect": "指標",
+          "problem": "metric の『/explore の6本が tagline の記述と食い違わない』を、提案自身の案が満たさない。新しい tagline は『計算ツールとクイズ』しか挙げないが、公開済み6本のうち2本は障害の追体験（gitlab-2017-database-outage-replay）とエラーの絞り込み（pip-externally-managed-environment）で、どちらにも当てはまらない。しかも agenda では次の2本も incident-replay（Cloudflare 2019）と error-finder（SSH）で、比率はさらに下がる。description 案は『障害の追体験』を入れているのに tagline 案は外しており、提案の中でも食い違っている。",
+          "evidence": "content/explore/（6本）、config/series.json の incident-replay / error-finder、brief.json の agenda d-20261229-2 / d-20261229-3、proposals.json p6.how と p6.metric"
+        },
+        {
+          "aspect": "価値",
+          "problem": "効果の判定ができない。audience.available が false で Search Console が無く、提案自身も『数値での効果判定は保留』としている。機械的に見るのは『語が入っていること』だけなので、これは実施の確認であって効果の評価ではない。同じ理由で、もし後から戻すべきと分かっても判断材料が無い。",
+          "evidence": "brief.json の audience（available: false）、proposals.json p6.metric"
+        }
+      ],
+      "would_accept_if": "(1) 制約を『<title> に入るので日本語・英語とも短く（英語は 60 文字以内を目安）』に直し、en.tagline 案を短縮する。(2) tagline の語を explore の中身全体（計算ツール・クイズ・障害の追体験・エラー解決）と矛盾しない一般語にするか、4種類のうち代表2つを挙げていることを description 側で補う。(3) 効果判定ができないことを認めて、review_on を Search Console が使える回に合わせるか、判定を『実施したか』だけに明示的に限定する。"
+    }
+  ]
+}

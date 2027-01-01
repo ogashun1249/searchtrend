@@ -1,0 +1,128 @@
+{
+  "round": 2,
+  "notes": "series.can_add = 0（trial 4 件で max_trial）のため series 型は今回も無し。critic の fatal 3 件（p1・p4・p5）はいずれも revised。p5 は中身をほぼ入れ替えた。p6 は指摘の向きは認めたうえで、<title> の壊れ方の機序だけ事実を訂正している（build_site.py:286 は 70 文字を超えると tagline を落とす。130 文字の title にはならない）。",
+  "proposals": [
+    {
+      "id": "p1",
+      "type": "topic",
+      "for": "articles",
+      "title": "持ち越しになった Ansible Galaxy の題材を作り直す: 「固定と verify は何を独立に照合できるか」を、復帰した Galaxy への読み取りだけの確認と自作コレクションで6手順の表にする",
+      "why_now": "Red Hat は Lava の 2026-12-26 の報告を受けて Ansible Galaxy をオフラインにし、報道は 2026-12-29（https://bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach 、本文に \"offline since Lava's December 26 report\"）。今日 2027-01-01 の時点で https://galaxy.ansible.com/ と https://galaxy.ansible.com/api/ はいずれも HTTP 200 を返し、読み取りはできる状態に戻っている（curl で確認。本文に出力を載せる）。利用者側には『自分が入れたコレクションが本物かを、手元で何と突き合わせられるのか』という問いが残っており、会議の決定 d-20261231-1 は承認済みのまま 2027-01-01 の実行で着手されず（runs/2027-01-01/topics.json の runner_up、reason: policy）、期限 2027-01-05 で失効する。",
+      "novelty": "公式の Verifying collections（https://docs.ansible.com/ansible-core/devel/collections_guide/collections_verifying.html ）は、verify が MANIFEST.json / FILES.json の chksum_sha256 と比べること、リモートと比べる場合、--offline、署名検証の位置づけを既に説明している。したがって独自性は『verify の説明』ではなく、6つの入れ方・確かめ方それぞれについて、実際の出力と手元に残るファイルを並べ、照合の相手が「リモートの API が返す値」「同じ tar の中の値」「第三者の鍵」のどれなのかで分類した一覧を、同じ回・同じ環境の実出力で示すところに絞る。事件後の記事（https://linux.how2shout.com/ansible-galaxy-breach-github-oauth/ 、https://dev.to/libsentra/ansible-galaxy-breach-scan-what-you-actually-install-3fa ）は手順の列挙にとどまり、照合相手の分類はしていない。",
+      "value": {
+        "innovation": "△ 新技術ではないが、サプライチェーン検証の『何が証明になっていないか』を実測で示す",
+        "applications": "○ 同じ構図は pip・npm・Helm など、署名が任意の配布元すべてに当てはまる",
+        "easy_to_try": "○ ansible-core を入れるだけ。自作コレクションの部分はネットワーク不要",
+        "business": "△ 社内の手順書・監査の材料",
+        "easy_to_adopt": "○ requirements.yml の書き方と確認コマンドを足すだけ"
+      },
+      "how": "d-20261231-1 の verify_plan を次の形に差し替える。(1) 導入の一次情報は Red Hat の告知と運営のスレッド（作る回に読み直す）、経過の日付は BleepingComputer を補助に使い、『停止は 12-26、報道は 12-29』と書く。CVE-2026-16493 は侵害の一次情報として使わない。触れる場合は『侵害とは別の、同時期に修正された ansible-core の欠陥（git の URI を扱う collection install の引数注入、Red Hat 評価 CVSS 7.8、CVE-2026-11332 の不完全な修正。Galaxy / Automation Hub から HTTPS で入れるだけの利用者は影響を受けない）』と正しく位置づけた1段落にとどめる（https://access.redhat.com/security/cve/CVE-2026-16493 を開いて原文を確認済み）。(2) 作業の最初に `curl -sS -o /dev/null -w '%{http_code}' https://galaxy.ansible.com/api/` を実行して結果を verify に残す。200 なら a) install（版の指定なし）、b) requirements.yml で版を固定、c) download してから --offline で入れる、d) verify（リモートと比較）を実機で行い、読み取りだけ（install / download / verify）に限る。200 でなければ a〜d は『この日は配布元が応答せず実行できない』と rc とともに表に明記し、記事は e・f と自作コレクションの節だけで成り立つ構成にする。それでも本文が『公式文書の言い換え』に収まらないだけの実出力が取れないと draft 前に判断した時は、runner_up に理由を書き、この題材を closed にする（延長しない）。(3) ネットワークの扱いを明確にする: 『第三者が配布している正規の成果物は書き換えない。改ざんを模擬するサーバーは立てない。Galaxy へは読み取りのリクエストだけを送る』。前回の『ネットワークの先に一切触れない』は撤回する（d のリモート比較と矛盾するため）。(4) 検知できるかの確認は自作の試験用コレクション1つだけで行う（collection init → build → tar を展開してファイル1か所を1文字書き換え → `verify --offline` と install の出力）。(5) f) 署名検証は、公開のコミュニティのコレクションには署名が無い（d-20261231-1 の reason）ため、自分で作った鍵と自作コレクションでの検証手順の実行に限り、『第三者の鍵での検証は今日の Galaxy のコレクションでは示せない』と本文に書く。秘密鍵は一時フォルダーで作りリポジトリに入れない。(6) 結論は『今日の自分の環境で確かめられること』と『どの手順でも答えられない問い』を並べる。category は security、tags は ansible・サプライチェーン。計測スクリプトと生データは d-20261231-6 の置き場所に残す。",
+      "metric": "2027-01-07 の brief.json で、(a) published に category=security・tags に ansible を含む記事が1本増えていること、(b) runs の agenda_used で d-20261231-1（または差し替え後の id）が used=true、(c) その回の verify に、6手順 a〜f それぞれについて『照合の相手（リモートの API の値／同じ tar の中の値／自分の鍵）』と実出力（または実行できなかった rc・理由）が残っていること。(a)〜(c) のどれかが欠けたら未達。2回目の実行でも reason: policy で runner_up に残った場合は失敗とし、決定を closed にする（延長しない）。",
+      "review_on": "2027-01-07",
+      "status": "revised",
+      "response_to_critique": "fatal 5点すべてを受け入れた。(1) CVE-2026-16493 を Red Hat のページで読み直し、侵害の一次情報としての引用を撤回。触れる場合は引数注入の欠陥として別枠の1段落に限定し、HTTPS 経由の利用者は非該当と明記する形に直した。(2) 停止日を 12-26、報道日を 12-29 に訂正。(3) 作業前の到達確認を手順に組み込み、200 でない場合に表に何を残すか、closed にする条件まで書いた。なお今日時点で galaxy.ansible.com は /（200）と /api/（200）とも応答しており、a〜d が実行できる見込みは現時点ではある（ただし当日の再確認を必須にした）。(4) 『ネットワークの先に一切触れない』は撤回し、『読み取りのみ・正規の成果物は書き換えない・模擬サーバーを立てない』に置き換えた。(5) metric に6手順それぞれの照合相手と実出力を verify に残すことを足した。署名検証が第三者の鍵では示せない点も本文に書く条件に加えた。"
+    },
+    {
+      "id": "p2",
+      "type": "process",
+      "for": "both",
+      "title": "安全面で着手しなかった題材を黙って持ち越さない: select で『第三者の配布物の書き換え・攻撃の模擬』だけを除外対象と定義し、見送り理由の語を safety と queue に分け、期限切れも未処理として数える",
+      "why_now": "2027-01-01 の実行で、承認済みの d-20261231-1 が『改ざんを模擬する工程を含む』という理由で着手されず（runs/2027-01-01/topics.json の agenda_used と runner_up）、期限 2027-01-05 まで放置すれば会議の決定が空振りで消える。agenda.json の _comment は『expires を過ぎた項目は使わない』としか書いておらず、着手されなかった決定を誰がどう畳むかが無い。さらに同じ回の runner_up では reason: policy が2件あり、片方は安全上の不可（ansible-galaxy-tamper-detection）、もう片方は順番待ち（fastapi-mcp-support、01-05 目安）で、同じ語が別の意味に使われている。",
+      "novelty": "自サイトの運用規則の穴で、外部比較ではなく runs/2027-01-01/topics.json と data/meeting/agenda.json の現物を根拠にする。",
+      "value": {
+        "innovation": "-",
+        "applications": "-",
+        "easy_to_try": "-",
+        "business": "-",
+        "easy_to_adopt": "○ 2ファイルに各2〜3文を足すだけで戻せる"
+      },
+      "how": "(1) `.claude/commands/daily-run.md` の「## 2. select」の最後に足す文を次に差し替える（『障害の再現』『エラーの再現』を対象に含める部分は削除）: 『検証の計画に、第三者が配布している正規の成果物の書き換え、実在の配布元やサービスになりすます偽のサーバーの設置、他人の環境に影響する操作が必要な題材は選ばない。自分で作った試験用の成果物、自分の手元のファイル、自分で立てたローカルのサービスだけで確かめられる形に言い換えられる時は、その形で verify_plan を書く。言い換えられない時は runner_up に reason: safety と、原因になった工程名を書く。』(2) `.claude/commands/explore-run.md` には、上の文に続けて適用範囲の但し書きを足す: 『公開済みの障害を当時の公開情報だけでたどること（incident-replay）、自分の環境でエラーを起こし直して原因を絞ること（error-finder）は、この規則の対象ではない。これらは現行の format のまま選んでよい。』これにより agenda の d-20261229-2（Cloudflare 2019）と d-20261229-3（SSH の StrictModes）は従来どおり選べる。(3) 見送り理由の語を分ける。安全上できないものは reason: safety、順番待ち・枠の都合は reason: queue とし、policy の語は使わない。この定義を daily-run.md・explore-run.md の同じ箇所と agenda.json の _comment に書く。(4) agenda.json の _comment に1文足す: 『reason: safety で着手されなかった項目は、次の会議で必ず（a）安全に実行できる形に書き直す、（b）closed にする、のどちらかを decisions.jsonl に記録する。expires を過ぎて消えただけの状態を「処理済み」と扱わない。』(5) この回は p1 が（a）に当たる。なお『承認前にはじく』規則は meeting.md に書く話だが、meeting.md は会議が変えられるファイルではない（brief.json rules.editable_by_meeting に無い）ため、今回は手を付けず、select での除外と持ち越しの畳み方だけを変える。",
+      "metric": "2027-01-07 の会議で、data/meeting/decisions.jsonl を見て、2027-01-01 時点で reason: safety（旧 policy）で着手されなかった d-20261231-1 が、(a) 書き直されて新しい verify_plan で実行された、(b) status: closed と評価が記録された、のどちらかになっていること。expires 切れで agenda から消えただけの場合は未達と数える。あわせて、01-03・01-05 の topics.json の runner_up で reason が safety / queue のどちらかになっており、safety の項目には原因の工程名が書かれていること。",
+      "review_on": "2027-01-07",
+      "status": "revised",
+      "response_to_critique": "major 4点を受け入れた。(1) 『障害の再現』『エラーの再現』を除外対象から外し、incident-replay / error-finder が現行の format のまま選べることを explore-run.md に明記する形にした（config/series.json の format と agenda の d-20261229-2 / d-20261229-3 を確認）。(2) reason の語を safety（安全上の不可）と queue（順番待ち）に分けた。runner_up の2件が別の意味で policy を使っていた指摘はそのとおり。(3) 指標を agenda の残存ではなく decisions.jsonl の処理状態（書き直し済みか closed か）で見る形に変え、期限切れ消滅を未達に数えると明記した。(4) 『承認前にはじく』部分は meeting.md の領域で会議が変えられないため、提案から外した。"
+    },
+    {
+      "id": "p3",
+      "type": "topic",
+      "for": "articles",
+      "title": "MCP の stateless 化は実際に何が返ってくるのか: 旧・新の最小サーバーに curl を5通り投げ、HTTP 状態コードとエラー番号を実測で載せる",
+      "why_now": "仕様 2026-07-28 の公開そのものではなく、移行が終わっていないことを理由にする。公式の changelog は initialize / notifications/initialized の廃止、Mcp-Session-Id の削除と _meta への版・能力の移動、server/discover の MUST、resultType の必須化、未実装メソッドは 404・_meta 欠落や未宣言の能力は 400、Roots / Sampling / Logging の deprecate、HeaderMismatch の -32001→-32020 を定めている（https://modelcontextprotocol.io/specification/latest/changelog ）。移行が途上であることは、公式 SDK の版の状況（Python の 2.0.0rc1 系が rc のまま、TypeScript v2 との組み合わせが壊れると解説記事が予想している）と、解説記事が可否を実測ではなく仕様からの予想で書いていること自体が示す（https://hashnode.com/blog/mcp-stateless-migration ）。記事の中では、書く日に Python / TypeScript の公式 SDK の最新版の番号と rc かどうかを1行で確認して載せ、これを『まだ移行中』の根拠にする。あわせて、公開済みの /articles 11本のうち category=ai は1本（torrent infohash）だけで、CLAUDE.md が挙げる AI 研究の枠が空いている（brief.json の published）。",
+      "novelty": "可否表そのものは既にある。hashnode の記事はクライアント×サーバーの Works / Fails の表を載せているが、これは仕様からの予想で、実際の応答（HTTP 状態コード、エラー番号、本文）は載っていない（https://hashnode.com/blog/mcp-stateless-migration ）。betterstack の解説も散発的な POST の例だけで 400 / 404 の実例が無い（https://betterstack.com/community/guides/ai/mcp-stateless.md ）。独自の部分は『実際に返ってきた応答をそのまま載せること』の1点に絞り、記事の中で上の2件を『先行する予想の表』として明示して引用する。",
+      "value": {
+        "innovation": "○ AI エージェントの接続規約そのものの作り替え",
+        "applications": "○ 社内ツールの MCP 公開、エージェント基盤、API ゲートウェイ",
+        "easy_to_try": "○ サーバーは標準ライブラリだけの JSON-RPC で書け、curl で確かめられる。API キー不要",
+        "business": "○ 既存 MCP サーバーの移行作業そのものが需要",
+        "easy_to_adopt": "△ 握手の廃止はクライアント側の実装にも及ぶ"
+      },
+      "how": "枠の順番は d-20261229-1（FastAPI、expires 01-07、01-05 目安）の後に置き、最短で 01-07、ずれたら 01-09。軸は『プロトコルの版の互換性』だけで、認証と response_model には触れない（FastAPI 記事の結論は内部リンクで参照）。(1) 確かめる点は5つに固定: initialize 廃止、Mcp-Session-Id 廃止、server/discover、resultType 必須、404 / 400 の規定。(2) 依存の少ない最小サーバーを2つ書く（旧 2025-11-25 の握手型、新 2026-07-28 の stateless 型）。tools/list と tool 1つだけ。(3) curl で JSON-RPC を直接投げ、(a) initialize なしの tools/list、(b) _meta の版を欠いた要求、(c) 未実装メソッド、(d) server/discover、(e) resultType の無い結果、の5通りの応答（HTTP 状態コードとエラー番号、本文）をそのまま載せる。各コマンドは10分以内（verifier.md:17）。(4) 公式 SDK の版の確認は、インストールと schema.json の読み込みを伴う工程から外し、PyPI / npm の最新版の番号と rc かどうかを1行ずつ確認する脚注に落とす。旧×新の4通りの可否表も作らず、自前の2サーバー×5要求の実測表だけにする。(5) エラー番号の付け替え（HeaderMismatch -32001→-32020、version mismatch は UnsupportedProtocolVersionError -32004→-32022）は、混同しやすい点として表の脚注で正確に書き分ける。server/discover はサーバー側が MUST で実装し、クライアント側は MAY で呼ぶ、という区別も明記する。(6) 結論は『移行で最初に壊れる3か所』。category は ai、tags は mcp・ai エージェント・json-rpc。",
+      "metric": "2027-01-09 の brief.json で、published に category=ai・tags に mcp を含む記事が1本増えていること、かつ review の note が『2回目までで pass』であること（3回目まで行ったら型が重すぎたと判定）。枠の都合（FastAPI と Ansible の持ち越しが 01-07 まで埋めた場合）で順番が来なかった時は、未達とせず 2027-01-11 まで1回だけ延長する。2回目の延長はせず closed にする。",
+      "review_on": "2027-01-09",
+      "status": "revised",
+      "response_to_critique": "major 4点のうち4点を受け入れた。(1) 『可否表は見当たらない』を撤回し、hashnode に予想の表があることを認めたうえで、独自性を『実測した応答が無い』に絞り、該当 URL を記事に挙げる条件を加えた。(2) SDK の版の確認を脚注の1行に落とし、旧×新4通りの可否表も外して、2サーバー×5要求の curl だけに絞った（分量を約半分にした）。(3) 枠の順番を FastAPI の後（01-07 か 01-09）と明記し、順番が来なかった時は 01-11 まで1回だけ延長する条件を metric に書いた。(4) why_now を『仕様が出たこと』から『移行が終わっていないこと』に置き換え、書く日に SDK の版と rc 状態を確認して根拠にする形にした。エラー番号と server/discover の MUST / MAY の書き分けも取り込んだ。"
+    },
+    {
+      "id": "p4",
+      "type": "format",
+      "for": "articles",
+      "needs_user": true,
+      "title": "記事の結論に「賞味期限」を付ける（会議の範囲は writer.md への節の追加まで。測り直しの回を作るかはユーザー判断）",
+      "why_now": "公開済み23本のうち updated が入っているのは3本だけで、しかもそのうち2本は updated が date より前か同日という不整合がある（brief.json の published: nextjs-16-5-go-support は date 2026-12-14 / updated 2026-12-15、web-install-api-navigator-install は 12-15 / 12-15、deterministic-torrent-infohash-open-weight-models は date 12-16 / updated 12-15 で updated が date より前）。残り20本は updated が無い。一方で記事の結論は版が上がれば数字が変わる種類のものが多く、content/articles の tags に性能測定が付くのは11本中4本（bun、typescript、ruby、rust）。build_site.py は updated を表示・sitemap・Atom に使う実装を持ち（scripts/build_site.py:670, 797, 943）、seo 工程も updated を触れる立場にあるが実際には変えていない（runs/2027-01-01/seo/changes.md 冒頭『title・description・keyword・updated は変えていない』）。つまり仕組みはあり、更新の判断材料が記事の中に無いことが欠けている。",
+      "novelty": "変えるのは『記事の中に、結論が変わる条件と確かめ先の URL が書いてあるか』の1点。同じ題材を扱う公式ブログや紹介記事（https://bun.sh/blog 、https://devblogs.microsoft.com/typescript/ ）は公開時点の数字を置いたままで、読者が自分で更新の要否を判断できる材料は付いていない。",
+      "value": {
+        "innovation": "△ 記事の作り方の改善",
+        "applications": "○ 性能の主張を時間軸で検証する型は、どの技術記事にも使える",
+        "easy_to_try": "○ 読者は、期限の条件を見て自分の環境で測り直せる",
+        "business": "△ 継続的な比較データは社内の判断材料になる",
+        "easy_to_adopt": "○ 既存のまとめの節に2〜3行足すだけ"
+      },
+      "how": "会議で実施する範囲は (1) だけ。(1) `.claude/agents/writer.md` のまとめの節の指示に小見出し『この結論が変わるとき』を足す。中身は (a) 結論が変わる具体的な条件、(b) それを確かめる一次情報の URL、(c) 測り直す目安の日付 の3点を、リンクの表示文字を含めて合計120文字以内（URL は check_article.py の数え方では本文の文字数に入らない）。推測の予測は書かない。文字数の上限（5000）に当たった時の削り方も writer.md に書く: 『まず「この結論が変わるとき」より前のまとめの繰り返しの1文を削る。それでも超える時は、本文中の同じ数字を2回述べている箇所を1回にする。この節自体は削らない』。ruby-4-1-zjit-vs-yjit-warmup が現時点で 4990 文字（上限 5000、scripts/check_article.py の visible_text で実測）であることから、詰まりは現実に起きる。(2) 『公開済み記事の期限が来たら、新記事1本の代わりに測り直しの回にしてよい』は、/daily-run が記事を1本出すという定期実行の中身を変えることになり、brief.json rules.user_decisions と CLAUDE.md の定期実行に当たるため、会議では決めずユーザーに聞く（needs_user: true）。聞く内容は『期限の来た記事の測り直しを、新記事の代わりの回として認めるか、それとも新記事に加えて別枠でやるか、当面やらないか』の3択。(3) ユーザーが認めた場合の進め方（元の数字は消さず2列にする、計測スクリプトは d-20261231-6 の置き場所の同じものを再実行する、updated をその日の日付にする）は案として添える。(4) あわせて、updated が date より前になっている deterministic-torrent-infohash-open-weight-models の frontmatter の不整合を seo 工程で直すことを agenda に入れる。",
+      "metric": "2027-01-07 の brief.json と content/articles で、(a) 2027-01-03 以降に公開された /articles の記事すべてに『この結論が変わるとき』の節があり、(b) その節に一次情報の URL と日付が両方入っていること（grep で数える）、(c) 01-03・01-05 の draft / seo 工程で文字数超過による差し戻しが、この節を理由に発生していないこと。updated の日付そのものは既存3本で既に条件を満たしてしまうため指標に使わない。ユーザーが (2) を認めた場合に限り、2027-01-11 の会議で『01-03 以降に公開した記事のうち、その後の測り直しで updated が date より後になった件数が1本以上』を追加で見る。",
+      "review_on": "2027-01-07",
+      "status": "revised",
+      "response_to_critique": "fatal 5点のうち、事実の誤り3点（updated が0本→実際は3本、性能測定のタグ 6本→4本、仕組みが無い→使っていないだけ）はすべて誤りを認めて書き直した。updated が date より前という不整合も新たに確認し、直す対象として入れた。指標は既存データで自動的に満たされる updated の比較をやめ、『この結論が変わるとき』の節の有無と中身、文字数超過の発生の3点に変えた。『新記事を出さない回を作る』部分は会議の範囲外と認め、needs_user: true にして3択でユーザーに回し、会議が決めるのは writer.md への節の追加だけにした。追加する節は120文字以内とし、上限に当たった時にどこを削るかも writer.md に書く形にした。"
+    },
+    {
+      "id": "p5",
+      "type": "process",
+      "for": "both",
+      "needs_user": true,
+      "title": "（ユーザー判断・差し替え）URL を除いてなお 5000 文字に達する記事があり、内部リンクを足せない。聞くのは『上限 5000 をどうするか』の1点",
+      "why_now": "2027-01-01 の seo 工程で、ruby-4-1-zjit-vs-yjit-warmup に Rust 記事への内部リンクを1文足したところ check_article.py が 5065 文字（上限 5000）で NG になり、変更を元に戻した（runs/2027-01-01/seo/changes.md の「見送り」）。この記事の本文は現在 4990 文字で、これは既にリンクの URL を除いた後の値である（scripts/check_article.py の visible_text を実行して確認。LINK_URL_RE が `](...)` と裸の URL を除いてから数える）。つまり『URL を除く』は 2026-12-31 のユーザー回答（d-20261227-5、status: applied、user_answer『省いて良い。上限の数値は変えない』）で既に実装済みで、今回の詰まりには効かない。残る原因は『URL を除いてなお 5000 に達する記事がある』ことだけで、これは上限か本文の量のどちらかを動かさないと解けない。",
+      "novelty": "d-20261227-5 の再提出ではない。前回の提案（URL を除く）は既に入っていることを確認したうえで、別の原因に絞った新しい問いを出す。",
+      "value": {
+        "innovation": "-",
+        "applications": "-",
+        "easy_to_try": "-",
+        "business": "-",
+        "easy_to_adopt": "○ どの案も1行か1文の変更で戻せる"
+      },
+      "how": "ユーザーに聞くのは次の1点だけにする: 『本文 5000 文字の上限に達した記事に内部リンクを足す時、どれを認めるか』。選択肢は3つで、会議の推しは (B)。(A) 上限を 5000 から 5200 に上げる（scripts/check_article.py の MAX_CHARS。ユーザー判断の領域）。(B) seo-editor に、内部リンク1文を足すために同じ節の冗長な1文を削ることを認める（`.claude/agents/seo-editor.md` は会議が変えられるファイル。削ってよいのは、まとめの節の中で本文の数字や結論を繰り返しているだけの1文に限り、出典・数値・コードは削らない。before / after を changes.md に必ず書く）。(C) 何もしない（上限に当たった記事には内部リンクを足さず、孤立はリンク元を別の記事から探して解消する）。会議では (A) と (C) は実施せず、ユーザーが (B) を選んだ時だけ seo-editor.md に上の条件を足す。検査（check_article.py、fact-checker、idea-reviewer）は弱めない。",
+      "metric": "2027-01-07 の会議で、(a) ユーザーが (A)(B)(C) のどれを選んだかが decisions.jsonl に記録されていること、(b) (B) が選ばれた場合は、01-03・01-05 の changes.md に文字数超過を理由とする内部リンクの見送りが無いこと（削った1文の before / after が書かれていること）、(c) (C) が選ばれた場合は、seo.audit の『孤立』の issue が別の記事からのリンクで解消されていること。今回の kubernetes-1-38-dra-partitionable-devices の孤立は 2027-01-01 に sev-snp の記事からリンクを張って既に解消済みなので、『孤立0本』は指標に使わない。",
+      "review_on": "2027-01-07",
+      "status": "revised",
+      "response_to_critique": "fatal 4点をすべて認め、提案の中身を入れ替えた。d-20261227-5 は status: applied でユーザーが 2026-12-31 に回答済みであること、scripts/check_article.py の visible_text が既に URL を除いていること、したがって changes.md の 5065 は URL を除いた後の値で、同じ変更をもう一度入れても1文字も減らないこと（実測 4990 文字）を確認した。指標も『孤立0本』（今日すでに解消済み）をやめ、ユーザーの選択の記録と、選んだ案ごとの観測点に変えた。聞く先は『上限をどうするか』の3択に絞り、会議が実施するのは (B) が選ばれた場合の seo-editor.md の1文だけにした。"
+    },
+    {
+      "id": "p6",
+      "type": "site",
+      "for": "both",
+      "title": "トップの1行から「ITを楽しむページも」を外し、登録なしでその場で使えるものだと分かる短い文にする（<title> に入るので日本語50文字・英語48文字以内）",
+      "why_now": "config/site.json の tagline は『研究から事業アイデアを。新技術は試して解説。ITを楽しむページも』で、3つ目が何なのか分からない。公開済みの6本は計算ツール2本、クイズ2本、障害の追体験1本、エラーの絞り込み1本で、すべてブラウザーだけで動き登録がいらない（content/explore、config/series.json）。description には『登録なしでさわれる』とあるのに、最初に目に入る tagline には無い。tagline が実際に出るのはトップの <title>（scripts/build_site.py:836 の full_title）、フッター（350）、タグページの説明文（921）で、meta description には description があるためほぼ使われない（288, 832。現在の description は109文字で存在する）。",
+      "novelty": "自サイト内の不一致（tagline と description と実際の中身）を根拠にする文言の改善。",
+      "value": {
+        "innovation": "-",
+        "applications": "-",
+        "easy_to_try": "○ 来た人がすぐ試せるものがあることが分かる",
+        "business": "-",
+        "easy_to_adopt": "-"
+      },
+      "how": "制約は『meta description の120文字』ではなく『<title> の長さ』。build_site.py:286 は full_title（title『Search Trend Weekly』19文字＋区切り1〜3文字＋tagline）が70文字を超えると tagline を丸ごと落として title だけにするため、超えると tagline はトップの <title> から消える。日本語は 19+1+tagline ≤ 70 → tagline 50文字以内、英語は 19+3+tagline ≤ 70 → tagline 48文字以内（現在の英語版は44文字で収まっている）。変えるのは tagline・description と en の同じ項目だけで、categories には触れない。tagline: before『研究から事業アイデアを。新技術は試して解説。ITを楽しむページも』（32文字）→ after『研究から事業アイデアを。新技術は実際に動かして検証。登録なしで使える道具とクイズも』（42文字。full_title は 62文字で70文字以内）。en.tagline: before『Business ideas, tech we test, and IT for fun』（44文字）→ after『Business ideas, hands-on tests, tools to try』（44文字。full_title は 66文字で70文字以内）。『道具 / tools』は計算ツールだけでなく障害の追体験やエラーの絞り込みも含む一般語として選び、4種類のうち2つだけを挙げる偏りは description 側で補う: description の末尾『登録なしでさわれる「ITを楽しむ」も掲載しています。』→『登録なしでその場で使える計算ツール・クイズ・障害の追体験・エラーの絞り込み（「ITを楽しむ」）も掲載しています。』（全体で約125文字。meta description は120〜160文字が切られにくい範囲なので許容）。en.description の対応箇所も同じ4種類を挙げる。",
+      "metric": "判定は『実施したか』だけに明示的に限定する。2027-01-03 の build が成功し、(a) config/site.json の tagline が日本語50文字・英語48文字以内に収まっていること、(b) 生成された site/index.html の <title> に tagline が含まれていること（70文字の打ち切りに掛かっていない）、(c) description に explore の4種類（計算ツール・クイズ・障害の追体験・エラーの絞り込み）が全部入っており、公開済み6本と config/series.json の企画に、description が挙げていない種類が無いこと。見る人の数での効果判定は audience.available が false のためできないので行わず、Search Console が使えるようになった最初の会議で before / after を比べる（その回まで、この変更を戻す判断はしない）。",
+      "review_on": "2027-01-07",
+      "status": "revised",
+      "response_to_critique": "major 4点を受け入れたうえで、1点だけ事実を補正した。(1) 制約を『meta description 120文字』から『<title> の長さ』に直した。ただし壊れ方は『<title> が約130文字になる』ではなく、build_site.py:286 が full_title 70文字超で tagline を丸ごと落とすため『トップの <title> から tagline が消える』である。この機序に合わせて上限を日本語50文字・英語48文字と数値で決め、英語案を110文字から44文字に縮めた。(2) tagline の語を『計算ツールとクイズ』から『登録なしで使える道具とクイズ』（英語は tools to try）に替え、4種類全部を description 側で挙げて矛盾を解いた。(3) 効果判定ができないことを認め、metric を『実施したか』だけに明示的に限定し、数値での比較は Search Console が使える回に回すこと、それまで戻す判断はしないことを書いた。"
+    }
+  ]
+}

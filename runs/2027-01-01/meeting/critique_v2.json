@@ -1,0 +1,177 @@
+{
+  "round": 2,
+  "critiques": [
+    {
+      "proposal_id": "p1",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "『復帰した Galaxy』（title）『読み取りはできる状態に戻っている』（why_now）に一次情報が無い。こちらで確かめたところ確かに読み取りは生きている（/api/v3/ が 200 で {\"published\":\"2026-12-29T19:50:08Z\"}、community.general 14.1.0 のメタデータが取れ、artifacts の tar.gz も 200・2,759,976 バイトで落ちてくる）が、唯一の報道は今も『will remain offline during the investigation』と書いており、復旧・読み取り再開を告げる Red Hat の告知は検索でも見つからない。HTTP 200 だけを根拠に『復帰した』と本文に書けば、出典のない主張になる（CLAUDE.md 守ること）。書けるのは『2027-01-01 に自分が投げた要求にはこう返ってきた』までで、再開の可否は告知が見つかった時だけ。",
+          "evidence": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach （2026-12-29、『will remain offline during the investigation』）／当方の curl: https://galaxy.ansible.com/api/v3/ 200、https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/community-general-14.1.0.tar.gz 200"
+        },
+        {
+          "aspect": "指標",
+          "problem": "metric (c) は『6手順 a〜f それぞれ』を求めるのに、how が定義しているのは a・b・c・d と f の5つだけで、e が文中のどこにも無い（『記事は e・f と自作コレクションの節だけで成り立つ構成にする』とだけ出てくる）。e が何かを誰も言えないので、このままでは機械的にも目視でも合否が付かない。",
+          "evidence": "runs/2027-01-01/meeting/proposals_v2.json の p1.how (2)(5) と p1.metric (c)"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "agenda の d-20261231-1 は expires 2027-01-05 で、how にも metric にも期限を延ばす手当てが無い。一方 metric (a) は 2027-01-07 の brief.json で記事が1本増えていることを見る。/daily-run は1回1本で、空いている回は 01-03・01-05・01-07 の3回、そこに FastAPI（d-20261229-1、01-05 目安）と p3（01-07 か 01-09）が並ぶ。01-03 か 01-05 を取れなかった時点で、期限切れで使えない決定を 01-07 の指標で測ることになる。",
+          "evidence": "data/meeting/agenda.json の d-20261231-1（expires 2027-01-05）と d-20261229-1（expires 2027-01-07）、CLAUDE.md 定期実行 2."
+        },
+        {
+          "aspect": "新規性",
+          "problem": "照合相手の分類という切り口は認めるが、6手順のうち install / download / verify / --offline が何と比べるかは公式文書が既に説明している部分で、残るのは『同じ環境の実出力を並べた』ことだけ。日本語の実測記事は探した範囲では無く（下記検索）、そこは弱点ではないが、記事の価値は e を含む6手順の実出力が『公式文書の言い換え』を超えるかに全部賭かっている。how (2) の自己判定（超えなければ closed）が唯一の歯止めで、判定者も基準も書かれていない。",
+          "evidence": "https://docs.ansible.com/ansible-core/devel/collections_guide/collections_verifying.html ／検索『ansible-galaxy collection verify 改ざん 検知 chksum MANIFEST.json 試した 解説』の結果は公式文書と Red Hat の署名の文書のみ"
+        },
+        {
+          "aspect": "実行",
+          "problem": "実行できることは確かめた。ansible-core の最新は 2.22.1 で requires_python >=3.13、この環境は Python 3.13.18 なので入る。版の詳細 API は manifest と files を返すので verify のリモート比較も成り立つ。signatures は [] で、how (5) の『公開のコレクションには署名が無い』も現物で裏が取れた。問題は見つからなかった（確かめ方: pypi.org/pypi/ansible-core/json と galaxy の v3 API を curl）。",
+          "evidence": "https://pypi.org/pypi/ansible-core/json （2.22.1 / >=3.13）、https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/index/community/general/versions/14.1.0/ （signatures: []）"
+        }
+      ],
+      "would_accept_if": "(1) 題と本文から『復帰した』の断定を外し、『2027-01-01 に自分の環境から投げた読み取り要求への応答』としてだけ書く（再開の告知を見つけた時だけ、その URL を付けて復旧に触れる）。(2) e) が何かを how に明記し、metric の a〜f と一対一にする。(3) agenda 更新時に expires を 2027-01-07 以降に延ばす（延ばさないなら metric の期日を 01-05 に合わせる）か、01-03 の回で必ず取ると書く。"
+    },
+    {
+      "proposal_id": "p2",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "指標",
+          "problem": "metric 後半が『01-03・01-05 の topics.json の runner_up で reason が safety / queue のどちらかになっており』となっているが、runner_up には安全とも順番待ちとも関係のない理由が普通に入る。2027-01-01 の現物でも nist-crypto-transition-ec256 が other、niri-26-12 が low_buzz で、これらは env_blocked / not_released / low_buzz / duplicate / other という既存の語のままが正しい。字義どおり読むと毎回未達になり、ゆるく読むと何を見ているのか分からない。",
+          "evidence": "runs/2027-01-01/topics.json の runner_up（other, low_buzz）と .claude/commands/daily-run.md:119 の reason の語の一覧"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "『policy の語は使わない』と言いながら、語の一覧が書かれている daily-run.md:119 の JSON 見本（`\"reason\": \"env_blocked | not_released | low_buzz | duplicate | policy | other\"`）を直すとは書いていない。how (3) の『daily-run.md・explore-run.md の同じ箇所』という指定では、散文だけ直して見本に policy が残り、次の select が矛盾した指示を読む。",
+          "evidence": ".claude/commands/daily-run.md:119"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "explore-run.md には『## 2. select』という節が無く（節は 0.開始時の確認 / 1. explore_select / 2. explore_make …）、runner_up の見本にも reason の項目自体が無い（`{\"series\", \"title_idea\", \"note\"}` だけ）。how (2)(3) が指す書き込み先が実在しないので、このままでは適用できないか、explore 側に reason 項目を新設する別の変更になる。",
+          "evidence": ".claude/commands/explore-run.md の節見出しと :39"
+        },
+        {
+          "aspect": "方針",
+          "problem": "編集対象は問題なし。daily-run.md・explore-run.md・agenda.json はいずれも brief.json rules.editable_by_meeting に載っており、meeting.md に手を付けないという判断も一覧と一致する（確かめ方: brief.json rules を読んで突き合わせ）。",
+          "evidence": "runs/2027-01-01/meeting/brief.json の rules.editable_by_meeting"
+        }
+      ],
+      "would_accept_if": "(1) metric から『全 runner_up の reason が safety / queue』を外し、『安全上の理由で見送った項目がある場合に限り reason: safety と工程名が書かれている』に限定する。(2) daily-run.md:119 の語の一覧を safety / queue を含む形に書き換えることを how に明示する。(3) explore-run.md 側は、実在する節名（## 1. explore_select）と、reason 項目を追加するのかしないのかを書き分ける。"
+    },
+    {
+      "proposal_id": "p3",
+      "severity": "fatal",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "why_now の柱である『Python の 2.0.0rc1 系が rc のまま』が事実と違う。PyPI の mcp は最新 2.4.1 で、2.0.0rc1 のあとに 2.0.1・2.1.0・2.1.1・2.2.0・2.3.0・2.4.0・2.4.1 と正式版が出ている。『移行が終わっていない』の根拠としてそのまま使えない（TypeScript 側は registry の dist-tags が latest: 1.32.3 のみで v2 が無く、そちらは成り立つ）。",
+          "evidence": "https://pypi.org/pypi/mcp/json （info.version 2.4.1）、https://registry.npmjs.org/@modelcontextprotocol/sdk （dist-tags {latest: 1.32.3}）"
+        },
+        {
+          "aspect": "新規性",
+          "problem": "『実測した応答が無い』という独自性の前提が崩れている。hashnode と betterstack の2件しか確かめていないが、AWS AgentCore Gateway に対して実際に投げた記事が、p3 の5項目のうち3項目の応答を本文に載せている: initialize なしの tools/list が HTTP 200 で本文に resultType: complete・ttlMs・cacheScope、_meta 欠落が HTTP 400 で code -32602『Missing required '_meta' for protocol version 2026-07-28』、版違いが HTTP 400 で -32022。さらに実サーバー 300 ホストに server/discover と initialize を投げた調査（2026-12-20 取得）が、HTTP 200 のまま JSON-RPC error -32601 が返る実例と分類別の件数を載せている。自前の最小サーバー2つに投げる p3 は、返ってくる応答が自分で書いた実装そのものなので、これらより弱い。",
+          "evidence": "https://dev.to/mgonzalezo/mcp-new-specs-in-practice-testing-the-stateless-revolution-on-aws-agentcore-gateway-5d49 ／https://dev.to/ojus/http-200-isnt-an-mcp-result-a-300-host-discovery-study-2lnh"
+        },
+        {
+          "aspect": "価値",
+          "problem": "how (4) で SDK の確認を脚注1行に落とした結果、記事が触る実装は著者が書いた2つのサーバーだけになった。404・400・resultType をどう返すかは著者が決める値で、読者が知りたい『手元の SDK / ゲートウェイは実際どう返すか』には答えられない。仕様に書かれた答えを自分で実装して自分で確かめる構図になっている。",
+          "evidence": "runs/2027-01-01/meeting/proposals_v2.json の p3.how (2)(4)"
+        },
+        {
+          "aspect": "事実",
+          "problem": "changelog の引用自体は正しいことを確認した（initialize / notifications/initialized の廃止、Mcp-Session-Id の削除、server/discover は MUST・クライアントは MAY、resultType 必須、未実装メソッドは 404・_meta 欠落や未宣言の能力は 400、HeaderMismatch -32001→-32020、UnsupportedProtocolVersion -32004→-32022、Roots/Sampling/Logging の deprecate）。ただし HeaderMismatch は同じ版で必須化された Mcp-Method / Mcp-Name ヘッダーに関わる誤りで、p3 の5項目はそのヘッダーを1つも試さないのに、脚注で番号だけ書き分ける形になっている。",
+          "evidence": "https://modelcontextprotocol.io/specification/latest/changelog （Minor changes 4 と 12、16）"
+        }
+      ],
+      "would_accept_if": "(1) why_now から Python SDK の rc の記述を外し、『移行が途上』の根拠を検証可能なもの（TypeScript SDK に v2 が無いこと等）に置き換える。(2) novelty に上記2件の先行実測を挙げたうえで、独自にするところを、先行が測っていない点（未実装メソッドの 404、server/discover の実応答、Mcp-Method / Mcp-Name の不一致で -32020 が返るか）に絞る。(3) 測る相手を自前の最小サーバーだけにせず、公式 SDK か公開されている MCP サーバーのうち1つ以上を含める（含められないなら、自前実装の応答は『仕様どおりに書けばこうなる』以上の意味を持たないと本文に明記する）。"
+    },
+    {
+      "proposal_id": "p4",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "事実",
+          "problem": "詰まりの原因の見立てが writer.md と食い違っている。writer.md:133 は『コード以外の本文で 1800〜4500 文字』と決めているのに、直近2本は 4988 文字（ruby）と 5000 文字（rust、上限ちょうど）で、すでに自分たちの決まりを 500 文字超えている。つまり『節を足す余地が無い』のは check_article.py の 5000 ではなく writer.md の 4500 が守られていないせいで、how の『上限に当たった時の削り方』は原因ではなく症状への対処になっている。なお p4 が『実測』とする 4990 文字も、check_article.py の visible_text を通すと 4988 文字。",
+          "evidence": ".claude/agents/writer.md:133 ／当方の実測: frontmatter.parse + check_article.visible_text で content/articles/2026-12-31-ruby-4-1-zjit-vs-yjit-warmup.md 4988、content/articles/2027-01-01-rust-1-101-function-opt-level.md 5000"
+        },
+        {
+          "aspect": "指標",
+          "problem": "metric (c) の『文字数超過による差し戻しが、この節を理由に発生していないこと』は、brief.json から機械的に判定できない。brief.json の runs[].stages は status と自由記述の note だけで、差し戻しの原因を節単位で追える欄が無い。また『発生していない』は、超過が起きなかったのか、起きたが別の理由に数えたのかを区別できない。",
+          "evidence": "runs/2027-01-01/meeting/brief.json の runs[].stages（例: 2026-12-19 の review.note『pass on r2』）"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "削り方の指示が writer.md の既存の禁止と重なる。『まず「この結論が変わるとき」より前のまとめの繰り返しの1文を削る』と言うが、writer.md:131 は『同じ内容の言い直し（まとめで本文をそのまま繰り返さない）』を既に禁じている。決まりどおり書かれていれば削る対象は存在せず、実際には出典・数値以外の説明を削ることになる。",
+          "evidence": ".claude/agents/writer.md:131"
+        },
+        {
+          "aspect": "実行",
+          "problem": "新しい節に強制力が無い。check_article.py の REQUIRED_HEADINGS は『## まとめ』『### 活かし方』等を見るだけで、追加の h3 は検査されない（scripts/ は会議が触れない領域なので足せない）。writer.md に書くだけでは、metric (a) の『01-03 以降の記事すべてに節がある』は writer エージェントの遵守頼みになる。逆に言えば追加の h3 自体は検査に引っかからないことは確認済み（content/articles の2本で check_article.py を実行し OK）。",
+          "evidence": "scripts/check_article.py:23,195 ／当方の実行: python3 -I scripts/check_article.py の結果 OK"
+        },
+        {
+          "aspect": "事実",
+          "problem": "現状認識のうち検算できたものは一致していた: 公開済み23本中 updated があるのは3本、うち deterministic-torrent-infohash-open-weight-models は date 2026-12-16 に対し updated 2026-12-15 で逆転、tags に性能測定があるのは /articles 11本中4本（bun・typescript・ruby・rust）。ここは問題なし（確かめ方: brief.json の published を列挙して突き合わせ）。",
+          "evidence": "runs/2027-01-01/meeting/brief.json の published"
+        }
+      ],
+      "would_accept_if": "(1) 節を足す前提として writer.md:133 の 1800〜4500 文字を守らせる（4500 を超えている現状を認め、節の120文字はその中に入ると書く）。削り方の指示は writer.md:131 と重ならない形にする。(2) metric (c) を外すか、『差し戻しの原因を note に1行書く』という観測できる形に置き換える。(3) metric (a) の判定方法（content/articles の grep 対象と期間）を、p4 の中で実行できるコマンドの形まで書く。"
+    },
+    {
+      "proposal_id": "p5",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "方針",
+          "problem": "選択肢 (A)『上限を 5000 から 5200 に上げる』は、ユーザーが4日前に答えたばかりのことをもう一度聞いている。d-20261227-5 の user_answer は『2026-12-31: ユーザーが「省いて良い」と回答。上限の数値は変えない』で、上限を動かさない判断は出ている。『再提出ではない』と書いていても、聞く中身の1つは同じ問いのままで、同じ答えを繰り返させることになる。",
+          "evidence": "data/meeting/decisions.jsonl の d-20261227-5 の user_answer"
+        },
+        {
+          "aspect": "事実",
+          "problem": "『残る原因は「URL を除いてなお 5000 に達する記事がある」ことだけで、これは上限か本文の量のどちらかを動かさないと解けない』は writer.md を見落としている。writer.md:133 はもともと『コード以外の本文で 1800〜4500 文字』で、4500 を守れば 500 文字の余地がある。動かすものは上限でも本文の量でもなく、すでにある決まりの不遵守。なお p5 が『実測 4990 文字』とする ruby 記事は、check_article.py の visible_text で 4988 文字、同日公開の rust 記事は 5000 文字ちょうどで、上限に張り付いた記事が2本ある点は指摘のとおり。",
+          "evidence": ".claude/agents/writer.md:133 ／当方の実測: ruby 4988 文字、rust 5002→frontmatter.parse 経由で 5000 文字"
+        },
+        {
+          "aspect": "副作用",
+          "problem": "(B) が削ってよいとする『まとめの節の中で本文の数字や結論を繰り返しているだけの1文』は、writer.md:131 が既に禁じているもので、規則どおりなら存在しない。存在しないものを削る許可を seo-editor に与えると、実際には別の記述（説明や条件）が削られる。どの1文が該当するかを seo-editor が自分で決める点も、検査を弱めないという約束と噛み合っていない。",
+          "evidence": ".claude/agents/writer.md:131 ／.claude/agents/seo-editor.md:45 の changes 記録の項目"
+        },
+        {
+          "aspect": "指標",
+          "problem": "metric (b)『01-03・01-05 の changes.md に文字数超過を理由とする内部リンクの見送りが無いこと』は、該当する場面が起きなかった場合と、起きて解けた場合を区別できない。上限に当たる記事が2回とも現れなければ自動的に達成になる。",
+          "evidence": "runs/2027-01-01/seo/changes.md の「見送り」節（この事象が起きた唯一の記録）"
+        }
+      ],
+      "would_accept_if": "(1) (A) を落とすか、『2026-12-31 に「上限の数値は変えない」と答えていただいた点を、その後 2本が上限に張り付いた事実（rust 5000・ruby 4988）を添えて再確認したい』と経緯を明示する。(2) 原因の整理に writer.md:133 の 4500 文字を加え、『本文を 4500 に戻す』を選択肢として並べる。(3) (B) の削ってよい範囲を writer.md:131 と重ならない形に書き直す。(4) metric (b) に『上限に当たる記事が現れた回があること』という前提条件を付ける。"
+    },
+    {
+      "proposal_id": "p6",
+      "severity": "major",
+      "points": [
+        {
+          "aspect": "実行",
+          "problem": "英語版の description が check_site.py の上限に当たる。現在の en.description は 151 文字で、上限は 160 文字（scripts/check_site.py:121 は noindex でないページの description を 50〜160 文字で検査する）。残りは 9 文字しかないのに、how は『en.description の対応箇所も同じ4種類を挙げる』とだけ書き、長さの上限を日本語側（tagline 50 / 48 文字）にしか付けていない。4種類を英語で素直に並べると 200 文字前後になり（例: 『…, and calculators, quizzes, outage replays and error finders you can try right away without signing up.』で 212 文字）、/en/ の全ページが check_site で NG になる。",
+          "evidence": "scripts/check_site.py:121 ／config/site.json の en.description（151 文字、当方で計測）"
+        },
+        {
+          "aspect": "事実",
+          "problem": "文字数の見積もりが合っていない。日本語の after の tagline は 42 文字ではなく 41 文字（full_title は 62 ではなく 61 文字）。description は差し替え後『全体で約125文字』とあるが、現在の 109 文字から末尾 26 文字を 56 文字に差し替えるので 139 文字になる（160 以内なので検査は通るが、『約125』を前提にした余裕の判断は成り立たない）。",
+          "evidence": "当方の計測（config/site.json の description 109 文字、差し替え後 139 文字、after の tagline 41 文字）"
+        },
+        {
+          "aspect": "指標",
+          "problem": "metric (c) が『description が挙げていない種類が無いこと』と config/series.json を結び付けているため、企画が1つ増えるたびに description を直さないと未達になる。series.json の limits は max_open 8 で、今後 4 つ増やせる。判定はできるが、自分で将来の不合格を仕込む形になっている。",
+          "evidence": "config/series.json の limits（max_trial 4 / max_open 8、現在 trial 4 本）"
+        },
+        {
+          "aspect": "方針",
+          "problem": "変更の範囲は一覧どおりで問題なし。config/site.json のうち tagline・description と en の同項目は会議が変えてよい範囲に入っており、categories に触れないという制限も合っている。build_site.py:286 の『full_title が 70 文字を超えると title だけにする』という機序と、tagline が出る場所（836 の index の full_title、350 のフッター、921 のタグページの説明文）も現物と一致した。audience.available が false で効果判定ができない点も brief.json のとおり（確かめ方: brief.json rules と build_site.py の該当行を読んだ）。",
+          "evidence": "runs/2027-01-01/meeting/brief.json の rules.editable_by_meeting と audience ／scripts/build_site.py:286, 350, 836, 921"
+        }
+      ],
+      "would_accept_if": "(1) en.description に 160 文字（check_site.py の上限）という数値の制約を how に書き、4種類を英語で挙げても収まる文案をその場で示す（収まらないなら英語は種類を絞ると明記する）。(2) 文字数を実測値に直す（tagline 41 文字、description 139 文字）。(3) metric (c) を『公開済み6本の4種類が description に入っていること』に限定し、将来の企画追加と連動させない。"
+    }
+  ]
+}

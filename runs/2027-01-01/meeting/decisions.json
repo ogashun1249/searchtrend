@@ -1,0 +1,157 @@
+{
+ "date": "2027-01-01",
+ "evaluations": [
+  {
+   "id": "d-20261225-5",
+   "result": "keep",
+   "evidence": "brief.json の published に content/articles/2027-01-01-rust-1-101-function-opt-level.md（date 2027-01-01、kind=trial、en=true、tags に rust）があり、topics.json の agenda_used で used=true。verify/rust-1-101-function-opt-level/REPORT.md に x86_64（15 か所）と wasm32（11 か所）両方の実出力がある。未達は『審査のファイル数が2以下』だけで、reviews は 3 ファイル（review note『3回目で pass』）。主目的（実測記事1本の公開と両環境の出力）は満たしたので keep とし、題材型の決定なので status を kept にして agenda から外す。",
+   "new_review_on": null
+  },
+  {
+   "id": "d-20261227-3",
+   "result": "keep",
+   "evidence": "brief.json の published に content/explore/2027-01-01-confidential-computing-quiz.md（date 2027-01-01、series=quiz、en=true）があり、explore_select の note で agenda_used=d-20261227-3。explore_review は『1回目で pass』、審査ファイルは1件で正解の誤りの must は0件。status を kept にして agenda から外す。",
+   "new_review_on": null
+  },
+  {
+   "id": "d-20261231-1",
+   "result": "revert",
+   "evidence": "2027-01-01 の実行で着手されず（topics.json の agenda_used: used=false、runner_up で reason: policy『改ざんを模擬する工程があり、今回は着手しなかった』）。metric は『運営が前提を覆す発表をして見送った時は未達とし、延長しない』で、今回の見送りの理由はそれとは別（安全面）だが、承認時の verify_plan（改ざんを模擬するサーバーを立てる工程を含む）のままでは次の回も着手できない。よって延長はせず、この決定は agenda から外して status: closed（superseded_by: d-20270101-1）とし、模擬サーバーを立てない形に書き直した d-20270101-1 に引き継ぐ。",
+   "new_review_on": null
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-20270101-1",
+   "proposal_id": "p1",
+   "type": "topic",
+   "for": "articles",
+   "title": "Ansible Galaxy の題材を書き直す: 固定と verify が『何と突き合わせているか』を、読み取りだけの確認と自作コレクションの実出力で表にする",
+   "verdict": "approve",
+   "reason": "critic の round 2 は fatal なしの major 3点（『復帰した』に一次情報が無い、metric の手順 e が how に無い、expires 2027-01-05 と metric 2027-01-07 の食い違い）で、いずれも would_accept_if に直し方が示されている。critic 自身が実行可能性（ansible-core 2.22.1 が入る、v3 API が manifest/files を返す、公開コレクションの signatures が []）を現物で確かめており、ideator の『模擬サーバーを立てず、読み取りだけの確認と自作コレクションで照合相手を分類する』という作り直しは安全面の見送り理由（topics.json の runner_up）を解消している。critic の3点は条件として全部取り込み、『復帰した』の断定は禁じ、手順の記号は draft 前に確定させ、期限は 01-07 に揃えた。",
+   "conditions": "runs/2027-01-01/meeting/proposals_v2.json の p1.how に従う。ただし次を必ず守る。(1) 題と本文に『復帰した』『読み取りが再開された』と書かない。書けるのは『2027-01-01 以降、作る回に自分の環境から投げた読み取り要求への応答』までで、復旧に触れるのは Red Hat の告知を見つけてその URL を付ける時だけ。報道は今も『will remain offline during the investigation』である点を本文に書く。(2) 手順の記号と内容（install / requirements.yml で版を固定 / download して --offline / verify でリモートと比較 / 自作コレクションの改ざん検知 ほか）を、draft より前に verify_plan で一対一に確定させ、表・本文・metric の記号を一致させる。how に定義の無い記号（e）は、確定時に内容を書くか落とす。(3) 第三者が配布している正規の成果物は書き換えない。改ざんを模擬するサーバーは立てない。本物の Galaxy へは読み取りのリクエストだけを送り、模擬・自作の結果とは表で分ける。署名の試験に使う秘密鍵は一時フォルダーで作り、リポジトリに入れない。(4) 作る回に運営のスレッドの1件目を読み直し、前提が変われば書き直すか見送る。(5) CVE-2026-16493 は侵害の一次情報に使わず、触れる場合は『侵害とは別の、同時期に修正された ansible-core の欠陥』と位置づけた1段落に限る。(6) 『公式文書の言い換えを超えるか』の判定は主観で行わず、照合相手の分類表のうち公式文書に書かれていない行（同じ環境の実出力で初めて分かる行）が3行以上あるかで判断し、満たさなければ runner_up に理由を書いてこの決定を closed にする（延長しない）。(7) 01-03 の回で取る。01-03 が別の題材で埋まった場合も 01-05 までに取り、01-07 を過ぎたら未達。",
+   "metric": "2027-01-07 の brief.json で: published に date>=2027-01-03・kind=trial・en=true で tags に ansible を含む記事が1本あり、topics.json の agenda_used にこの決定が used=true。その回の verify に、確定した手順の記号ごとの実際の出力（rc を含む。実行できなかったものは理由）があり、本物の Galaxy への読み取りと自作コレクションの結果が表で分かれている。review の note が2回目までで pass。着手せずに期限切れになった場合は未達とし、延長しない。",
+   "review_on": "2027-01-07",
+   "needs_user": false,
+   "status": "open"
+  },
+  {
+   "id": "d-20270101-2",
+   "proposal_id": "p2",
+   "type": "process",
+   "for": "both",
+   "title": "安全面で着手しなかった題材を黙って持ち越さない: select の除外条件を『第三者の配布物の書き換え・なりすまし』に限定し、見送り理由の語を safety と queue に分ける",
+   "verdict": "approve",
+   "reason": "critic の major 3点は書き込み先と指標の問題で、どれも妥当。(1) 全 runner_up の reason を safety / queue に限る指標は、現に other・low_buzz が正しい項目（nist-crypto、niri）を未達に数えるので、『安全上の理由で見送った項目がある場合に限り』に限定した。(2) daily-run.md:119 の語の見本に policy が残る指摘はそのとおりなので、見本の書き換えを action に入れた。(3) explore-run.md に『## 2. select』が無い（節は ## 1. explore_select）点も現物どおりなので、実在の節に入れ、runner_up の見本に reason 項目を足す形に確定した。incident-replay と error-finder を除外対象から外した ideator の修正は、config/series.json の format と agenda の d-20261229-2・d-20261229-3 と矛盾しないことを確かめた。編集先はすべて rules.editable_by_meeting の範囲内で、meeting.md には手を付けない。",
+   "conditions": "変更は daily-run.md（select の除外文と runner_up の reason の語の見本）、explore-run.md（## 1. explore_select の但し書きと runner_up の見本）、data/meeting/agenda.json（_comment の1文）に限る。検査（check_article.py、fact-checker・idea-reviewer・explore-reviewer）は変えない。既存の reason の語（env_blocked・not_released・low_buzz・duplicate・other）は残し、policy だけを safety / queue に置き換える。",
+   "metric": "2027-01-07 の会議で、data/meeting/decisions.jsonl を見て、d-20261231-1 が (a) 書き直した d-20270101-1 として実行された、(b) status: closed と評価が記録されている、のどちらかであること（今回の時点で (b) は記録済みなので、01-07 は d-20270101-1 の結末が記録されているかを見る）。あわせて、01-03・01-05 の topics.json と explore/selected.json で、安全上の理由で見送った項目がある場合に限り reason: safety と原因になった工程名が書かれており、policy の語が使われていないこと。安全上の見送りが1件も起きなかった回は、この後半を未達に数えない。",
+   "review_on": "2027-01-07",
+   "needs_user": false,
+   "status": "open"
+  },
+  {
+   "id": "d-20270101-3",
+   "proposal_id": "p3",
+   "type": "topic",
+   "for": "articles",
+   "title": "MCP の stateless 化の応答を最小サーバーで実測する",
+   "verdict": "reject",
+   "reason": "critic の round 2 は fatal で、2回目の提案でも直っていない。(1) why_now の柱『Python SDK が 2.0.0rc1 のまま』は事実と違い（PyPI の mcp は 2.4.1 まで正式版が出ている）、(2) 『実測した応答が無い』という独自性の前提も崩れていて、AgentCore Gateway に実際に投げた記事が5項目のうち3項目の応答（200 + resultType、400 / -32602、400 / -32022）を載せ、実サーバー300ホストへの調査も公開されている。ideator の反論（how (4) で SDK 確認を脚注に落とす）は、測る相手を自作サーバーだけにしてしまい critic の『仕様に書かれた答えを自分で実装して自分で確かめる構図』という指摘をむしろ強める。事実誤りと先行実測の見落としは CLAUDE.md の『事実は必ず出典とセット』に関わるので reject とする。AI 区分が空いているという指摘自体は妥当なので、別の題材として出し直す余地は残る。",
+   "conditions": "",
+   "metric": "",
+   "review_on": "2027-01-07",
+   "needs_user": false,
+   "status": "closed"
+  },
+  {
+   "id": "d-20270101-4",
+   "proposal_id": "p4",
+   "type": "format",
+   "for": "articles",
+   "title": "記事の結論に『この結論が変わるとき』の節を足す（測り直しの回を作るかはユーザー判断）",
+   "verdict": "hold",
+   "reason": "提案自身が needs_user: true（公開済み記事の測り直しを新記事の代わりの回にするかは定期実行の中身＝ユーザー判断）なので、内容の良し悪しに関わらず hold にしてユーザーへの提案に回す。会議の範囲である writer.md への節の追加も、今回は入れない: critic の major のうち『詰まりの原因は check_article.py の 5000 ではなく writer.md:133 の 1800〜4500 文字が守られていないこと（直近は ruby 4988・rust 5000）』と『削り方の指示が writer.md:131 の既存の禁止と重なる』の2点に ideator が答えておらず、このまま節を足すと 4500 超過の上にさらに積む形になる。metric (c)（差し戻しの原因を節単位で判定）が brief.json から機械的に判定できないという指摘も残っている。",
+   "conditions": "次の会議に出し直す場合は、(a) writer.md:133 の 1800〜4500 文字を守らせる手当てと節の120文字をその枠内に収めること、(b) 削り方を writer.md:131 と重ならない形に書き直すこと、(c) metric を観測できる形（差し戻しの原因を note に1行書く等）に直すことを満たす。updated が date より前になっている deterministic-torrent-infohash-open-weight-models の frontmatter の不整合は、この提案と切り離して seo 工程で直す（下の agenda 項目）。",
+   "metric": "2027-01-07 の会議で、ユーザーの回答が decisions.jsonl に記録されているか、(a)〜(c) を満たす形で出し直されていること。",
+   "review_on": "2027-01-07",
+   "needs_user": true,
+   "status": "hold"
+  },
+  {
+   "id": "d-20270101-5",
+   "proposal_id": "p5",
+   "type": "process",
+   "for": "both",
+   "title": "本文 5000 文字の上限に当たった記事に内部リンクを足せない件をどうするか（ユーザーへの質問）",
+   "verdict": "hold",
+   "reason": "scripts/check_article.py の上限は rules.user_decisions の scripts/ の変更に当たり、提案も needs_user: true なので hold にしてユーザーへの提案に回す。ただし critic の major のとおり、(A)『上限を 5200 に上げる』は 2026-12-31 に『上限の数値は変えない』と答えていただいたばかりの問いの繰り返しで、原因の整理にも writer.md:133 の 1800〜4500 文字（本文を 4500 に戻せば 500 文字の余地がある）が抜けている。(B) が削ってよいとする『まとめの繰り返しの1文』は writer.md:131 が既に禁じており、規則どおりなら存在しない。よって seo-editor.md の変更は今回入れず、ユーザーへの質問は経緯と『本文を 4500 文字に戻す』を含めた形で出す。",
+   "conditions": "ユーザーの回答があるまで seo-editor.md と check_article.py は変えない。上限に当たった記事には内部リンクを足さず、孤立は別の記事からのリンクで解消する（2027-01-01 の kubernetes-1-38-dra の孤立は sev-snp からのリンクで解消済み）。",
+   "metric": "2027-01-07 の会議で、ユーザーがどの案を選んだかが decisions.jsonl に記録されていること。回答が無い間は、01-03・01-05 の changes.md に文字数超過で内部リンクを見送った記録があれば、その記事名と文字数を残すこと。",
+   "review_on": "2027-01-07",
+   "needs_user": true,
+   "status": "hold"
+  },
+  {
+   "id": "d-20270101-6",
+   "proposal_id": "p6",
+   "type": "site",
+   "for": "both",
+   "title": "トップの1行（tagline）を、登録なしでその場で使えるものがあると分かる文にする（日本語・英語の両方）",
+   "verdict": "approve",
+   "reason": "critic の major のうち、日本語側の制約（build_site.py:286 は full_title 70 文字超で tagline を落とす）と文字数は承認者も数え直し、after の日本語 tagline は 41 文字（full_title 61 文字）、英語 tagline は 44 文字（full_title 66 文字）で、どちらも 70 文字に収まることを確かめた。一方 critic の『en.description は現在 151 文字で、check_site.py:121 の上限 160 文字まで 9 文字しか残らず、4種類を英語で並べると全ページが NG になる』という指摘に ideator は英語の文案を出せていないので、description の書き換えは今回入れず、tagline の日本語・英語だけを直す。事実と合っており（公開済み6本はすべてブラウザーだけで動き登録がいらない）、誇張も無く、日本語と英語の両方を同時に直すので site の承認条件を満たす。",
+   "conditions": "変えるのは config/site.json の tagline と en.tagline だけ。description・en.description・categories には触れない（description の書き換えは、en.description が 160 文字に収まる文案とともに次の会議へ回す）。変更後に python3 scripts/build_site.py と scripts/check_site.py を通し、site/index.html の <title> に tagline が残っていることを確かめる。見る人の数での効果判定は audience.available が false のため行わず、Search Console が使えるようになった最初の会議まで、この変更を戻す判断はしない。",
+   "metric": "2027-01-03 の build が成功し、(a) config/site.json の tagline が日本語 50 文字以内・英語 48 文字以内、(b) site/index.html と site/en/index.html の <title> に tagline が含まれている（70 文字の打ち切りに掛かっていない）、(c) check_site.py の description の検査（50〜160 文字）が日英ともに通っていること。",
+   "review_on": "2027-01-07",
+   "needs_user": false,
+   "status": "open"
+  }
+ ],
+ "actions": [
+  {
+   "decision_id": "d-20270101-2",
+   "kind": "edit",
+   "file": ".claude/commands/daily-run.md",
+   "before": "- 日本の開発者が検索しそうな言葉（製品名 + 新機能名 + 使い方/違い/比較）を想定する。検索する人がいそうにない題材は選ばない。",
+   "after": "- 日本の開発者が検索しそうな言葉（製品名 + 新機能名 + 使い方/違い/比較）を想定する。検索する人がいそうにない題材は選ばない。\n- 検証の計画に、第三者が配布している正規の成果物の書き換え、実在の配布元やサービスになりすます偽のサーバーの設置、他人の環境に影響する操作が必要な題材は選ばない。自分で作った試験用の成果物、自分の手元のファイル、自分で立てたローカルのサービスだけで確かめられる形に言い換えられる時は、その形で verify_plan を書く。言い換えられない時は runner_up に `reason: safety` と、原因になった工程名を書く。枠の都合や順番待ちで見送ったものは `reason: queue` とし、`policy` の語は使わない。"
+  },
+  {
+   "decision_id": "d-20270101-2",
+   "kind": "edit",
+   "file": ".claude/commands/daily-run.md",
+   "before": "  \"runner_up\": [{\"slug\": \"次点の題材の slug\", \"impact\": 0, \"reason\": \"env_blocked | not_released | low_buzz | duplicate | policy | other\", \"note\": \"次点の理由（1行）\"}]",
+   "after": "  \"runner_up\": [{\"slug\": \"次点の題材の slug\", \"impact\": 0, \"reason\": \"env_blocked | not_released | low_buzz | duplicate | safety | queue | other\", \"note\": \"次点の理由（1行）。safety の時は原因になった工程名も書く\"}]"
+  },
+  {
+   "decision_id": "d-20270101-2",
+   "kind": "edit",
+   "file": ".claude/commands/explore-run.md",
+   "before": "- `runs/<日付>/explore/selected.json` を書く。作るものが無ければ `selected: null` と理由を書き、残りの工程を skipped にして終える。",
+   "after": "- 安全の扱い: 第三者が配布している正規の成果物の書き換え、実在の配布元やサービスになりすます偽のサーバーの設置、他人の環境に影響する操作が必要な題材は選ばない。言い換えられない時は runner_up に `reason: safety` と原因になった工程名を書き、枠の都合で後回しにしたものは `reason: queue` とする（`policy` の語は使わない）。公開済みの障害を当時の公開情報だけでたどること（incident-replay）、自分の環境でエラーを起こし直して原因を絞ること（error-finder）は、この規則の対象ではない。現行の format のまま選んでよい。\n- `runs/<日付>/explore/selected.json` を書く。作るものが無ければ `selected: null` と理由を書き、残りの工程を skipped にして終える。"
+  },
+  {
+   "decision_id": "d-20270101-2",
+   "kind": "edit",
+   "file": ".claude/commands/explore-run.md",
+   "before": " \"runner_up\": [{\"series\": \"...\", \"title_idea\": \"...\", \"note\": \"次点の理由\"}]}",
+   "after": " \"runner_up\": [{\"series\": \"...\", \"title_idea\": \"...\", \"reason\": \"safety | queue | other\", \"note\": \"次点の理由。safety の時は原因になった工程名も書く\"}]}"
+  },
+  {
+   "decision_id": "d-20270101-6",
+   "kind": "edit",
+   "file": "config/site.json",
+   "before": "\"tagline\": \"研究から事業アイデアを。新技術は試して解説。ITを楽しむページも\"",
+   "after": "\"tagline\": \"研究から事業アイデアを。新技術は実際に動かして検証。登録なしで使える道具とクイズも\""
+  },
+  {
+   "decision_id": "d-20270101-6",
+   "kind": "edit",
+   "file": "config/site.json",
+   "before": "\"tagline\": \"Business ideas, tech we test, and IT for fun\"",
+   "after": "\"tagline\": \"Business ideas, hands-on tests, tools to try\""
+  }
+ ],
+ "user_proposals": [
+  "本文 5000 文字の上限に張り付いた記事（2027-01-01 時点で rust 5000 文字・ruby 4988 文字、どちらも URL を除いた後の値）に内部リンクを足せません。2026-12-31 に「上限の数値は変えない」とご回答いただいた経緯を踏まえたうえで、(A) 上限を 5200 にする、(B) seo-editor が内部リンク1文のために同じ節の冗長な1文を削ることを認める、(C) writer.md の 1800〜4500 文字を守らせて本文の量を戻す、(D) 何もしない（孤立は別の記事からのリンクで解消する）、のどれにしますか。会議は (C) か (D) を推します。",
+  "公開済み記事の結論が古くなった時の測り直しを、新記事1本の代わりの回として認めますか（それとも新記事に加えて別枠、当面やらない、のどれか）。/daily-run が1回1本を出すという定期実行の中身に関わるため、ユーザー判断としてお尋ねします。"
+ ]
+}

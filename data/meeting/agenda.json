@@ -1,48 +1,41 @@
 {
-  "_comment": "自己改善の会議（/meeting）で承認された、次の実行で優先して検討する題材と型。approver が更新し、/idea-run と /daily-run の select が読む。expires を過ぎた項目は使わない。",
-  "updated": "2026-12-31",
-  "items": [
-    {
-      "id": "d-20261231-1",
-      "for": "articles",
-      "kind": "topic",
-      "expires": "2027-01-05",
-      "text": "次の回（2027-01-01。出せなければ 01-03 は Rust に譲り 01-05）に、Ansible Galaxy の侵害を受けて、改ざん4通り×確認方法6つを模擬サーバーで全部実行し、どの手順なら気づけるかを表にする記事を優先して検討する（category は security、tags に ansible・サプライチェーン）。verify_plan は runs/2026-12-31/meeting/proposals_v2.json の p1.how を使い、data/meeting/decisions.jsonl の d-20261231-1 の conditions を写す（運営のスレッドを読み直す、試験用の秘密鍵をリポジトリに入れない）。見送る時は runner_up に理由を残す。"
-    },
-    {
-      "id": "d-20261225-5",
-      "for": "articles",
-      "kind": "topic",
-      "expires": "2027-01-03",
-      "text": "d-20261231-1（Ansible Galaxy）の次の 2027-01-03 に（予備日は無い。01-01 に Ansible を出せない時は 01-01 に繰り上げる）、Rust 1.101 の #[optimize] を x86_64 と wasm32（Node.js で実行）で実測し、「全体を s にして speed を足す」と「全体を 3 にして size を足す」のどちらがよいかを測った関数の範囲で答える記事を検討する。verify_plan は runs/2026-12-25/meeting/proposals_v2.json の p5.how を使い、提案の準備の数値は使わず測り直す。順番が来たのに見送る時は runner_up に理由を残す。"
-    },
-    {
-      "id": "d-20261227-3",
-      "for": "explore",
-      "kind": "topic",
-      "expires": "2027-01-05",
-      "text": "次の回（2027-01-01 を目安、ずれたら 01-03 か 01-05）に、quiz の2本目として Confidential Computing の5問（守れるもの・守れないもの）を作る（slug 案 confidential-computing-quiz）。5問の骨子と出典、selected.json の demand に入れる URL は runs/2026-12-27/meeting/proposals_v2.json の p3 を使い、正解は原文で確かめ直す。/articles/sev-snp-min-tcb-go-sev-guest へリンクする。"
-    },
-    {
-      "id": "d-20261229-1",
-      "for": "articles",
-      "kind": "topic",
-      "expires": "2027-01-07",
-      "text": "d-20261231-1（Ansible Galaxy）と d-20261225-5（Rust 1.101）の後（2027-01-05 を目安、ずれたら 01-07。重なったらこの題材が譲る）に、FastAPI の app.mcp() で既存の API を公開した時、認証と response_model の絞り込みが HTTP と MCP でどう違うかを並べて確かめる記事を検討する（category は web、tags に fastapi・mcp）。verify_plan は runs/2026-12-29/meeting/proposals_v2.json の p1.how を使い、decisions.jsonl の d-20261229-1 の conditions を写す。見送る時は runner_up に理由を残す。"
-    },
-    {
-      "id": "d-20261229-2",
-      "for": "explore",
-      "kind": "topic",
-      "expires": "2027-01-05",
-      "text": "quiz（d-20261227-3）の後（2027-01-03 を目安、ずれたら 01-05）に、incident-replay の2本目として 2019-07-02 の Cloudflare の障害を作る（slug 案 cloudflare-2019-regex-outage-replay）。場面は runs/2026-12-29/meeting/proposals_v2.json の p2.how に従うが、場面5は選択なしにし、選択肢は場面2〜4だけに置く。decisions.jsonl の d-20261229-2 の conditions を必ず読む。"
-    },
-    {
-      "id": "d-20261229-3",
-      "for": "explore",
-      "kind": "topic",
-      "expires": "2027-01-07",
-      "text": "d-20261229-2 の次の回（2027-01-05 を目安、ずれたら 01-07。先の題材と重なったら譲る）に、error-finder の2本目として SSH の Permission denied (publickey) を作る（slug 案 ssh-permission-denied-publickey）。原因6つと質問4つは runs/2026-12-29/meeting/proposals_v2.json の p3.how に従い、StrictModes yes の専用 sshd で起こし直す。サーバーの記録を見られない時は1つに決めない。decisions.jsonl の d-20261229-3 の conditions に従う。"
-    }
-  ]
+ "_comment": "自己改善の会議（/meeting）で承認された、次の実行で優先して検討する題材と型。approver が更新し、/idea-run と /daily-run の select が読む。expires を過ぎた項目は使わない。 reason: safety で着手されなかった項目は、次の会議で必ず（a）安全に実行できる形に書き直す、（b）status: closed にする、のどちらかを data/meeting/decisions.jsonl に記録する。expires を過ぎて agenda から消えただけの状態を「処理済み」と扱わない。",
+ "updated": "2027-01-01",
+ "items": [
+  {
+   "id": "d-20261229-1",
+   "for": "articles",
+   "kind": "topic",
+   "expires": "2027-01-07",
+   "text": "d-20261231-1（Ansible Galaxy）と d-20261225-5（Rust 1.101）の後（2027-01-05 を目安、ずれたら 01-07。重なったらこの題材が譲る）に、FastAPI の app.mcp() で既存の API を公開した時、認証と response_model の絞り込みが HTTP と MCP でどう違うかを並べて確かめる記事を検討する（category は web、tags に fastapi・mcp）。verify_plan は runs/2026-12-29/meeting/proposals_v2.json の p1.how を使い、decisions.jsonl の d-20261229-1 の conditions を写す。見送る時は runner_up に理由を残す。"
+  },
+  {
+   "id": "d-20261229-2",
+   "for": "explore",
+   "kind": "topic",
+   "expires": "2027-01-05",
+   "text": "quiz（d-20261227-3）の後（2027-01-03 を目安、ずれたら 01-05）に、incident-replay の2本目として 2019-07-02 の Cloudflare の障害を作る（slug 案 cloudflare-2019-regex-outage-replay）。場面は runs/2026-12-29/meeting/proposals_v2.json の p2.how に従うが、場面5は選択なしにし、選択肢は場面2〜4だけに置く。decisions.jsonl の d-20261229-2 の conditions を必ず読む。"
+  },
+  {
+   "id": "d-20261229-3",
+   "for": "explore",
+   "kind": "topic",
+   "expires": "2027-01-07",
+   "text": "d-20261229-2 の次の回（2027-01-05 を目安、ずれたら 01-07。先の題材と重なったら譲る）に、error-finder の2本目として SSH の Permission denied (publickey) を作る（slug 案 ssh-permission-denied-publickey）。原因6つと質問4つは runs/2026-12-29/meeting/proposals_v2.json の p3.how に従い、StrictModes yes の専用 sshd で起こし直す。サーバーの記録を見られない時は1つに決めない。decisions.jsonl の d-20261229-3 の conditions に従う。"
+  },
+  {
+   "id": "d-20270101-1",
+   "for": "articles",
+   "kind": "topic",
+   "expires": "2027-01-07",
+   "text": "次の回（2027-01-03。埋まった時は 01-05 まで）に、Ansible Galaxy の侵害を受けて『版の固定と verify は何を何と突き合わせているのか』を、復帰の断定をせずに確かめる記事を優先して検討する（category は security、tags に ansible・サプライチェーン）。verify_plan は runs/2027-01-01/meeting/proposals_v2.json の p1.how を使い、data/meeting/decisions.jsonl の d-20270101-1 の conditions を写す（『復帰した』と書かない／手順の記号を draft 前に確定させ表と一対一にする／改ざんを模擬するサーバーを立てず、本物の Galaxy へは読み取りだけ／自作コレクションと本物の結果を表で分ける／試験用の秘密鍵をリポジトリに入れない／運営のスレッドを読み直す）。公式文書に無い行が3行未満なら runner_up に理由を書いて見送る。"
+  },
+  {
+   "id": "d-20270101-4",
+   "for": "articles",
+   "kind": "topic",
+   "expires": "2027-01-07",
+   "text": "seo 工程で、content/articles/2026-12-16-deterministic-torrent-infohash-open-weight-models.md の frontmatter の updated（2026-12-15）が date（2026-12-16）より前になっている不整合を直す（date 以降の日付にするか updated を外す）。本文・title・description は変えず、changes.md に before / after を書く。"
+  }
+ ]
 }
