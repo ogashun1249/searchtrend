@@ -29,6 +29,7 @@ explore_select（あなた）─> explore_make（explore-maker）─> [check_art
   - 答えや計算の根拠になる一次情報があり、数か月たっても役に立つ。
   - 同じことができる既存の無料ツール・ページを日本語と英語で調べ、足りない点（日本語が無い、前提が書かれていない、初心者には難しい など）を埋められる。
   - 既存の「ITを楽しむ」と重ならない。できれば公開済みの記事と関係があり、互いにリンクできる。
+- 安全の扱い: 第三者が配布している正規の成果物の書き換え、実在の配布元やサービスになりすます偽のサーバーの設置、他人の環境に影響する操作が必要な題材は選ばない。言い換えられない時は runner_up に `reason: safety` と原因になった工程名を書き、枠の都合で後回しにしたものは `reason: queue` とする（`policy` の語は使わない）。公開済みの障害を当時の公開情報だけでたどること（incident-replay）、自分の環境でエラーを起こし直して原因を絞ること（error-finder）は、この規則の対象ではない。現行の format のまま選んでよい。
 - `runs/<日付>/explore/selected.json` を書く。作るものが無ければ `selected: null` と理由を書き、残りの工程を skipped にして終える。
 ```json
 {"date": "YYYY-MM-DD",
@@ -36,7 +37,7 @@ explore_select（あなた）─> explore_make（explore-maker）─> [check_art
               "demand": ["検索・話題の根拠 URL"], "existing": [{"url": "...", "gap": "足りない点"}], "sources": ["一次情報の URL"],
               "related_pages": ["/articles/..."]},
  "agenda_used": [{"id": "会議の決定 id", "used": true, "note": "採用した・見送った理由"}],
- "runner_up": [{"series": "...", "title_idea": "...", "note": "次点の理由"}]}
+ "runner_up": [{"series": "...", "title_idea": "...", "reason": "safety | queue | other", "note": "次点の理由。safety の時は原因になった工程名も書く"}]}
 ```
 
 ## 2. explore_make

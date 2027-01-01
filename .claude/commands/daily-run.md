@@ -94,6 +94,7 @@ Confidential Computing、Web 標準とブラウザの新機能。マイナーす
 - 過去記事と重複させない: `ls content/articles/` と、直近 7 日分の `runs/*/topics.json` を見て、同じ題材・同じバージョンは避ける。
   前回までの runner_up は有力な候補になる（ただし話題性の確認はやり直す）。
 - 日本の開発者が検索しそうな言葉（製品名 + 新機能名 + 使い方/違い/比較）を想定する。検索する人がいそうにない題材は選ばない。
+- 検証の計画に、第三者が配布している正規の成果物の書き換え、実在の配布元やサービスになりすます偽のサーバーの設置、他人の環境に影響する操作が必要な題材は選ばない。自分で作った試験用の成果物、自分の手元のファイル、自分で立てたローカルのサービスだけで確かめられる形に言い換えられる時は、その形で verify_plan を書く。言い換えられない時は runner_up に `reason: safety` と、原因になった工程名を書く。枠の都合や順番待ちで見送ったものは `reason: queue` とし、`policy` の語は使わない。
 
 ```json
 {
@@ -116,7 +117,7 @@ Confidential Computing、Web 標準とブラウザの新機能。マイナーす
     }
   ],
   "agenda_used": [{"id": "会議の決定 id", "used": true, "note": "採用した・見送った理由"}],
-  "runner_up": [{"slug": "次点の題材の slug", "impact": 0, "reason": "env_blocked | not_released | low_buzz | duplicate | policy | other", "note": "次点の理由（1行）"}]
+  "runner_up": [{"slug": "次点の題材の slug", "impact": 0, "reason": "env_blocked | not_released | low_buzz | duplicate | safety | queue | other", "note": "次点の理由（1行）。safety の時は原因になった工程名も書く"}]
 }
 ```
 
