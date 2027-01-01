@@ -1,13 +1,13 @@
 {
   "title": "Search Trend Weekly",
-  "tagline": "研究から事業アイデアを。新技術は試して解説。ITを楽しむページも",
+  "tagline": "研究から事業アイデアを。新技術は実際に動かして検証。登録なしで使える道具とクイズも",
   "description": "公的機関や日米の企業・研究機関が発表した新しい研究をもとに、市場とビジネスモデルまで検討した新規事業アイデアを紹介します。新しい技術を実際に動かした「試してみた」と、登録なしでさわれる「ITを楽しむ」も掲載しています。",
   "base_url": "https://qwer.date",
   "language": "ja",
   "en": {
     "_comment": "英語版（/en/）で上書きする値。ここに無いものは上の日本語版と同じ値を使う。",
     "title": "Search Trend Weekly",
-    "tagline": "Business ideas, tech we test, and IT for fun",
+    "tagline": "Business ideas, hands-on tests, tools to try",
     "description": "Business ideas built on new research from Japan and the US, hands-on articles where we run new tech ourselves, and free interactive content to explore.",
     "author": "Search Trend Editorial Team",
     "affiliate_disclosure": "This article may contain affiliate links (promotions)."
