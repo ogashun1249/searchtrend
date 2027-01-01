@@ -107,7 +107,7 @@
       "note": "edit 6件を2コミットで適用（daily-run/explore-run、site.json）。build と check_site は通過"
     },
     "meeting_publish": {
-      "status": "in_progress",
+      "status": "done",
       "note": ""
     }
   },
@@ -477,7 +477,13 @@
       "stage": "meeting_publish",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2027-01-01T01:10:32+00:00",
+      "stage": "meeting_publish",
+      "status": "done",
+      "note": ""
     }
   ],
-  "updated_at": "2027-01-01T01:09:48+00:00"
+  "updated_at": "2027-01-01T01:10:32+00:00"
 }
