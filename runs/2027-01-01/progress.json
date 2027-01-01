@@ -11,8 +11,8 @@
       "note": "rust-1-101-function-opt-level を採用（d-20261225-5）。official_claims=0。d-20261231-1 は持ち越し"
     },
     "verify": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "rust-1-101-function-opt-level: success"
     },
     "draft": {
       "status": "done",
@@ -31,8 +31,8 @@
       "note": "html-builder: 1280/390 ok (ja,en; articles=1 ideas=0)"
     },
     "publish": {
-      "status": "in_progress",
-      "note": ""
+      "status": "done",
+      "note": "1本公開: /articles/rust-1-101-function-opt-level"
     },
     "scout": {
       "status": "done",
@@ -63,23 +63,23 @@
       "note": "1本公開: /ideas/small-data-molecule-screening-saas"
     },
     "explore_select": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "quiz 2本目 confidential-computing-quiz（d-20261227-3）"
     },
     "explore_make": {
-      "status": "pending",
+      "status": "done",
       "note": ""
     },
     "explore_review": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "confidential-computing-quiz: 1回目で pass"
     },
     "explore_build": {
-      "status": "pending",
-      "note": ""
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; explore=1)"
     },
     "explore_publish": {
-      "status": "pending",
+      "status": "in_progress",
       "note": ""
     },
     "meeting_brief": {
@@ -327,7 +327,73 @@
       "stage": "publish",
       "status": "in_progress",
       "note": ""
+    },
+    {
+      "at": "2027-01-01T00:23:23+00:00",
+      "stage": "verify",
+      "status": "done",
+      "note": "rust-1-101-function-opt-level: success"
+    },
+    {
+      "at": "2027-01-01T00:23:23+00:00",
+      "stage": "publish",
+      "status": "done",
+      "note": "1本公開: /articles/rust-1-101-function-opt-level"
+    },
+    {
+      "at": "2027-01-01T00:23:23+00:00",
+      "stage": "explore_select",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:23:36+00:00",
+      "stage": "explore_select",
+      "status": "done",
+      "note": "quiz 2本目 confidential-computing-quiz（d-20261227-3）"
+    },
+    {
+      "at": "2027-01-01T00:23:36+00:00",
+      "stage": "explore_make",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:28:38+00:00",
+      "stage": "explore_make",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:28:38+00:00",
+      "stage": "explore_review",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:32:36+00:00",
+      "stage": "explore_review",
+      "status": "done",
+      "note": "confidential-computing-quiz: 1回目で pass"
+    },
+    {
+      "at": "2027-01-01T00:32:36+00:00",
+      "stage": "explore_build",
+      "status": "in_progress",
+      "note": ""
+    },
+    {
+      "at": "2027-01-01T00:35:17+00:00",
+      "stage": "explore_build",
+      "status": "done",
+      "note": "html-builder: 1280/390 ok (ja,en; explore=1)"
+    },
+    {
+      "at": "2027-01-01T00:35:17+00:00",
+      "stage": "explore_publish",
+      "status": "in_progress",
+      "note": ""
     }
   ],
-  "updated_at": "2027-01-01T00:19:39+00:00"
+  "updated_at": "2027-01-01T00:35:17+00:00"
 }

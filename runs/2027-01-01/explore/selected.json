@@ -1,0 +1,30 @@
+{
+  "date": "2027-01-01",
+  "selected": {
+    "series": "quiz",
+    "slug": "confidential-computing-quiz",
+    "title_idea": "クラウド会社にも中身を見せない計算？ Confidential Computing の3分クイズ",
+    "question": "機密計算（Confidential Computing）は何を守り、何は守らないのか。証明（attestation）は誰が何を確かめるのか",
+    "demand": [
+      "https://news.ycombinator.com/item?id=44995234",
+      "https://news.ycombinator.com/item?id=44997854",
+      "https://news.ycombinator.com/item?id=48173708",
+      "https://news.ycombinator.com/item?id=45488713"
+    ],
+    "existing": [
+      {"url": "https://www.redhat.com/ja/topics/security/what-is-confidential-computing", "gap": "用語の説明だけで、守る範囲の外（ホストによるサービス妨害など）に触れていない"},
+      {"url": "https://www.nvidia.com/ja-jp/glossary/confidential-computing/", "gap": "自社製品中心の紹介で、確かめるまで信じてはいけないものの話が無い"}
+    ],
+    "sources": [
+      "https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC_outreach_whitepaper_updated_November_2022.pdf",
+      "https://docs.kernel.org/security/snp-tdx-threat-model.html",
+      "https://www.rfc-editor.org/rfc/rfc9334.html"
+    ],
+    "related_pages": ["/articles/sev-snp-min-tcb-go-sev-guest"]
+  },
+  "agenda_used": [{"id": "d-20261227-3", "used": true, "note": "この回で採用。5問の骨子と出典は runs/2026-12-27/meeting/proposals_v2.json の p3 に従い、正解は原文で確かめ直す"}],
+  "runner_up": [
+    {"series": "incident-replay", "title_idea": "Cloudflare 2019-07-02 の正規表現の障害（d-20261229-2）", "note": "01-03 を目安"},
+    {"series": "error-finder", "title_idea": "SSH の Permission denied (publickey)（d-20261229-3）", "note": "01-05 を目安"}
+  ]
+}

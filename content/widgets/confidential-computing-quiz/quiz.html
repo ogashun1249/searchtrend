@@ -1,0 +1,207 @@
+<details id="ccq-terms" hidden>
+  <summary id="ccq-terms-label"></summary>
+  <p class="w-note" id="ccq-intro"></p>
+</details>
+<p class="w-note" id="ccq-progress"></p>
+<div id="ccq-play">
+  <p id="ccq-question" tabindex="-1"></p>
+  <div id="ccq-choices" role="group" aria-labelledby="ccq-question"></div>
+</div>
+<div id="ccq-live" aria-live="polite"></div>
+<button type="button" id="ccq-next" hidden></button>
+<noscript><p class="w-note">このクイズは JavaScript で動きます。5問の問いと正解、理由は下の「答えと解説」で読めます。</p></noscript>
+<script>
+(() => {
+  "use strict";
+  // ここから下の T と QUESTIONS だけを訳せば英語版になる。answer は choices の番号（0 から）
+  const T = {
+    introLabel: "用語の説明（ヒントあり）",
+    intro: "機密計算（Confidential Computing）は、処理の最中のデータを、CPU の中に作った保護された区画（TEE）で守るしくみです。証明（attestation）は、その区画が本物で中身が改ざんされていないことを、署名付きの記録で示すやりとりです。",
+    progress: (n, total, score) => `${n} / ${total} 問目（ここまでの正解 ${score}）`,
+    finished: "全問終了",
+    ok: "正解",
+    ng: "不正解",
+    markOk: "【正解】",
+    markNg: "【あなたの答え・不正解】",
+    answerIs: (text) => `正解は「${text}」です。`,
+    source: "根拠（新しいタブで開きます）: ",
+    related: "関連記事（新しいタブで開きます）: ",
+    next: "次の問題へ",
+    toResult: "結果を見る",
+    retry: "もう一度はじめから",
+    score: (n, total) => `${total} 問中 ${n} 問正解`,
+    allRight: "全問正解です。根拠の原文は、下の参考リンクから読めます。",
+    review: "間違えた問題の理由は、下の「答えと解説」で読み返せます。",
+    row: (n, right, topic) => `${n}問目 ${right ? "正解" : "不正解"}: ${topic}`
+  };
+  const QUESTIONS = [
+    {
+      topic: "新しく守れるデータの状態",
+      question: "保存中（at rest）と通信中（in transit）の暗号化は、すでに広く使われている。機密計算が新しく守るのは、どの状態のデータ？",
+      choices: [
+        "処理している最中（in use）のデータ",
+        "バックアップ用のテープに書き出したデータ",
+        "社外へメールで送るデータ",
+        "削除した後に残るデータ"
+      ],
+      answer: 0,
+      reason: "データには「通信中」「保存中」「使用中」の3つの状態があります。前の2つを守る方法は普及しましたが、メモリの中で処理している最中は守られていませんでした。機密計算は、ハードウェアで作った TEE の中で計算することで、この3つ目を守ります。",
+      links: [["Confidential Computing Consortium の白書", "https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC_outreach_whitepaper_updated_November_2022.pdf"]]
+    },
+    {
+      topic: "守る範囲の外にあるもの",
+      question: "機密 VM を動かしているクラウド側（ホスト）は、その VM に CPU 時間を渡さず止めてしまえる？",
+      choices: [
+        "止められない。CPU 時間の割り当ても TEE が決める",
+        "止められない。証明が失敗して自動で別のサーバーへ移る",
+        "止められるが、中のデータを読むことと引き換えになる",
+        "止められる。サービス妨害は守る範囲の外にある"
+      ],
+      answer: 3,
+      reason: "ホストは CPU 時間・メモリ量・通信帯域といった資源をすべて握っていて、いつでも止められます。Linux カーネルの脅威モデルは、そのためホストによるサービス妨害（DoS）は対象外だと書いています。機密計算が守るのは中身の秘密と完全性であって、動き続けること（可用性）ではありません。",
+      links: [
+        ["Linux カーネル: CoCo の脅威モデル", "https://docs.kernel.org/security/snp-tdx-threat-model.html"],
+        ["Confidential Computing Consortium の白書", "https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC_outreach_whitepaper_updated_November_2022.pdf"]
+      ]
+    },
+    {
+      topic: "証明を審査する役",
+      question: "RFC 9334（遠隔証明の用語を決めた標準）で、証明の中身を審査して結果を出す役は？",
+      choices: [
+        "Attester（証明する側）",
+        "Verifier（検証者）",
+        "Endorser（保証する側）",
+        "Relying Party（結果を使う側）"
+      ],
+      answer: 1,
+      reason: "Attester が Evidence（証拠）を作り、Verifier がそれを審査して Attestation Result（証明結果）を出します。その結果を受け取り、鍵を渡すかなどを決めるのが Relying Party です。誰が審査し、誰が判断するかを分けて考えるのが、この標準の要点です。",
+      links: [["RFC 9334 4.1 Roles", "https://www.rfc-editor.org/rfc/rfc9334.html#section-4.1"]]
+    },
+    {
+      topic: "古い証明の使い回しを防ぐ",
+      question: "前に作った正しい証明を、あとで録音のように送り直されても見破るには？ RFC 9334 が挙げる方法のひとつは。",
+      choices: [
+        "証明のファイルサイズが前と同じかを見る",
+        "審査する側が毎回ちがう推測できない値を送り、署名に含めさせる",
+        "同じ IP アドレスから来たかどうかで判断する",
+        "証明を受け取った回数を数え、上限を超えたら拒む"
+      ],
+      answer: 1,
+      reason: "この値を nonce と呼びます。審査する側が送った nonce と、返ってきた署名の中の nonce が同じなら、その署名は nonce を作った後に行われたと分かります。TEE の中には信頼できる時計がないことが多いため、時刻の代わりに使えるのが利点です。ただし分かるのはおおよその時期までで、証明した後に状態が変わる可能性は残ります。",
+      links: [["RFC 9334 10.2 Implicit Timekeeping Using Nonces", "https://www.rfc-editor.org/rfc/rfc9334.html#section-10.2"]]
+    },
+    {
+      topic: "ホストが渡してくる起動用のデータ",
+      question: "機密 VM の起動時、ファームウェアやブートローダー、カーネル本体とその起動オプションを VM に読み込ませるのはホスト（クラウド側）。これらはいつから信じてよい？",
+      choices: [
+        "最初から。CPU が署名を自動で確かめて拒むため",
+        "VM が起動し終わった時点から。起動できた事実が正しさの証拠になるため",
+        "証明で、改ざんがなく本物だと確かめた後。それまでは信頼できないものとして扱う",
+        "クラウド事業者との契約で、改ざんしないと決めた時点から"
+      ],
+      answer: 2,
+      reason: "Linux カーネルの脅威モデルは、ホストが機密 VM を作る過程で、ファームウェアやブートローダーの実体、カーネルの実体と起動オプションを読み込む手段を持っていると述べ、これらのデータはすべて、完全性と真正性が証明によって確かめられるまで信頼できないものとして扱うべきだ、と書いています。",
+      links: [["Linux カーネル: CoCo の脅威モデル", "https://docs.kernel.org/security/snp-tdx-threat-model.html"]],
+      related: [["SEV-SNP の最小 TCB をどの値にするか", "/articles/sev-snp-min-tcb-go-sev-guest"]]
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
+  // リンクは根拠も関連記事も新しいタブで開く（回答途中の状態を失わないため）
+  const linkLine = (label, links) => {
+    const p = make("p", label, "w-note");
+    links.forEach(([text, url], i) => {
+      if (i) p.appendChild(document.createTextNode(" / "));
+      const a = make("a", text);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      p.appendChild(a);
+    });
+    return p;
+  };
+  const total = QUESTIONS.length;
+  let index = 0;
+  let results = [];
+  const score = () => results.filter(Boolean).length;
+  const showProgress = () => { $("ccq-progress").textContent = T.progress(index + 1, total, score()); };
+
+  const choose = (picked) => {
+    if (results.length > index) return; // 答えた後の押し直しは数えない
+    const q = QUESTIONS[index];
+    const right = picked === q.answer;
+    results.push(right);
+    Array.from($("ccq-choices").children).forEach((b, i) => {
+      b.setAttribute("aria-disabled", "true");
+      if (i === q.answer) {
+        b.classList.add("w-ok");
+        b.textContent = T.markOk + q.choices[i];
+      } else if (i === picked) {
+        b.classList.add("w-ng");
+        b.textContent = T.markNg + q.choices[i];
+      }
+    });
+    const box = make("div", "", "w-result");
+    box.appendChild(make("strong", right ? T.ok : T.ng, "w-value"));
+    if (!right) box.appendChild(make("p", T.answerIs(q.choices[q.answer])));
+    box.appendChild(make("p", q.reason));
+    box.appendChild(linkLine(T.source, q.links));
+    if (q.related && q.related.length) box.appendChild(linkLine(T.related, q.related));
+    $("ccq-live").appendChild(box);
+    showProgress();
+    $("ccq-next").textContent = index + 1 < total ? T.next : T.toResult;
+    $("ccq-next").hidden = false;
+  };
+
+  const showQuestion = (focus) => {
+    const q = QUESTIONS[index];
+    clear($("ccq-live"));
+    clear($("ccq-choices"));
+    $("ccq-play").hidden = false;
+    $("ccq-next").hidden = true;
+    showProgress();
+    clear($("ccq-question"));
+    $("ccq-question").appendChild(make("strong", q.question));
+    q.choices.forEach((text, i) => {
+      const b = make("button", text, "w-choice");
+      b.type = "button";
+      b.addEventListener("click", () => choose(i));
+      $("ccq-choices").appendChild(b);
+    });
+    if (focus) $("ccq-question").focus();
+  };
+
+  const showResult = () => {
+    $("ccq-play").hidden = true;
+    clear($("ccq-live"));
+    $("ccq-progress").textContent = T.finished;
+    const box = make("div", "", "w-result");
+    box.appendChild(make("strong", T.score(score(), total), "w-value"));
+    const list = make("ul");
+    results.forEach((right, i) => { list.appendChild(make("li", T.row(i + 1, right, QUESTIONS[i].topic))); });
+    box.appendChild(list);
+    box.appendChild(make("p", score() === total ? T.allRight : T.review));
+    $("ccq-live").appendChild(box);
+    $("ccq-next").textContent = T.retry;
+  };
+
+  $("ccq-next").addEventListener("click", () => {
+    if (index + 1 < total) { index += 1; showQuestion(true); return; }
+    if (!$("ccq-play").hidden) { showResult(); return; }
+    index = 0;
+    results = [];
+    showQuestion(true);
+  });
+  $("ccq-terms-label").textContent = T.introLabel;
+  $("ccq-intro").textContent = T.intro;
+  $("ccq-terms").hidden = false;
+  showQuestion(false);
+})();
+</script>

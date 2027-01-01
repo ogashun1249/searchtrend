@@ -1,0 +1,207 @@
+<details id="ccq-terms" hidden>
+  <summary id="ccq-terms-label"></summary>
+  <p class="w-note" id="ccq-intro"></p>
+</details>
+<p class="w-note" id="ccq-progress"></p>
+<div id="ccq-play">
+  <p id="ccq-question" tabindex="-1"></p>
+  <div id="ccq-choices" role="group" aria-labelledby="ccq-question"></div>
+</div>
+<div id="ccq-live" aria-live="polite"></div>
+<button type="button" id="ccq-next" hidden></button>
+<noscript><p class="w-note">This quiz runs on JavaScript. You can read the five questions, answers and reasons under "Answers and explanations" below.</p></noscript>
+<script>
+(() => {
+  "use strict";
+  // Translate only T and QUESTIONS below. answer is the index into choices (from 0)
+  const T = {
+    introLabel: "Terms explained (contains hints)",
+    intro: "Confidential computing protects data while it is being processed, inside a protected area (TEE) created within the CPU. Attestation is an exchange that uses a signed record to show that the area is genuine and its contents have not been tampered with.",
+    progress: (n, total, score) => `Question ${n} / ${total} (correct so far: ${score})`,
+    finished: "All questions done",
+    ok: "Correct",
+    ng: "Incorrect",
+    markOk: "[Correct] ",
+    markNg: "[Your answer, incorrect] ",
+    answerIs: (text) => `The correct answer is "${text}".`,
+    source: "Source (opens in a new tab): ",
+    related: "Related article (opens in a new tab): ",
+    next: "Next question",
+    toResult: "See results",
+    retry: "Start over",
+    score: (n, total) => `${n} of ${total} correct`,
+    allRight: "All correct. You can read the original sources from the reference links below.",
+    review: "You can reread the reasons for the ones you missed under \"Answers and explanations\" below.",
+    row: (n, right, topic) => `Question ${n}, ${right ? "correct" : "incorrect"}: ${topic}`
+  };
+  const QUESTIONS = [
+    {
+      topic: "The newly protected data state",
+      question: "Encryption at rest and in transit is already widely used. Which state of data does confidential computing newly protect?",
+      choices: [
+        "Data while it is being processed (in use)",
+        "Data written to backup tape",
+        "Data emailed outside the company",
+        "Data left over after deletion"
+      ],
+      answer: 0,
+      reason: "Data has three states: in transit, at rest and in use. Ways to protect the first two have spread, but data being processed in memory was not protected. Confidential computing protects this third state by computing inside a hardware-based TEE.",
+      links: [["Confidential Computing Consortium white paper", "https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC_outreach_whitepaper_updated_November_2022.pdf"]]
+    },
+    {
+      topic: "What is outside the protection",
+      question: "Can the cloud side (host) running a confidential VM stop it by giving it no CPU time?",
+      choices: [
+        "No. The TEE also decides how CPU time is allocated",
+        "No. Attestation fails and the VM moves to another server",
+        "Yes, but only in exchange for reading the data inside",
+        "Yes. Denial of service is outside what is protected"
+      ],
+      answer: 3,
+      reason: "The host controls all resources, such as CPU time, memory and network bandwidth, and can stop the VM at any time. The Linux kernel threat model therefore says denial of service (DoS) by the host is out of scope. Confidential computing protects the secrecy and integrity of the contents, not continued operation (availability).",
+      links: [
+        ["Linux kernel: CoCo threat model", "https://docs.kernel.org/security/snp-tdx-threat-model.html"],
+        ["Confidential Computing Consortium white paper", "https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC_outreach_whitepaper_updated_November_2022.pdf"]
+      ]
+    },
+    {
+      topic: "Who appraises attestation",
+      question: "In RFC 9334 (the standard that defines remote attestation terms), which role appraises the evidence and produces a result?",
+      choices: [
+        "Attester (the side being attested)",
+        "Verifier",
+        "Endorser (the side that vouches)",
+        "Relying Party (the side that uses the result)"
+      ],
+      answer: 1,
+      reason: "The Attester creates Evidence, and the Verifier appraises it and produces an Attestation Result. The Relying Party receives that result and decides things such as whether to hand over a key. The point of this standard is to separate who appraises from who decides.",
+      links: [["RFC 9334 4.1 Roles", "https://www.rfc-editor.org/rfc/rfc9334.html#section-4.1"]]
+    },
+    {
+      topic: "Preventing reuse of old attestations",
+      question: "A valid attestation made earlier is resent later, like a recording. What is one way RFC 9334 lists to detect this?",
+      choices: [
+        "Check whether the file size is the same as before",
+        "The appraiser sends a new unpredictable value each time, to be signed",
+        "Judge by whether it came from the same IP address",
+        "Count the attestations received and reject past a limit"
+      ],
+      answer: 1,
+      reason: "This value is called a nonce. If the nonce the appraiser sent matches the one inside the returned signature, the signature was made after the nonce was created. TEEs often lack a trustworthy clock, so an advantage is that a nonce can stand in for a timestamp. It only tells you roughly when, though, and the state can still change after attestation.",
+      links: [["RFC 9334 10.2 Implicit Timekeeping Using Nonces", "https://www.rfc-editor.org/rfc/rfc9334.html#section-10.2"]]
+    },
+    {
+      topic: "Boot data handed over by the host",
+      question: "When a confidential VM starts, the host (cloud side) loads the firmware, bootloader, kernel and boot options into it. From when can these be trusted?",
+      choices: [
+        "From the start, as the CPU checks signatures and rejects bad ones",
+        "Once the VM has booted, since booting proves they are correct",
+        "After attestation confirms them genuine and untampered; untrusted until then",
+        "Once the cloud provider contracts not to tamper with them"
+      ],
+      answer: 2,
+      reason: "The Linux kernel threat model says that in the process of creating a confidential VM, the host has the means to load the firmware and bootloader images, the kernel image and the boot options, and that all of this data should be treated as untrusted until its integrity and authenticity are established through attestation.",
+      links: [["Linux kernel: CoCo threat model", "https://docs.kernel.org/security/snp-tdx-threat-model.html"]],
+      related: [["Choosing the SEV-SNP minimum TCB value", "/en/articles/sev-snp-min-tcb-go-sev-guest"]]
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
+  // source and related links open in a new tab so quiz progress is kept
+  const linkLine = (label, links) => {
+    const p = make("p", label, "w-note");
+    links.forEach(([text, url], i) => {
+      if (i) p.appendChild(document.createTextNode(" / "));
+      const a = make("a", text);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      p.appendChild(a);
+    });
+    return p;
+  };
+  const total = QUESTIONS.length;
+  let index = 0;
+  let results = [];
+  const score = () => results.filter(Boolean).length;
+  const showProgress = () => { $("ccq-progress").textContent = T.progress(index + 1, total, score()); };
+
+  const choose = (picked) => {
+    if (results.length > index) return; // clicks after answering do not count
+    const q = QUESTIONS[index];
+    const right = picked === q.answer;
+    results.push(right);
+    Array.from($("ccq-choices").children).forEach((b, i) => {
+      b.setAttribute("aria-disabled", "true");
+      if (i === q.answer) {
+        b.classList.add("w-ok");
+        b.textContent = T.markOk + q.choices[i];
+      } else if (i === picked) {
+        b.classList.add("w-ng");
+        b.textContent = T.markNg + q.choices[i];
+      }
+    });
+    const box = make("div", "", "w-result");
+    box.appendChild(make("strong", right ? T.ok : T.ng, "w-value"));
+    if (!right) box.appendChild(make("p", T.answerIs(q.choices[q.answer])));
+    box.appendChild(make("p", q.reason));
+    box.appendChild(linkLine(T.source, q.links));
+    if (q.related && q.related.length) box.appendChild(linkLine(T.related, q.related));
+    $("ccq-live").appendChild(box);
+    showProgress();
+    $("ccq-next").textContent = index + 1 < total ? T.next : T.toResult;
+    $("ccq-next").hidden = false;
+  };
+
+  const showQuestion = (focus) => {
+    const q = QUESTIONS[index];
+    clear($("ccq-live"));
+    clear($("ccq-choices"));
+    $("ccq-play").hidden = false;
+    $("ccq-next").hidden = true;
+    showProgress();
+    clear($("ccq-question"));
+    $("ccq-question").appendChild(make("strong", q.question));
+    q.choices.forEach((text, i) => {
+      const b = make("button", text, "w-choice");
+      b.type = "button";
+      b.addEventListener("click", () => choose(i));
+      $("ccq-choices").appendChild(b);
+    });
+    if (focus) $("ccq-question").focus();
+  };
+
+  const showResult = () => {
+    $("ccq-play").hidden = true;
+    clear($("ccq-live"));
+    $("ccq-progress").textContent = T.finished;
+    const box = make("div", "", "w-result");
+    box.appendChild(make("strong", T.score(score(), total), "w-value"));
+    const list = make("ul");
+    results.forEach((right, i) => { list.appendChild(make("li", T.row(i + 1, right, QUESTIONS[i].topic))); });
+    box.appendChild(list);
+    box.appendChild(make("p", score() === total ? T.allRight : T.review));
+    $("ccq-live").appendChild(box);
+    $("ccq-next").textContent = T.retry;
+  };
+
+  $("ccq-next").addEventListener("click", () => {
+    if (index + 1 < total) { index += 1; showQuestion(true); return; }
+    if (!$("ccq-play").hidden) { showResult(); return; }
+    index = 0;
+    results = [];
+    showQuestion(true);
+  });
+  $("ccq-terms-label").textContent = T.introLabel;
+  $("ccq-intro").textContent = T.intro;
+  $("ccq-terms").hidden = false;
+  showQuestion(false);
+})();
+</script>

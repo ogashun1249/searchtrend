@@ -1,0 +1,26 @@
+{
+  "verdict": "pass",
+  "scores": {"correctness": 5, "works": 5, "usability": 4, "usefulness": 4, "honesty": 4, "fun": 4},
+  "recomputed": [
+    {"input": "1問目に選択肢1（バックアップ用のテープ）を選ぶ", "expected": "不正解。白書『data exists in three states: in transit, at rest, and in use』『protecting data in use is the new frontier』より正解は in use", "shown": "不正解／正解は「処理している最中（in use）のデータ」です。", "ok": true},
+    {"input": "2問目に選択肢0（止められない。CPU 時間の割り当ても TEE が決める）を選ぶ", "expected": "不正解。カーネル文書『The host retains full control over the CoCo guest resources, and can deny access to them at any time』『host DoS attacks against CoCo guests are beyond the scope of this threat model』より正解は選択肢3", "shown": "不正解／正解は「止められる。サービス妨害は守る範囲の外にある」です。", "ok": true},
+    {"input": "3問目に選択肢0（Attester）を選ぶ", "expected": "不正解。RFC 9334 4.1/4.2 で Attester は Evidence を produces、Attestation Results を produces するのは Verifier", "shown": "不正解／正解は「Verifier（検証者）」です。", "ok": true},
+    {"input": "4問目に選択肢2（同じ IP アドレスから来たか）を選ぶ", "expected": "不正解。RFC 9334 10 節が挙げる鮮度の方式は timestamps / nonces / epoch IDs の3つだけで IP は含まれない。10.2 は appraising entity（Evidence なら Verifier、Result なら Relying Party）が予測不可能な nonce を送る方式", "shown": "不正解／正解は「審査する側が毎回ちがう推測できない値を送り、署名に含めさせる」です。", "ok": true},
+    {"input": "5問目に選択肢1（起動できた時点から）を選ぶ", "expected": "不正解。カーネル文書『All of this data should also be considered untrusted until its integrity and authenticity is established via attestation』より正解は選択肢2", "shown": "不正解／正解は「証明で、改ざんがなく本物だと確かめた後。…」です。", "ok": true},
+    {"input": "Tab と Enter だけで5問とも正解（0,3,1,1,2）を選ぶ", "expected": "5 問中 5 問正解、各問『正解』の一覧、全問正解のメッセージ", "shown": "5 問中 5 問正解 ／ 1〜5問目すべて『正解』／『全問正解です。…』", "ok": true},
+    {"input": "回答後に同じ選択肢を再度クリック、さらに別の選択肢もクリック（全5問で実施）", "expected": "得点と進捗が二重に増えない", "shown": "進捗・正解数とも変化なし（results.length > index の判定で無視）", "ok": true},
+    {"input": "全問誤答のまま結果表示 →「もう一度はじめから」", "expected": "1 / 5 問目（ここまでの正解 0）に戻り1問目が表示される", "shown": "1 / 5 問目（ここまでの正解 0）／ 1問目の問題文", "ok": true},
+    {"input": "幅 390 と 1280 で回答後の状態を描画", "expected": "横にはみ出さない（scrollWidth == clientWidth）", "shown": "390: 316/316、1280: 710/710。JS エラー0件、外部通信0件", "ok": true}
+  ],
+  "issues": [
+    {"severity": "should", "where": "content/widgets/confidential-computing-quiz/quiz.html の T.source と 5問目の links 2件目", "problem": "根拠の行に「根拠（新しいタブで開きます）:」と書いてあるのに、内部リンク /articles/sev-snp-min-tcb-go-sev-guest だけは同じタブで開く（target 無し）。さらにこのリンクは根拠ではなく関連記事で、押すと回答途中のクイズの状態が失われる（保存も警告もない）。作り手が挙げた懸念どおりの食い違い。", "fix": "内部リンクにも target=_blank / rel=noopener を付けてラベルどおりにするか、行の文言を「根拠と関連（外部は新しいタブ）」のように分け、関連記事のリンクは結果画面か本文側に置く。", "evidence": "playwright で5問目を回答して取得した href 一覧: 'https://docs.kernel.org/security/snp-tdx-threat-model.html target=_blank rel=noopener', '/articles/sev-snp-min-tcb-go-sev-guest target= rel='"},
+    {"severity": "should", "where": "quiz.html 5問目の question 文", "problem": "「カーネル本体とその起動オプションをVM に読み込ませる」の「をVM に」が詰まっていて読みにくい（全角と半角の間の空白が片側だけ）。", "fix": "「を VM に」に直す。", "evidence": "content/widgets/confidential-computing-quiz/quiz.html:94"},
+    {"severity": "should", "where": "原稿 line 61 / 102 の Hacker News リンク（item?id=44995234）", "problem": "審査側で本文を取得できなかった（取得サービス側の回数制限。サイトの拒否ではない）。議論の内容が本文の要約どおりかを第三者として確かめられていない。", "fix": "公開前にもう一度開いて、要約（間に別のものを挟まれていないとどう信じるか、自分の信じる機器で検証するか）が議論に実在することを確かめる。該当が無ければ記述を外す。", "evidence": "WebFetch 2回とも RATE_LIMIT_EXCEEDED（https://news.ycombinator.com/item?id=44995234）"}
+  ],
+  "checked_urls": [
+    "https://docs.kernel.org/security/snp-tdx-threat-model.html",
+    "https://www.rfc-editor.org/rfc/rfc9334.html",
+    "https://confidentialcomputing.io/wp-content/uploads/sites/10/2023/03/CCC_outreach_whitepaper_updated_November_2022.pdf",
+    "https://news.ycombinator.com/item?id=44995234"
+  ]
+}
